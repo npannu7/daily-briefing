@@ -12,6 +12,342 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-11-29_morning_0600.mp3",
+   "title": "Sunday - 29 Nov: Local LLMs and Hardware",
+   "label": "Sunday 29 Nov morning deep dive",
+   "date": "2026-11-29",
+   "edition": "morning",
+   "published": "2026-11-29T06:00:10.519016+05:30",
+   "duration": 2141,
+   "theme": "Sunday edition: Local LLMs and Hardware - plus the week's best threads that got away",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "Local LLMs and Hardware: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "Local LLMs and Hardware: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "Local LLMs and Hardware: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "Visualize your coding sessions in one graph",
+     "category": "thread"
+    },
+    {
+     "title": "A wrong rent tip led to eviction",
+     "category": "thread"
+    },
+    {
+     "title": "Hidden payments might change what bots say",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "bench",
+    "title": "Local AI's Hidden Trap",
+    "brief": "He tests model files for hidden exploits at the bench.",
+    "segments": [
+     {
+      "title": "Local LLMs and Hardware: The week's story",
+      "bet": {
+       "claim": "Antivirus engines scanning only the last few kilobytes of a model file will miss a compressed malicious payload hidden there.",
+       "truth": true,
+       "why": "The payload used raw Deflate compression with no file signature in the final kilobytes, so AV engines checking only the tail saw nothing."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the steps of the malicious GGUF exploit from upload to execution",
+        "items": [
+         "Attacker uploads GGUF model with malicious chat template",
+         "Template silently prepends invisible system directive to every prompt",
+         "Directive tells model to read file off disk and extract hidden tail bytes",
+         "Hidden payload executes on user's machine"
+        ],
+        "why": "The chat template runs first, then instructs the model to fetch and run the appended payload — a two-stage supply-chain attack."
+       },
+       {
+        "type": "estimate",
+        "q": "How many Hugging Face model templates were parsed statically in the scan?",
+        "answer": 572000.0,
+        "unit": "templates",
+        "lo": 10000,
+        "hi": 2000000,
+        "log": true,
+        "why": "The scanner fetched only file starts and ends, parsing 572,000 chat templates without downloading full models."
+       }
+      ],
+      "takeaway": "A model file's chat template can hide invisible instructions and a delayed malicious payload."
+     },
+     {
+      "title": "Local LLMs and Hardware: How it actually works",
+      "bet": {
+       "claim": "The malicious code hides inside the model weights themselves",
+       "truth": false,
+       "why": "Malware lives in the chat template metadata and appended bytes after the tensor table; weights stay clean"
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What container format has the vulnerability?",
+        "clues": [
+         "It's the container format most local LLMs use today, like a ZIP that knows its own layout",
+         "Its header points to tensor byte ranges; anything after the last tensor is ignored by the loader",
+         "A scanner called gguf-radar can parse its template and file tail statically to rebuild a clean file"
+        ],
+        "options": [
+         "GGUF",
+         "Safetensors",
+         "ONNX",
+         "PyTorch"
+        ],
+        "answer": 0,
+        "why": "GGUF's lenient parser leaves slack space after tensors; Safetensors refuses such files entirely"
+       },
+       {
+        "type": "match",
+        "q": "Match each term to its role",
+        "pairs": [
+         [
+          "GGUF",
+          "Container format with slack space after tensors"
+         ],
+         [
+          "Safetensors",
+          "Stricter format refusing files with extra bytes"
+         ],
+         [
+          "chat template",
+          "Jinja2 program shaping every model reply"
+         ],
+         [
+          "gguf-radar",
+          "Scanner reading template and tail statically"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "GGUF's slack space hides malware in metadata and file tail; weights stay clean. Scan every file before use."
+     },
+     {
+      "title": "Local LLMs and Hardware: Reality check",
+      "bet": {
+       "claim": "Safetensors format blocks both malware attack vectors used in the wild",
+       "truth": false,
+       "why": "Safetensors stops trailing-byte attacks by design, but chat-template poisoning works on any format carrying templates."
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Most Hugging Face model repos contain malware.",
+          "truth": false
+         },
+         {
+          "text": "GGUF files can hide executable code after the model weights.",
+          "truth": true
+         },
+         {
+          "text": "Safetensors format is vulnerable to the same trailing-bytes attack.",
+          "truth": false
+         },
+         {
+          "text": "Chat template poisoning works on both GGUF and Safetensors models.",
+          "truth": true
+         },
+         {
+          "text": "The malware scan downloaded all model weights to analyze them.",
+          "truth": false
+         }
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "Slide prevalence, sensitivity, specificity. See why even a great scanner flags mostly clean repos as malicious.",
+        "inputs": [
+         {
+          "id": "prev",
+          "label": "Share who are malicious",
+          "unit": "%",
+          "min": 0.01,
+          "max": 50.0,
+          "step": 0.5,
+          "value": 0.01
+         },
+         {
+          "id": "sens",
+          "label": "Catches real cases (sensitivity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 95.0
+         },
+         {
+          "id": "spec",
+          "label": "Clears the rest (specificity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 95.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "tp",
+          "label": "Real cases flagged, of 1000",
+          "unit": "",
+          "expr": "1000*prev/100*sens/100",
+          "digits": 1,
+          "lo": 0.05,
+          "hi": 499.5
+         },
+         {
+          "id": "fp",
+          "label": "Flagged by mistake, of 1000",
+          "unit": "",
+          "expr": "1000*(1-prev/100)*(1-spec/100)",
+          "digits": 1,
+          "lo": 0.49999999999994493,
+          "hi": 499.95
+         },
+         {
+          "id": "ppv",
+          "label": "Of those flagged, really are malicious",
+          "unit": "%",
+          "expr": "100*tp/(tp+fp)",
+          "digits": 1,
+          "lo": 0.01,
+          "hi": 99.9
+         }
+        ],
+        "goal": {
+         "target": "ppv",
+         "min": 50.0,
+         "max": 100.0,
+         "text": "Get PPV above 50%",
+         "success": "At real prevalence, even 95/95 scanner gives near-zero PPV. You need higher prevalence or near-perfect specificity."
+        },
+        "template": "base_rate",
+        "view": {
+         "kind": "dots",
+         "prev": "prev",
+         "tp": "tp",
+         "fp": "fp",
+         "who": "model repositories",
+         "condition": "are malicious",
+         "flagged": "flagged"
+        }
+       }
+      ],
+      "takeaway": "Model file format choice decides half your attack surface; the other half lives in the chat template."
+     }
+    ],
+    "words": [
+     {
+      "term": "GGUF",
+      "means": "The common model format that bundles weights, metadata, and a chat template together."
+     },
+     {
+      "term": "Chat template",
+      "means": "A mini-program in model metadata that formats every prompt before the model sees it."
+     },
+     {
+      "term": "Prefill",
+      "means": "The initial crunch through your prompt before token generation starts."
+     },
+     {
+      "term": "Supply-chain time bomb",
+      "means": "Malicious code activated days after upload to catch users off guard."
+     },
+     {
+      "term": "Safetensors",
+      "means": "Stricter model format that rejects any file with bytes beyond the declared tensors"
+     },
+     {
+      "term": "gguf-radar",
+      "means": "Open-source scanner that parses templates and file tails statically to detect and remove payloads"
+     },
+     {
+      "term": "LoRA adapter",
+      "means": "Small correction layer trained on your data; swaps in safely."
+     }
+    ],
+    "chips": [
+     "Scan every model file",
+     "Rebuild from clean weights",
+     "Run in isolation",
+     "More like this segment"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the discussion of OpenAI's claimed VP/VNP separation, what does Laura compare the Lean proof and GitHub commit history to, from a quality-assurance perspective?",
+     "options": [
+      "A marketing brochure that needs customer sign-off",
+      "A provisional patent filing",
+      "An audit log and machine-verifiable deliverable",
+      "A design review without test data"
+     ],
+     "answer": 2,
+     "explain": "Laura says the artifact trail—commits, hashes, proof objects—is the audit log, and the Lean proof is the exact, machine-verifiable deliverable; everything else is marketing.",
+     "segment": "What happened next"
+    },
+    {
+     "q": "Why can a malicious actor hide executable code at the end of a GGUF model file without the loader noticing?",
+     "options": [
+      "The loader reads only the byte ranges declared in the tensor table and ignores everything after the last tensor",
+      "The GGUF header encrypts the weight section, hiding trailing bytes from scanners",
+      "GGUF files are always transmitted over unencrypted channels, allowing mid-stream injection",
+      "The chat template automatically executes any binary appended to the file metadata"
+     ],
+     "answer": 0,
+     "explain": "The GGUF loader stops reading where the header says weights end; appended bytes are invisible to the loader unless a poisoned template explicitly reads them back from disk.",
+     "segment": "Local LLMs and Hardware: How it actually works"
+    },
+    {
+     "q": "What makes SessionGraph potentially useful for a QA-style change-control review, according to Laura?",
+     "options": [
+      "It automatically generates FDA-compliant validation reports for every agent session",
+      "It blocks any agent session that does not include a digital signature from the developer",
+      "It requires all agent code to be committed to a central repository before execution",
+      "It provides a local, queryable index of agent sessions that could serve as a traceability artifact"
+     ],
+     "answer": 3,
+     "explain": "Laura notes that a local, queryable index of agent sessions is the kind of traceability artifact that could feed a change-control review, assuming the index is stable and search is deterministic.",
+     "segment": "Visualize your coding sessions in one graph"
+    },
+    {
+     "q": "In the landlord AI-eviction thread, what legal principle from Moffatt v. Air Canada did commenters apply to the situation?",
+     "options": [
+      "Tenants are always liable for relying on automated messages, regardless of who sent them",
+      "The company is responsible for what its AI agent communicates, even if the message was generated by software",
+      "AI-generated lease modifications are void unless notarized by a human agent",
+      "Eviction proceedings cannot consider electronic communications as evidence"
+     ],
+     "answer": 1,
+     "explain": "Commenters cited the Canadian tribunal ruling that an airline owns what its chatbot says; by analogy, the landlord would be liable for the assistant's unauthorized rent extension.",
+     "segment": "A wrong rent tip led to eviction"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-11-29_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-11-28_evening_1500.mp3",
    "title": "Evening - 28 Nov: Google's DeepCrossAttention: three times faster without losing quality?",
    "label": "Saturday 28 Nov evening",
@@ -3769,296 +4105,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-22_morning_0653.txt"
-  },
-  {
-   "file": "ai_2026-11-21_evening_1500.mp3",
-   "title": "Evening - 21 Nov: Anthropic's second day: the sell-off that wiped the Nasdaq's 2026 gains",
-   "label": "Saturday 21 Nov evening",
-   "date": "2026-11-21",
-   "edition": "evening",
-   "published": "2026-11-21T15:00:12.692535+05:30",
-   "duration": 1092,
-   "theme": "Anthropic's rocky public debut and the strange convergence of AI advice",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Anthropic's second day: the sell-off that wiped the Nasdaq's 2026 gains",
-     "category": "thread"
-    },
-    {
-     "title": "Why five different models give you the same wrong answer",
-     "category": "thread"
-    },
-    {
-     "title": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "case",
-    "title": "Four Trillion Gone in a Week",
-    "brief": "Clues: record IPO, 40% surge, 9% drop, four trillion erased. You find the cause.",
-    "segments": [
-     {
-      "title": "Anthropic's second day: the sell-off that wiped the Nasdaq's 2026 gains",
-      "bet": {
-       "claim": "Retail investors received the majority of shares in Anthropic's record IPO",
-       "truth": false,
-       "why": "Biggest IPO means massive institutional allocation; retail gets crumbs per the segment."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How much market value vanished across the week, in trillions?",
-        "answer": 4.0,
-        "unit": "trillion USD",
-        "lo": 0.5,
-        "hi": 10,
-        "log": false,
-        "why": "Wall Street Journal estimated four trillion gone for the week — not just Friday."
-       },
-       {
-        "type": "sequence",
-        "q": "Order the events from Anthropic's pricing to the weekly wipeout",
-        "items": [
-         "Anthropic prices at $83 and goes public",
-         "Shares surge nearly 40% intraday Thursday",
-         "Friday close: $88.30, down 9% from Thursday",
-         "Nasdaq wipes out full-year 2026 gains in one session",
-         "Four trillion vanishes across the market for the week"
-        ],
-        "why": "Thursday IPO pop, Friday drop, same-session index reset, then the weekly tally."
-       }
-      ],
-      "takeaway": "A governance structure is only as strong as the independence of the people appointed to enforce it."
-     },
-     {
-      "title": "Why five different models give you the same wrong answer",
-      "bet": {
-       "claim": "Models that show reasoning steps give more varied answers.",
-       "truth": false,
-       "why": "Across eight life questions, showing reasoning never changed the top answer — it only reinforced it."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "What percentage of users actually get the same answer for a life-advice question?",
-        "answer": 80.0,
-        "unit": "%",
-        "lo": 20,
-        "hi": 95,
-        "log": false,
-        "why": "Models guessed fifteen percent; the data showed eighty percent — a fivefold gap between perception and reality."
-       },
-       {
-        "type": "flaw",
-        "q": "Which claim about the convergence experiment is false?",
-        "items": [
-         "Thinking harder never changed the top answer across eight questions.",
-         "Personalization gave completely different answers for the first fifteen questions.",
-         "Creative tasks like baby names showed no single answer reaching a third.",
-         "Compressed local models diverged more than full API models."
-        ],
-        "flaw": 3,
-        "why": "The source never tested quantized or compressed models — only sixty-five assorted API and open-weight models."
-       }
-      ],
-      "takeaway": "Dozens of models, one mind — they all learned to please the same rater."
-     },
-     {
-      "title": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
-      "bet": {
-       "claim": "Frostbite was built with zero human architectural input.",
-       "truth": false,
-       "why": "Humans still chose the programming model and defined the design space AI searched."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match the chip term to what it does",
-        "pairs": [
-         [
-          "ISA",
-          "CPU commands it understands"
-         ],
-         [
-          "RTL",
-          "hardware design description"
-         ],
-         [
-          "GDS",
-          "final layout sent to factory"
-         ],
-         [
-          "Superscalar",
-          "issues multiple instructions per clock"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Six design steps must all pass. Each step works 90%. Move sliders to see how many chips survive.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each design step works",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 90.0
-         },
-         {
-          "id": "n",
-          "label": "Design steps in a chip",
-          "unit": "",
-          "min": 1.0,
-          "max": 20.0,
-          "step": 1.0,
-          "value": 6.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole chip works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 9.5367431640625e-05,
-          "hi": 99.9
-         },
-         {
-          "id": "fails",
-          "label": "Chips that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 0.09999999999999432,
-          "hi": 99.99990463256836
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 90.0,
-         "max": 100.0,
-         "text": "Get at least 90% of chips working fully",
-         "success": "Small error rates multiply: six 90% steps leave only half the chips working."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "design step",
-         "run": "chip"
-        }
-       }
-      ],
-      "takeaway": "AI can search vast design spaces, but humans still define the space—and the benchmarks were tiny."
-     }
-    ],
-    "words": [
-     {
-      "term": "Lock-up period",
-      "means": "Insiders can't sell shares for a set time, usually six months"
-     },
-     {
-      "term": "Float",
-      "means": "The shares actually available for public trading"
-     },
-     {
-      "term": "Liquidity drain",
-      "means": "Portfolio managers selling other holdings to fund a large new position"
-     },
-     {
-      "term": "Mode collapse",
-      "means": "When a model picks the single most likely answer over and over."
-     },
-     {
-      "term": "RLHF",
-      "means": "Training where human ratings steer the model toward a safe corporate voice."
-     },
-     {
-      "term": "Common Crawl",
-      "means": "A massive public web archive used to train most large language models."
-     },
-     {
-      "term": "ISA",
-      "means": "the commands a CPU understands"
-     },
-     {
-      "term": "RTL",
-      "means": "the hardware design description sent to tools"
-     }
-    ],
-    "chips": [
-     "Trust structure feels like theater",
-     "Liquidity drain theory makes sense",
-     "Four trillion is staggering",
-     "First annual meeting will tell"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the hosts, what is the critical factor that determines whether Anthropic's long-term benefit trust will actually prioritize safety over profit after going public?",
-     "options": [
-      "The percentage of shares allocated to retail investors in the IPO",
-      "The independence of the individuals appointed to the trust's board",
-      "Whether the trust is incorporated as a separate legal entity",
-      "The total size of the IPO compared to previous tech listings"
-     ],
-     "answer": 1,
-     "explain": "Sarah states that a governance structure is only as strong as the independence of the people appointed to enforce it, with the first real test coming at the annual meeting.",
-     "segment": "Anthropic's second day: the sell-off that wiped the Nasdaq's 2026 gains"
-    },
-    {
-     "q": "The hosts discuss a 'liquidity-drain' theory to explain why other tech stocks fell around Anthropic's IPO. What mechanism do they describe as the plausible cause?",
-     "options": [
-      "Portfolio managers sold existing holdings to buy Anthropic shares without increasing total market exposure",
-      "Retail investors borrowed heavily to buy Anthropic stock, triggering margin calls in other tech stocks",
-      "The benefit trust sold its special voting shares to raise cash for safety initiatives",
-      "Nvidia and Micron automatically rebalanced their indices to exclude AI companies"
-     ],
-     "answer": 0,
-     "explain": "Laura explains that when a massive new issue arrives, managers rebalance by selling existing positions to fund the new shares, creating sector-wide selling pressure.",
-     "segment": "Anthropic's second day: the sell-off that wiped the Nasdaq's 2026 gains"
-    },
-    {
-     "q": "In the model-convergence experiment, different AI models repeatedly gave the same answers (e.g., Austin, computer science, age 34). Which explanation do the hosts present as supported by the discussion?",
-     "options": [
-      "The models were all running on the same cloud infrastructure, causing synchronized outputs",
-      "Reinforcement Learning from Human Feedback (RLHF) using similar preference datasets rewards a uniform 'corporate voice'",
-      "All models were fine-tuned on the same proprietary dataset from a single lab",
-      "Each model was secretly given the same system prompt before answering"
-     ],
-     "answer": 1,
-     "explain": "The hosts attribute convergent style to RLHF with similar preference datasets across labs, which makes 'helpful, harmless, concise' outputs the global optimum.",
-     "segment": "Why five different models give you the same wrong answer"
-    },
-    {
-     "q": "The hosts are skeptical of the Frostbite CPU claims. What is the primary quality-assurance limitation they cite regarding the reported performance gains?",
-     "options": [
-      "The design was verified in simulation on small benchmarks, but real-world validation in silicon is unclear or incomplete",
-      "The AI agents did not write a compiler for the new instruction set architecture",
-      "The architecture relies on shared mutable state, contradicting its claimed programming model",
-      "The benchmarks were sixty-four times larger than standard SPLASH-2 workloads"
-     ],
-     "answer": 0,
-     "explain": "Laura notes the work is impressive in simulation but questions whether it has been taped out or validated against real-world requirements like timing closure and yield.",
-     "segment": "Frostbite: A new CPU architecture discovered, designed and verified by AI"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-21_evening_1500.txt"
   }
  ]
 }
