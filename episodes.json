@@ -1,17 +1,6 @@
 {
   "episodes": [
     {
-      "file": "ai_2026-11-23_evening_1500.mp3",
-      "date": "2026-11-23",
-      "edition": "evening",
-      "title": "Evening - 23 Nov: Can a swarm of AI agents crack the hardest problem in computer science?",
-      "published": "2026-11-23T15:00:11.073794+05:30",
-      "pubDate": "Mon, 23 Nov 2026 15:00:11 +0530",
-      "size": 9220034,
-      "duration": 1152,
-      "description": "Evening edition - Monday, 23 November 2026\nHow we test whether machines can reason — and whether our tests are fair\n\n00:33  Can a swarm of AI agents crack the hardest problem in computer science?\n11:04  When the same moral dilemma gets a harsher verdict if the actor is male\n\nPlay \"The Swarm That Hasn't Scored Yet\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-11-23_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
       "file": "ai_2026-11-24_morning_0600.mp3",
       "date": "2026-11-24",
       "edition": "morning",
@@ -153,6 +142,17 @@
       "size": 8647774,
       "duration": 1080,
       "description": "Morning edition - Monday, 30 November 2026\nVerifying AI claims: from hidden model behavior to mathematical breakthroughs\n\n00:42  When the model hides its mistakes\n09:44  Anthropic's cryptanalysis claim examined at MIT\n\nPlay \"Silent Degradation Audit\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-11-30_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
+    },
+    {
+      "file": "ai_2026-11-30_evening_1500.mp3",
+      "date": "2026-11-30",
+      "edition": "evening",
+      "title": "Evening - 30 Nov: When language models predict many tokens in a loop",
+      "published": "2026-11-30T15:00:12.291500+05:30",
+      "pubDate": "Mon, 30 Nov 2026 15:00:12 +0530",
+      "size": 8339649,
+      "duration": 1042,
+      "description": "Evening edition - Monday, 30 November 2026\nHow language models predict in loops, and an AI-assisted claim of a new dwarf planet\n\n00:28  When language models predict many tokens in a loop\n10:06  Claude and the case of the possible dwarf planet\n\nPlay \"One Model Drafts And Verifies\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-11-30_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
     }
   ],
   "memory": [
@@ -2625,6 +2625,28 @@
         "anthropic-claude-models",
         "anthropic-cryptanalysis"
       ]
+    },
+    {
+      "label": "Monday 30 Nov evening",
+      "date": "2026-11-30",
+      "edition": "evening",
+      "published": "2026-11-30T15:00:12.291500+05:30",
+      "file": "ai_2026-11-30_evening_1500.mp3",
+      "writer": "nemotron-3-ultra-550b-a55b (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "The episode explains how speculative and multi-token decoding let language models generate several tokens per forward pass, trading a small quality dip for large speed gains that matter for local inference and coding agents. It then examines a viral claim that an AI assistant helped discover a dwarf-planet candidate, detailing the Minor Planet Center’s validation pipeline and why LLM hallucinations pose different risks than human error in astronomical discovery.",
+      "threads": [
+        "Whether multi-token and speculative decoding quality trade-offs hold up in production coding agents",
+        "Whether the reported dwarf-planet candidate survives Minor Planet Center orbital fitting and observation-arc requirements"
+      ],
+      "segments": [
+        "When language models predict many tokens in a loop",
+        "Claude and the case of the possible dwarf planet"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "loop-transformer-models"
+      ]
     }
   ],
   "seen": [
@@ -3635,6 +3657,22 @@
     {
       "date": "2026-11-30",
       "link": "https://twitter.com/AndrewCurran_/status/2127127873802911864"
+    },
+    {
+      "date": "2026-11-30",
+      "link": "https://news.ycombinator.com/item?id=50693649"
+    },
+    {
+      "date": "2026-11-30",
+      "link": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate"
+    },
+    {
+      "date": "2026-11-30",
+      "link": "https://news.ycombinator.com/item?id=50694426"
+    },
+    {
+      "date": "2026-11-30",
+      "link": "https://arxiv.org/abs/2611.33896"
     }
   ],
   "feedback": [
@@ -4952,7 +4990,152 @@
     "2026-11-30T01:25:48.048772+00:00",
     "2026-11-30T01:25:48.329935+00:00",
     "2026-11-30T01:27:42.827708+00:00",
-    "2026-11-30T01:29:13.290716+00:00"
+    "2026-11-30T01:29:13.290716+00:00",
+    "2026-11-30T09:34:10.476562+00:00",
+    "2026-11-30T09:34:14.433530+00:00",
+    "2026-11-30T09:34:16.805651+00:00",
+    "2026-11-30T09:34:20.009941+00:00",
+    "2026-11-30T09:34:23.154095+00:00",
+    "2026-11-30T09:34:26.421046+00:00",
+    "2026-11-30T09:34:29.562039+00:00",
+    "2026-11-30T09:34:32.763036+00:00",
+    "2026-11-30T09:35:31.088623+00:00",
+    "2026-11-30T09:36:36.065636+00:00",
+    "2026-11-30T09:38:22.921353+00:00",
+    "2026-11-30T09:39:44.971177+00:00",
+    "2026-11-30T09:39:45.478477+00:00",
+    "2026-11-30T09:39:45.674289+00:00",
+    "2026-11-30T09:39:45.860645+00:00",
+    "2026-11-30T09:41:28.367910+00:00",
+    "2026-11-30T09:43:21.993631+00:00",
+    "2026-11-30T09:46:57.157689+00:00",
+    "2026-11-30T09:48:26.652286+00:00",
+    "2026-11-30T09:49:35.458640+00:00",
+    "2026-11-30T09:51:08.100786+00:00",
+    "2026-11-30T09:52:24.080739+00:00",
+    "2026-11-30T09:53:30.641216+00:00",
+    "2026-11-30T09:54:10.435681+00:00",
+    "2026-11-30T09:56:04.901222+00:00",
+    "2026-11-30T09:57:41.815180+00:00",
+    "2026-11-30T10:00:22.767091+00:00",
+    "2026-11-30T10:00:40.042630+00:00",
+    "2026-11-30T10:00:43.224947+00:00",
+    "2026-11-30T10:00:46.418270+00:00",
+    "2026-11-30T10:03:33.755744+00:00",
+    "2026-11-30T10:07:20.382488+00:00",
+    "2026-11-30T10:08:58.010158+00:00",
+    "2026-11-30T10:10:14.724110+00:00",
+    "2026-11-30T10:10:37.662190+00:00",
+    "2026-11-30T10:10:39.406345+00:00",
+    "2026-11-30T10:10:44.308553+00:00",
+    "2026-11-30T10:10:47.832656+00:00",
+    "2026-11-30T10:10:50.549055+00:00",
+    "2026-11-30T10:10:53.031567+00:00",
+    "2026-11-30T10:10:58.171756+00:00",
+    "2026-11-30T10:10:59.263973+00:00",
+    "2026-11-30T10:11:03.867694+00:00",
+    "2026-11-30T10:11:06.587113+00:00",
+    "2026-11-30T10:11:10.370643+00:00",
+    "2026-11-30T10:11:13.059479+00:00",
+    "2026-11-30T10:11:16.256501+00:00",
+    "2026-11-30T10:11:21.875622+00:00",
+    "2026-11-30T10:11:22.611632+00:00",
+    "2026-11-30T10:11:26.347163+00:00",
+    "2026-11-30T10:11:29.700633+00:00",
+    "2026-11-30T10:11:32.131435+00:00",
+    "2026-11-30T10:11:37.723354+00:00",
+    "2026-11-30T10:11:40.424305+00:00",
+    "2026-11-30T10:11:42.548945+00:00",
+    "2026-11-30T10:11:49.800356+00:00",
+    "2026-11-30T10:11:50.217621+00:00",
+    "2026-11-30T10:11:53.813884+00:00",
+    "2026-11-30T10:11:59.811354+00:00",
+    "2026-11-30T10:11:59.827773+00:00",
+    "2026-11-30T10:12:01.018019+00:00",
+    "2026-11-30T10:12:02.330901+00:00",
+    "2026-11-30T10:12:05.200203+00:00",
+    "2026-11-30T10:12:08.291228+00:00",
+    "2026-11-30T10:12:12.142431+00:00",
+    "2026-11-30T10:12:15.680344+00:00",
+    "2026-11-30T10:12:22.260964+00:00",
+    "2026-11-30T10:12:27.287835+00:00",
+    "2026-11-30T10:12:36.303596+00:00",
+    "2026-11-30T10:12:36.822639+00:00",
+    "2026-11-30T10:12:41.582271+00:00",
+    "2026-11-30T10:12:42.990619+00:00",
+    "2026-11-30T10:12:43.445990+00:00",
+    "2026-11-30T10:12:49.944024+00:00",
+    "2026-11-30T10:12:53.121594+00:00",
+    "2026-11-30T10:12:53.390393+00:00",
+    "2026-11-30T10:13:01.604722+00:00",
+    "2026-11-30T10:13:04.263038+00:00",
+    "2026-11-30T10:13:07.319548+00:00",
+    "2026-11-30T10:13:07.983412+00:00",
+    "2026-11-30T10:13:10.825561+00:00",
+    "2026-11-30T10:13:15.829365+00:00",
+    "2026-11-30T10:13:19.186007+00:00",
+    "2026-11-30T10:13:20.593907+00:00",
+    "2026-11-30T10:13:26.576230+00:00",
+    "2026-11-30T10:13:30.124595+00:00",
+    "2026-11-30T10:13:31.705372+00:00",
+    "2026-11-30T10:13:33.114598+00:00",
+    "2026-11-30T10:13:39.617289+00:00",
+    "2026-11-30T10:13:40.028641+00:00",
+    "2026-11-30T10:13:43.728479+00:00",
+    "2026-11-30T10:13:55.305509+00:00",
+    "2026-11-30T10:14:04.846432+00:00",
+    "2026-11-30T10:14:04.869628+00:00",
+    "2026-11-30T10:14:07.120022+00:00",
+    "2026-11-30T10:14:13.079173+00:00",
+    "2026-11-30T10:14:16.263143+00:00",
+    "2026-11-30T10:14:18.231962+00:00",
+    "2026-11-30T10:14:19.065635+00:00",
+    "2026-11-30T10:14:26.362956+00:00",
+    "2026-11-30T10:14:26.439649+00:00",
+    "2026-11-30T10:14:26.569132+00:00",
+    "2026-11-30T10:14:33.120636+00:00",
+    "2026-11-30T10:14:33.213168+00:00",
+    "2026-11-30T10:14:40.904625+00:00",
+    "2026-11-30T10:14:44.502636+00:00",
+    "2026-11-30T10:14:46.774696+00:00",
+    "2026-11-30T10:14:49.536804+00:00",
+    "2026-11-30T10:14:54.552416+00:00",
+    "2026-11-30T10:14:58.670773+00:00",
+    "2026-11-30T10:14:59.200713+00:00",
+    "2026-11-30T10:15:03.133705+00:00",
+    "2026-11-30T10:15:05.379874+00:00",
+    "2026-11-30T10:15:05.768262+00:00",
+    "2026-11-30T10:15:11.128736+00:00",
+    "2026-11-30T10:15:11.776805+00:00",
+    "2026-11-30T10:15:17.129640+00:00",
+    "2026-11-30T10:15:18.535918+00:00",
+    "2026-11-30T10:15:25.193640+00:00",
+    "2026-11-30T10:15:28.267228+00:00",
+    "2026-11-30T10:15:36.096156+00:00",
+    "2026-11-30T10:15:39.521224+00:00",
+    "2026-11-30T10:15:39.658644+00:00",
+    "2026-11-30T10:15:40.532931+00:00",
+    "2026-11-30T10:15:49.881177+00:00",
+    "2026-11-30T10:15:50.560646+00:00",
+    "2026-11-30T10:15:54.713542+00:00",
+    "2026-11-30T10:15:59.877206+00:00",
+    "2026-11-30T10:16:01.583379+00:00",
+    "2026-11-30T10:16:04.423654+00:00",
+    "2026-11-30T10:16:09.085702+00:00",
+    "2026-11-30T10:16:10.379616+00:00",
+    "2026-11-30T10:16:15.212053+00:00",
+    "2026-11-30T10:16:16.453630+00:00",
+    "2026-11-30T10:16:27.209728+00:00",
+    "2026-11-30T10:16:28.088196+00:00",
+    "2026-11-30T10:16:28.768906+00:00",
+    "2026-11-30T10:16:32.168680+00:00",
+    "2026-11-30T10:16:40.903066+00:00",
+    "2026-11-30T10:16:41.199485+00:00",
+    "2026-11-30T10:16:42.999404+00:00",
+    "2026-11-30T10:16:45.272632+00:00",
+    "2026-11-30T10:16:49.912198+00:00",
+    "2026-11-30T10:17:53.406448+00:00",
+    "2026-11-30T10:18:20.668410+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
@@ -4964,20 +5147,6 @@
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "The Week Coding Agents Went Wild",
-      "template": "chain",
-      "formats": [
-        "estimate",
-        "call",
-        "match",
-        "lab",
-        "quickfire",
-        "lab"
-      ],
-      "theme": "exchange",
-      "date": "2026-11-15"
-    },
     {
       "title": "The Week The Warning Vanished",
       "template": "",
@@ -5340,6 +5509,18 @@
         "duel"
       ],
       "theme": "audit",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "One Model Drafts And Verifies",
+      "template": "bottleneck",
+      "formats": [
+        "match",
+        "lab",
+        "estimate",
+        "lab"
+      ],
+      "theme": "exchange",
       "date": "2026-11-30"
     }
   ],
@@ -6123,15 +6304,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 51,
+      "mentions": 52,
       "refs": [
-        {
-          "date": "2026-10-28",
-          "title": "How big a deal is this? Claude Opus 5.5: \"If these hold up, this is the biggest single day in the history of math and theoretical computer science.\"",
-          "thread": "https://www.reddit.com/r/OpenAI/comments/1xgyzcg/how_big_a_deal_is_this_claude_opus_55_if_these/",
-          "link": "https://www.reddit.com/gallery/1xgyzcg",
-          "comment": "I think people here completely miss the point. The question is not the very issue or a problem or a theory that AI has solved. It’s the very ability of AI to solve problems of this complexity level. Once AI is trained enough for its supervisors to be sure of its expected correctness, it will develop"
-        },
         {
           "date": "2026-11-01",
           "title": "Sam Altman sympathizes with mathematicians, but says OpenAI’s math onslaught won’t stop. Altman says OpenAI has spent hundreds of millions on math — and has more discoveries up its sleeve.",
@@ -6215,6 +6389,13 @@
           "thread": "https://news.ycombinator.com/item?id=50637871",
           "link": "https://www.proofatlas.ai/open-problems/",
           "comment": "All of them will fall in the coming years. What an exciting time to be alive!"
+        },
+        {
+          "date": "2026-11-30",
+          "title": "Crowdsourcing AI Agents to Solve P Equals NP",
+          "thread": "https://news.ycombinator.com/item?id=50687817",
+          "link": "https://pequalnp.com/pnp",
+          "comment": "This sounds pretty cool. Reminds me of SETI@HOME we had once to analyze data from the radio telescopes and search for alien signals."
         },
         {
           "date": "2026-11-30",
@@ -6868,7 +7049,8 @@
         "2026-11-19",
         "2026-11-25",
         "2026-11-26",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-11-30"
       ],
       "subs": [
         "AI_Agents",
@@ -6887,15 +7069,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 41,
+      "mentions": 42,
       "refs": [
-        {
-          "date": "2026-11-05",
-          "title": "Stock futures fall on speculation Democrats to win big in midterms, slow data center buildout",
-          "thread": "https://www.reddit.com/r/technology/comments/1xnec0k/stock_futures_fall_on_speculation_democrats_to/",
-          "link": "https://www.cnbc.com/2026/11/03/stock-market-today-live-updates.html",
-          "comment": "Yeah cuz tariff man was so good for business"
-        },
         {
           "date": "2026-11-05",
           "title": "AI stocks slide as Texas governor result raises data center risks",
@@ -6986,10 +7161,17 @@
           "thread": "https://news.ycombinator.com/item?id=50652527",
           "link": "https://micjm.com/blog/openai-is-in-cost-control-mode/",
           "comment": "Maybe it is too costly to use AI?"
+        },
+        {
+          "date": "2026-11-30",
+          "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+          "thread": "https://news.ycombinator.com/item?id=50686688",
+          "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "comment": "This is intentional according to google: https://github.com/google-antigravity/antigravity-cli/issues..."
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-11-27",
+      "last_seen": "2026-11-30",
       "subject": "ai"
     },
     "glp1-drugs-beyond-weight-loss": {
@@ -9068,7 +9250,7 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 3,
+      "mentions": 4,
       "refs": [
         {
           "date": "2026-11-25",
@@ -9083,6 +9265,13 @@
           "thread": "https://news.ycombinator.com/item?id=50630245",
           "link": "https://www.upi.com/Top_News/US/2026/11/24/NVIDIA-partner-Megaspeed/1701795520063/",
           "comment": "This is Howard Lutnick attempting to do his homework while on the bus on his way to school."
+        },
+        {
+          "date": "2026-11-30",
+          "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
+          "thread": "https://news.ycombinator.com/item?id=50690625",
+          "link": "https://ailately.com/articles/chip-smuggling-route-to-china",
+          "comment": "> a front company buys the chips under a legal-sounding name ... Janford Realtor LLC One has to laugh at the weird contortions the article has to do to describe the routine workings of the system of capital supremacy put in place by big business, as if they're something exceptional . Like surprise, "
         },
         {
           "date": "2026-11-30",
@@ -9364,8 +9553,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-11-30",
+          "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+          "thread": "https://news.ycombinator.com/item?id=50689389",
+          "link": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+          "comment": "> According to the amended complaint, NVIDIA downloaded pirated books from Anna’s Archive, LibGen, and other shadow libraries using aria2c and put.io. > “When NVIDIA ran the BitTorrent client, NVIDIA uploaded pieces of pirated book files to third parties during the downloading process (i.e., before "
+        },
         {
           "date": "2026-11-30",
           "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
@@ -9402,6 +9598,29 @@
           "thread": "https://news.ycombinator.com/item?id=50691466",
           "link": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
           "comment": "SETEC Astronomy"
+        }
+      ],
+      "deep_dive": "",
+      "subject": "ai",
+      "last_seen": "2026-11-30"
+    },
+    "loop-transformer-models": {
+      "name": "Looped Transformer Models",
+      "first_seen": "2026-11-30",
+      "days": [
+        "2026-11-30"
+      ],
+      "subs": [
+        "HackerNews"
+      ],
+      "mentions": 1,
+      "refs": [
+        {
+          "date": "2026-11-30",
+          "title": "Looped Models are Fast Multi-Token Predictors",
+          "thread": "https://news.ycombinator.com/item?id=50694426",
+          "link": "https://arxiv.org/abs/2611.33896",
+          "comment": "Using looped layers, with shallow loops as a self-contained speculative decoding seems pretty elegant."
         }
       ],
       "deep_dive": "",

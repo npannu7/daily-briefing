@@ -1,0 +1,115 @@
+## Welcome
+Sarah: Hey Nikhil, welcome back — hope the commute’s treating you well.
+Laura: We’ve got a fun pairing tonight: first, why some models now guess whole phrases in one go instead of word by word.
+Sarah: And then a story that blew up on Reddit — someone saying Claude helped them spot a brand-new dwarf planet candidate.
+Laura: We’ll untangle what the data actually shows and where an AI can — and really can’t — do the heavy lifting in astronomy.
+Sarah: All of that in the next fifteen minutes or so.
+
+## When language models predict many tokens in a loop
+Sarah: Okay, so this showed up on Hacker News. A paper called "Looped Models are Fast Multi-Token Predictors."
+Laura: Submitted to arXiv on November 25, 2026.
+Sarah: Right. The independent check is the paper itself on arXiv. Not a blog post, not a press release. The actual preprint.
+Laura: And the comments are mixed. One person calls it elegant. Another says "faster bullshit is still bullshit."
+Sarah: Someone else asks if this actually means their local model goes from 30 tokens per second to around 100.
+Laura: Or if it only works in some narrow benchmark. That's the question, isn't it. Benchmark versus production.
+Sarah: So let's start at the beginning. Why do standard language models predict one token at a time?
+Laura: Because that's how they're trained. Each token depends on all the previous ones. You run the model once — one forward pass — to get the next token. Then you feed that token back in, run the model again, get the next one.
+Sarah: Forward pass — that's a single run through the entire network, input to output.
+Laura: And a token is roughly a word fragment. Could be a whole word, could be part of one. It's just the unit the model reads and writes.
+Sarah: So if you want 100 tokens, you need 100 forward passes. Sequential. No parallelism. That's the bottleneck.
+Laura: Exactly. And this paper says: what if a single forward pass could give you multiple tokens?
+Sarah: Which is not how these models are normally built. The output head predicts one probability distribution over the vocabulary. One token.
+Laura: Unless you change the architecture. Enter models that reuse the same layers multiple times. You loop through them. Shallow loops for early passes, deeper loops for later ones.
+Sarah: So instead of a deep stack of unique layers, you might have 20 layers that you cycle through four times. Same parameters, reused.
+Laura: And the paper's insight: those early, shallow loops aren't just warm-up. They actually contain useful predictions. The authors call this Floodgates. They append a block of placeholder tokens and train the model, using low-rank adaptation, to fill in several of those placeholders in parallel during the shallow loops.
+Sarah: Low-rank adaptation — LoRA. That's a parameter-efficient fine-tuning method that freezes the base model and trains only a small set of low-rank adapter matrices.
+Laura: Nice. So the shallow loops become a drafter. They predict multiple tokens at once. Then the deep loops act as a verifier — they check those predictions, accept or reject them.
+Sarah: This is speculative decoding. Normally it uses two separate models: a small fast draft model and a large slow verifier model. The draft guesses several tokens, the verifier checks them in one batch. If the guesses are good, you skip a bunch of verifier runs.
+Laura: But here there's no separate draft model. The same model does both jobs at different loop depths. That's the claim: multi-token prediction without a separate draft model.
+Sarah: And the paper says Floodgates is the fastest lossless decoding method in most cases across their tests.
+Laura: They tested across seven models.
+Sarah: Across five benchmarks.
+Laura: Varying batch sizes.
+Sarah: Both greedy and sampled decoding.
+Laura: They report up to 7.5× speedup.
+Sarah: "Lossless" meaning the output distribution matches the original model's output distribution. No quality degradation. That's a strong claim. What's the verification mechanism?
+Laura: The deep loops evaluate the shallow loops' predictions using a cached prefix. The shallow drafter conditions on that deep prefix cache during verification. All-depth training means the shallow loops have seen the full-depth computation during training.
+Sarah: So the shallow loops aren't operating blind. They've learned to leverage the deep computation that happens later. That's clever. But I want to know: what does "up to 7.5×" actually mean? Is that peak on a specific benchmark, specific batch size?
+Laura: The abstract says "across seven models, five benchmarks, a range of batch sizes." But the 7.5× is "up to." Peak number.
+Sarah: Right. And the Hacker News comment about 1.1× in most other cases — that's the real question. Geometric mean versus peak. Also: does this require retraining the model with LoRA? Or is it a bolt-on?
+Laura: The paper says they learn via low-rank adaptation. So yes, there's a training step. Not zero-shot. But it's a small adaptation, not full retraining.
+Sarah: And the placeholder tokens — how many? Fixed block size?
+Laura: The paper doesn't give the exact number in the abstract. But the idea is you append a suffix of placeholders, and the shallow loops learn to predict them in parallel.
+Sarah: Parallel prediction within a single forward pass. That's the key. Normally the model's output head is a single vector. Here they're effectively getting multiple output vectors from the shallow loops.
+Laura: Wait, really? So the shallow loops each produce their own prediction?
+Sarah: That's how I read it. Each loop iteration could emit a token prediction. The first loop predicts token one, second loop predicts token two, and so on — all within one deep forward pass. Then the deep loops verify the whole block.
+Laura: That's wild. Okay, so the community reaction... one commenter who runs models at home said they're salivating at the prospect of a fast Kimi model with this. Another said all the frontier companies probably do something like this already.
+Sarah: Wouldn't surprise me. Speculative decoding in various forms has been in production at the big labs for a while. But this specific mechanism — using loop depths as draft and verify — that's a clean architectural trick.
+Laura: There's also a comment about cached lookups against intermediate states for a thousand times speedup. Someone dreaming of the next step.
+Sarah: That's a different idea — caching intermediate activations for reuse. Not what this paper does. But it shows where people's heads are.
+Laura: The skeptical comment about impact assessment for real world use — that's the engineer talking. Does this actually translate to throughput gains on my GPU with my batch size?
+Sarah: Exactly. Benchmarks often use batch size one, greedy decoding. Production uses processing multiple requests at once, sampling, and KV cache management.
+Laura: KV cache — the key-value cache that stores attention state so the model doesn't recompute it for every new token.
+Sarah: The speedup might vanish once you add all that. And the "faster bullshit" comment... quality. The paper says lossless. But is it really? Across all tasks? Coding, reasoning, creative writing?
+Laura: "Lossless" in the paper likely means the accepted tokens match the original model's distribution. But speculative decoding can change the distribution slightly if the verifier rejects differently than the original model would have sampled. They'd need to measure KL divergence.
+Sarah: KL divergence — a statistical measure of how much one probability distribution differs from another.
+Laura: One commenter asked if this is a bolt-on for Qwen — would 30 tokens per second jump to 90–150?
+Sarah: That's the practical question. If the LoRA adaptation is small and the architecture supports looped layers, maybe. But most open models aren't looped architectures. They're standard deep stacks. This only works if you already have a looped model.
+Laura: Right. The paper tests on looped models specifically. Not on standard Transformers.
+Sarah: So the applicability is limited to models built this way. Or models you retrain as looped models. That's a significant constraint.
+Laura: Let me recap what we've got. Standard models: one token per forward pass. Sequential. Models that reuse layers: shallow loops can predict multiple tokens in parallel — that's the draft. Deep loops verify. Self-speculative decoding without a separate draft model. Floodgates trains this with LoRA. Claims up to 7.5× speedup, lossless quality, but only on looped architectures with LoRA adaptation.
+Sarah: Good summary. The engineering question: what's the overhead? The LoRA parameters, the placeholder suffix, the verification logic. And does the verification ever reject enough tokens that you lose the speedup? Speculative decoding lives or dies by how often the verifier accepts.
+Laura: The paper says the shallow drafter leverages full-depth computation via the deep prefix cache. That's their explanation for high acceptance rates.
+Sarah: Which makes sense if the shallow loops have been trained all-depth. They're not guessing blind. They've seen what the deep loops will do.
+Laura: My take: the draft/verify separation within one model is a clean architectural boundary — easier to reason about than two separate models. But the lossless claim needs the usual engineering scrutiny: what's the acceptance rate distribution? Worst-case delays? Does the speedup hold under real-world batching and sampling?
+Sarah: And show me it works on the models people actually use. Not just looped research models.
+Laura: Exactly. The paper is on arXiv. The code... I think there's a CatalyzeX link. Someone will replicate it on standard hardware soon enough.
+Sarah: That's the real test. Community replication. Not the peak number in the abstract.
+Laura: Okay. That's the story. Models that reuse layers, multi-token prediction, self-speculative decoding, Floodgates. Peak speedup 7.5×, lossless claim, but only on looped architectures with LoRA adaptation.
+Sarah: And the independent check: the arXiv preprint from November 25, 2026. Everything else is community reaction on Hacker News.
+Laura: Nailed it.
+
+## Claude and the case of the possible dwarf planet
+Laura: So the last segment walked through how a model can chase its own tail in a loop — this next one is about a loop that actually closed on something real.
+Sarah: Okay, I'm listening.
+Laura: I was going through a Hacker News thread and there was this post — "Claude and I found a dwarf planet candidate." The link goes to a personal blog by Joshua Wolk. He writes that he and a Claude model spotted a roughly six-hundred-kilometre object in data from a new survey telescope in Chile, then dug up twelve years of archival images to confirm it.
+Sarah: Wait, really? A dwarf planet? That's — that's Pluto-scale, right?
+Laura: Borderline. The definition of a dwarf planet includes being massive enough for gravity to pull it round. At about six hundred kilometres it's in a grey zone. Ceres, the largest asteroid, is about nine hundred forty. Pluto is about twenty-three hundred seventy.
+Sarah: Okay, that's wild. And the AI actually found it?
+Laura: That's what the thread argues about. The top comment on Hacker News says the star of the show isn't Claude — it's the telescope in Chile, which has the largest camera ever built, scanning the whole sky repeatedly and making data public. Another commenter who used to calculate orbits for a NASA mission says we'll see a flood of these discoveries once that telescope and a few other new surveys come online.
+Sarah: Right, because the data volume is just — it's too much for humans to eyeball.
+Laura: Exactly. But the blog tells a more specific story. Wolk and his collaborators had a week where the new detections looked strong but the object didn't show up in any older survey. That's suspicious — usually means it's an artifact. Then a newer Claude model spotted a bug in their orbit-fitting code.
+Sarah: The AI found a bug in their code?
+Laura: That's what he writes. With the bug fixed, they tested fifty billion orbital hypotheses against public archives — a survey camera in Chile and a telescope in Hawaii — and got one hit.
+Sarah: One hit out of fifty billion?
+Laura: One hit. The object was sitting in thirteen archival images spanning twenty-thirteen to twenty-nineteen.
+Sarah: Thirteen images over six years?
+Laura: Yes. That gives a twelve-year observation arc — that's the time span of measurements you use to fit an orbit.
+Sarah: Twelve-year arc. And the fit is tight?
+Laura: The fit residuals are within zero-point-zero-eight arcseconds. Residuals — the gaps between where the orbit predicts the object should be and where it actually appears. An arcsecond is a tiny angular measure — about the width of a human hair seen from ten metres away.
+Sarah: Okay, that's tight. So the orbit is solid.
+Laura: The blog says one orbit fits every position to that tolerance. Current distance is about twice Pluto's distance. The orbit is eccentric — meaning stretched out — ranging from thirty-two to seventy-nine astronomical units. An astronomical unit is the average Earth-Sun distance, about a hundred fifty million kilometres.
+Sarah: Thirty-two to seventy-nine times the Earth-Sun distance. That's a long loop.
+Laura: It takes four hundred ten Earth years to complete one orbit. Sunlight takes almost eleven hours to reach it.
+Sarah: And it's filed with the Minor Planet Center?
+Laura: That's what the blog says — "filed with the Minor Planet Center and doesn't have a name yet." The Minor Planet Center is the international clearinghouse — they assign designations once an observation arc is long enough to secure the orbit. No designation means it's still provisional.
+Sarah: So the claim "submitted to or acknowledged by the MPC" — that's true as far as the blog goes, but we don't have independent confirmation?
+Laura: Right. The independent check is the blog itself — joshuawolk.com. No official bulletin that locks in a designation, no peer-reviewed paper yet. One commenter noted they worked with astronomers to verify before announcing — Mario Juric of the telescope's solar system team, plus two University of Washington astronomers. That's credible collaboration, but it's not the same as an official designation.
+Sarah: Got it. So what did the community think happened versus what the blog describes?
+Laura: The confident take in the comments: "Claude discovered a dwarf planet." The skeptical take: "Analyzing images, fitting trajectories, cranking through orbital hypotheses — that's mathematical algorithms, not LLM territory." One commenter put it bluntly: "I doubt many would click on an article titled 'Clang-tidy and I Found a Dwarf Planet.'"
+Sarah: Ha. Fair point. So Claude's role was code review, not pattern recognition in the images?
+Laura: That's what the blog supports. The heavy lifting — image processing, source detection, orbital fitting across fifty billion hypotheses — that's traditional numerical code. Claude spotted a logic error in that pipeline. Useful, but it's a different claim than "AI discovered a planet."
+Sarah: Which matters because hallucination risk in an LLM is different from a human coding error. If the model had hallucinated a detection in the images, you'd have no ground truth to check against until you ran the full pipeline.
+Laura: Exactly. A human typo in orbital code gets caught when the residuals don't converge. An LLM hallucinating a candidate in pixel space — you'd waste telescope time chasing phantoms. The blog's workflow keeps the LLM in the code-review seat, not the detection seat.
+Sarah: That's a crucial distinction. And the size estimate — four-sixty to seven-oh-seven kilometres — that comes from assuming an albedo typical for icy bodies beyond Neptune?
+Laura: Yes. Albedo is surface reflectivity. Those icy bodies — trans-Neptunian objects — have albedos clustering around eight to twenty percent. You measure brightness, assume an albedo range, back out a diameter. It's indirect. The blog is honest: "we can't yet be sure of the object's shape." When it passes in front of a background star — a stellar occultation — that would give a direct size and shape measurement. The big radio array in Chile could too. A moon would give mass and density.
+Sarah: So the verdict on the three claims: Claude identified a previously unknown candidate — half-right, it was the pipeline with Claude as code reviewer. Submitted to MPC — true per the blog, but no public designation yet. Orbital elements consistent with a distant icy body — yes, the twelve-year arc and residuals support that.
+Laura: Right. Too early to call it a dwarf planet officially. The Minor Planet Center will need the full observation arc, possibly more observations to rule out alternative orbits. But the mechanism is sound: public survey data, archival recovery, orbital fitting, professional verification.
+Sarah: My take, for someone in QA: the AI didn't discover a planet — it helped humans debug the code that found a planet hiding in twelve years of public data.
+Laura: And the real engine here is the survey infrastructure. NASA's Roman space telescope and ESA's Euclid space telescope — two new space surveys — they're producing data volumes where the bottleneck isn't telescope time, it's analysis throughput. Tools that help humans write correct analysis code faster — that's where the leverage is.
+Sarah: One-line takeaway: the AI didn't discover a planet — it helped humans debug the code that found a planet hiding in twelve years of public data.
+Laura: That's the one.
+
+## Close
+Laura: That’s it for this evening — we’ll be back tomorrow morning, ready by nine.
+Sarah: Before you go, Nikhil, you can jump into tonight’s three-minute game where you draft a prediction and then verify it yourself.

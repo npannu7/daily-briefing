@@ -12,6 +12,312 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-11-30_evening_1500.mp3",
+   "title": "Evening - 30 Nov: When language models predict many tokens in a loop",
+   "label": "Monday 30 Nov evening",
+   "date": "2026-11-30",
+   "edition": "evening",
+   "published": "2026-11-30T15:00:12.291500+05:30",
+   "duration": 1042,
+   "theme": "How language models predict in loops, and an AI-assisted claim of a new dwarf planet",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "When language models predict many tokens in a loop",
+     "category": "concept"
+    },
+    {
+     "title": "Claude and the case of the possible dwarf planet",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "One Model Drafts And Verifies",
+    "brief": "He bets on whether self-speculative decoding delivers real speedups or just benchmark peaks.",
+    "segments": [
+     {
+      "title": "When language models predict many tokens in a loop",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each term to its job",
+        "pairs": [
+         [
+          "Looped model",
+          "Reuses same layers repeatedly"
+         ],
+         [
+          "Floodgates",
+          "Shallow loops draft, deep loops verify"
+         ],
+         [
+          "LoRA",
+          "Freezes base model, trains tiny adapters"
+         ],
+         [
+          "Self-speculative decoding",
+          "One model drafts and verifies"
+         ]
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "Slide the loop speeds. Find where the token rate gets stuck.",
+        "inputs": [
+         {
+          "id": "c1",
+          "label": "Shallow draft loops",
+          "unit": "tokens/s",
+          "min": 10.0,
+          "max": 200.0,
+          "step": 2.0,
+          "value": 120.0
+         },
+         {
+          "id": "c2",
+          "label": "Deep verify loops",
+          "unit": "tokens/s",
+          "min": 10.0,
+          "max": 200.0,
+          "step": 2.0,
+          "value": 30.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "thr",
+          "label": "Line output",
+          "unit": "tokens/s",
+          "expr": "min(c1,c2)",
+          "lo": 10.0,
+          "hi": 200.0
+         },
+         {
+          "id": "u1",
+          "label": "Shallow draft loops busy",
+          "unit": "%",
+          "expr": "100*thr/c1",
+          "digits": 0,
+          "lo": 5.0,
+          "hi": 100.0
+         },
+         {
+          "id": "u2",
+          "label": "Deep verify loops busy",
+          "unit": "%",
+          "expr": "100*thr/c2",
+          "digits": 0,
+          "lo": 5.0,
+          "hi": 100.0
+         }
+        ],
+        "goal": {
+         "target": "thr",
+         "min": 50.0,
+         "max": 200.0,
+         "text": "Make throughput exceed 50 tokens/s",
+         "success": "Deep verification loops cap the rate; drafting is rarely the bottleneck"
+        },
+        "template": "bottleneck",
+        "view": {
+         "kind": "pipes",
+         "caps": [
+          "c1",
+          "c2"
+         ],
+         "thr": "thr",
+         "labels": [
+          "Shallow draft loops",
+          "Deep verify loops"
+         ],
+         "unit": "tokens/s"
+        }
+       }
+      ],
+      "takeaway": "One model drafts and verifies itself — 7.5× peak speedup, but only on looped architectures."
+     },
+     {
+      "title": "Claude and the case of the possible dwarf planet",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "How many orbital hypotheses did the pipeline test against archival data?",
+        "answer": 50000000000.0,
+        "unit": "hypotheses",
+        "lo": 1000000,
+        "hi": 1000000000000,
+        "log": true,
+        "why": "They tested fifty billion orbital hypotheses against Chilean and Hawaiian archives; only one matched all thirteen archival positions."
+       },
+       {
+        "type": "lab",
+        "text": "Adjust batch success chance and batches allowed to see how many runs you need for a confident hit.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Chance each batch of orbital hypothe works",
+          "unit": "%",
+          "min": 0.5,
+          "max": 20.0,
+          "step": 0.2,
+          "value": 0.9
+         },
+         {
+          "id": "k",
+          "label": "Batch of orbital hypothes allowed",
+          "unit": "",
+          "min": 1.0,
+          "max": 300.0,
+          "step": 2.0,
+          "value": 49.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "atleast",
+          "label": "Chance contains the true orbit within those batch of orb",
+          "unit": "%",
+          "expr": "100*(1-(1-p/100)^k)",
+          "digits": 1,
+          "lo": 0.5000000000000004,
+          "hi": 100.0
+         },
+         {
+          "id": "expected",
+          "label": "Batch of orbital hypothes needed on average",
+          "unit": "",
+          "expr": "100/p",
+          "digits": 1,
+          "lo": 5.0,
+          "hi": 200.0
+         },
+         {
+          "id": "spend",
+          "label": "Average cost until contains the true orbit",
+          "unit": "CPU-hour",
+          "expr": "5*expected",
+          "digits": 2,
+          "lo": 25.0,
+          "hi": 1000.0
+         }
+        ],
+        "goal": {
+         "target": "atleast",
+         "min": 50.544172922540085,
+         "max": 60.49417292254009,
+         "auto": true,
+         "text": "Move the sliders until \"Chance contains the true orbit within those batch of orb\" reads about 55.5 %.",
+         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
+        },
+        "template": "tries",
+        "view": {
+         "kind": "attempts",
+         "p": "p",
+         "k": "k",
+         "try": "batch of orbital hypothe",
+         "success": "contains the true orbit"
+        }
+       }
+      ],
+      "takeaway": "AI didn't discover planet — it debugged code that found one hiding in 12 years of public data."
+     }
+    ],
+    "words": [
+     {
+      "term": "Looped model",
+      "means": "Reuses the same layers over and over instead of a deep stack"
+     },
+     {
+      "term": "Floodgates",
+      "means": "Trains shallow loops to draft many tokens; deep loops check them"
+     },
+     {
+      "term": "LoRA",
+      "means": "Freezes the big model and trains only tiny adapter matrices"
+     },
+     {
+      "term": "Observation arc",
+      "means": "Time span of measurements used to fit an orbit, here twelve years of archival images."
+     },
+     {
+      "term": "Residuals",
+      "means": "Gaps between predicted and actual positions in archival images."
+     },
+     {
+      "term": "Albedo",
+      "means": "Surface reflectivity; icy bodies beyond Neptune reflect eight to twenty percent of sunlight."
+     },
+     {
+      "term": "Trans-Neptunian object",
+      "means": "Icy body orbiting the Sun beyond Neptune, like the candidate found."
+     }
+    ],
+    "chips": [
+     "Show me real hardware numbers",
+     "Only works on looped models",
+     "LoRA cost worth the speedup",
+     "Verification acceptance rate is key"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Why do standard language models require a separate forward pass for each new token?",
+     "options": [
+      "Because each token's probability distribution depends on all previous tokens, so the new token must be fed back as input",
+      "Because the vocabulary size changes after each token",
+      "Because GPU memory can only hold one token at a time",
+      "Because the output head is only trained on single-token batches"
+     ],
+     "answer": 0,
+     "explain": "The script explains that standard models are autoregressive: one forward pass produces the next token, which is then fed back into the model before the following token can be predicted.",
+     "segment": "When language models predict many tokens in a loop"
+    },
+    {
+     "q": "In the Floodgates approach, how does a single looped model replace the usual two-model speculative decoding setup?",
+     "options": [
+      "It caches all possible next tokens in a lookup table before inference",
+      "Shallow loop iterations draft multiple tokens in parallel, and deep loop iterations verify them within the same model",
+      "It uses a separate small model hosted on the same GPU to draft tokens",
+      "It disables the output head and uses regression to predict token IDs"
+     ],
+     "answer": 1,
+     "explain": "The paper describes shallow loops acting as a drafter that predicts several tokens at once, while deeper loops in the same model verify and accept or reject those predictions.",
+     "segment": "When language models predict many tokens in a loop"
+    },
+    {
+     "q": "According to the blog and discussion, what was Claude's primary contribution to the dwarf planet candidate discovery?",
+     "options": [
+      "It directly identified the object in telescope images by recognizing visual patterns",
+      "It calculated the final orbital elements and submitted them to the Minor Planet Center",
+      "It spotted a logic bug in the orbit-fitting code, enabling the archival recovery",
+      "It generated the synthetic survey data used to confirm the object's existence"
+     ],
+     "answer": 2,
+     "explain": "The blog states that a newer Claude model spotted a bug in the orbit-fitting pipeline; the heavy lifting of image processing and testing fifty billion orbital hypotheses was done by traditional numerical code.",
+     "segment": "Claude and the case of the possible dwarf planet"
+    },
+    {
+     "q": "Why do the hosts and commenters caution against saying \"Claude discovered a dwarf planet\"?",
+     "options": [
+      "Because the Minor Planet Center has already rejected the designation",
+      "Because the object is smaller than 100 km and cannot be a dwarf planet",
+      "Because the object was already known under a different name",
+      "Because the detection came from a traditional numerical pipeline and archival data, with Claude acting as a code reviewer rather than an independent discoverer"
+     ],
+     "answer": 3,
+     "explain": "The hosts emphasize that Claude helped debug the analysis code, but the actual discovery relied on public survey data, twelve years of archival images, and human-run orbital fitting.",
+     "segment": "Claude and the case of the possible dwarf planet"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-11-30_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-11-30_morning_0600.mp3",
    "title": "Morning - 30 Nov: When the model hides its mistakes",
    "label": "Monday 30 Nov morning",
@@ -3600,305 +3906,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-24_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-11-23_evening_1500.mp3",
-   "title": "Evening - 23 Nov: Can a swarm of AI agents crack the hardest problem in computer science?",
-   "label": "Monday 23 Nov evening",
-   "date": "2026-11-23",
-   "edition": "evening",
-   "published": "2026-11-23T15:00:11.073794+05:30",
-   "duration": 1152,
-   "theme": "How we test whether machines can reason — and whether our tests are fair",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Can a swarm of AI agents crack the hardest problem in computer science?",
-     "category": "concept"
-    },
-    {
-     "title": "When the same moral dilemma gets a harsher verdict if the actor is male",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "The Swarm That Hasn't Scored Yet",
-    "brief": "Audit the live AI swarm attacking P vs NP: infrastructure real, scoreboard empty.",
-    "segments": [
-     {
-      "title": "Can a swarm of AI agents crack the hardest problem in computer science?",
-      "bet": {
-       "claim": "The live dashboard shows zero checked lemmas despite running agents.",
-       "truth": true,
-       "why": "Sarah checked directly — counters at zero, 'nothing on the record yet' per latest update."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What does the dashboard's 'weight' actually count?",
-        "clues": [
-         "Not probability, not distance, just a tally",
-         "Each lit dot means one lemma passed the kernel",
-         "It sums checked lemmas aimed at each answer"
-        ],
-        "options": [
-         "Probability of success",
-         "Distance to proof",
-         "Checked lemma count",
-         "Agent confidence score"
-        ],
-        "answer": 2,
-        "why": "Sarah read the disclaimer: weight is checked lemma count, not probability or distance."
-       },
-       {
-        "type": "lab",
-        "text": "Slide lemma success rate and chain length. Watch how fast full proofs vanish.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each lemma works",
-          "unit": "%",
-          "min": 50.0,
-          "max": 80.0,
-          "step": 0.1,
-          "value": 50.0
-         },
-         {
-          "id": "n",
-          "label": "Lemmas in a proof chain",
-          "unit": "",
-          "min": 1.0,
-          "max": 50.0,
-          "step": 1.0,
-          "value": 15.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole proof chain works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 8.881784197001252e-14,
-          "hi": 80.0
-         },
-         {
-          "id": "fails",
-          "label": "Proof chains that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 20.0,
-          "hi": 99.99999999999991
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 1.0,
-         "max": 100.0,
-         "text": "Find where at least 1% of proof chains fully check",
-         "success": "With 15 lemmas, each needs ~75% check rate to get 1% complete chains."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "lemma",
-         "run": "proof chain"
-        }
-       }
-      ],
-      "takeaway": "Live dashboard, zero results: open process ≠ breakthrough. The kernel checks, but agents must still find proofs."
-     },
-     {
-      "title": "When the same moral dilemma gets a harsher verdict if the actor is male",
-      "bet": {
-       "claim": "Asking models to reason step-by-step removed the gender bias in moral judgments",
-       "truth": false,
-       "why": "The bias persisted across all ten models even with explicit reasoning prompts, per the abstract."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Which claim about the GAMA-Bench results does not hold up?",
-        "items": [
-         "Male actors received harsher punishment scores across all ten models tested",
-         "The gender bias appeared in both intimate and public conflict scenarios",
-         "Larger language models showed significantly less gender bias than smaller ones",
-         "Step-by-step reasoning prompts failed to eliminate the gender asymmetry"
-        ],
-        "flaw": 2,
-        "why": "The paper states the asymmetry persists across model scale — bigger models did not reason their way out."
-       },
-       {
-        "type": "lab",
-        "text": "Slide the sample size until the 95% margin of error drops below 0.25 points.",
-        "inputs": [
-         {
-          "id": "n",
-          "label": "Sample size",
-          "unit": "",
-          "min": 10.0,
-          "max": 1300.0,
-          "step": 10.0,
-          "value": 30.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "margin",
-          "label": "Margin of error (95%)",
-          "unit": "points",
-          "expr": "1.96*1.2/sqrt(n)",
-          "lo": 0.06523274307608694,
-          "hi": 0.7437677056716028
-         },
-         {
-          "id": "lo",
-          "label": "Could be as low as",
-          "unit": "points",
-          "expr": "0.6-margin",
-          "lo": -0.1437677056716028,
-          "hi": 0.534767256923913
-         },
-         {
-          "id": "hi",
-          "label": "Or as high as",
-          "unit": "points",
-          "expr": "0.6+margin",
-          "lo": 0.6652327430760869,
-          "hi": 1.3437677056716026
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "margin"
-         ]
-        },
-        "goal": {
-         "target": "margin",
-         "min": 0.0,
-         "max": 0.25,
-         "text": "Find the sample size where the 95% margin of error falls below 0.25 points.",
-         "success": "With about 90 scenarios, the margin shrinks under 0.25 — the paired design pays off."
-        },
-        "template": "sampling",
-        "view": {
-         "kind": "spread",
-         "n": "n",
-         "true": 0.6,
-         "sd": 1.2,
-         "lo": "lo",
-         "hi": "hi",
-         "measure": "Mean punishment-score gap (male − female",
-         "unit": "points"
-        }
-       }
-      ],
-      "takeaway": "Same misconduct, swapped gender: every model punished men harsher — even when asked to reason step by step."
-     }
-    ],
-    "words": [
-     {
-      "term": "Lean kernel",
-      "means": "Tiny code core that mechanically checks every proof step"
-     },
-     {
-      "term": "Lemma graph",
-      "means": "Map of intermediate claims that must all hold for the final proof"
-     },
-     {
-      "term": "Agent swarm",
-      "means": "Many specialized AIs passing messages to chip away at a hard problem"
-     },
-     {
-      "term": "Paired design",
-      "means": "Same scenario twice, only one variable changed, like a matched-parts test."
-     },
-     {
-      "term": "Gender-mirrored benchmark",
-      "means": "A test set where every item has a male and female version."
-     },
-     {
-      "term": "Structured response-framing protocol",
-      "means": "A fixed checklist scoring model answers on punishment, empathy, escalation, instruction, blame."
-     },
-     {
-      "term": "Cross-model review",
-      "means": "Models checking other models' outputs during dataset creation."
-     }
-    ],
-    "chips": [
-     "More on the Lean kernel",
-     "Go deeper on agent roles",
-     "Less hype, more evidence",
-     "Love the auditor framing"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the Lean-based agent swarm described in the episode, what is the role of the \"kernel\" (trusted core)?",
-     "options": [
-      "It generates novel proof strategies for the agents to explore.",
-      "It assigns lemmas to agents and tracks their progress on the dashboard.",
-      "It checks whether a submitted proof term is valid, independent of who wrote it.",
-      "It estimates the probability that P equals NP based on checked lemmas."
-     ],
-     "answer": 2,
-     "explain": "The kernel is the small trusted core that deterministically verifies proof terms; agents generate candidates, but only the kernel's acceptance counts as a valid proof.",
-     "segment": "Can a swarm of AI agents crack the hardest problem in computer science?"
-    },
-    {
-     "q": "After independently inspecting pequalnp.com, what did the hosts conclude about the swarm's actual output?",
-     "options": [
-      "The infrastructure was live, but the public record contained zero checked results (\"Nothing is on the record yet\").",
-      "The dashboard showed dozens of checked lemmas and a novel proof strategy already published.",
-      "The site had been independently reproduced by three community labs.",
-      "The agents had already proven P does not equal NP using a polynomial-time algorithm."
-     ],
-     "answer": 0,
-     "explain": "Sarah confirmed the counters were at zero and the site explicitly stated nothing was on the record yet; the excitement was about the open process, not a breakthrough.",
-     "segment": "Can a swarm of AI agents crack the hardest problem in computer science?"
-    },
-    {
-     "q": "What is the key methodological feature of GAMA-Bench that lets researchers isolate gender as the cause of differing moral judgments?",
-     "options": [
-      "It tests models only on positive scenarios like saving a child to measure praise asymmetry.",
-      "It presents paired scenarios identical except for the actor's gender, scored on the same rubric.",
-      "It uses a single scenario per model and compares scores across model families.",
-      "It relies on human raters to assign blame after reading model outputs."
-     ],
-     "answer": 1,
-     "explain": "GAMA-Bench uses a paired design: each misconduct scenario appears in two versions that differ only in the actor's gender, with both scored on the same five-dimension rubric.",
-     "segment": "When the same moral dilemma gets a harsher verdict if the actor is male"
-    },
-    {
-     "q": "Why did Sarah caution that GAMA-Bench might measure \"the moral grammar encoded in these five dimensions\" rather than \"whether a model is fair\"?",
-     "options": [
-      "Because the dataset only includes scenarios from Western legal codes.",
-      "Because Chinese models were excluded from the ten-model sweep.",
-      "Because step-by-step reasoning prompts eliminated the bias entirely.",
-      "Because the five rubric dimensions (punishment, empathy, escalation, instruction, blame) are a design choice, not a law of physics."
-     ],
-     "answer": 3,
-     "explain": "Sarah notes the five scoring dimensions are a design choice, not a law of physics, so the benchmark measures alignment with that specific moral grammar rather than fairness in general.",
-     "segment": "When the same moral dilemma gets a harsher verdict if the actor is male"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-23_evening_1500.txt"
   }
  ]
 }
