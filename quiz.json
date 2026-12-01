@@ -12,6 +12,158 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-01_morning_0600.mp3",
+   "title": "Morning - 1 Dec: Checking the Claim That an AI Cracked Quantum-Safe Encryption",
+   "label": "Tuesday 01 Dec morning",
+   "date": "2026-12-01",
+   "edition": "morning",
+   "published": "2026-12-01T06:00:16.398479+05:30",
+   "duration": 1331,
+   "theme": "Separating headline breakthroughs from mathematical reality, and understanding how neural network weights actually encode computation",
+   "writer": "Gemini 4 Hydrogen",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Checking the Claim That an AI Cracked Quantum-Safe Encryption",
+     "category": "thread"
+    },
+    {
+     "title": "Writing a Language Model's Weights by Hand",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "The Myth of the Quantum Crack",
+    "brief": "You audit the claim that AI broke quantum-safe encryption. Each card is a record to verify; errors are findings.",
+    "segments": [
+     {
+      "title": "Checking the Claim That an AI Cracked Quantum-Safe Encryption",
+      "bet": {
+       "claim": "Anthropic's quantum attack breaks ML-KEM at its smallest deployed key size",
+       "truth": false,
+       "why": "Attack needs >2^1000 operations; at real key sizes it's vastly slower than existing attacks, called astronomical."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the causal chain why Anthropic's attack doesn't break ML-KEM",
+        "items": [
+         "Anthropic finds quasi-polynomial quantum algorithm for structured lattices",
+         "Asymptotic speedup only triggers if individual block size grows",
+         "ML-KEM uses fixed block sizes, adds more blocks for security",
+         "At deployed sizes new attack is vastly slower than known attacks"
+        ],
+        "why": "The speedup targets a parameter ML-KEM never changes; real parameters make the attack astronomically slower."
+       },
+       {
+        "type": "flaw",
+        "q": "Three findings are solid; one is a finding needing correction",
+        "items": [
+         "Twenty-one cryptographers formed an incident group and sat on findings for two weeks",
+         "Anthropic's quantum algorithm beats old attacks asymptotically for structured lattices",
+         "At real ML-KEM key sizes the new attack is vastly slower than known attacks",
+         "The assessment recommends abandoning ML-KEM and halting the post-quantum transition"
+        ],
+        "flaw": 3,
+        "why": "Assessment explicitly recommends continuing the PQC transition, not halting it; old encryption is weaker."
+       }
+      ],
+      "takeaway": "Asymptotic breaks don't touch real parameters; ML-KEM stands, transition continues, diversify your crypto basket."
+     }
+    ],
+    "words": [
+     {
+      "term": "quasi-polynomial",
+      "means": "Growth between polynomial and exponential; slower than exponential but faster than any polynomial"
+     },
+     {
+      "term": "structured lattice",
+      "means": "Grid with repeating algebraic symmetry; faster to compute but gives attackers more structure to exploit"
+     },
+     {
+      "term": "asymptotic",
+      "means": "How math behaves as size grows toward infinity, not at fixed real-world parameters"
+     },
+     {
+      "term": "sparse tables",
+      "means": "frozen lookup tables built from corpus counts"
+     },
+     {
+      "term": "edit layer",
+      "means": "external fact store enabling instant, inspectable updates"
+     },
+     {
+      "term": "bitter lesson",
+      "means": "human-crafted features eventually lose to raw compute"
+     },
+     {
+      "term": "compiler",
+      "means": "code that generates initial weights from statistics"
+     }
+    ],
+    "chips": [
+     "Surprising scale of the gap",
+     "Good myth-busting structure",
+     "More on AI cryptanalysis",
+     "Disclosure farce was gold"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "According to the cryptographers' assessment, why does Anthropic's new quasi-polynomial quantum algorithm not compromise deployed ML-KEM, despite beating older attacks asymptotically?\n",
+     "options": [
+      "Because it only works on classical computers, not quantum hardware",
+      "Because the speedup applies to increasing the size of individual structured blocks, a parameter ML-KEM does not adjust for security",
+      "Because it requires more operations than there are atoms in the observable universe for any key size",
+      "Because it only attacks unstructured lattices, which ML-KEM does not use"
+     ],
+     "answer": 1,
+     "explain": "The assessment notes the asymptotic speedup only kicks in when scaling the size of each structured block, but ML-KEM keeps block size fixed and adds security by stacking more blocks, so the attack does not apply to deployed parameters.",
+     "segment": "Checking the Claim That an AI Cracked Quantum-Safe Encryption"
+    },
+    {
+     "q": "What does the cryptographers' group recommend regarding the transition to post-quantum cryptography in light of Anthropic's findings?\n",
+     "options": [
+      "Continue the transition, use the highest supported security level, and build hybrid, agile systems",
+      "Halt all migration to ML-KEM until the new quantum attack is fully analyzed",
+      "Immediately replace all lattice-based schemes with HQC because ML-KEM is broken",
+      "Rely solely on older classical encryption because it resists quantum attacks better"
+     ],
+     "answer": 0,
+     "explain": "The group recommends continuing migration to post-quantum cryptography, choosing the highest security level each application can support, and building hybrid, agile systems since delaying prolongs reliance on easier-to-break classical systems.",
+     "segment": "Checking the Claim That an AI Cracked Quantum-Safe Encryption"
+    },
+    {
+     "q": "In the segment on writing a language model's weights by hand, what exactly did the frontier model (Gemini 4 Neon) produce according to the preprint?\n",
+     "options": [
+      "It directly emitted the final seven-gigabyte weight file as raw numbers",
+      "It performed gradient descent to initialize a seven-billion-parameter network",
+      "It wrote compiler code that converts corpus statistics into frozen sparse lookup tables",
+      "It generated LoRA adapters that replace the need for any lookup tables"
+     ],
+     "answer": 2,
+     "explain": "The paper describes Gemini 4 Neon writing a compiler that builds frozen sparse tables from corpus statistics; the model did not emit the weight file directly or run gradient descent on those tables.",
+     "segment": "Writing a Language Model's Weights by Hand"
+    },
+    {
+     "q": "Why does the external edit layer store new facts as separate records rather than writing them directly into the pre-computed sparse tables?\n",
+     "options": [
+      "Because the tables are too sparse to accept new entries without rewriting the entire seven-gigabyte file",
+      "Because gradient descent would erase any table edits during the next training step",
+      "Because the tables are encrypted and cannot be modified after compilation",
+      "Because prompt templates for different facts are nearly identical, causing key collisions if written into the tables"
+     ],
+     "answer": 3,
+     "explain": "The script explains that table writes fail because prompt templates before answers are nearly identical across facts, so keys collide; keeping records separate avoids this and keeps edits inspectable.",
+     "segment": "Writing a Language Model's Weights by Hand"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-01_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-11-30_evening_1500.mp3",
    "title": "Evening - 30 Nov: When language models predict many tokens in a loop",
    "label": "Monday 30 Nov evening",
@@ -3669,243 +3821,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-24_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-11-24_morning_0600.mp3",
-   "title": "Morning - 24 Nov: Nvidia Brings Back Its Chief Executive",
-   "label": "Tuesday 24 Nov morning",
-   "date": "2026-11-24",
-   "edition": "morning",
-   "published": "2026-11-24T06:00:10.104389+05:30",
-   "duration": 1055,
-   "theme": "Corporate accountability at the top of the chip industry, and a coding model that trades brute size for repeated passes",
-   "writer": "Gemini 4 Hydrogen",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Nvidia Brings Back Its Chief Executive",
-     "category": "thread"
-    },
-    {
-     "title": "Teaching a Coding Model to Think in Loops",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "case",
-    "title": "When the Board Folds Fast",
-    "brief": "Clues: stock surge, White House calls, missing guardrails. You find the cause.",
-    "segments": [
-     {
-      "title": "Nvidia Brings Back Its Chief Executive",
-      "bet": {
-       "claim": "The board reinstated Huang before the independent investigation concluded.",
-       "truth": true,
-       "why": "Nvidia confirmed the outside probe by Wachtell Lipton continues; Huang cooperates but investigation not finished."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Put the board's U-turn in order",
-        "items": [
-         "Affair reports and China link trigger resignation",
-         "Stock sheds roughly a third in two weeks",
-         "US officials tell board no security laws broken",
-         "Trump and investors pressure board directly",
-         "Board votes unanimously to reinstate Huang"
-        ],
-        "why": "The segment traces the exact chain: scandal → stock drop → political pressure → reversal in days."
-       },
-       {
-        "type": "flaw",
-        "q": "Which statement about the reinstatement is false?",
-        "items": [
-         "The board flipped in under two weeks",
-         "Shares jumped thirty percent on the news",
-         "The security investigation closed before he returned",
-         "Both parties in Congress demand answers"
-        ],
-        "flaw": 2,
-        "why": "Nvidia said the independent probe by Wachtell Lipton stays active; it did not close before Huang's return."
-       }
-      ],
-      "takeaway": "A board can rehire a CEO in days, but governance only counts when oversight survives pressure."
-     },
-     {
-      "title": "Teaching a Coding Model to Think in Loops",
-      "bet": {
-       "claim": "The loop architecture caused GLM's quality jump",
-       "truth": false,
-       "why": "Simon's pelican test shows style shift happened between 5.2 and 5.3, before loop architecture arrived in 5.4."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What gives loop transformers depth without more parameters?",
-        "clues": [
-         "Not unique layers stacked deeper—something gets reused",
-         "Same block, shared weights, run several times",
-         "Like reusing a machining pass, not adding stations"
-        ],
-        "options": [
-         "Shared weights run repeatedly",
-         "Wider layers, fewer total",
-         "Skip connections between blocks",
-         "Dynamic layer skipping"
-        ],
-        "answer": 0,
-        "why": "Loop transformers define one block, share its weights, and execute it multiple times per forward pass."
-       },
-       {
-        "type": "lab",
-        "text": "Adjust learning rate and steps to train a loop transformer without loss exploding or crawling.",
-        "inputs": [
-         {
-          "id": "lr",
-          "label": "Learning rate",
-          "unit": "",
-          "min": 0.01,
-          "max": 1.1,
-          "step": 0.01,
-          "value": 0.05
-         },
-         {
-          "id": "k",
-          "label": "Training steps",
-          "unit": "",
-          "min": 0.0,
-          "max": 8.0,
-          "step": 1.0,
-          "value": 8.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "w",
-          "label": "Distance from the best setting",
-          "unit": "",
-          "expr": "4*(1-2*lr)^k",
-          "digits": 2,
-          "lo": -14.332723200000014,
-          "hi": 17.19926784000002
-         },
-         {
-          "id": "loss",
-          "label": "Error (loss)",
-          "unit": "",
-          "expr": "w^2",
-          "digits": 3,
-          "lo": 0.0,
-          "hi": 295.8148142320589
-         }
-        ],
-        "goal": {
-         "target": "loss",
-         "min": 0.3,
-         "max": 0.5,
-         "text": "Find a learning rate that drives loss under 0.5 in 8 steps without overshoot.",
-         "success": "Too high blows up; too low stalls. The sweet spot mirrors the loop transformer's own balancing act."
-        },
-        "template": "gradient_descent",
-        "view": {
-         "kind": "bowl",
-         "lr": "lr",
-         "k": "k",
-         "w": "w",
-         "start": 4.0,
-         "model": "a loop transformer refining code"
-        }
-       }
-      ],
-      "takeaway": "Loop transformers trade inspectability for free depth—evidence still thin."
-     }
-    ],
-    "words": [
-     {
-      "term": "forcing function",
-      "means": "the pressure that drives a decision, here the stock price"
-     },
-     {
-      "term": "governance theater",
-      "means": "controls announced but not yet proven to have real teeth"
-     },
-     {
-      "term": "Loop transformer",
-      "means": "Shares layer weights, runs them repeatedly for depth"
-     },
-     {
-      "term": "Neuralese",
-      "means": "Internal reasoning hidden in model's hidden states"
-     },
-     {
-      "term": "Marathon thinking",
-      "means": "Model gets stuck over-reasoning easy problems"
-     },
-     {
-      "term": "Distillation",
-      "means": "Training a small model to copy a large one"
-     }
-    ],
-    "chips": [
-     "More on the pressure mechanics",
-     "Less forum drama next time",
-     "Deeper on export control gaps",
-     "Good length for the drive"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "As Head of Quality Assurance, which aspect of Nvidia's post-reinstatement governance announcements should concern you most, based on the episode?",
-     "options": [
-      "Huang was placed on probation with mandatory behavioral rules and pay cuts.",
-      "The board announced an ongoing independent investigation, an export-control committee, and a chief compliance officer search, but disclosed no personal conditions or penalties for Huang.",
-      "Congress has already subpoenaed Huang and closed its inquiry into export controls.",
-      "The board chair was replaced immediately to restore independence."
-     ],
-     "answer": 1,
-     "explain": "The script notes Nvidia announced structural reforms, but neither the press release nor CNBC mentioned personal penalties, probation, or behavioral rules tied to Huang's return, leaving accountability unclear.",
-     "segment": "Nvidia Brings Back Its Chief Executive"
-    },
-    {
-     "q": "Why did forum commenters describe the stock price as a 'forcing function' and the leadership reversal as a sinusoid?",
-     "options": [
-      "The board's rapid U-turn appeared driven by market pressure and share price recovery rather than new governance findings.",
-      "Nvidia's board used a mathematical sine-wave model to schedule leadership reviews.",
-      "The stock price remained flat throughout the controversy, so the board acted on principle alone.",
-      "Huang personally designed a sinusoidal compensation plan for the board."
-     ],
-     "answer": 0,
-     "explain": "Commenters pointed to the cratering and rebounding share price, and CNBC reported shares jumped about thirty percent after reinstatement, indicating market pressure drove the reversal.",
-     "segment": "Nvidia Brings Back Its Chief Executive"
-    },
-    {
-     "q": "How does a loop transformer achieve greater effective depth without increasing parameter count?",
-     "options": [
-      "It stacks more unique layers per forward pass and freezes their weights.",
-      "It requires an external harness to call the model repeatedly for every token.",
-      "It shares weights across a block of layers and runs that block multiple times per forward pass.",
-      "It processes all tokens in parallel across every layer simultaneously."
-     ],
-     "answer": 2,
-     "explain": "The script explains that a loop transformer recycles the same weighted layers across several passes, refining the internal representation each time while keeping parameters at the single-block level.",
-     "segment": "Teaching a Coding Model to Think in Loops"
-    },
-    {
-     "q": "What is the main quality-assurance red flag raised about loop transformers for coding tasks?",
-     "options": [
-      "OpenAI's leaked internal looping proves the architecture is unsafe for regulated industries.",
-      "The model is hard-coded to exactly three reasoning passes per token.",
-      "It is fully open-source, so no independent validation is required.",
-      "The release provided no benchmarks, independent testing showed only parity not improvement, and the model can get trapped in excessively long reasoning loops on simple tasks."
-     ],
-     "answer": 3,
-     "explain": "Hacker News commenters flagged marathon thinking on easy inputs, Simon Willison's pelican tests showed no clear quality jump, and internal looping makes reasoning opaque and harder to bound.",
-     "segment": "Teaching a Coding Model to Think in Loops"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-24_morning_0600.txt"
   }
  ]
 }
