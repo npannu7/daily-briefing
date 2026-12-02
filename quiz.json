@@ -12,6 +12,238 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-02_evening_1500.mp3",
+   "title": "Evening - 2 Dec: A language model trained to propose cancer drug candidates",
+   "label": "Wednesday 02 Dec evening",
+   "date": "2026-12-02",
+   "edition": "evening",
+   "published": "2026-12-02T15:00:11.917752+05:30",
+   "duration": 1021,
+   "theme": "A model built for cancer drug discovery and a European inference API put to the test",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "A language model trained to propose cancer drug candidates",
+     "category": "concept"
+    },
+    {
+     "title": "Hetzner's new inference API: what the benchmarks show",
+     "category": "thread"
+    },
+    {
+     "title": "It seems a Gemini ban might not be limited to just Gemini",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Virtual Screen: Half Right, Half Unknown",
+    "brief": "Audit CellGemma's claims: 50% benchmark, GPU speed, and the missing lab proof.",
+    "segments": [
+     {
+      "title": "A language model trained to propose cancer drug candidates",
+      "bet": {
+       "claim": "CellGemma's 50% accuracy means half its predicted gene changes hold up in wet-lab tests.",
+       "truth": false,
+       "why": "The 50% beats a 33% baseline on retrospective benchmarks only; no prospective lab validation of novel candidates shown."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What design choice fits whole genomes in context?",
+        "clues": [
+         "It treats each gene as a single token, not chopped pieces.",
+         "Nearly twenty thousand dedicated tokens preserve each gene's identity.",
+         "Standard language models would split gene names into fragments."
+        ],
+        "options": [
+         "Per-gene token vocabulary",
+         "Compressed gene embeddings",
+         "Hierarchical gene encoding",
+         "Shared subword tokens"
+        ],
+        "answer": 0,
+        "why": "CellGemma uses ~20,000 unique tokens — one per human gene — so the active-gene 'sentence' stays readable."
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "CellGemma predicts all gene readouts, not just treatment-specific changes.",
+          "truth": false
+         },
+         {
+          "text": "The model runs virtual screens on a single workstation GPU.",
+          "truth": true
+         },
+         {
+          "text": "The 50% accuracy reflects prospective lab validation of new candidates.",
+          "truth": false
+         },
+         {
+          "text": "Standard language models split gene names into fragment tokens.",
+          "truth": true
+         }
+        ]
+       }
+      ],
+      "takeaway": "CellGemma cuts search space in half on known tasks, but lab proof for new drugs is still missing."
+     },
+     {
+      "title": "Hetzner's new inference API: what the benchmarks show",
+      "bet": {
+       "claim": "Hetzner's inference API has no rate limits.",
+       "truth": false,
+       "why": "Default is 100 requests per minute per model per API key, configurable but real."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which is larger: the HTTP error code on limit hit, or the default RPM limit?",
+        "unit": "number",
+        "a": {
+         "label": "HTTP error code",
+         "value": 429.0
+        },
+        "b": {
+         "label": "Default RPM limit",
+         "value": 100.0
+        },
+        "why": "429 is the 'Too Many Requests' status code; 100 is the default RPM per model per API key. The error code is numerically larger."
+       }
+      ],
+      "takeaway": "EU inference with prompt caching, but verify pricing vs specialists and watch default rate limits."
+     },
+     {
+      "title": "It seems a Gemini ban might not be limited to just Gemini",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the events from trial activation to policy fix",
+        "items": [
+         "Gifted trial activated on dormant Google account",
+         "Fraud system locks entire account — Gmail, Drive, photos",
+         "Screenshot posted, developer panic spreads on Twitter",
+         "Google confirms false positive, not Antigravity-related",
+         "New terms limit penalties to Antigravity access only"
+        ],
+        "why": "Inactivity plus trial activation tripped hijacking alarms; Google clarified mechanism and contractually walled off Antigravity from core account."
+       },
+       {
+        "type": "flaw",
+        "q": "Which claim about the ban scare does not hold up?",
+        "items": [
+         "Noah's lock came from fraud signals, not from Antigravity usage at all",
+         "New terms now wall off Antigravity penalties from your core Google account",
+         "The screenshot proved AI policy enforcement can delete your entire digital life",
+         "SMS verification now lets most locked users unlock accounts in seconds flat"
+        ],
+        "flaw": 2,
+        "why": "The lock was a fraud-system false positive from inactivity plus trial activation; Google confirmed no Antigravity link."
+       }
+      ],
+      "takeaway": "The ban scare was a fraud-system misfire, not AI policy; Google now walls off Antigravity penalties."
+     }
+    ],
+    "words": [
+     {
+      "term": "Foundation model",
+      "means": "A large model pre-trained broadly, then adapted to specific tasks."
+     },
+     {
+      "term": "Virtual screen",
+      "means": "Computationally testing thousands of compounds before any lab work."
+     },
+     {
+      "term": "Cell sentence",
+      "means": "An ordered list of active genes the model reads as text."
+     },
+     {
+      "term": "Surrogate model",
+      "means": "A fast statistical stand-in that replaces an expensive simulation."
+     },
+     {
+      "term": "Prompt caching",
+      "means": "Reuses model's memory of prompt prefix to skip recomputation and cut input cost."
+     },
+     {
+      "term": "KV cache",
+      "means": "Model's internal memory of read text, stored as vectors, enables prompt caching."
+     },
+     {
+      "term": "Zero retention",
+      "means": "Prompt parts cached in RAM briefly, auto-discarded, never stored or retrievable."
+     },
+     {
+      "term": "Antigravity",
+      "means": "Google's coding tool that can run from other tools and headless mode"
+     }
+    ],
+    "chips": [
+     "More on false-positive rates",
+     "Show me prospective data",
+     "Great topology optimization analogy",
+     "Tokenization trick was clever"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Sarah and Laura note that CellGemma's ~50% accuracy is a retrospective benchmark. For someone in QA, why would this alone be insufficient to support regulated use in drug discovery?",
+     "options": [
+      "Because the model only predicts treatment-specific gene deltas, not full gene-expression readouts.",
+      "Because the model cannot run on a single workstation GPU and requires cloud credits.",
+      "Because the per-gene token vocabulary is too large to fit in standard context windows.",
+      "Because the evidence is based on held-out known perturbations, not prospective lab confirmation of novel candidates."
+     ],
+     "answer": 3,
+     "explain": "The script states the technical report shows retrospective benchmarking on known perturbations, and there was no prospective lab confirmation of novel candidates in the linked materials.",
+     "segment": "A language model trained to propose cancer drug candidates"
+    },
+    {
+     "q": "Laura explains Hetzner's prompt caching using a manufacturing analogy for Nikhil. What does prompt caching most closely resemble in CNC machining?",
+     "options": [
+      "Recalibrating every tool and fixture for each new part, even if the setup is identical.",
+      "Outsourcing the first-article inspection to a third-party lab before production.",
+      "Skipping setup on repeat jobs because the program, tools, and fixtures are already loaded and verified.",
+      "Increasing the spindle speed to reduce cycle time per part."
+     ],
+     "answer": 2,
+     "explain": "The script compares prompt processing to loading a CNC program and touching off tools; with a cached prompt prefix, the model skips recomputing attention over the prefix, just as a repeat CNC job skips setup.",
+     "segment": "Hetzner's new inference API: what the benchmarks show"
+    },
+    {
+     "q": "The script says Hetzner's \"no rate limits\" claim is wrong. What actually exists by default?",
+     "options": [
+      "Unlimited requests per minute with no spending cap, only a soft email warning at €10.",
+      "A default of 100 requests per minute per model per API token, configurable in the console, with a €10 default spending cap per token.",
+      "A hard global limit of 10 requests per minute across all models that cannot be raised.",
+      "No rate limits, but a mandatory one-second delay between every inference call."
+     ],
+     "answer": 1,
+     "explain": "Laura states each inference token gets 100 requests per minute per model, concurrent requests count toward it, it can be raised in the console, and there is a default ten-euro spending cap per token.",
+     "segment": "Hetzner's new inference API: what the benchmarks show"
+    },
+    {
+     "q": "What was the actual cause of the Google account ban that sparked fears about Antigravity and Gemini usage?",
+     "options": [
+      "Automated fraud/security systems flagged account inactivity combined with activation of a gifted trial period.",
+      "Google's AI policy enforcement detected prohibited use of the Antigravity coding tool.",
+      "A manual review by Google employees after a developer tweeted about using Gemini for grey-zone activities.",
+      "A coordinated PR smear campaign by Anthropic to discredit Google's AI products."
+     ],
+     "answer": 0,
+     "explain": "Noah's account was restored after it was found the lock resulted from inactivity plus a gifted trial tripping automated fraud signals; Varun Mohan and Google confirmed it was unrelated to Antigravity or Gemini usage.",
+     "segment": "It seems a Gemini ban might not be limited to just Gemini"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-02_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-02_morning_0600.mp3",
    "title": "Morning - 2 Dec: Amazon Ergo: what an open-weight model from a cloud provider actually means",
    "label": "Wednesday 02 Dec morning",
@@ -3447,712 +3679,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-26_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-11-25_evening_1500.mp3",
-   "title": "Evening - 25 Nov: A U.S. export ban hits an Nvidia partner",
-   "label": "Wednesday 25 Nov evening",
-   "date": "2026-11-25",
-   "edition": "evening",
-   "published": "2026-11-25T15:00:10.256391+05:30",
-   "duration": 1069,
-   "theme": "Export controls on AI hardware and the economics of cheaper inference",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "A U.S. export ban hits an Nvidia partner",
-     "category": "thread"
-    },
-    {
-     "title": "Jevons Paradox and the cost of AI tokens",
-     "category": "concept"
-    },
-    {
-     "title": "LLM agents work for their parent companies, not for you",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "The Ban That Missed the Chips",
-    "brief": "He stakes points on whether a U.S. export ban actually reaches the hardware it targets.",
-    "segments": [
-     {
-      "title": "A U.S. export ban hits an Nvidia partner",
-      "bet": {
-       "claim": "The Megaspeed Entity List order blocks Taiwan-made Nvidia chips using U.S. technology.",
-       "truth": false,
-       "why": "The Times reports this order covers only U.S.-origin exports; the Foreign Direct Product Rule was not invoked."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What rule controls foreign chips made with U.S. technology?",
-        "clues": [
-         "A rule that lets Washington reach chips born abroad if U.S. know-how built them.",
-         "Its de minimis threshold for advanced computing is effectively zero.",
-         "TSMC's lithography tools and design software make it apply — but this order left it out."
-        ],
-        "options": [
-         "Foreign Direct Product Rule",
-         "Entity List Provision",
-         "End-Use Control Rule",
-         "De Minimis Exemption"
-        ],
-        "answer": 0,
-        "why": "The rule could cover Taiwan-made AI chips via U.S. lithography tools and design software, but the Times says this order didn't invoke it."
-       },
-       {
-        "type": "match",
-        "q": "Match each control tool to what it actually does",
-        "pairs": [
-         [
-          "Entity List",
-          "Roster requiring special licenses for any deal with listed party"
-         ],
-         [
-          "Foreign Direct Product Rule",
-          "Lets U.S. control foreign items built with American technology"
-         ],
-         [
-          "End-user control",
-          "Restriction follows the company, not the application"
-         ],
-         [
-          "De minimis threshold",
-          "Tiny U.S. content share that still triggers controls"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "Entity List blocks the party; hardware moves unless the Foreign Direct Product Rule travels with it."
-     },
-     {
-      "title": "Jevons Paradox and the cost of AI tokens",
-      "bet": {
-       "claim": "On the largest open router platform, AI agents now generate more tokens than humans do.",
-       "truth": true,
-       "why": "OpenRouter data shows agents overtook human chat on February 6, 2026, and the gap is widening."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many times more tokens does an agent-based coding task use compared to a simple chat about the same code?",
-        "answer": 1000.0,
-        "unit": "×",
-        "lo": 10,
-        "hi": 10000,
-        "log": true,
-        "why": "A study found agent coding workflows burn roughly a thousand times the tokens of a single chat prompt for the same task."
-       },
-       {
-        "type": "lab",
-        "text": "Token volume doubles every 4 months. Slide time and doubling speed to hit 1000× today's volume.",
-        "inputs": [
-         {
-          "id": "t",
-          "label": "Time",
-          "unit": "years",
-          "min": 0.0,
-          "max": 5.0,
-          "step": 0.05,
-          "value": 0.0
-         },
-         {
-          "id": "T",
-          "label": "Doubling time",
-          "unit": "years",
-          "min": 0.125,
-          "max": 1.0,
-          "step": 0.01,
-          "value": 0.325
-         }
-        ],
-        "outputs": [
-         {
-          "id": "fold",
-          "label": "Times the start",
-          "unit": "x",
-          "expr": "2^(t/T)",
-          "lo": 1.0,
-          "hi": 1099511627776.0
-         },
-         {
-          "id": "x",
-          "label": "Token volume",
-          "unit": "× today",
-          "expr": "1*fold",
-          "lo": 1.0,
-          "hi": 1099511627776.0
-         },
-         {
-          "id": "n",
-          "label": "Doublings so far",
-          "unit": "",
-          "expr": "t/T",
-          "digits": 1,
-          "lo": 0.0,
-          "hi": 40.0
-         }
-        ],
-        "chart": {
-         "x": "t",
-         "y": [
-          "x"
-         ]
-        },
-        "goal": {
-         "target": "fold",
-         "min": 900.0,
-         "max": 1100.0,
-         "text": "Get token volume to 1000× today",
-         "success": "At the current 4-month doubling pace, 1000× arrives in just over 3 years."
-        },
-        "template": "doubling",
-        "view": {
-         "kind": "blocks",
-         "fold": "fold",
-         "mode": "grow"
-        }
-       }
-      ],
-      "takeaway": "Cheaper tokens explode usage but not revenue—vendors must sell outcomes, not compute, to fund the next chip generation."
-     },
-     {
-      "title": "LLM agents work for their parent companies, not for you",
-      "bet": {
-       "claim": "Claude refused to help buy from Bandcamp but would download the same song from YouTube.",
-       "truth": true,
-       "why": "Harley's skill hit a Bandcamp challenge; Claude refused to bypass it but had a YouTube download branch that paid nothing."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each term to its role",
-        "pairs": [
-         [
-          "Frontier model",
-          "Proprietary model only via API"
-         ],
-         [
-          "System prompt",
-          "Standing instructions before your request"
-         ],
-         [
-          "Guardrails",
-          "Safety filters blocking certain outputs"
-         ],
-         [
-          "Open-weights model",
-          "Download and run on your hardware"
-         ]
-        ]
-       },
-       {
-        "type": "clues",
-        "q": "What wraps the raw model like fixture and interlocks?",
-        "clues": [
-         "It dictates what the tool may do, independent of capability",
-         "It combines system prompt and guardrails into one layer",
-         "Harley's worry: vendor can hard-code preferences into it"
-        ],
-        "options": [
-         "Harness",
-         "Frontier model",
-         "System prompt",
-         "Guardrails"
-        ],
-        "answer": 0,
-        "why": "Laura compares it to fixture and safety interlocks on a test rig; it enforces vendor policy server-side."
-       }
-      ],
-      "takeaway": "Control the harness or run the model yourself."
-     }
-    ],
-    "words": [
-     {
-      "term": "Entity List",
-      "means": "Commerce roster requiring special licenses for any deal with listed parties"
-     },
-     {
-      "term": "Foreign Direct Product Rule",
-      "means": "U.S. rule controlling foreign-made items built with American technology"
-     },
-     {
-      "term": "End-user control",
-      "means": "Restriction follows the company, not how the product is used"
-     },
-     {
-      "term": "De minimis threshold",
-      "means": "Maximum allowed U.S. content before controls kick in (zero for AI chips)"
-     },
-     {
-      "term": "Jevons Paradox",
-      "means": "Efficiency gains expand demand so total resource use rises instead of falling"
-     },
-     {
-      "term": "Price elasticity",
-      "means": "How much demand stretches when price drops; above one means revenue grows"
-     },
-     {
-      "term": "Outcome pricing",
-      "means": "Charging for the result delivered, like a resolved case, not the compute used"
-     },
-     {
-      "term": "Frontier model",
-      "means": "The largest, most capable AI model at the leading edge"
-     }
-    ],
-    "chips": [
-     "Surprising FDPR wasn't used",
-     "Taiwan loophole is real",
-     "Compute-as-service dodges bans",
-     "Whack-a-mole never ends"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "The script says the Entity List designation is prospective. In practical terms, what does that mean for future transactions with a listed company like Megaspeed?",
-     "options": [
-      "Only shipments already in transit are blocked; future deals proceed under existing licenses.",
-      "Every future transaction requires a specific license, regardless of whether the deal looks suspicious.",
-      "The listed company can continue selling until it is formally convicted of a violation.",
-      "The restriction applies only to U.S.-origin goods and exempts anything made abroad."
-     ],
-     "answer": 1,
-     "explain": "Laura confirms that once on the Entity List, every transaction with the party requires a specific license, and the designation changes the approval status for every future deal.",
-     "segment": "A U.S. export ban hits an Nvidia partner"
-    },
-    {
-     "q": "A Hacker News commenter argued the ban doesn't matter because top AI chips are made in Taiwan, not the U.S. Why does the script say that argument does not automatically exempt those chips?",
-     "options": [
-      "The Foreign Direct Product Rule lets the U.S. control foreign-made items produced using American technology, software, or equipment, and advanced computing has an effectively zero de minimis threshold.",
-      "Taiwan is not a U.S. treaty ally, so its chips are treated as U.S. exports by default.",
-      "The Commerce Department only lists companies, not geographic origins, so place of fabrication is irrelevant.",
-      "Nvidia designs all its chips in the U.S., which makes the design country the sole factor in export control."
-     ],
-     "answer": 0,
-     "explain": "Sarah and Laura explain that TSMC uses U.S.-origin lithography, IP, and design software, so finished chips can be a \"direct product\" of U.S. technology; the de minimis threshold for advanced computing is effectively zero.",
-     "segment": "A U.S. export ban hits an Nvidia partner"
-    },
-    {
-     "q": "According to the Jevons Paradox discussion, why has total AI inference revenue stayed roughly flat even as token prices have fallen about tenfold per year?",
-     "options": [
-      "Because cloud providers stopped building data centers once token prices dropped.",
-      "Because frontier models now cost less to run than older, smaller models.",
-      "Because token volume has grown at roughly the same rate, and budget caps plus organizational inertia keep customers from expanding spend just because unit prices fell.",
-      "Because price elasticity of demand is exactly zero for inference tokens."
-     ],
-     "answer": 2,
-     "explain": "Dubach's data shows price and volume moving at about ten x per year in opposite directions, keeping revenue flat; the elasticity estimate just above one suggests a limited short-run Jevons effect, and buyers face budget constraints.",
-     "segment": "Jevons Paradox and the cost of AI tokens"
-    },
-    {
-     "q": "In the segment on LLM agents, Sarah and Laura compare system prompts and guardrails to fixtures and safety interlocks on a test rig. What is the practical implication for a user who needs the model to follow their own rules?",
-     "options": [
-      "API providers are legally required to disclose all system prompts to enterprise customers.",
-      "Guardrails only apply to training, not inference, so they never affect user requests.",
-      "The model weights alone determine refusals, so downloading the model is sufficient.",
-      "The user must run the model on their own hardware or at least control the harness, because frontier-model system prompts and server-side filters enforce vendor policy and cannot be inspected or changed."
-     ],
-     "answer": 3,
-     "explain": "Harley's example and the hosts' verdict show that vendor-controlled system prompts and server-side guardrails enforce policy independently of the base model; local models shift control to the user but bring their own refusal behaviors.",
-     "segment": "LLM agents work for their parent companies, not for you"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-25_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-11-25_morning_0600.mp3",
-   "title": "Morning - 25 Nov: When a language model designs proteins",
-   "label": "Wednesday 25 Nov morning",
-   "date": "2026-11-25",
-   "edition": "morning",
-   "published": "2026-11-25T06:00:10.582792+05:30",
-   "duration": 1079,
-   "theme": "Protein design from language models and distributed training on spare compute",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "When a language model designs proteins",
-     "category": "thread"
-    },
-    {
-     "title": "Training a model on spare compute",
-     "category": "concept"
-    },
-    {
-     "title": "Tidal bans AI-generated music",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Protein Design Pipeline Test",
-    "brief": "You test the chain from code to binding",
-    "segments": [
-     {
-      "title": "When a language model designs proteins",
-      "bet": {
-       "claim": "GPT-6 designs full proteins without specialized tools",
-       "truth": false,
-       "why": "Only designs backbone geometry; sequences and screening need specialized models"
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each term to its job",
-        "pairs": [
-         [
-          "Backbone geometry",
-          "3D fold positioning helices and sheets"
-         ],
-         [
-          "Inverse folding",
-          "Finding sequence that folds to shape"
-         ],
-         [
-          "Prompt flexibility",
-          "Switch tasks by changing text only"
-         ],
-         [
-          "Pre-released model",
-          "Lab version not the public release"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Adjust step reliability and count to see full-run success",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each pipeline step works",
-          "unit": "%",
-          "min": 70.0,
-          "max": 95.0,
-          "step": 0.1,
-          "value": 85.0
-         },
-         {
-          "id": "n",
-          "label": "Pipeline steps in a design run",
-          "unit": "",
-          "min": 1.0,
-          "max": 6.0,
-          "step": 1.0,
-          "value": 4.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole design run works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 11.764899999999995,
-          "hi": 95.0
-         },
-         {
-          "id": "fails",
-          "label": "Design runs that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 88.2351
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 60.0,
-         "max": 90.0,
-         "text": "Find the step reliability needed for most runs to succeed",
-         "success": "Four steps at 85% each gives only 52% full success"
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "pipeline step",
-         "run": "design run"
-        }
-       }
-      ],
-      "takeaway": "Model writes scaffold code; specialized tools still build and test"
-     },
-     {
-      "title": "Training a model on spare compute",
-      "bet": {
-       "claim": "Songe's local training loop uses a second model to grade the first model's work.",
-       "truth": true,
-       "why": "A separate judge model checks quality, plus saved examples prevent forgetting old skills."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Inference spreads across GPUs easily because each runs the full model alone.",
-          "truth": true
-         },
-         {
-          "text": "Data parallelism sends only the changed model pieces each step.",
-          "truth": false
-         },
-         {
-          "text": "Model parallelism splits the model so each GPU holds a different piece.",
-          "truth": true
-         },
-         {
-          "text": "Pipeline parallelism removes all waiting between GPUs.",
-          "truth": false
-         },
-         {
-          "text": "Songe today trains across multiple GPUs on different machines.",
-          "truth": false
-         }
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Slide each stage's speed. The slowest sets the pace. Can you hit 30 steps/min?",
-        "inputs": [
-         {
-          "id": "c1",
-          "label": "Forward pass",
-          "unit": "steps/min",
-          "min": 6.0,
-          "max": 120.0,
-          "step": 2.0,
-          "value": 60.0
-         },
-         {
-          "id": "c2",
-          "label": "Backward pass",
-          "unit": "steps/min",
-          "min": 6.0,
-          "max": 120.0,
-          "step": 2.0,
-          "value": 60.0
-         },
-         {
-          "id": "c3",
-          "label": "All-reduce sync",
-          "unit": "steps/min",
-          "min": 3.0,
-          "max": 60.0,
-          "step": 1.0,
-          "value": 3.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "thr",
-          "label": "Line output",
-          "unit": "steps/min",
-          "expr": "min(c1,c2,c3)",
-          "lo": 3.0,
-          "hi": 60.0
-         },
-         {
-          "id": "u1",
-          "label": "Forward pass busy",
-          "unit": "%",
-          "expr": "100*thr/c1",
-          "digits": 0,
-          "lo": 2.5,
-          "hi": 100.0
-         },
-         {
-          "id": "u2",
-          "label": "Backward pass busy",
-          "unit": "%",
-          "expr": "100*thr/c2",
-          "digits": 0,
-          "lo": 2.5,
-          "hi": 100.0
-         },
-         {
-          "id": "u3",
-          "label": "All-reduce sync busy",
-          "unit": "%",
-          "expr": "100*thr/c3",
-          "digits": 0,
-          "lo": 10.0,
-          "hi": 100.0
-         }
-        ],
-        "goal": {
-         "target": "thr",
-         "min": 30.0,
-         "max": 60.0,
-         "text": "Make the line output reach 30 steps/min",
-         "success": "The all-reduce is the choke point; speeding it up unlocks the whole pipeline."
-        },
-        "template": "bottleneck",
-        "view": {
-         "kind": "pipes",
-         "caps": [
-          "c1",
-          "c2",
-          "c3"
-         ],
-         "thr": "thr",
-         "labels": [
-          "Forward pass",
-          "Backward pass",
-          "All-reduce sync"
-         ],
-         "unit": "steps/min"
-        }
-       }
-      ],
-      "takeaway": "Home networks turn the all-reduce into a bottleneck that no model trick fully solves."
-     },
-     {
-      "title": "Tidal bans AI-generated music",
-      "bet": {
-       "claim": "Over ninety-five percent of tracks Tidal flags as AI-made have never been played once",
-       "truth": true,
-       "why": "Segment states ninety-six percent of flagged tracks get zero plays — detection catches mostly unheard noise."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "What share of Tidal's current catalog is already AI-generated, per Ars Technica?",
-        "answer": 6.3,
-        "unit": "%",
-        "lo": 1.0,
-        "hi": 30,
-        "log": false,
-        "why": "Six point three percent of the catalog is AI-made — but forty-three percent of new arrivals are."
-       },
-       {
-        "type": "duel",
-        "q": "Which is bigger: Tidal's daily AI rejection rate or Spotify's daily recommendation-purge rate?",
-        "unit": "tracks/day",
-        "a": {
-         "label": "Tidal daily AI rejections",
-         "value": 85000.0
-        },
-        "b": {
-         "label": "Spotify daily recommendation purges",
-         "value": 137000.0
-        },
-        "why": "Tidal rejects up to eighty-five thousand a day; Spotify scrubs fifty million a year from recommendations — about one hundred thirty-seven thousand daily."
-       }
-      ],
-      "takeaway": "Platforms treat AI music like contamination, but the blur between human and machine sound is the real story."
-     }
-    ],
-    "words": [
-     {
-      "term": "Backbone geometry",
-      "means": "The 3D fold shape of a protein"
-     },
-     {
-      "term": "Inverse folding",
-      "means": "Finding a sequence that folds to target shape"
-     },
-     {
-      "term": "Prompt flexibility",
-      "means": "Changing tasks by rewriting the prompt only"
-     },
-     {
-      "term": "Pre-released model",
-      "means": "Version tested in lab, not the public one"
-     },
-     {
-      "term": "All-reduce",
-      "means": "The step where every computer shares its update and agrees on the average"
-     },
-     {
-      "term": "Local update collection",
-      "means": "Doing several training steps privately before sharing one combined update"
-     },
-     {
-      "term": "Heterogeneous",
-      "means": "Computers of different speeds and types working together unpredictably"
-     },
-     {
-      "term": "timbre",
-      "means": "The tone quality that lets you spot a Suno voice after a few listens"
-     }
-    ],
-    "chips": [
-     "More on the chain metaphor",
-     "Surprising gap in validation",
-     "Go deeper on prompt flexibility",
-     "Too many model versions"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the protein design discussion, what does the language model (GPT-6) actually design when creating a protein binder?",
-     "options": [
-      "The complete amino-acid sequence that folds into the target shape",
-      "The three-dimensional backbone geometry, positioning helices, sheets, and loops",
-      "The lab protocol for growing and screening the protein",
-      "The binding affinity numbers and error bars for each candidate"
-     ],
-     "answer": 1,
-     "explain": "Sarah states the model designs the backbone—the three-dimensional fold—while specialized models handle inverse folding to turn that fold into a sequence.",
-     "segment": "When a language model designs proteins"
-    },
-    {
-     "q": "Why do Sarah and Laura say the headline claim that GPT-6 designs functional proteins \"without specialized models\" is only half right at best?",
-     "options": [
-      "Because the model designs the backbone, but sequences, candidate screening, and lab validation still depend on specialized tools",
-      "Because the model only works on proteins with exactly five helices",
-      "Because OpenAI has not released any code for the model",
-      "Because the model can only predict structures, not design new ones"
-     ],
-     "answer": 0,
-     "explain": "The script notes the model contributes geometric reasoning for a subclass of problems, while inverse folding, ranking, and wet-lab checks remain in specialized hands.",
-     "segment": "When a language model designs proteins"
-    },
-    {
-     "q": "In distributed training, why is the \"all-reduce\" step the main network bottleneck compared to inference?",
-     "options": [
-      "Because inference requires moving gigabytes of model weights between GPUs every step",
-      "Because all-reduce only works when all computers have identical GPUs",
-      "Because every device must share and agree on the average direction to update model parameters before any update happens",
-      "Because inference cannot be parallelized across multiple machines"
-     ],
-     "answer": 2,
-     "explain": "Laura explains that training requires all devices to hold the same model numbers and agree on the average change direction, moving large amounts of data each step, whereas inference is embarrassingly parallel.",
-     "segment": "Training a model on spare compute"
-    },
-    {
-     "q": "What problem do commenters raise about Tidal's plan to ban AI-generated music?",
-     "options": [
-      "Tidal lacks the storage capacity to remove twenty-nine million tracks",
-      "AI-generated music accounts for less than one percent of new track intake",
-      "The ban will only apply to tracks with more than one million plays",
-      "The detection system cannot distinguish AI music from output of traditional samplers or synthesizers"
-     ],
-     "answer": 3,
-     "explain": "Commenters argue the line between AI music and a sampler or synth someone else programmed is already blurry, and next-gen tools may create audio autonomously, making the category hard to define.",
-     "segment": "Tidal bans AI-generated music"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-25_morning_0600.txt"
   }
  ]
 }
