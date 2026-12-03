@@ -12,6 +12,248 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-03_morning_0600.mp3",
+   "title": "Morning - 3 Dec: Model checking on a GPU: Warpspec claims 4,600× speedup over TLC",
+   "label": "Thursday 03 Dec morning",
+   "date": "2026-12-03",
+   "edition": "morning",
+   "published": "2026-12-03T06:00:10.737634+05:30",
+   "duration": 989,
+   "theme": "Formal verification gets a GPU engine; the bitter lesson reaches the AI factory floor",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Model checking on a GPU: Warpspec claims 4,600× speedup over TLC",
+     "category": "concept"
+    },
+    {
+     "title": "The bitter lesson ate your AI factory",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "case",
+    "title": "GPU Model Checking: 4,600× Speedup?",
+    "brief": "Investigate the GPU checker that claims 4,600× speedup over the CPU standard.",
+    "segments": [
+     {
+      "title": "Model checking on a GPU: Warpspec claims 4,600× speedup over TLC",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "lab",
+        "text": "Adjust stage capacities to unblock the GPU model checker's throughput.",
+        "inputs": [
+         {
+          "id": "c1",
+          "label": "Action Enable",
+          "unit": "M states/s",
+          "min": 10.0,
+          "max": 200.0,
+          "step": 2.0,
+          "value": 80.0
+         },
+         {
+          "id": "c2",
+          "label": "Atomic Hash Insert",
+          "unit": "M states/s",
+          "min": 10.0,
+          "max": 200.0,
+          "step": 2.0,
+          "value": 40.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "thr",
+          "label": "Line output",
+          "unit": "M states/s",
+          "expr": "min(c1,c2)",
+          "lo": 10.0,
+          "hi": 200.0
+         },
+         {
+          "id": "u1",
+          "label": "Action Enable busy",
+          "unit": "%",
+          "expr": "100*thr/c1",
+          "digits": 0,
+          "lo": 5.0,
+          "hi": 100.0
+         },
+         {
+          "id": "u2",
+          "label": "Atomic Hash Insert busy",
+          "unit": "%",
+          "expr": "100*thr/c2",
+          "digits": 0,
+          "lo": 5.0,
+          "hi": 100.0
+         }
+        ],
+        "goal": {
+         "target": "thr",
+         "min": 60.0,
+         "max": 200.0,
+         "text": "Make throughput reach 60 M states/s",
+         "success": "The atomic hash insert was the bottleneck; raising its capacity lifts total throughput."
+        },
+        "template": "bottleneck",
+        "view": {
+         "kind": "pipes",
+         "caps": [
+          "c1",
+          "c2"
+         ],
+         "thr": "thr",
+         "labels": [
+          "Action Enable",
+          "Atomic Hash Insert"
+         ],
+         "unit": "M states/s"
+        }
+       },
+       {
+        "type": "estimate",
+        "q": "What percentage of TLC's runtime goes to computing next states?",
+        "answer": 76.0,
+        "unit": "%",
+        "lo": 30,
+        "hi": 95,
+        "log": false,
+        "why": "Profiling showed 76% of TLC's time spent computing next states due to dynamic typing over nested sets, records, functions."
+       }
+      ],
+      "takeaway": "Bit-packing specs lets GPU threads exhaustively check states 4,600× faster — if they fit in memory."
+     },
+     {
+      "title": "The bitter lesson ate your AI factory",
+      "bet": {
+       "claim": "AI workflows peak in popularity after frontier models make them obsolete",
+       "truth": true,
+       "why": "Blog post shows workflows grew or stayed popular only after becoming mostly useless for frontier models"
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the bitter lesson's takeover in computer vision",
+        "items": [
+         "Engineers hand-craft edge detectors and texture filters",
+         "Convolutional networks learn features from raw pixels",
+         "Vision transformers treat image patches as tokens with no spatial bias",
+         "Scale alone lets unbiased transformers beat biased convolutions"
+        ],
+        "why": "Each stage removes more human knowledge; the least biased architecture wins given enough compute and data"
+       },
+       {
+        "type": "call",
+        "q": "Your team codes a new feature. Frontier model API costs $15/1M tokens, zero workflow needed. Local 27B model costs $5/1M tokens but needs prompt templates and reviewer checks. Which do you choose for reliable, unsupervised output?",
+        "options": [
+         "Frontier API — no scaffolding needed",
+         "Local 27B — cheaper tokens",
+         "Local 27B — data stays on-premise"
+        ],
+        "answer": 0,
+        "hint": "Segment says workflows still matter for local models, not frontier ones",
+        "why": "Frontier models now handle coding tasks without prompt templates or reviewers; local 27B models still need that scaffolding"
+       }
+      ],
+      "takeaway": "Frontier models eat workflows faster each generation; only local models still need scaffolding"
+     }
+    ],
+    "words": [
+     {
+      "term": "TLA+",
+      "means": "A formal spec language for states and transitions in distributed systems."
+     },
+     {
+      "term": "Model checking",
+      "means": "Exhaustively exploring all reachable states to prove invariants hold."
+     },
+     {
+      "term": "Bit-packing",
+      "means": "Encoding variables as fixed-width bit fields for fast parallel operations."
+     },
+     {
+      "term": "Bitter lesson",
+      "means": "Computation and scale eventually beat human-crafted knowledge in AI"
+     },
+     {
+      "term": "Inductive bias",
+      "means": "An architectural assumption baked in, like patterns repeat everywhere"
+     },
+     {
+      "term": "Transfer line",
+      "means": "A hyper-optimized, brittle production line for one fixed task"
+     },
+     {
+      "term": "Machining cell",
+      "means": "A flexible, reprogrammable station that handles new tasks easily"
+     }
+    ],
+    "chips": [
+     "Bit-packing is the real hero",
+     "4,600× includes memory advantage",
+     "Want independent reproduction",
+     "FPGA angle intriguing"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the Warpspec benchmark, why should the reported 4,600× speedup over TLC be interpreted with caution?",
+     "options": [
+      "TLC was run on fewer CPU cores than the GPU had threads",
+      "TLC was not run on the last two benchmark rows because they exceeded CPU RAM, so the claim mixes a memory-fit advantage with raw speed",
+      "Warpspec only explored a sampled subset of the state space",
+      "Warpspec used a different TLA+ specification than TLC"
+     ],
+     "answer": 1,
+     "explain": "The script notes TLC wasn't run on the last two rows because neither fit in CPU RAM, meaning the speedup partly reflects 'it fits' versus 'it doesn't.' On models where both finish, Warpspec matches TLC's state counts and depth exactly.",
+     "segment": "Model checking on a GPU: Warpspec claims 4,600× speedup over TLC"
+    },
+    {
+     "q": "What is the primary reason Warpspec is faster than TLC even before running on the GPU?",
+     "options": [
+      "By replacing exhaustive search with a heuristic-guided best-first search",
+      "By interpreting TLA+ specs directly on GPU threads without compilation",
+      "By compiling specs to fixed-width, bit-packed states and folding constants at compile time, removing dynamic typing and allocations",
+      "By running multiple independent TLC instances in parallel and merging results"
+     ],
+     "answer": 2,
+     "explain": "Warpspec's compiler converts TLA+ specs into fixed machine-word representations—bitsets, enums, split records, bounded slots—so state transitions become bit math with no allocations or dynamic dispatch. That alone gave 13–73× over the next best Rust checker on 24 CPU cores.",
+     "segment": "Model checking on a GPU: Warpspec claims 4,600× speedup over TLC"
+    },
+    {
+     "q": "According to the 'bitter lesson' discussed in the episode, what historically overtakes AI methods that encode human knowledge?",
+     "options": [
+      "Hand-crafted features and domain-specific heuristics",
+      "Methods that leverage raw computation, search, and learning at massive scale",
+      "Small models trained on highly curated datasets",
+      "Deterministic rule-based expert systems"
+     ],
+     "answer": 1,
+     "explain": "Rich Sutton's essay argues that over seventy years of AI, general methods that scale with computation—search, learning, and massive data—eventually beat approaches built on hand-encoded human knowledge and domain-specific heuristics.",
+     "segment": "The bitter lesson ate your AI factory"
+    },
+    {
+     "q": "The episode compares AI workflows to manufacturing equipment. What is the analogy used to explain why today's AI factory workflows may become obsolete?",
+     "options": [
+      "AI workflows are dedicated transfer lines—hyper-optimized and brittle—while new model generations act like flexible machining cells",
+      "Custom AI workflows are flexible machining cells, while models are fixed transfer lines",
+      "Both workflows and models require identical factory retooling for every change",
+      "Workflows are like 3D printers and models are like injection molds"
+     ],
+     "answer": 0,
+     "explain": "The blog argues today's prompt templates, reviewer loops, and spec-driven harnesses are like dedicated transfer lines optimized for current models, while each new model generation is a flexible machining cell that makes the old line obsolete without retooling.",
+     "segment": "The bitter lesson ate your AI factory"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-03_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-02_evening_1500.mp3",
    "title": "Evening - 2 Dec: A language model trained to propose cancer drug candidates",
    "label": "Wednesday 02 Dec evening",
