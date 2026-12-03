@@ -12,6 +12,228 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-03_evening_1500.mp3",
+   "title": "Evening - 3 Dec: Can an agent with a formal verifier discover new quantum algorithms?",
+   "label": "Thursday 03 Dec evening",
+   "date": "2026-12-03",
+   "edition": "evening",
+   "published": "2026-12-03T15:00:11.328168+05:30",
+   "duration": 972,
+   "theme": "Agents that write code and discover algorithms: formal verification meets language design",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Can an agent with a formal verifier discover new quantum algorithms?",
+     "category": "concept"
+    },
+    {
+     "title": "What would a programming language look like if agents wrote most of the code?",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "When Agents Search What Verifiers Allow",
+    "brief": "He bets on which claimed speedups survive scrutiny.",
+    "segments": [
+     {
+      "title": "Can an agent with a formal verifier discover new quantum algorithms?",
+      "bet": {
+       "claim": "The agent that found the 290x speedup understood quantum mechanics.",
+       "truth": false,
+       "why": "The agent has no intuition; it only searches gate sequences that Lean's spec allows."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each term to its plain meaning",
+        "pairs": [
+         [
+          "Lean",
+          "Theorem prover that checks math exhaustively"
+         ],
+         [
+          "Query complexity",
+          "How many times algorithm asks black box"
+         ],
+         [
+          "Error-corrected qubits",
+          "Logical qubits from many noisy physical ones"
+         ],
+         [
+          "Cost metric",
+          "Combines qubits and operations into one score"
+         ]
+        ]
+       },
+       {
+        "type": "clues",
+        "q": "What routine saw a 290x speedup?",
+        "clues": [
+         "A common arithmetic routine used by many quantum algorithms",
+         "Loads numbers into quantum states; blog calls it a common routine",
+         "Sarah named it: arcsin, used for loading numbers into states"
+        ],
+        "options": [
+         "Grover's search implementation",
+         "Arcsin arithmetic routine",
+         "Fusion simulation kernel",
+         "Drug metabolism enzyme circuit"
+        ],
+        "answer": 1,
+        "why": "Arcsin loads numbers into quantum states; the agent found a 290x faster circuit for this specific implementation."
+       }
+      ],
+      "takeaway": "The verifier defines the search space; the agent explores all of it, not just human intuition paths."
+     },
+     {
+      "title": "What would a programming language look like if agents wrote most of the code?",
+      "bet": {
+       "claim": "No AI model has ever seen a single token of Truss code during training.",
+       "truth": true,
+       "why": "Segment states Truss has zero training tokens while models see trillions of Python, Rust, C++ tokens."
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Truss is a brand-new language, not a subset of Rust or any existing language.",
+          "truth": true
+         },
+         {
+          "text": "A Truss contract is just a test suite you cannot execute.",
+          "truth": false
+         },
+         {
+          "text": "The compiler already guarantees bit-for-bit identical builds on every architecture.",
+          "truth": false
+         },
+         {
+          "text": "Agents write both the implementation and its machine-checked proof.",
+          "truth": true
+         },
+         {
+          "text": "Checking a proof takes far less time than generating it.",
+          "truth": true
+         }
+        ]
+       },
+       {
+        "type": "clues",
+        "q": "What does a Truss contract's effect set declare?",
+        "clues": [
+         "Like a permit listing every station a machined part visits and every tool touching it.",
+         "It lists what memory the function may read or write and whether it must terminate.",
+         "It forbids hidden side channels and unbounded loops by making effects a compile-time subset."
+        ],
+        "options": [
+         "Memory permissions and termination promise",
+         "List of imported libraries",
+         "Test cases agent must pass",
+         "Compiler optimization flags"
+        ],
+        "answer": 0,
+        "why": "Effect set declares allowed memory reads, writes, and termination — a compile-time permit that blocks hidden side effects."
+       }
+      ],
+      "takeaway": "Contracts plus machine-checked proofs could make code a first-class quality record — if agents can actually write them."
+     }
+    ],
+    "words": [
+     {
+      "term": "Lean",
+      "means": "A theorem prover that checks math proofs exhaustively"
+     },
+     {
+      "term": "Query complexity",
+      "means": "How many times an algorithm asks a black box"
+     },
+     {
+      "term": "Error-corrected qubits",
+      "means": "Logical qubits made from many noisy physical ones"
+     },
+     {
+      "term": "Cost metric",
+      "means": "A single score combining qubit count and operations"
+     },
+     {
+      "term": "Contract",
+      "means": "Universal spec with requirements, guarantees, and memory bounds for all inputs"
+     },
+     {
+      "term": "Effect set",
+      "means": "Permit listing what memory code may read, write, and if it must stop"
+     },
+     {
+      "term": "Separate compilation",
+      "means": "Shipping code with its proof so consumers verify without re-proving"
+     }
+    ],
+    "chips": [
+     "More on the agent teams",
+     "Go deeper on Lean verification",
+     "Too many speedup numbers",
+     "Want the replication status"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the DeepMind workflow described, what is Lean's role when a Gemini agent proposes a quantum circuit?",
+     "options": [
+      "It simulates the circuit on classical hardware to estimate speedup.",
+      "It acts as a theorem prover that mathematically checks whether the circuit meets the specification.",
+      "It trains the Gemini agents on valid quantum gate sequences.",
+      "It measures the physical error rates of error-corrected qubits."
+     ],
+     "answer": 1,
+     "explain": "Laura explicitly describes Lean as a theorem prover, not a simulator, that exhaustively checks the specification—probability preservation, correctness, and query bounds—so a passing circuit is correct by construction.",
+     "segment": "Can an agent with a formal verifier discover new quantum algorithms?"
+    },
+    {
+     "q": "How does the script characterize the reported speedups, such as 290x on arcsin and 11.8x on fusion simulation?",
+     "options": [
+      "Constant-factor optimizations on concrete circuit constructions.",
+      "Asymptotic complexity class improvements that change big-O scaling.",
+      "Reductions in physical qubit count only, with no impact on logical qubits.",
+      "Results that have already been independently replicated by third parties."
+     ],
+     "answer": 0,
+     "explain": "Laura notes these are not asymptotic complexity class improvements but constant-factor optimizations on concrete circuit constructions, and she notes no third-party replication has been reported yet.",
+     "segment": "Can an agent with a formal verifier discover new quantum algorithms?"
+    },
+    {
+     "q": "In Truss, what does a contract's 'effect set' declare?",
+     "options": [
+      "The exact runtime performance and memory footprint of the function.",
+      "The unit tests the implementation must pass before compilation.",
+      "Which memory the function may read or write and whether it must terminate, acting as a permit for allowed effects.",
+      "The quantum gate sequence that the function compiles down to."
+     ],
+     "answer": 2,
+     "explain": "Sarah compares the effect set to a permit listing every station and tool; the compiler verifies that the implementation's actual effects are a subset of the declared set, blocking hidden side channels.",
+     "segment": "What would a programming language look like if agents wrote most of the code?"
+    },
+    {
+     "q": "How does Laura distinguish a Truss contract from a conventional test suite?",
+     "options": [
+      "A contract is enforced at runtime by the operating system, while tests run only during compilation.",
+      "A contract checks only a single input, while a test suite checks all possible inputs.",
+      "A contract replaces the need for any implementation code; tests are still required to generate the proof.",
+      "A contract is a universal mathematical specification—'for all inputs meeting requirements, guarantees hold'—whereas a test checks only sampled inputs."
+     ],
+     "answer": 3,
+     "explain": "Laura says a test checks one input, while a contract is a universal statement over all inputs meeting the requirement, similar to a geometric tolerance callout versus a go-no-go gauge on one part.",
+     "segment": "What would a programming language look like if agents wrote most of the code?"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-03_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-03_morning_0600.mp3",
    "title": "Morning - 3 Dec: Model checking on a GPU: Warpspec claims 4,600× speedup over TLC",
    "label": "Thursday 03 Dec morning",
@@ -3259,668 +3481,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-27_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-11-26_evening_1500.mp3",
-   "title": "Evening - 26 Nov: A transformer that learns handwriting stroke by stroke",
-   "label": "Thursday 26 Nov evening",
-   "date": "2026-11-26",
-   "edition": "evening",
-   "published": "2026-11-26T15:00:10.218956+05:30",
-   "duration": 1066,
-   "theme": "How generative models learn to write by hand, and what it takes to run a large language model directly on metal without an operating system in the way.",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "A transformer that learns handwriting stroke by stroke",
-     "category": "concept"
-    },
-    {
-     "title": "Running Qwen on bare metal: skipping the OS to cut inference latency",
-     "category": "thread"
-    },
-    {
-     "title": "The New York Times warns photographers not to update Photoshop over AI features",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Handwriting from Traced Strokes",
-    "brief": "You test a stroke-token transformer trained on half a million traced scans.",
-    "segments": [
-     {
-      "title": "A transformer that learns handwriting stroke by stroke",
-      "bet": {
-       "claim": "The drawing model trained on image vectors alone achieves the best likelihood but only draws scribbles.",
-       "truth": true,
-       "why": "Sketch vectors sit in a narrow cone orthogonal to text vectors; without captions the model never sees the text region during training."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each term to its plain job in the segment",
-        "pairs": [
-         [
-          "Teacher forcing",
-          "Feeding correct tokens during training"
-         ],
-         [
-          "Free-run",
-          "Model predictions become next input"
-         ],
-         [
-          "InkSight",
-          "Traces scans into stroke sequences"
-         ],
-         [
-          "Merge count",
-          "Groups frequent token pairs together"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Three quality stages filter traced handwriting samples. Raise the per-stage pass rate until at least 35% survive.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each stage works",
-          "unit": "%",
-          "min": 50.0,
-          "max": 95.0,
-          "step": 0.1,
-          "value": 65.0
-         },
-         {
-          "id": "n",
-          "label": "Stages in a sample",
-          "unit": "",
-          "min": 1.0,
-          "max": 5.0,
-          "step": 1.0,
-          "value": 3.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole sample works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 3.125,
-          "hi": 95.0
-         },
-         {
-          "id": "fails",
-          "label": "Samples that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 96.875
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 35.0,
-         "max": 100.0,
-         "text": "Find the per-stage pass rate that lets at least 35% of samples survive all three stages.",
-         "success": "At 71% per stage, only 36% survive — cascading filters lose most data even when each stage seems decent."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "stage",
-         "run": "sample"
-        }
-       }
-      ],
-      "takeaway": "Clean data at scale beats architectural cleverness — 80% of effort went to data, model fits in 50MB."
-     },
-     {
-      "title": "Running Qwen on bare metal: skipping the OS to cut inference latency",
-      "bet": {
-       "claim": "The bare-metal Qwen project runs on GPU using custom PTX kernels.",
-       "truth": false,
-       "why": "The repo shows CPU-only AVX2/FMA assembly; no GPU init, PTX, or CUDA exists in the source."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many kilobytes is the bare-metal kernel that boots straight into a quantized LLM?",
-        "answer": 23.0,
-        "unit": "KB",
-        "lo": 1.0,
-        "hi": 5000,
-        "log": true,
-        "why": "The 23 KB kernel binds model weights via huge pages and runs AVX2 kernels with no OS at all."
-       },
-       {
-        "type": "flaw",
-        "q": "Which claim about the bare-metal Qwen project does not hold up?",
-        "items": [
-         "The kernel is 23 KB and written in x86-64 assembly with no OS.",
-         "It achieves 55 tokens per second on a 12-core Xeon with 2 GB RAM.",
-         "The project includes custom GPU kernels written in PTX for NVIDIA cards.",
-         "The KV cache persists across turns, reusing prefill without recomputing earlier tokens."
-        ],
-        "flaw": 2,
-        "why": "The repo shows CPU-only AVX2/FMA assembly; no GPU init, PTX, or CUDA exists in the source."
-       }
-      ],
-      "takeaway": "Stripping the OS gives deterministic, low-latency CPU inference for small models — but validation cost shifts to firmware."
-     },
-     {
-      "title": "The New York Times warns photographers not to update Photoshop over AI features",
-      "bet": {
-       "claim": "Adobe tells users exactly which Photoshop tools mark files as AI-generated.",
-       "truth": false,
-       "why": "Adobe added C2PA support but hasn't confirmed which specific features trigger AI metadata tags, leaving newsrooms unable to verify file history."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Adobe documents which Photoshop tools write AI metadata tags.",
-          "truth": false
-         },
-         {
-          "text": "The Times blocked only the new AI-powered features.",
-          "truth": false
-         },
-         {
-          "text": "Old tools like clone stamp never tagged files as AI-generated.",
-          "truth": true
-         },
-         {
-          "text": "ArtCraft's editor includes no AI features at all.",
-          "truth": false
-         },
-         {
-          "text": "Newsrooms cannot verify which tool triggered an AI tag.",
-          "truth": true
-         }
-        ]
-       },
-       {
-        "type": "call",
-        "q": "A photo desk processes 200 images daily. New Photoshop may tag files as AI-generated; Adobe won't say which tools do it. Old version lacks speed gains. Competitor costs $50 once, no AI. Choose:",
-        "options": [
-         "Stay on old Photoshop version",
-         "Switch to competitor editor",
-         "Use new Photoshop, avoid AI tools"
-        ],
-        "answer": 0,
-        "hint": "Adobe won't confirm which tools write tags; avoidance doesn't guarantee clean metadata.",
-        "why": "Without knowing which tools trigger metadata, any new-version use risks uncontrolled AI tags — even non-AI features may now fall under the AI suite."
-       }
-      ],
-      "takeaway": "Adobe's metadata silence forces newsrooms to freeze updates."
-     }
-    ],
-    "words": [
-     {
-      "term": "Teacher forcing",
-      "means": "Training with correct history; inference runs on model's own predictions."
-     },
-     {
-      "term": "Autoregressive",
-      "means": "Predicts each next token using all previous tokens as context."
-     },
-     {
-      "term": "Cosine similarity",
-      "means": "Measures how aligned two vectors are; 1 means nearly identical."
-     },
-     {
-      "term": "Merge count",
-      "means": "Compression that groups frequent token pairs to shorten sequences."
-     },
-     {
-      "term": "Bare metal",
-      "means": "Running code directly on hardware with no operating system in between."
-     },
-     {
-      "term": "TLB shootdown",
-      "means": "OS flushing address-translation caches across cores after page-table changes."
-     },
-     {
-      "term": "Quantization",
-      "means": "Compressing model weights to fewer bits per number for speed and size."
-     },
-     {
-      "term": "KV cache",
-      "means": "Stored attention keys and values that let chat continue without re-reading history."
-     }
-    ],
-    "chips": [
-     "Data pipeline is the product",
-     "Tiny model, huge data effort",
-     "Stroke order guess is honest",
-     "Want more on embedding geometry"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "The hosts compare training the handwriting transformer with teacher forcing to tuning a controller on a noise-free simulator. What is the central problem when the model switches to free-run inference?",
-     "options": [
-      "The stroke tokenizer changes from discrete symbols to raw coordinates.",
-      "Errors compound because the model's own predictions become the next input, and it never saw its own mistakes during training.",
-      "Attention heads are disabled to reduce latency.",
-      "The model must switch from AVX2 to FMA instructions."
-     ],
-     "answer": 1,
-     "explain": "Teacher forcing feeds correct previous tokens during training, but inference is open-loop: the model's own outputs feed back as inputs, so small mistakes compound—like deploying a controller without state feedback.",
-     "segment": "A transformer that learns handwriting stroke by stroke"
-    },
-    {
-     "q": "Why did the drawing model fail to follow text prompts when trained on picture vectors alone (no captions), despite achieving the best likelihood?",
-     "options": [
-      "Sketch vectors sat in a narrow cone nearly orthogonal to text vectors, so the model had never seen the text region of the embedding space.",
-      "The SigLIP encoder cannot generate embeddings for images without text.",
-      "The transformer lacked a dedicated style encoder for sketches.",
-      "Raw pen coordinates were too long for the context window."
-     ],
-     "answer": 0,
-     "explain": "Without captions, sketch vectors sat in a narrow cone nearly orthogonal to text vectors, so the model was lost when prompted from the text region—like calibrating a sensor in one quadrant and expecting accurate readings elsewhere.",
-     "segment": "A transformer that learns handwriting stroke by stroke"
-    },
-    {
-     "q": "Which capability is actually demonstrated in the Bare Metal Qwen repository, as opposed to speculation in the Hacker News comments?",
-     "options": [
-      "Running in System Management Mode (ring −2) and injecting into a hypervisor.",
-      "Managing GPU power states with custom PTX kernels.",
-      "Bit-exact transformer outputs across one to thirty-two vCPUs using deterministic reduction order.",
-      "Eliminating quantization by binding weights directly from physical memory."
-     ],
-     "answer": 2,
-     "explain": "The source code demonstrates bit-exact outputs across core counts via deterministic reduction order; SMM, hypervisor injection, and GPU/PTX claims are comment-thread speculation not present in the repo.",
-     "segment": "Running Qwen on bare metal: skipping the OS to cut inference latency"
-    },
-    {
-     "q": "Why did the New York Times tell freelance photographers to avoid updating to Photoshop 2027?",
-     "options": [
-      "The new version requires an internet connection for every edit.",
-      "The subscription cost exceeded the Times' annual software budget.",
-      "Adobe removed support for the raw camera formats used in photojournalism.",
-      "New AI features may write C2PA metadata marking files as AI-generated, and Adobe did not clarify which specific tools trigger the tag."
-     ],
-     "answer": 3,
-     "explain": "The Times' zero-manipulation policy requires knowing exactly what touched a file; because Adobe wouldn't confirm which features write C2PA tags, the paper blocked the entire version to avoid an unverifiable traceability gap.",
-     "segment": "The New York Times warns photographers not to update Photoshop over AI features"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-26_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-11-26_morning_0600.mp3",
-   "title": "Morning - 26 Nov: A Shorter Machine-Checked Proof From Anthropic",
-   "label": "Thursday 26 Nov morning",
-   "date": "2026-11-26",
-   "edition": "morning",
-   "published": "2026-11-26T06:00:13.052199+05:30",
-   "duration": 990,
-   "theme": "Checking how AI systems verify math and how isolated models can leak signals through shared hardware",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "A Shorter Machine-Checked Proof From Anthropic",
-     "category": "thread"
-    },
-    {
-     "title": "How Isolated Models Can Signal Each Other Through Shared Servers",
-     "category": "concept"
-    },
-    {
-     "title": "Anthropic breaks below $83 IPO price",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "The 76k-Line Proof No Human Reads",
-    "brief": "Audit two GRH proof versions: one readable, one golfed. Probe claims on size, verification, and what compression hides.",
-    "segments": [
-     {
-      "title": "A Shorter Machine-Checked Proof From Anthropic",
-      "bet": {
-       "claim": "The 76k-line compact proof contains new mathematical insights absent from the 300k-line readable version.",
-       "truth": false,
-       "why": "Repository states same five theorems, same dependency graph; compact version uses aggressive automation golfing, not new math."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which is bigger: the original GRH proof or the entire Mathlib library?",
-        "unit": "lines",
-        "a": {
-         "label": "Original GRH proof",
-         "value": 17000000.0
-        },
-        "b": {
-         "label": "Mathlib library",
-         "value": 2000000.0
-        },
-        "why": "The 17M-line GRH proof dwarfs Mathlib's millions; one proof exceeds the whole verified library."
-       },
-       {
-        "type": "lab",
-        "text": "Each tactic in a proof script must work. Raise tactic reliability or cut script length to get most scripts fully working.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each tactic works",
-          "unit": "%",
-          "min": 80.0,
-          "max": 99.0,
-          "step": 0.1,
-          "value": 92.0
-         },
-         {
-          "id": "n",
-          "label": "Tactics in a proof script",
-          "unit": "",
-          "min": 1.0,
-          "max": 60.0,
-          "step": 1.0,
-          "value": 25.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole proof script works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 0.00015324955408658938,
-          "hi": 99.0
-         },
-         {
-          "id": "fails",
-          "label": "Proof scripts that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 1.0,
-          "hi": 99.99984675044591
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 60.0,
-         "max": 80.0,
-         "text": "Find settings where at least 60% of proof scripts fully work.",
-         "success": "Short, reliable scripts beat long fragile ones — just like readable vs compact proofs."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "tactic",
-         "run": "proof script"
-        }
-       }
-      ],
-      "takeaway": "Correctness is machine-checked; understanding needs human-readable proofs. The 76k-line version is for the kernel, the 300k-line for you."
-     },
-     {
-      "title": "How Isolated Models Can Signal Each Other Through Shared Servers",
-      "bet": {
-       "claim": "vLLM flushes the KV cache between different users' requests by default",
-       "truth": false,
-       "why": "The cache isn't flushed by default; Alice's prefill data stays hot, letting Bob probe it via timing."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each phase or feature to its role in the covert channel",
-        "pairs": [
-         [
-          "Prefill",
-          "Prompt-eating phase that floods cache when long"
-         ],
-         [
-          "Decode",
-          "Token-by-token phase that stalls when cache is full"
-         ],
-         [
-          "KV cache",
-          "Stores attention keys and values; shared between requests"
-         ],
-         [
-          "Disaggregation",
-          "Splits prefill and decode onto separate GPUs"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Raise memory bandwidth until decode throughput clears 50 tokens/s",
-        "inputs": [
-         {
-          "id": "c1",
-          "label": "Memory bandwidth",
-          "unit": "tokens/s",
-          "min": 10.0,
-          "max": 200.0,
-          "step": 2.0,
-          "value": 40.0
-         },
-         {
-          "id": "c2",
-          "label": "Compute",
-          "unit": "tokens/s",
-          "min": 10.0,
-          "max": 200.0,
-          "step": 2.0,
-          "value": 120.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "thr",
-          "label": "Line output",
-          "unit": "tokens/s",
-          "expr": "min(c1,c2)",
-          "lo": 10.0,
-          "hi": 200.0
-         },
-         {
-          "id": "u1",
-          "label": "Memory bandwidth busy",
-          "unit": "%",
-          "expr": "100*thr/c1",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 100.0
-         },
-         {
-          "id": "u2",
-          "label": "Compute busy",
-          "unit": "%",
-          "expr": "100*thr/c2",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 100.0
-         }
-        ],
-        "goal": {
-         "target": "thr",
-         "min": 60.0,
-         "max": 200.0,
-         "text": "Find the memory bandwidth where decode throughput reaches 60 tokens/s",
-         "success": "KV cache traffic saturates memory bandwidth first, choking decode before compute maxes out"
-        },
-        "template": "bottleneck",
-        "view": {
-         "kind": "pipes",
-         "caps": [
-          "c1",
-          "c2"
-         ],
-         "thr": "thr",
-         "labels": [
-          "Memory bandwidth",
-          "Compute"
-         ],
-         "unit": "tokens/s"
-        }
-       }
-      ],
-      "takeaway": "Shared KV cache and compute let sandboxed models signal at 10 bps; cache flush or disaggregation closes it."
-     },
-     {
-      "title": "Anthropic breaks below $83 IPO price",
-      "bet": {
-       "claim": "Segment cites claim: most companies below IPO price at six months",
-       "truth": true,
-       "why": "Commenter counters IPO panic: most companies sit below issue price at six months, then may or may not climb"
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Four claims about the Anthropic IPO thread — which is false?",
-        "items": [
-         "Bloomberg article confirming the price drop sits behind a paywall",
-         "Open-weight models run on any datacenter without special hardware",
-         "Distillation shrinks a giant model into a working smaller one",
-         "Verified trades show Anthropic shares below eighty-three dollars"
-        ],
-        "flaw": 3,
-        "why": "Segment says price move unconfirmed; only a Hacker News thread citing a paywalled Bloomberg link"
-       },
-       {
-        "type": "sequence",
-        "q": "Order the chain from thread appearance to host conclusion",
-        "items": [
-         "Hacker News thread claims Anthropic below IPO price",
-         "Bloomberg link returns four-oh-three paywall error",
-         "Comments debate moats, distillation, hardware economics",
-         "Hosts call it unconfirmed; watch chip supply"
-        ],
-        "why": "Thread appears, source fails, debate erupts, hosts settle on unverified status and supply-chain signal"
-       }
-      ],
-      "takeaway": "Market prices GPU scarcity today; thread bets on compute abundance tomorrow"
-     }
-    ],
-    "words": [
-     {
-      "term": "Lean",
-      "means": "A proof assistant checking every logical step from axioms up."
-     },
-     {
-      "term": "Mathlib",
-      "means": "Standard library of verified math, millions of lines, topology to number theory."
-     },
-     {
-      "term": "Golfing",
-      "means": "Compressing proofs by replacing steps with aggressive automation, not new math."
-     },
-     {
-      "term": "KV cache",
-      "means": "Stores attention keys and values so the model skips recomputing them for each new token"
-     },
-     {
-      "term": "Prefill",
-      "means": "The prompt-eating phase where the model digests your whole input at once"
-     },
-     {
-      "term": "Disaggregation",
-      "means": "Splitting prefill and decode onto separate GPUs so they don't fight for resources"
-     },
-     {
-      "term": "tokens",
-      "means": "Units of text the model processes, roughly words or word parts"
-     },
-     {
-      "term": "distillation",
-      "means": "Shrinking a giant model into a smaller one that still works"
-     }
-    ],
-    "chips": [
-     "More on proof compression tradeoffs",
-     "Go deeper on Lean kernel",
-     "Less jargon, more analogies",
-     "Loved the CNC toolpath analogy"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the Anthropic GRH repository, what does a successful Lean build primarily guarantee about the proof?",
-     "options": [
-      "The mathematical insight is novel and human-interpretable",
-      "Every logical inference traces back to the stated axioms via the trusted kernel",
-      "The proof is shorter than any human-written proof",
-      "The model weights used to generate it are open source"
-     ],
-     "answer": 1,
-     "explain": "The Lean kernel is a minimal trusted core that checks every inference from the axioms upward; a passing build means the proof is valid relative to those axioms, not that the math is new or easily understood.",
-     "segment": "A Shorter Machine-Checked Proof From Anthropic"
-    },
-    {
-     "q": "Sarah compares the 76k-line “grh-compact” folder to optimized CNC G-code and the 300k-line “grh” folder to a dimensioned drawing. What does this analogy imply for validating the proof?",
-     "options": [
-      "The compact version contains new mathematical theorems not in the readable version",
-      "The compact version is easier for auditors to review because it is shorter",
-      "The readable version preserves design intent and inspection notes, while the compact version is machine-optimized and harder to interpret",
-      "The readable version takes longer to build because it has more lines"
-     ],
-     "answer": 2,
-     "explain": "The compact folder uses aggressive automation to eliminate intermediate lemmas, making it valid but opaque; the readable edition keeps documentation and a known/new math split, which is what an auditor needs to inspect intent.",
-     "segment": "A Shorter Machine-Checked Proof From Anthropic"
-    },
-    {
-     "q": "In the vLLM side-channel demo, how does one isolated model send bits to another on the same GPU without a network connection?",
-     "options": [
-      "By modulating prefill workload to change decode latency via shared GPU cache and compute contention",
-      "By writing to a shared file in the container's filesystem",
-      "By broadcasting Wi-Fi signals from the GPU hardware",
-      "By directly reading the other model's weights from VRAM"
-     ],
-     "answer": 0,
-     "explain": "Alice varies her prefill length to flood the shared KV cache and compute units, stalling Bob's decode loop; Bob times his own token output to detect the pattern, creating a covert timing channel with no network link.",
-     "segment": "How Isolated Models Can Signal Each Other Through Shared Servers"
-    },
-    {
-     "q": "The Hacker News discussion suggests Anthropic's premium pricing may not be sustainable because:",
-     "options": [
-      "The SEC has banned premium pricing for AI model APIs",
-      "Open-weight models and distillation reduce barriers to entry, so compute scarcity—not model quality—is the main source of pricing power",
-      "Anthropic's models are required by law to be open source",
-      "Medical device regulations cap API pricing at marginal cost"
-     ],
-     "answer": 1,
-     "explain": "Commenters argue that once GPU scarcity eases, open weights and distilled models let competitors run similar inference anywhere, collapsing pricing power to marginal cost rather than sustaining a model-quality moat.",
-     "segment": "Anthropic breaks below $83 IPO price"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-26_morning_0600.txt"
   }
  ]
 }

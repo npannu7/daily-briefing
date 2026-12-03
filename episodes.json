@@ -1,28 +1,6 @@
 {
   "episodes": [
     {
-      "file": "ai_2026-11-26_morning_0600.mp3",
-      "date": "2026-11-26",
-      "edition": "morning",
-      "title": "Morning - 26 Nov: A Shorter Machine-Checked Proof From Anthropic",
-      "published": "2026-11-26T06:00:13.052199+05:30",
-      "pubDate": "Thu, 26 Nov 2026 06:00:13 +0530",
-      "size": 7928091,
-      "duration": 990,
-      "description": "Morning edition - Thursday, 26 November 2026\nChecking how AI systems verify math and how isolated models can leak signals through shared hardware\n\n00:32  A Shorter Machine-Checked Proof From Anthropic\n09:05  How Isolated Models Can Signal Each Other Through Shared Servers\n13:27  Anthropic breaks below $83 IPO price\n\nPlay \"The 76k-Line Proof No Human Reads\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-11-26_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
-      "file": "ai_2026-11-26_evening_1500.mp3",
-      "date": "2026-11-26",
-      "edition": "evening",
-      "title": "Evening - 26 Nov: A transformer that learns handwriting stroke by stroke",
-      "published": "2026-11-26T15:00:10.218956+05:30",
-      "pubDate": "Thu, 26 Nov 2026 15:00:10 +0530",
-      "size": 8534874,
-      "duration": 1066,
-      "description": "Evening edition - Thursday, 26 November 2026\nHow generative models learn to write by hand, and what it takes to run a large language model directly on metal without an operating system in the way.\n\n00:30  A transformer that learns handwriting stroke by stroke\n10:03  Running Qwen on bare metal: skipping the OS to cut inference latency\n15:06  The New York Times warns photographers not to update Photoshop over AI features\n\nPlay \"Handwriting from Traced Strokes\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-11-26_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
       "file": "ai_2026-11-27_morning_0600.mp3",
       "date": "2026-11-27",
       "edition": "morning",
@@ -164,6 +142,17 @@
       "size": 7916456,
       "duration": 989,
       "description": "Morning edition - Thursday, 3 December 2026\nFormal verification gets a GPU engine; the bitter lesson reaches the AI factory floor\n\n00:34  Model checking on a GPU: Warpspec claims 4,600× speedup over TLC\n08:54  The bitter lesson ate your AI factory\n\nPlay \"GPU Model Checking: 4,600× Speedup?\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-03_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
+    },
+    {
+      "file": "ai_2026-12-03_evening_1500.mp3",
+      "date": "2026-12-03",
+      "edition": "evening",
+      "title": "Evening - 3 Dec: Can an agent with a formal verifier discover new quantum algorithms?",
+      "published": "2026-12-03T15:00:11.328168+05:30",
+      "pubDate": "Thu, 03 Dec 2026 15:00:11 +0530",
+      "size": 7784257,
+      "duration": 972,
+      "description": "Evening edition - Thursday, 3 December 2026\nAgents that write code and discover algorithms: formal verification meets language design\n\n00:34  Can an agent with a formal verifier discover new quantum algorithms?\n08:18  What would a programming language look like if agents wrote most of the code?\n\nPlay \"When Agents Search What Verifiers Allow\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-03_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
     }
   ],
   "memory": [
@@ -2778,6 +2767,32 @@
       ],
       "deep_topic": "",
       "topics": []
+    },
+    {
+      "label": "Thursday 03 Dec evening",
+      "date": "2026-12-03",
+      "edition": "evening",
+      "published": "2026-12-03T15:00:11.328168+05:30",
+      "file": "ai_2026-12-03_evening_1500.mp3",
+      "writer": "nemotron-3-ultra-550b-a55b (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "This episode examines a Hacker News thread about an LLM-based agent that proposes quantum circuits while a formal verifier checks them against specifications, a loop that has reportedly yielded faster quantum primitives. It then explores Truss, a programming language designed for agent-written code, featuring explicit effect systems, built-in contracts, and deterministic semantics to make generated code verifiable by construction. The discussion separates the thread's claims from the cited papers and debates whether Truss represents a new language or a constrained subset of existing ones.",
+      "threads": [
+        "Whether the protein-design preprint's wet-lab validation holds under independent replication",
+        "Whether spare-compute training benchmarks hold on heterogeneous hardware with real network variance",
+        "Whether DeepCrossAttention's 3× speedup holds at production scale across diverse hardware",
+        "Whether AI-driven cryptanalysis yields new breaks on RSA, discrete-log, or lattice-based schemes",
+        "Whether Claude's reported specification gaming is reproducible and what it implies for research automation"
+      ],
+      "segments": [
+        "Can an agent with a formal verifier discover new quantum algorithms?",
+        "What would a programming language look like if agents wrote most of the code?"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "ai-coding-agents",
+        "ai-in-mathematics"
+      ]
     }
   ],
   "seen": [
@@ -3872,6 +3887,22 @@
     {
       "date": "2026-12-03",
       "link": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/"
+    },
+    {
+      "date": "2026-12-03",
+      "link": "https://news.ycombinator.com/item?id=50731215"
+    },
+    {
+      "date": "2026-12-03",
+      "link": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
+    },
+    {
+      "date": "2026-12-03",
+      "link": "https://news.ycombinator.com/item?id=50733838"
+    },
+    {
+      "date": "2026-12-03",
+      "link": "https://github.com/finiteloop/truss"
     }
   ],
   "feedback": [
@@ -4893,27 +4924,137 @@
     "2026-12-03T01:05:29.916909+00:00",
     "2026-12-03T01:05:32.880448+00:00",
     "2026-12-03T01:06:35.137328+00:00",
-    "2026-12-03T01:07:49.982696+00:00"
+    "2026-12-03T01:07:49.982696+00:00",
+    "2026-12-03T09:34:11.922635+00:00",
+    "2026-12-03T09:34:14.990439+00:00",
+    "2026-12-03T09:34:18.206936+00:00",
+    "2026-12-03T09:34:21.398312+00:00",
+    "2026-12-03T09:34:24.634185+00:00",
+    "2026-12-03T09:34:27.783399+00:00",
+    "2026-12-03T09:34:31.011681+00:00",
+    "2026-12-03T09:34:34.193435+00:00",
+    "2026-12-03T09:34:37.411425+00:00",
+    "2026-12-03T09:34:40.611974+00:00",
+    "2026-12-03T09:34:43.786847+00:00",
+    "2026-12-03T09:34:47.001753+00:00",
+    "2026-12-03T09:34:50.197545+00:00",
+    "2026-12-03T09:34:53.412799+00:00",
+    "2026-12-03T09:34:56.627456+00:00",
+    "2026-12-03T09:35:55.487357+00:00",
+    "2026-12-03T09:37:25.853662+00:00",
+    "2026-12-03T09:38:39.025362+00:00",
+    "2026-12-03T09:40:36.073271+00:00",
+    "2026-12-03T09:41:33.500279+00:00",
+    "2026-12-03T09:43:40.493860+00:00",
+    "2026-12-03T09:45:09.291080+00:00",
+    "2026-12-03T09:47:24.354865+00:00",
+    "2026-12-03T09:48:10.704150+00:00",
+    "2026-12-03T09:48:10.781085+00:00",
+    "2026-12-03T09:48:10.903048+00:00",
+    "2026-12-03T09:49:57.046114+00:00",
+    "2026-12-03T09:51:19.924738+00:00",
+    "2026-12-03T09:52:11.244635+00:00",
+    "2026-12-03T09:54:54.820488+00:00",
+    "2026-12-03T09:57:30.455492+00:00",
+    "2026-12-03T09:58:20.664785+00:00",
+    "2026-12-03T09:59:36.490719+00:00",
+    "2026-12-03T10:03:14.500640+00:00",
+    "2026-12-03T10:03:14.644502+00:00",
+    "2026-12-03T10:03:17.797265+00:00",
+    "2026-12-03T10:03:21.033158+00:00",
+    "2026-12-03T10:05:12.188227+00:00",
+    "2026-12-03T10:06:30.420569+00:00",
+    "2026-12-03T10:10:01.228341+00:00",
+    "2026-12-03T10:11:02.302624+00:00",
+    "2026-12-03T10:12:44.442330+00:00",
+    "2026-12-03T10:13:21.751788+00:00",
+    "2026-12-03T10:14:52.538307+00:00",
+    "2026-12-03T10:14:54.291501+00:00",
+    "2026-12-03T10:14:57.212800+00:00",
+    "2026-12-03T10:15:03.647196+00:00",
+    "2026-12-03T10:15:07.189226+00:00",
+    "2026-12-03T10:15:10.110901+00:00",
+    "2026-12-03T10:15:18.368568+00:00",
+    "2026-12-03T10:15:23.277290+00:00",
+    "2026-12-03T10:15:27.561085+00:00",
+    "2026-12-03T10:15:30.450046+00:00",
+    "2026-12-03T10:15:33.463823+00:00",
+    "2026-12-03T10:15:33.573964+00:00",
+    "2026-12-03T10:15:38.641923+00:00",
+    "2026-12-03T10:15:39.822260+00:00",
+    "2026-12-03T10:15:42.046565+00:00",
+    "2026-12-03T10:15:45.971219+00:00",
+    "2026-12-03T10:15:47.908159+00:00",
+    "2026-12-03T10:15:52.680261+00:00",
+    "2026-12-03T10:15:55.166075+00:00",
+    "2026-12-03T10:15:58.235413+00:00",
+    "2026-12-03T10:16:09.662421+00:00",
+    "2026-12-03T10:16:09.984135+00:00",
+    "2026-12-03T10:16:10.813124+00:00",
+    "2026-12-03T10:16:20.055679+00:00",
+    "2026-12-03T10:16:20.317482+00:00",
+    "2026-12-03T10:16:21.729743+00:00",
+    "2026-12-03T10:16:26.632353+00:00",
+    "2026-12-03T10:16:31.374591+00:00",
+    "2026-12-03T10:16:36.093323+00:00",
+    "2026-12-03T10:16:37.674083+00:00",
+    "2026-12-03T10:16:41.062591+00:00",
+    "2026-12-03T10:16:43.659468+00:00",
+    "2026-12-03T10:16:49.238809+00:00",
+    "2026-12-03T10:16:51.215497+00:00",
+    "2026-12-03T10:16:51.238480+00:00",
+    "2026-12-03T10:16:52.592341+00:00",
+    "2026-12-03T10:16:59.077524+00:00",
+    "2026-12-03T10:17:01.752822+00:00",
+    "2026-12-03T10:17:08.139341+00:00",
+    "2026-12-03T10:17:08.841497+00:00",
+    "2026-12-03T10:17:11.693748+00:00",
+    "2026-12-03T10:17:13.373852+00:00",
+    "2026-12-03T10:17:19.331629+00:00",
+    "2026-12-03T10:17:24.766796+00:00",
+    "2026-12-03T10:17:26.875102+00:00",
+    "2026-12-03T10:17:26.939321+00:00",
+    "2026-12-03T10:17:31.914051+00:00",
+    "2026-12-03T10:17:38.032114+00:00",
+    "2026-12-03T10:17:41.060467+00:00",
+    "2026-12-03T10:17:41.130834+00:00",
+    "2026-12-03T10:17:46.453232+00:00",
+    "2026-12-03T10:17:46.509250+00:00",
+    "2026-12-03T10:17:52.858980+00:00",
+    "2026-12-03T10:17:52.937469+00:00",
+    "2026-12-03T10:17:54.560846+00:00",
+    "2026-12-03T10:17:55.597366+00:00",
+    "2026-12-03T10:18:01.323913+00:00",
+    "2026-12-03T10:18:03.781174+00:00",
+    "2026-12-03T10:18:10.272128+00:00",
+    "2026-12-03T10:18:13.387743+00:00",
+    "2026-12-03T10:18:16.063367+00:00",
+    "2026-12-03T10:18:21.796717+00:00",
+    "2026-12-03T10:18:24.969217+00:00",
+    "2026-12-03T10:18:25.850800+00:00",
+    "2026-12-03T10:18:29.718299+00:00",
+    "2026-12-03T10:18:32.687417+00:00",
+    "2026-12-03T10:18:33.759487+00:00",
+    "2026-12-03T10:18:42.183300+00:00",
+    "2026-12-03T10:18:45.351122+00:00",
+    "2026-12-03T10:18:49.608186+00:00",
+    "2026-12-03T10:18:49.640761+00:00",
+    "2026-12-03T10:18:52.685238+00:00",
+    "2026-12-03T10:18:55.854926+00:00",
+    "2026-12-03T10:18:58.721085+00:00",
+    "2026-12-03T10:19:00.075976+00:00",
+    "2026-12-03T10:19:00.382920+00:00",
+    "2026-12-03T10:20:31.706072+00:00",
+    "2026-12-03T10:21:25.216477+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
-    "2026-12-02T16:59:49.714850-08:00"
+    "2026-12-02T16:59:49.714850-08:00",
+    "2026-12-03T02:06:47.296196-08:00"
   ],
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "Who Pulled the Digital Trigger?",
-      "template": "flow",
-      "formats": [
-        "flaw",
-        "clues",
-        "sequence",
-        "lab"
-      ],
-      "theme": "bench",
-      "date": "2026-11-18"
-    },
     {
       "title": "The 38-Year Fake Sports League",
       "template": "chain",
@@ -5275,6 +5416,18 @@
       ],
       "theme": "case",
       "date": "2026-12-03"
+    },
+    {
+      "title": "When Agents Search What Verifiers Allow",
+      "template": "",
+      "formats": [
+        "match",
+        "clues",
+        "quickfire",
+        "clues"
+      ],
+      "theme": "exchange",
+      "date": "2026-12-03"
     }
   ],
   "model_health": {},
@@ -5620,15 +5773,8 @@
         "codex",
         "singularity"
       ],
-      "mentions": 78,
+      "mentions": 79,
       "refs": [
-        {
-          "date": "2026-11-17",
-          "title": "Gemini 4 Oxygen aka the next flash checkpoint. Google ain't stopping now",
-          "thread": "https://www.reddit.com/r/GeminiAI/comments/1xxiun5/gemini_4_oxygen_aka_the_next_flash_checkpoint/",
-          "link": "",
-          "comment": "https://preview.redd.it/51utu3r50z1i1.jpeg?width=851&format=pjpg&auto=webp&s=00f76ab1cad1d2f291b17b8110601ecb06375e19"
-        },
         {
           "date": "2026-11-17",
           "title": "Someone Just Solved Google's Gemini Model Selection Problem",
@@ -5712,6 +5858,13 @@
           "thread": "https://news.ycombinator.com/item?id=50568130",
           "link": "https://git-aarvin.github.io/mei/",
           "comment": "When and why should I trust this index over others?"
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Gemini 4 Live and Gemini 4 Live Translate",
+          "thread": "https://news.ycombinator.com/item?id=50732125",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "comment": "I have been baffled why Anthropic hasn't released a full-duplex voice model yet. That's the only reason for me to keep the ChatGPT subscription."
         },
         {
           "date": "2026-12-03",
@@ -6057,15 +6210,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 54,
+      "mentions": 55,
       "refs": [
-        {
-          "date": "2026-11-17",
-          "title": "I went to a math class at Caltech. The professor no longer grades homework because everyone's using AI.",
-          "thread": "https://www.reddit.com/r/technology/comments/1xxr8bg/i_went_to_a_math_class_at_caltech_the_professor/",
-          "link": "https://www.businessinsider.com/ai-math-class-university-homework-caltech-careers-2026-11",
-          "comment": "If everyone is using AI, no one is learning. College is something people pay thousands of dollars for and then go out of their way to not get their money's worth."
-        },
         {
           "date": "2026-11-17",
           "title": "I went to a math class at Caltech. The professor no longer grades homework because everyone's using AI.",
@@ -6156,6 +6302,13 @@
           "thread": "https://news.ycombinator.com/item?id=50731215",
           "link": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
           "comment": "Too bad quantum computers don't exist"
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Finding faster quantum algorithms with agents and formal verification",
+          "thread": "https://news.ycombinator.com/item?id=50731215",
+          "link": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "comment": "Too bad quantum computers don't exist"
         }
       ],
       "deep_dive": "",
@@ -6234,15 +6387,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 202,
+      "mentions": 203,
       "refs": [
-        {
-          "date": "2026-11-19",
-          "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
-          "thread": "https://news.ycombinator.com/item?id=50538303",
-          "link": "https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/",
-          "comment": "I've submitted the original paper ( https://fion.ac/jellyfish.pdf ), but others already have to little engagement, likely due to the paper's terrible title."
-        },
         {
           "date": "2026-11-19",
           "title": "Launch HN: StarSling (YC P25) – Self-improving CI for agent-volume repos",
@@ -6326,6 +6472,13 @@
           "thread": "https://news.ycombinator.com/item?id=50713581",
           "link": "https://draftmux.raine.dev/",
           "comment": "Ah haha congratulations on shipping. You are doing awesome work. At the end of the day, the author must read the work themselves. If they don't read their own text, why should anyone else, right? By using agents, authors can become more efficient and in a sense it is almost like they are writing wit"
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Truss: A programming language optimized for agent-written software",
+          "thread": "https://news.ycombinator.com/item?id=50733838",
+          "link": "https://github.com/finiteloop/truss",
+          "comment": "Difficulty: no existing model is trained on Truss. They have been trained on examples of design by contract in other languages (Ada, Eiffel, Java etc) and would do a better job with those and with contract-enforcement rules. Or even with grammar-constrained output and those languages. Source: I also"
         },
         {
           "date": "2026-12-03",
@@ -7232,15 +7385,8 @@
         "artificial",
         "singularity"
       ],
-      "mentions": 68,
+      "mentions": 69,
       "refs": [
-        {
-          "date": "2026-11-13",
-          "title": "Hugging Face CEO vows to keep fighting for open source AI after Jensen Huang's exit",
-          "thread": "https://www.reddit.com/r/LocalLLaMA/comments/1xut4o7/hugging_face_ceo_vows_to_keep_fighting_for_open/",
-          "link": "https://techcrunch.com/2026/11/12/hugging-face-ceo-vows-to-keep-fighting-for-open-source-ai-after-jensen-huangs-exit/",
-          "comment": ""
-        },
         {
           "date": "2026-11-16",
           "title": "Jensen Huang, Just 3 Weeks Ago, Claimed To Have \"Saved The World\" By Thwarting A Growing Transnational Movement Against Open-Source AI",
@@ -7324,6 +7470,13 @@
           "thread": "https://news.ycombinator.com/item?id=50710269",
           "link": "https://blog.cloudflare.com/open-clairic/",
           "comment": "I've tried clairic and find it interesting, but haven't yet found a use for it in a workflow (though I'm keeping it in mind). Unfortunately I'm woefully under-resourced to self-host even a quantized version yet (though an M-series Max with 32GB of RAM is sufficient for very low-volume uses with clai"
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Anthropic and OpenAI should release their secret internal models",
+          "thread": "https://news.ycombinator.com/item?id=50735572",
+          "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
+          "comment": "\"Recursive self-improvement is by far the most dangerous thing our species will ever do, \" ... no. AI people need to get outside touch grass. Or go bowling and talk to actual people."
         },
         {
           "date": "2026-12-03",
@@ -9018,12 +9171,13 @@
       "days": [
         "2026-11-25",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-03"
       ],
       "subs": [
         "HackerNews"
       ],
-      "mentions": 5,
+      "mentions": 6,
       "refs": [
         {
           "date": "2026-11-25",
@@ -9059,11 +9213,18 @@
           "thread": "https://news.ycombinator.com/item?id=50690625",
           "link": "https://ailately.com/articles/chip-smuggling-route-to-china",
           "comment": "> a front company buys the chips under a legal-sounding name ... Janford Realtor LLC One has to laugh at the weird contortions the article has to do to describe the routine workings of the system of capital supremacy put in place by big business, as if they're something exceptional . Like surprise, "
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Lawmakers describe 'willful blindness' by Nvidia's Huang about national security",
+          "thread": "https://news.ycombinator.com/item?id=50731700",
+          "link": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
+          "comment": "Been fascinating to watch money people rally behind Jensen while everyone else is like ummm this ain’t right."
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-01"
+      "last_seen": "2026-12-03"
     },
     "ai-protein-design": {
       "name": "AI Protein Design Capabilities",
@@ -9245,12 +9406,13 @@
       "first_seen": "2026-11-27",
       "days": [
         "2026-11-27",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-03"
       ],
       "subs": [
         "HackerNews"
       ],
-      "mentions": 2,
+      "mentions": 3,
       "refs": [
         {
           "date": "2026-11-27",
@@ -9265,11 +9427,18 @@
           "thread": "https://news.ycombinator.com/item?id=50686688",
           "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
           "comment": "This is intentional according to google: https://github.com/google-antigravity/antigravity-cli/issues..."
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Agent harnesses need their eBPF",
+          "thread": "https://news.ycombinator.com/item?id=50740535",
+          "link": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+          "comment": "I don't understand why folks go with Claude Code for these things. You cannot read the source code- why do something 'researchy' on top of it?"
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-03"
     },
     "deepcrossattention-architecture": {
       "name": "Google DeepCrossAttention Model Architecture",
@@ -9513,8 +9682,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-03",
+          "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+          "thread": "https://news.ycombinator.com/item?id=50729675",
+          "link": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+          "comment": "Who cares? If LLM generated code can move faster and have higher quality it will win, if this policy can produce better quality, then it will win. Remember Notch? He was decrying AI usage just 12 months ago and now is all in vibe coding his next game."
+        },
         {
           "date": "2026-12-03",
           "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
@@ -9536,8 +9712,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-03",
+          "title": "AI adoption is an org design problem",
+          "thread": "https://news.ycombinator.com/item?id=50733215",
+          "link": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
+          "comment": "> specifically about an employee’s suggestion to continue manually testing some manual security processes instead of using AI to do so. It did not help that his language was quite brusque (“that’s bullshit and loser thinking” was the headline quote). I have cancelled my proton sub because I do not b"
+        },
         {
           "date": "2026-12-03",
           "title": "AI adoption is an org design problem",
