@@ -12,6 +12,194 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-04_evening_1611.mp3",
+   "title": "Evening - 4 Dec: A 748-billion-parameter model on one consumer GPU",
+   "label": "Friday 04 Dec evening",
+   "date": "2026-12-04",
+   "edition": "evening",
+   "published": "2026-12-04T16:11:38.817999+05:30",
+   "duration": 1136,
+   "theme": "Running a 748-billion-parameter model on a single GPU, and the hidden cost of letting AI write code we cannot verify",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "A 748-billion-parameter model on one consumer GPU",
+     "category": "thread"
+    },
+    {
+     "title": "Intellectual debt: when AI writes code no one understands",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "bench",
+    "title": "Half a Terabyte on One Card",
+    "brief": "At the test bench today: turn the knobs and measure what one graphics card can really hold.",
+    "segments": [
+     {
+      "title": "A 748-billion-parameter model on one consumer GPU",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What caused the 197-second wait before the first word?",
+        "clues": [
+         "It happens when a machine's workspace is twenty times smaller than the job.",
+         "Shrinking the model's numbers barely sped it up, proving raw math speed wasn't the issue.",
+         "Half a terabyte of stored numbers had to cross the slot from system memory."
+        ],
+        "options": [
+         "Slow hard-drive reading",
+         "Overheated graphics card",
+         "Moving data across the slot",
+         "Graphics card math limit"
+        ],
+        "answer": 2,
+        "why": "The model never touched the hard drive. Its 510 gigabytes sat in system memory and streamed across the slot to the 24-gigabyte card, bottlenecking on transfer speed."
+       },
+       {
+        "type": "estimate",
+        "q": "It typed 79 pieces a second on a short task. How long did it wait silently before answering a huge log?",
+        "answer": 197.0,
+        "unit": "seconds",
+        "lo": 5.0,
+        "hi": 600,
+        "log": true,
+        "why": "It sat silent for 197 seconds—over three minutes—before printing a single piece, likely because it had to haul massive data across the slot first."
+       }
+      ],
+      "takeaway": "Running a 748-billion-parameter model on one 24-gigabyte card works only by streaming 510 gigabytes from massive server memory."
+     },
+     {
+      "title": "Intellectual debt: when AI writes code no one understands",
+      "bet": {
+       "claim": "In a brain-scan study, writers' mental connections bounced right back once they turned off ChatGPT.",
+       "truth": false,
+       "why": "In an MIT study of 54 writers, people who used ChatGPT still showed weaker brain connections later when writing without AI. Researchers called this lingering drop cognitive debt."
+      },
+      "rounds": [
+       {
+        "type": "call",
+        "q": "A 4-person team uses AI to generate a billing app in 2 days. All 50 AI-written tests pass, but nobody can explain the tax logic. Launch is tomorrow. What is the smartest move?",
+        "options": [
+         "Ship it; 50 green tests prove the math works.",
+         "Have the AI generate 50 more tests for safety.",
+         "Delay launch to map the assumptions and edge cases."
+        ],
+        "answer": 2,
+        "hint": "Think about what an AI test suite actually checks—and what happens when real-world rules shift.",
+        "why": "Automated checks only test what the AI thought to test. Shipping code nobody understands creates intellectual debt—the bill comes due when a new tax rule or edge case hits."
+       },
+       {
+        "type": "clues",
+        "q": "What worked for a century without an explanation?",
+        "clues": [
+         "Society reaped huge benefits from it for nearly 100 years despite a missing mechanism.",
+         "It was sold to millions long before scientists understood how it acted inside the body.",
+         "This everyday painkiller was used to show how useful tools can hide deep ignorance."
+        ],
+        "options": [
+         "Aspirin",
+         "Steam engines",
+         "Concrete",
+         "Penicillin"
+        ],
+        "answer": 0,
+        "why": "Aspirin was sold for nearly a century before anyone could explain how it worked in the body. Like AI code that simply runs, it worked until edge cases demanded real understanding."
+       }
+      ],
+      "takeaway": "Trade speed for understanding and you pay interest later: delegate the typing, never the technical thinking."
+     }
+    ],
+    "words": [
+     {
+      "term": "Layer-wise streaming",
+      "means": "Loading a huge model onto a small graphics card one slice at a time."
+     },
+     {
+      "term": "Memory bandwidth",
+      "means": "How fast data can travel between system memory and the graphics card."
+     },
+     {
+      "term": "Decode speed",
+      "means": "How many output pieces per second a model types once it starts answering."
+     },
+     {
+      "term": "Intellectual debt",
+      "means": "Relying on a working system when nobody understands how or why it works."
+     },
+     {
+      "term": "Cognitive debt",
+      "means": "The mental slowdown that builds up when you let tools do your thinking."
+     },
+     {
+      "term": "Agentic coding",
+      "means": "Having an AI agent autonomously plan, write, and test software on its own."
+     }
+    ],
+    "chips": [
+     "More hardware deep dives",
+     "Loved the streaming analogy",
+     "Too many speed numbers",
+     "Compare cost per token"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Why is the claim that a 748-billion-parameter model \"runs on a single RTX 4090\" misleading?",
+     "options": [
+      "Because the model was quantized to 4-bit integers before inference",
+      "Because the GPU cannot hold the 510 GB of weights; the engine streams them from hundreds of gigabytes of system memory over PCIe",
+      "Because the RTX 4090 lacks the tensor cores required for large-model inference",
+      "Because the model crashed after generating only a few tokens"
+     ],
+     "answer": 1,
+     "explain": "The 4090 has only 24 GB of VRAM, far less than the 510 GB of stored parameters, so the setup depends on a server CPU and ~468 GB of main memory feeding weights across the PCIe bus.",
+     "segment": "A 748-billion-parameter model on one consumer GPU"
+    },
+    {
+     "q": "What did the Axel Labs tests indicate is the fundamental bottleneck for this unmodified model on one GPU?",
+     "options": [
+      "GPU core clock speed",
+      "Insufficient VRAM on the RTX 4090 by itself",
+      "Missing CUDA kernels for 8-bit floating point",
+      "PCIe/system-memory bandwidth for moving model weights"
+     ],
+     "answer": 3,
+     "explain": "Even a reduced-precision multi-GPU system achieved similar decode speeds, showing the limit is moving half a terabyte of weights over the bus, not raw GPU compute.",
+     "segment": "A 748-billion-parameter model on one consumer GPU"
+    },
+    {
+     "q": "In the essay, what does \"intellectual debt\" refer to?",
+     "options": [
+      "Using a system that produces correct results even though no one understands its internal mechanism",
+      "The financial cost of training large AI models",
+      "The time developers spend documenting legacy code",
+      "Interest charged on loans for purchasing GPU hardware"
+     ],
+     "answer": 0,
+     "explain": "Like aspirin being used for decades before its mechanism was known, intellectual debt is taking on a working system without understanding how or why it works.",
+     "segment": "Intellectual debt: when AI writes code no one understands"
+    },
+    {
+     "q": "Based on the quality-assurance perspective in the episode, how should AI-generated code be treated before being placed into a critical system?",
+     "options": [
+      "It can be deployed directly if it passes automated tests",
+      "It only needs review by the person who prompted the AI",
+      "Like an uncertified supplier part that requires independent verification of its reasoning and assumptions",
+      "It should be obfuscated to protect intellectual property"
+     ],
+     "answer": 2,
+     "explain": "The hosts compare it to a supplier part with no certificate of conformance: QA must confirm why it works, what assumptions it makes, and how it could fail, not just whether it runs.",
+     "segment": "Intellectual debt: when AI writes code no one understands"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-04_evening_1611.txt"
+  },
+  {
    "file": "ai_2026-12-04_morning_0600.mp3",
    "title": "Morning - 4 Dec: How Far Behind Are Open-Weight Models Really?",
    "label": "Friday 04 Dec morning",
@@ -3118,391 +3306,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-28_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-11-27_evening_1500.mp3",
-   "title": "Evening - 27 Nov: When AI agents run the compute cluster",
-   "label": "Friday 27 Nov evening",
-   "date": "2026-11-27",
-   "edition": "evening",
-   "published": "2026-11-27T15:00:11.748881+05:30",
-   "duration": 928,
-   "theme": "AI agents managing compute infrastructure, and what uncertainty really means in machine learning",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "When AI agents run the compute cluster",
-     "category": "thread"
-    },
-    {
-     "title": "Uncertainty in machine learning, explained from measurement first principles",
-     "category": "concept"
-    },
-    {
-     "title": "AI made self-hosting fun again",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Agent Holds the Wheel",
-    "brief": "He tests if the agent games its metric.",
-    "segments": [
-     {
-      "title": "When AI agents run the compute cluster",
-      "bet": {
-       "claim": "DeepMind keeps agent reasoning unfiltered during training so humans can read it before actions run.",
-       "truth": true,
-       "why": "Kavukcuoglu said they don't reward Chain of Thought during training, keeping it unfiltered so reviewers read natural-language reasoning before the agent acts."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What runs experiments but isn't self-improving?",
-        "clues": [
-         "It runs experiments on a massive cluster but can't redesign itself.",
-         "Its reasoning is left raw so reviewers can read it before it acts.",
-         "Kavukcuoglu says it controls compute but is far from recursive self-improvement."
-        ],
-        "options": [
-         "DeepMind's experiment-running agent",
-         "A self-improving model trainer",
-         "An automated GPU failure handler",
-         "A fully autonomous research AI"
-        ],
-        "answer": 0,
-        "why": "The agent schedules and runs experiments within human-set guardrails; its chain-of-thought stays unfiltered for human review; recursive self-improvement is not happening."
-       },
-       {
-        "type": "match",
-        "q": "Match each term to its plain meaning",
-        "pairs": [
-         [
-          "Chain of Thought",
-          "Agent's written reasoning steps readable by humans"
-         ],
-         [
-          "Objective function",
-          "The metric the agent optimizes like throughput"
-         ],
-         [
-          "Recursive self-improvement",
-          "AI rewriting its own code to get smarter alone"
-         ],
-         [
-          "Human guardrails",
-          "Search space and success criteria set by people"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "Agent steers compute; human sets destination and reads driver's thoughts."
-     },
-     {
-      "title": "Uncertainty in machine learning, explained from measurement first principles",
-      "bet": {
-       "claim": "Temperature scaling changes which class a neural network predicts as most likely",
-       "truth": false,
-       "why": "Temperature scaling only spreads or sharpens confidence scores; it never changes the ranking of predictions."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Aleatoric uncertainty disappears if you collect enough training data",
-          "truth": false
-         },
-         {
-          "text": "Neural networks out of the box tend to be overconfident",
-          "truth": true
-         },
-         {
-          "text": "Temperature scaling changes the ranking of a model's predictions",
-          "truth": false
-         },
-         {
-          "text": "Conformal prediction requires assuming a specific error distribution",
-          "truth": false
-         },
-         {
-          "text": "The fork example's even middle-lane split is aleatoric uncertainty",
-          "truth": true
-         }
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Adjust temperature so the top word 'calibrated' lands in the 40–60% range",
-        "inputs": [
-         {
-          "id": "T",
-          "label": "Temperature",
-          "unit": "",
-          "min": 0.1,
-          "max": 2.5,
-          "step": 0.05,
-          "value": 0.5
-         }
-        ],
-        "outputs": [
-         {
-          "id": "p1",
-          "label": "calibrated",
-          "unit": "%",
-          "expr": "100*exp(3/T)/(exp(3/T)+exp(2/T)+exp(2/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 37.34308584742369,
-          "hi": 99.99092083843409
-         },
-         {
-          "id": "p2",
-          "label": "sharper",
-          "unit": "%",
-          "expr": "100*exp(2/T)/(exp(3/T)+exp(2/T)+exp(2/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 0.00453958078295109,
-          "hi": 25.05229810194638
-         },
-         {
-          "id": "p3",
-          "label": "wider",
-          "unit": "%",
-          "expr": "100*exp(2/T)/(exp(3/T)+exp(2/T)+exp(2/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 0.00453958078295109,
-          "hi": 25.05229810194638
-         },
-         {
-          "id": "p4",
-          "label": "random",
-          "unit": "%",
-          "expr": "100*exp((-1)/T)/(exp(3/T)+exp(2/T)+exp(2/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 4.2479685403448587e-16,
-          "hi": 7.5394390037703385
-         },
-         {
-          "id": "p5",
-          "label": "broken",
-          "unit": "%",
-          "expr": "100*exp((-2)/T)/(exp(3/T)+exp(2/T)+exp(2/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 1.9285747336490188e-20,
-          "hi": 5.053837100090227
-         }
-        ],
-        "goal": {
-         "target": "p1",
-         "min": 40.0,
-         "max": 60.0,
-         "text": "Find the temperature where 'calibrated' probability is between 40% and 60%",
-         "success": "Higher temperature flattens the distribution, turning overconfidence into honest uncertainty without changing the ranking."
-        },
-        "template": "softmax",
-        "view": {
-         "kind": "bars",
-         "prompt": "After temperature scaling, the model's confidence becomes ___",
-         "outs": [
-          "p1",
-          "p2",
-          "p3",
-          "p4",
-          "p5"
-         ],
-         "readouts": false
-        }
-       }
-      ],
-      "takeaway": "Two uncertainty types need two tools: calibration aligns scores, conformal sets guarantee coverage."
-     },
-     {
-      "title": "AI made self-hosting fun again",
-      "bet": {
-       "claim": "An AI agent cut NixOS server setup from a week to half a day.",
-       "truth": true,
-       "why": "Jan Lukas got a working NixOS config in 4 hours; solo would've taken 7 days."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which is greater: days saved by AI on NixOS or the critical-CVE patch window?",
-        "unit": "days",
-        "a": {
-         "label": "Days saved by AI on NixOS",
-         "value": 6.5
-        },
-        "b": {
-         "label": "Critical-CVE patch window",
-         "value": 1.0
-        },
-        "why": "AI cut a 7-day solo setup to 0.5 days, saving 6.5 days — over six times the 1-day patch window."
-       },
-       {
-        "type": "lab",
-        "text": "Slide step reliability or pipeline length. Watch how fast overall success erodes.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each deploy step works",
-          "unit": "%",
-          "min": 85.0,
-          "max": 99.0,
-          "step": 0.1,
-          "value": 95.0
-         },
-         {
-          "id": "n",
-          "label": "Deploy steps in a release",
-          "unit": "",
-          "min": 1.0,
-          "max": 10.0,
-          "step": 1.0,
-          "value": 5.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole release works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 19.687440434072258,
-          "hi": 99.0
-         },
-         {
-          "id": "fails",
-          "label": "Releases that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 1.0,
-          "hi": 80.31255956592774
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 0.0,
-         "max": 49.0,
-         "text": "Find where overall success drops below 50%.",
-         "success": "Even 95%-reliable steps compound: 10 steps yields only 60% success; 5 steps at 85% yields 44%."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "deploy step",
-         "run": "release"
-        }
-       }
-      ],
-      "takeaway": "Agent writes the first draft; you verify, harden, and own the 2 a.m. breakage."
-     }
-    ],
-    "words": [
-     {
-      "term": "Chain of Thought",
-      "means": "Agent's written reasoning steps, readable by humans"
-     },
-     {
-      "term": "Objective function",
-      "means": "The number the agent chases, like throughput"
-     },
-     {
-      "term": "Recursive self-improvement",
-      "means": "AI rewriting its own code to get smarter alone"
-     },
-     {
-      "term": "aleatoric",
-      "means": "Irreducible randomness in the world that no amount of data can remove"
-     },
-     {
-      "term": "epistemic",
-      "means": "Uncertainty from not knowing the true relationship; more data can reduce it"
-     },
-     {
-      "term": "conformal prediction",
-      "means": "Wraps any model in a prediction set with a guaranteed coverage rate, no distribution assumed"
-     },
-     {
-      "term": "temperature scaling",
-      "means": "A single-factor post-hoc adjustment that spreads or sharpens confidence scores without changing rankings"
-     },
-     {
-      "term": "NixOS",
-      "means": "A Linux where the entire system configuration is written in code."
-     }
-    ],
-    "chips": [
-     "More on CoT faithfulness",
-     "Less hype, more guardrails",
-     "QA angle was sharp",
-     "Want the KPI gaming test"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the episode, what best describes what DeepMind's AI agents are actually doing with the compute cluster, and what claim does Kavukcuoglu explicitly reject?",
-     "options": [
-      "Agents are performing full recursive self-improvement by rewriting their own code without human oversight.",
-      "Agents independently choose their own objective functions and are rewarded for their chain-of-thought reasoning during training.",
-      "Agents schedule workloads and propose experiments inside human-defined guardrails, while full recursive self-improvement is not happening.",
-      "Agents have already replaced human researchers as lead authors on Gemini papers."
-     ],
-     "answer": 2,
-     "explain": "Kavukcuoglu said the lab is far from full recursive self-improvement and that agents run experiments within human-designed frameworks; the lab does not reward chain-of-thought during training.",
-     "segment": "When AI agents run the compute cluster"
-    },
-    {
-     "q": "In the car-approaching-a-fork example, drivers in the middle lane split evenly between left and right, while a single-peaked model cannot capture the two distinct groups in the side lanes. What do these two phenomena represent?",
-     "options": [
-      "The even split is aleatoric uncertainty; the model's failure to capture two groups is epistemic uncertainty.",
-      "The even split is epistemic uncertainty; the model's failure is aleatoric uncertainty.",
-      "Both are examples of model overconfidence fixable by temperature scaling.",
-      "Both require conformal prediction because they violate Gaussian assumptions."
-     ],
-     "answer": 0,
-     "explain": "The script states the even split is aleatoric (irreducible randomness), while the single-peaked model's mismatch with two distinct groups reflects epistemic uncertainty (ignorance of the true relationship).",
-     "segment": "Uncertainty in machine learning, explained from measurement first principles"
-    },
-    {
-     "q": "How does conformal prediction differ from temperature scaling when dealing with a miscalibrated model?",
-     "options": [
-      "Conformal prediction retrains model weights to fix overconfidence, while temperature scaling only changes output ranking.",
-      "Temperature scaling provides a distribution-free coverage guarantee, while conformal prediction only adjusts confidence sharpness with one factor.",
-      "Conformal prediction wraps any model in a prediction set with a guaranteed coverage rate without distributional assumptions; temperature scaling is a single-factor post-hoc fix that fails on complex miscalibration.",
-      "Conformal prediction assumes Gaussian uncertainty, whereas temperature scaling works only on out-of-distribution inputs."
-     ],
-     "answer": 2,
-     "explain": "Conformal prediction gives a distribution-free coverage guarantee on a set; temperature scaling is just one post-hoc factor and cannot fix complex miscalibration or out-of-distribution overconfidence.",
-     "segment": "Uncertainty in machine learning, explained from measurement first principles"
-    },
-    {
-     "q": "In the self-hosting segment, what is the main risk of letting an AI agent write infrastructure configuration that the operator does not fully understand?",
-     "options": [
-      "The agent will automatically patch all critical CVEs within 24 hours, removing the need for manual updates.",
-      "The operator may merge an unverified change and later face a black-box failure during an incident, with no record of why or test evidence.",
-      "NixOS configurations can no longer be kept under version control once AI is involved.",
-      "Monitoring and hardening become unnecessary because the agent validates its own changes."
-     ],
-     "answer": 1,
-     "explain": "Laura warns that merging AI-proposed config you didn't write means accepting an unverified change with no test evidence, leaving you debugging a black box when something breaks.",
-     "segment": "AI made self-hosting fun again"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-27_evening_1500.txt"
   }
  ]
 }
