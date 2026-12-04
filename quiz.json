@@ -12,6 +12,250 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-04_morning_0600.mp3",
+   "title": "Morning - 4 Dec: How Far Behind Are Open-Weight Models Really?",
+   "label": "Friday 04 Dec morning",
+   "date": "2026-12-04",
+   "edition": "morning",
+   "published": "2026-12-04T06:00:12.331130+05:30",
+   "duration": 1507,
+   "theme": "Benchmarking open models and squeezing giant models onto consumer hardware",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "How Far Behind Are Open-Weight Models Really?",
+     "category": "thread"
+    },
+    {
+     "title": "Running a 748 Billion Parameter Model on One Gaming GPU",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "The Open Model Gap Audit",
+    "brief": "You're auditing benchmark claims: each card is a record to verify; false statements are findings.",
+    "segments": [
+     {
+      "title": "How Far Behind Are Open-Weight Models Really?",
+      "bet": {
+       "claim": "The top US open model trails the proprietary frontier by under five months on this benchmark.",
+       "truth": false,
+       "why": "Ergo's current gap is 177 days — nearly six months. The Chinese leader Kimi sits at 93 days."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which gap is wider: the top Chinese model's general benchmark lag, or the coding-specific lag?",
+        "unit": "months",
+        "a": {
+         "label": "Chinese general benchmark",
+         "value": 3.0
+        },
+        "b": {
+         "label": "Coding-specific practitioner gap",
+         "value": 18.0
+        },
+        "why": "The index shows ~3 months for the Chinese leader; practitioners report ~18 months for coding — the test misses real-world coding ability."
+       },
+       {
+        "type": "estimate",
+        "q": "By how many percentage points did OpenAI's anti-distillation measures cut the copying success rate?",
+        "answer": 53.8,
+        "unit": "percentage point",
+        "lo": 19,
+        "hi": 69,
+        "log": false,
+        "why": "Success fell from 54% to 0.2% — a 53.8-point drop, nearly total shutdown of distillation attempts."
+       }
+      ],
+      "takeaway": "A single test score tells you something, but never base critical decisions on one number."
+     },
+     {
+      "title": "Running a 748 Billion Parameter Model on One Gaming GPU",
+      "bet": {
+       "claim": "The vendor contract explicitly calls the system 'AI mass surveillance'.",
+       "truth": true,
+       "why": "July 2026 contract states: 'The software converts traffic cameras into AI mass surveillance cameras'."
+      },
+      "rounds": [
+       {
+        "type": "lab",
+        "text": "Slide quantization bits to squeeze the 748B MoE model onto a 24 GB GPU. Only 3% of params active.",
+        "inputs": [
+         {
+          "id": "P",
+          "label": "Parameters",
+          "unit": "billion",
+          "min": 100.0,
+          "max": 1000.0,
+          "step": 10.0,
+          "value": 750.0
+         },
+         {
+          "id": "bits",
+          "label": "Bits per weight (quantization)",
+          "unit": "bits",
+          "min": 2.0,
+          "max": 16.0,
+          "step": 0.5,
+          "value": 16.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "size",
+          "label": "Memory needed (incl. ~10% extra)",
+          "unit": "GB",
+          "expr": "P*bits/8*1.1",
+          "digits": 1,
+          "lo": 27.500000000000004,
+          "hi": 2200.0
+         },
+         {
+          "id": "free",
+          "label": "Left over on a 24 GB gaming GPU",
+          "unit": "GB",
+          "expr": "24-size",
+          "digits": 1,
+          "lo": -2176.0,
+          "hi": -3.5000000000000036
+         },
+         {
+          "id": "speed",
+          "label": "Tokens per second, at best",
+          "unit": "",
+          "expr": "500/(P*0.03*bits/8)",
+          "digits": 0,
+          "lo": 8.333333333333334,
+          "hi": 666.6666666666666
+         }
+        ],
+        "goal": {
+         "target": "free",
+         "min": -1300.125,
+         "max": -1082.875,
+         "auto": true,
+         "text": "Move the sliders until \"Left over on a 24 GB gaming GPU\" reads about -1,191.5 GB.",
+         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
+        },
+        "template": "model_memory",
+        "view": {
+         "kind": "memory",
+         "size": "size",
+         "speed": "speed",
+         "vram": 24.0,
+         "device": "a 24 GB gaming GPU",
+         "model": "the 748B MoE surveillance model"
+        }
+       },
+       {
+        "type": "estimate",
+        "q": "How many terabytes of storage did the system ultimately provision for 115 cameras?",
+        "answer": 265.0,
+        "unit": "TB",
+        "lo": 50,
+        "hi": 1000,
+        "log": false,
+        "why": "177 TB + 88 TB = 265 TB for a city of 70,000 — months of 4K video."
+       }
+      ],
+      "takeaway": "Secret mass surveillance hid behind boring contract language."
+     }
+    ],
+    "words": [
+     {
+      "term": "Open-weight model",
+      "means": "Model whose trained parameters are public and downloadable."
+     },
+     {
+      "term": "Distillation",
+      "means": "Training a smaller model on a larger model's outputs to copy behavior cheaply."
+     },
+     {
+      "term": "Test-time compute",
+      "means": "Letting a model use more computation at inference, like thinking longer."
+     },
+     {
+      "term": "ALPR",
+      "means": "Automatic License Plate Recognition: reads every plate, all the time"
+     },
+     {
+      "term": "Pattern of life",
+      "means": "Your movement baseline; any deviation flags you as suspicious"
+     },
+     {
+      "term": "Sentry",
+      "means": "A software rule that watches all cameras for one visual pattern"
+     },
+     {
+      "term": "RTIC",
+      "means": "Real-Time Information Center: the monitoring room + GPU cluster behind the cameras"
+     }
+    ],
+    "chips": [
+     "More on test-time compute",
+     "Distillation numbers were shocking",
+     "Coding gap needs deeper dive",
+     "Benchmark contamination analogy worked"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Why does the script compare changing leaderboard test sets to “changing the spec on a drawing between prototype and production”?",
+     "options": [
+      "Because both require recalibrating measurement instruments",
+      "Because it invalidates comparison across time by altering the acceptance criteria",
+      "Because it increases manufacturing cycle time",
+      "Because it triggers a mandatory regulatory audit"
+     ],
+     "answer": 1,
+     "explain": "The script says most leaderboards change their test set every version, making it impossible to measure drift—just as changing a drawing spec mid-production invalidates before/after comparison.",
+     "segment": "How Far Behind Are Open-Weight Models Really?"
+    },
+    {
+     "q": "In the benchmarking discussion, what does “specification gaming” refer to?",
+     "options": [
+      "Developers optimize models to score well on a specific test, causing the metric to stop reflecting real-world capability",
+      "Benchmark questions are leaked to model developers before release",
+      "Models are physically modified to pass benchmark hardware tests",
+      "Open-weight models are deliberately slowed down to appear more efficient"
+     ],
+     "answer": 0,
+     "explain": "Sarah and Laura explain that when you optimize for a metric, it stops reflecting what you actually care about—similar to a process metric being gamed instead of true quality improving.",
+     "segment": "How Far Behind Are Open-Weight Models Really?"
+    },
+    {
+     "q": "In the Redmond surveillance story, the police contract described AXON FUSUS as “video aggregation software.” Why is this description significant from a quality-systems perspective?",
+     "options": [
+      "It triggered an automatic GMP audit by the city council",
+      "It classified the system as a Class II medical device",
+      "It understated the system's true purpose, bypassing proper review for new surveillance capability",
+      "It indicates the system was validated for 4K video throughput"
+     ],
+     "answer": 2,
+     "explain": "The vague contract language concealed AI mass surveillance and ALPR capabilities, so no standalone public hearing or proper capability review occurred—like a change control that hides a new intended use.",
+     "segment": "Running a 748 Billion Parameter Model on One Gaming GPU"
+    },
+    {
+     "q": "The script describes a wrongful arrest after a license-plate hit and says “an alert is not evidence.” What quality-system principle does this illustrate?",
+     "options": [
+      "All video data must be retained for at least thirty days",
+      "Calibration of cameras must be traceable to NIST standards",
+      "AI models must be retrained quarterly to maintain accuracy",
+      "An automated alert requires verification before acting on it; a signal alone is not validated evidence"
+     ],
+     "answer": 3,
+     "explain": "Just as a test result or alarm in manufacturing must be verified before dispositioning product, an ALPR alert requires corroboration before enforcement action.",
+     "segment": "Running a 748 Billion Parameter Model on One Gaming GPU"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-04_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-03_evening_1500.mp3",
    "title": "Evening - 3 Dec: Can an agent with a formal verifier discover new quantum algorithms?",
    "label": "Thursday 03 Dec evening",
@@ -3259,228 +3503,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-27_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-11-27_morning_0600.mp3",
-   "title": "Morning - 27 Nov: OpenAI's New Usage Limits on GPT-6.2",
-   "label": "Friday 27 Nov morning",
-   "date": "2026-11-27",
-   "edition": "morning",
-   "published": "2026-11-27T06:00:09.724397+05:30",
-   "duration": 1055,
-   "theme": "OpenAI usage limits tighten; Google mandates MCP for agent tool access",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "OpenAI's New Usage Limits on GPT-6.2",
-     "category": "thread"
-    },
-    {
-     "title": "Google's MCP Servers for AI Agents",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Token Cap Mystery",
-    "brief": "You audit the token ledger: every claim a record, every gap a finding.",
-    "segments": [
-     {
-      "title": "OpenAI's New Usage Limits on GPT-6.2",
-      "bet": {
-       "claim": "The 40% and 25% faster limit claims come with zero published measurement protocol.",
-       "truth": true,
-       "why": "Only a Reddit thread and unread tweet exist; no controlled token counts, same prompts, or cache tracking."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Astra and Sol are confirmed distilled variants of a larger model.",
-          "truth": false
-         },
-         {
-          "text": "Token caps may have dropped, verbosity risen, or accounting changed.",
-          "truth": true
-         },
-         {
-          "text": "Using a cheaper model for grunt work makes your OpenAI token count look lower.",
-          "truth": true
-         },
-         {
-          "text": "Tokenizer changes mid-release are common for major AI labs.",
-          "truth": false
-         },
-         {
-          "text": "A rolling reset window can give bursts then a hard wall.",
-          "truth": true
-         }
-        ]
-       },
-       {
-        "type": "clues",
-        "q": "What rate-limiting trick hides the true quota?",
-        "clues": [
-         "It resets quota on a rolling clock, not a calendar day.",
-         "You get a burst, then hit a wall with no warning.",
-         "Called 'reset shenanigans' in the thread."
-        ],
-        "options": [
-         "Token bucket",
-         "Rolling window",
-         "Leaky bucket",
-         "Fixed window"
-        ],
-        "answer": 1,
-        "why": "Rolling window resets silently; you never know when the burst ends."
-       }
-      ],
-      "takeaway": "Specific usage claims, zero verification — measure your own token burn."
-     },
-     {
-      "title": "Google's MCP Servers for AI Agents",
-      "bet": {
-       "claim": "The public Gmail MCP server can draft emails but cannot send them.",
-       "truth": true,
-       "why": "Tool list confirms send, reply, forward require partner access and aren't generally available."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each term to its real job",
-        "pairs": [
-         [
-          "MCP server",
-          "Universal adapter for model actions"
-         ],
-         [
-          "Partner access",
-          "Write permission for approved vendors only"
-         ],
-         [
-          "Google Technical Information",
-          "Your data as searchable numbers, 30-day cap"
-         ],
-         [
-          "Agentic checkbox",
-          "Self-declared label locking you into MCP"
-         ]
-        ]
-       },
-       {
-        "type": "clues",
-        "q": "What breaks persistent memory for agents?",
-        "clues": [
-         "A monthly reset that isn't about passwords or billing.",
-         "It caps how long your assistant remembers the meaning of emails.",
-         "Vector embeddings and memory indexes from Workspace data must be rebuilt monthly."
-        ],
-        "options": [
-         "30-day retention cap",
-         "Daily request quota",
-         "OAuth token expiry",
-         "Partner access rule"
-        ],
-        "answer": 0,
-        "why": "Google caps 'Google Technical Information' retention at 30 days, forcing monthly rebuild of long-term memory indexes."
-       }
-      ],
-      "takeaway": "Google turned Workspace into two-tier: partners write, others read-only — and called it a protocol standard."
-     }
-    ],
-    "words": [
-     {
-      "term": "Token",
-      "means": "A word fragment; the billable unit for model input and output."
-     },
-     {
-      "term": "Rolling window",
-      "means": "Quota resets continuously, not at midnight — bursts then hard stops."
-     },
-     {
-      "term": "Sub-agent pattern",
-      "means": "Offload heavy work to cheap models; call pricey ones only for hard steps."
-     },
-     {
-      "term": "MCP server",
-      "means": "Universal adapter letting models use one protocol for every tool."
-     },
-     {
-      "term": "Partner access",
-      "means": "Write permission reserved for approved vendors like Anthropic."
-     },
-     {
-      "term": "Google Technical Information",
-      "means": "Your data turned into searchable numbers, capped at 30 days retention."
-     },
-     {
-      "term": "Agentic classification",
-      "means": "Self-declared checkbox deciding if your app must use MCP forever."
-     }
-    ],
-    "chips": [
-     "Measure before you trust",
-     "More measurement deep dives",
-     "Love the QA angle",
-     "Skip the Reddit drama"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "Laura compares verifying the OpenAI usage-limit claim to a quality-engineering study. Which type of study does she name, and what does it assess in this context?",
-     "options": [
-      "A gauge R&R study — assessing repeatability and reproducibility of token counting across prompts and sessions.",
-      "An SPC chart — assessing whether token usage is in statistical control over time.",
-      "A capability study — assessing whether the model meets specification limits for token output.",
-      "A validation protocol — assessing whether the model is suitable for GMP production workflows."
-     ],
-     "answer": 0,
-     "explain": "Sarah explicitly likens controlled before-and-after token measurements to a gauge R&R study, which checks whether a measurement system yields consistent results.",
-     "segment": "OpenAI's New Usage Limits on GPT-6.2"
-    },
-    {
-     "q": "The script lists several reasons Astra and Sol might hit usage caps faster. Which of the following is NOT offered as a possible mechanism?",
-     "options": [
-      "The token cap itself was lowered.",
-      "The models generate more output tokens per request (verbosity).",
-      "The tokenizer vocabulary changed, altering how text is split into tokens.",
-      "OpenAI reduced the context window so less history is retained per turn."
-     ],
-     "answer": 3,
-     "explain": "The script cites lower caps, increased verbosity, and tokenizer or accounting changes as possible mechanisms; it never mentions a reduced context window as a cause for faster cap exhaustion.",
-     "segment": "OpenAI's New Usage Limits on GPT-6.2"
-    },
-    {
-     "q": "Under Google's new Workspace AI Tools Addendum, what determines whether an application must route through Google's MCP servers instead of calling Workspace REST APIs directly?",
-     "options": [
-      "Whether the app uses OAuth for authentication.",
-      "Whether the tool \"is or is driven by an AI agent\" acting autonomously on the user's behalf.",
-      "Whether the app is published on the Google Workspace Marketplace.",
-      "Whether the app processes more than 5,000 requests per day."
-     ],
-     "answer": 1,
-     "explain": "The mandate hinges on the agent classification, not OAuth usage, marketplace listing, or request volume; non-agentic deterministic scripts remain unaffected.",
-     "segment": "Google's MCP Servers for AI Agents"
-    },
-    {
-     "q": "The script describes a functional gap in Google's public Gmail MCP server. Which action can the public server perform, and which is restricted to partner access?",
-     "options": [
-      "It can send and reply to email, but cannot create drafts.",
-      "It can modify existing drafts freely, but cannot search mail threads.",
-      "It can search mail and create drafts, but cannot send, reply, or forward.",
-      "It can share Drive files, but cannot create them."
-     ],
-     "answer": 2,
-     "explain": "The public Gmail MCP server supports read and draft creation, but write actions like sending, replying, and forwarding are marked as partner-only and not generally available.",
-     "segment": "Google's MCP Servers for AI Agents"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-27_morning_0600.txt"
   }
  ]
 }

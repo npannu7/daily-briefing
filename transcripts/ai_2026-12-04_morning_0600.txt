@@ -1,0 +1,159 @@
+## Welcome
+Sarah: Good morning, Nikhil, hope your commute’s smooth.
+Laura: We’ve got two stories today that fit right into a short ride.
+Sarah: First, we look at how close open models have gotten to the leading proprietary ones.
+Laura: Then we explore a claim that a massive model can run on a single gaming graphics card.
+Sarah: The top US open model trails the proprietary frontier by under five months on this benchmark.
+
+## How Far Behind Are Open-Weight Models Really?
+Sarah: I was scrolling through Hacker News yesterday and landed on a blog post by Sebastian Raschka — he writes those clear machine-learning explainers — and he plotted how far open-weight models lag behind the proprietary frontier using a common scoring system.
+Laura: Okay, first definitions. Open-weight model means the actual trained parameters are public; you can download them and run them yourself. Proprietary means you only get access through an API.
+Sarah: Right. And the scoring system — think of it like a standardized test protocol that stays the same over time, so you can compare a model released today against one from six months ago on the exact same questions.
+Laura: That's the key. Most leaderboards change their test set every version, which is like changing the spec on a drawing between prototype and production. You can't measure drift that way.
+Sarah: Exactly. So Raschka took each major open-weight release, found the day its weights went public, then looked backward to the first day a proprietary model hit the same score. The difference is the lag at launch.
+Laura: And what's the headline?
+Sarah: The Chinese and US open-weight leaders are about three months apart by this measure.
+Laura: Let's walk through the numbers one at a time. Start with the Chinese leader.
+Sarah: Kimi K3.1 Pro leads open models overall with a score of 337.
+Laura: And the gap at release?
+Sarah: When Kimi's weights came out on November 4, the gap was 64 days.
+Laura: What about the current gap?
+Sarah: On December 3, the same score had been reached by a proprietary model 93 days earlier — about 90 days.
+Laura: Now the US leader.
+Sarah: Amazon Ergo leads US open models with a score of 323.
+Laura: Gap at release?
+Sarah: When Ergo's weights came out on December 1, the gap was 175 days.
+Laura: Current gap?
+Sarah: That same score had been reached 177 days earlier — about 180 days.
+Laura: So the Chinese leader is roughly 90 days back, the US leader roughly 180 days back. That's the three-month spread between them.
+Sarah: Right. And for context, Llama 3.1 405B was 71 days behind at launch. DeepSeek-R1 was 130 days behind.
+Laura: Those are launch snapshots. But the comments add a different perspective. One commenter argues the real gap is six to seven months based on the Fable 5 comparison, and separately notes that frontier labs have gone super-exponential since September.
+Sarah: They refer to the METR curve, which they say is no longer linear on a log scale for the top proprietary models, but they don't see that change yet on the Chinese models.
+Laura: Another commenter says for coding specifically, it's more like eighteen months.
+Sarah: That's a huge spread — three months versus eighteen months depending on what you measure.
+Laura: Which brings us to the tests themselves. Contamination — when the test questions leak into the training data — is a known problem. It's like studying the answer key before the exam.
+Sarah: And prompt sensitivity — the same model can score wildly different just by changing how you ask the question. Give it a handful of examples, give it no examples, prompt it to show reasoning steps, tweak the formatting — the score swings.
+Laura: One commenter nailed it: "Inbenchmarkability of this supposed exponential growth is becoming a real problem. Earlier anyone could easily tell which model was smarter. Lately, at least in terms of language quality, frontier models feel like they have been degrading."
+Sarah: That's the specification gaming problem. When you optimize for a metric, it stops reflecting what you actually care about.
+Laura: And the distillation angle. The top comment mentions OpenAI's anti-distillation measures dropping the success rate of copying attempts from fifty-four percent to point two percent.
+Sarah: Distillation here means training a smaller model on the outputs of a larger one, essentially copying its behavior without the compute cost.
+Laura: So if the frontier labs lock down their outputs, the open-weight pipeline loses its best training signal. That's a supply-chain risk — like a critical supplier cutting off access.
+Sarah: But another commenter flips it: "If anyone is going to be upset about distillation, be upset about for-profit AI companies distilling human knowledge and selling it back." The open models trained via distillation — they're just good for humanity.
+Laura: There's also the censorship argument. One person says even a "worse" open model surpasses a "better" proprietary one if the proprietary one silently downgrades, lies, or refuses valid requests. The model that doesn't sabotage you is the worthwhile one.
+Sarah: They mention a specific open model running locally at high speed that doesn't sabotage them, unlike the proprietary alternative.
+Laura: And the hardware angle — Chinese labs getting access to Huawei's chips and Peerium chips, supposedly able to train models with twenty trillion parameters. That could change the compute constraint.
+Sarah: But here's what the blog doesn't address: test-time compute — letting the model use more computation at inference, like thinking longer or running multiple attempts. One commenter asks: what if you give a weaker base model more time to think, spin up more agents? Can it match a stronger model that just takes a single shot? The current tests don't measure that.
+Laura: Raschka's source is his own blog, sebastianraschka.com. He's transparent about the method — a common scoring system, common scale, launch-day snapshots. But it's one index, one methodology. No independent replication yet.
+Sarah: And the claims you sometimes see online — "Llama 3.1 405B matches GPT-4o on MMLU and GPQA" or "Qwen 2.5 72B outperforms GPT-4o-mini on coding" — those specific comparisons don't appear in this blog. They're circulating online without verification here.
+Laura: The hypothesis that "the gap is closing because open models train on better data, not more compute" — that's not in the blog either. The blog shows correlation in timing. It doesn't isolate the cause.
+Sarah: So verdict: the three-to-six-month launch gap is real on this specific index. But the "open models are catching up" narrative? Half-right at best. The test numbers are real. What they predict about actual utility — coding, reasoning, reliability on real-world data that differs from training — that's still an open question. And the eighteen-month coding gap some practitioners report suggests the index misses something fundamental.
+Laura: The takeaway: a single test score tells you something about the model, but you don't make a critical decision based on one number from one test.
+
+## Running a 748 Billion Parameter Model on One Gaming GPU
+Sarah: Hey Laura, you sent me a link last night. Eastside Watch. Redmond, Washington. Police department. Secret AI surveillance. I read it twice.
+Laura: Yeah. It landed in the Hacker News feed. The headline is dry: "Redmond Police secretly implemented AI mass surveillance." The details are not.
+Sarah: Okay, walk me through it. What did they actually do?
+Laura: They plugged over one hundred fifteen cameras into a platform called AXON FUSUS. That is a commercial AI surveillance platform. Think of it as a central nervous system for video feeds. It ingests live, high-resolution streams from upgraded traffic cameras and runs analytics on all of them, twenty-four seven.
+Sarah: One hundred fifteen cameras. Across a city the size of Redmond?
+Laura: Redmond is about seventy thousand people. Microsoft headquarters. Lots of parks. Lots of Teslas. One hundred fifteen eyes feeding one brain.
+Sarah: And the brain does what?
+Laura: Automatic License Plate Recognition — ALPR. That means every plate passing every camera is read, logged, timestamped. AI search. AI monitoring. AI detection. The platform calls the monitoring agents "FUSUS Sentries."
+Sarah: Sentries. Okay. Explain that term.
+Laura: A Sentry is a software rule that watches the video stream for a specific visual pattern. You tell it: "Alert me when you see a person in a blue coat." Or "a red sedan." Or "a person carrying a backpack." It runs that rule on every frame, across every camera, all the time. No human operator needed.
+Sarah: So it is not "record now, review later." It is "alert now, track now."
+Laura: Exactly. And the system keeps the data for thirty days. That retention window lets analysts build what the article calls a "pattern of life" on anyone. Where you drive. When you walk the dog. Which coffee shop. Deviate from the routine, and you pop up as anomalous.
+Sarah: A pattern of life. That phrase is doing a lot of work.
+Laura: It is an intelligence term. It means a baseline of your normal movements. Once you have the baseline, any deviation becomes a lead. The article notes this can turn innocent people into suspects just for taking a different route home.
+Sarah: Has that happened?
+Laura: The article says yes. Surveillance technology has led Redmond police to wrongfully arrest an innocent person after a license plate hit. One case cited. Likely more.
+Sarah: Let's back up. How did this start? Was there a council vote? A public hearing?
+Laura: That is the core of the scandal. Contract number ten thousand six hundred eighty-one. Signed December sixth, twenty twenty-four. Description: "video aggregation software." That is it. No mention of AI. No mention of mass surveillance. No mention of ALPR.
+Sarah: Video aggregation software. Sounds like a DVR upgrade.
+Laura: Right. Then September eleventh, twenty twenty-five. The police department buys one hundred seventy-seven terabytes of storage for something called "FUSUS Core Elite AI." One hundred seventy-seven terabytes. That is not a DVR. That is a data lake for continuous high-res ingest and AI inference.
+Sarah: One hundred seventy-seven terabytes. That number jumps out.
+Laura: It does. Then October seventeenth, twenty twenty-five. The "Real Time Information Center" — RTIC — activates. That is a physical or virtual hub where officers watch the live AI feeds. The only public mention? A single line in the overview statement of a committee memo dated October twenty-first. The police chief, Darrell Lowe, did not mention the RTIC or its activation during the public hearing that same month.
+Sarah: So the public hearing on police tech... didn't cover the new police tech center.
+Laura: Correct. Then March tenth, twenty twenty-six. A "Police Technology Update" to City Council. Purpose: brief council on "current and emerging public safety technologies." The memo says upgrading cameras to high-res real-time feeds is required for the RTIC. It claims this "does not add new surveillance capability or purposes beyond those already established."
+Sarah: But the article says the upgraded cameras enable new ALPR and AI capabilities that were not possible before.
+Laura: That is the contradiction. The old cameras were low-res, fixed-angle traffic cams. The new ones are PTZ — pan-tilt-zoom — with thirty-one times optical zoom. They can read a plate at distance. They can follow a pedestrian. The old ones could not.
+Sarah: PTZ. Pan-tilt-zoom. Remote controllable.
+Laura: Yes. And the memo to council frames it as a maintenance upgrade. "No new capability." Meanwhile the vendor contract from July seventeenth, twenty twenty-six adds eighty-eight terabytes more storage and subscriptions to AXON FUSUS Core AI. The contract language: "The software converts traffic cameras into AI mass surveillance cameras." Their words.
+Sarah: Eighty-eight terabytes on top of one hundred seventy-seven. Two hundred sixty-five terabytes total. For a city of seventy thousand.
+Laura: The scale is the tell. You do not provision two hundred sixty-five terabytes for traffic flow analysis. You provision it for full-motion video retention and AI metadata across a hundred-plus streams.
+Sarah: What about the city's own policies?
+Laura: Redmond PD policy section three forty-one. "The department shall maintain transparency in the use of technologies and inform the public about their purposes, capabilities, and the safeguards in place to protect individual rights." Section three forty-one point eight: "The department will engage in community outreach and education efforts to inform the public about the use of these technologies."
+Sarah: And the public list of technologies on redmond.gov?
+Laura: Lists drones. Lists body-worn cameras. Does not list AXON FUSUS. Does not list the RTIC. Does not list AI monitoring cameras. No outreach. No education. Policy violated in plain text.
+Sarah: The article mentions Flock. What is Flock?
+Laura: Flock is a different ALPR camera system. Private company. Widely used. Controversial. Redmond City Council removed Flock cameras citing privacy concerns. That was a public decision. Public debate. Public vote.
+Sarah: So they kicked out Flock for privacy... and quietly built something bigger with AXON.
+Laura: The article quotes an NPR piece: "Flock is catching flak. Experts say other police surveillance tools are more worrisome." Real Time Information Centers like this RTIC are described as worse for privacy than Flock. Because Flock is just plates. RTIC is plates, faces, objects, behaviors, patterns, all fused, all live, all searchable.
+Sarah: Who is AXON?
+Laura: Axon Enterprise. Used to be Taser International. They make body cameras, evidence.com, tasers. They bought Fusus — the AI analytics startup — in twenty twenty-three. Now they sell the full stack: hardware, cloud, AI, evidence management. One vendor. One contract. One bill.
+Sarah: The timeline shows a pattern. December twenty twenty-four: vague contract. September twenty twenty-five: massive storage buy. October twenty twenty-five: secret activation. March twenty twenty-six: misleading memo. July twenty twenty-six: expansion contract with explicit "mass surveillance" language.
+Laura: It is a textbook slow roll. Each step is technically a procurement action. None trigger a standalone public hearing. The capability arrives in fragments. The picture only forms when you assemble the fragments.
+Sarah: The Hacker News comments... I read a few. Some people said "I don't care, I care about traffic tickets." Others said "Redmond is safe, why this?" One comment: "And just like that, HN flips again and suddenly mass surveillance is good."
+Laura: The thread is divided. Some residents cite street racing, catalytic converter theft, package theft. They feel unsafe. They see cameras as a solution. Others point out: Redmond is affluent, low crime. The response is disproportionate. And the secrecy undermines the legitimacy regardless of the crime rate.
+Sarah: There is a comment about suing the PD. "Wasting tax dollars." Says target individuals: fire them, bar rehire, take pensions. "Prosecutor/PD conflict of interest, unions... that won't happen."
+Laura: That comment captures the accountability gap. The council oversees the chief. The chief runs the department. The union protects the officers. The prosecutor works with the police. Who investigates the investigators?
+Sarah: The article ends with a call to action. Two City Council positions open for applications November thirtieth through December fourteenth, twenty twenty-six. Residents can apply. Update laws, regulations, policies.
+Laura: That is the only lever the article identifies. Electoral pressure. Policy rewrite. Ban the capability or mandate transparency with teeth.
+Sarah: Let's zoom out. Technically, what is the architecture here? One hundred fifteen cameras. Two hundred sixty-five terabytes. AI inference on every frame. Where does the compute live?
+Laura: The article says "FUSUS Core Elite AI." Likely a hybrid. Some inference on-prem at the RTIC — object detection, plate reading — some in Axon's cloud. The storage contracts suggest heavy local retention. One hundred seventy-seven terabytes plus eighty-eight terabytes is local or dedicated cloud. The bandwidth to upload one hundred fifteen 4K streams continuously is massive. Local inference makes sense.
+Sarah: So the RTIC is a server room with GPU racks.
+Laura: Essentially. A "Real Time Information Center" is industry speak for a monitoring room backed by a compute cluster. Officers sit at dashboards. Sentries feed alerts. Analysts query the archive. "Show me every blue coat near the transit center last Tuesday."
+Sarah: And the thirty-day retention means the archive is searchable historically. Not just live.
+Laura: Correct. Pattern of life requires history. You need the baseline. Thirty days gives you weeks of commutes, school runs, gym visits. Enough to flag "this car has never been in this neighborhood."
+Sarah: The wrongful arrest... license plate hit. That is a known failure mode of ALPR. Stolen plate database mismatch. OCR error. Stale data.
+Laura: The article doesn't give details. Just notes it happened. NPR and the Institute for Justice have databases of ALPR abuse. False hits. Misreads. Officers treating an alert as probable cause without verification.
+Sarah: Verification. That is the gap. An alert is not evidence. But operationally, it becomes the reason for the stop.
+Laura: The article mentions "AI detection" and "AI search" as capabilities. Detection: real-time alerting. Search: historical query. "Find every red motorcycle that passed this intersection in the last two weeks." That is a forensic tool built on mass ingestion.
+Sarah: The distinction matters. Detection is preventive. Search is investigative. Both run on the same ingested data. Both require the cameras, the storage, the AI.
+Laura: And both were deployed without the transparency policy requires. Section three forty-one: "inform the public about purposes, capabilities, safeguards." None of that happened.
+Sarah: Safeguards. What safeguards should exist?
+Laura: Access logs. Audit trails. Data minimization. Purpose limitation. Deletion schedules. Judicial oversight for historical queries. Community oversight board. The article lists none in place. The policy promises them. The reality has zero.
+Sarah: The storage numbers again. One hundred seventy-seven terabytes. Eighty-eight terabytes. Two hundred sixty-five total. At typical 4K bitrates... that is months of full-res video from one hundred fifteen cameras. Or years of AI metadata and thumbnails.
+Laura: The contract says "FUSUS Core Elite AI." Elite tier likely includes advanced analytics: behavior recognition, anomaly detection, multi-camera tracking. Re-identification across cameras. That is the "mass surveillance" phrase in the July contract. The vendor admits it.
+Sarah: "Converts traffic cameras into AI mass surveillance cameras." That is the vendor's sales language. In a public contract.
+Laura: July seventeenth, twenty twenty-six. After the Flock removal. After the misleading March memo. They put it in writing.
+Sarah: So the paper trail exists. The contracts. The storage invoices. The committee memo overview. The policy text. The city website technology list. The absence on that list.
+Laura: Eastside Watch assembled it. FOIA requests. Public contract databases. Council meeting videos. The article is the connective tissue.
+Sarah: What is Eastside Watch?
+Laura: Local independent journalism. The domain: eastsidewatch.com. They cover police accountability, surveillance, city governance on the Eastside — Bellevue, Redmond, Kirkland. This piece is byline dated November twenty twenty-six.
+Sarah: November twenty twenty-six. The council applications open November thirtieth. The timing is deliberate.
+Laura: The article is a briefing packet for candidates. Or for residents who want to recruit candidates. "Here is what you inherit. Here is what you must fix."
+Sarah: The Hacker News thread... one comment: "Really good work being done by this community." Another: "We're just speed-running to dystopia."
+Laura: The dystopia comment gets to the feeling. Not a single dramatic event. A thousand small procurements. A policy ignored. A memo misstated. A camera upgraded. A server rack filled. One day you wake up and one hundred fifteen Sentries are watching for blue coats.
+Sarah: And the city council... some commenters say council didn't know. Others say they had to know. The March memo was to council.
+Laura: The March memo says "does not add new surveillance capability." Either council accepted that at face value, or they didn't read it, or they didn't ask. The chief didn't volunteer the RTIC activation in October. The storage purchases went through standard procurement. No single moment required a vote.
+Sarah: Death by a thousand line items.
+Laura: That is how it works. The capability arrives in the maintenance budget. The policy lags. The public learns years later. Or not at all.
+Sarah: The article mentions "Cops Are Using Fusus to Incorporate Private Cameras Into Their Real-Time Surveillance Networks." That is a separate link.
+Laura: Yes. Fusus — now Axon Fusus — markets a feature: businesses and homeowners can register their private cameras. Police get access. Expands the grid beyond public poles. The Redmond contracts don't mention this yet. But the platform supports it.
+Sarah: So the hundred fifteen cameras could become thousands.
+Laura: That is the architecture. The platform is built to scale. The storage is built to scale. The AI is built to scale. The policy is the only brake. And the policy is broken.
+Sarah: Let's recap what we know from the article and the contracts. AXON FUSUS platform. One hundred fifteen cameras upgraded. Two hundred sixty-five terabytes storage. RTIC activated October twenty twenty-five. Policy violated. Flock removed, Fusus expanded. Wrongful arrest occurred. Council applications open November thirtieth.
+Laura: And the independent check. The article links to the Institute for Justice ALPR abuse database. NPR coverage of RTIC privacy risks. The contracts are public records. The policy is on redmond.gov. The camera photos — old vs new — are in the article. PTZ with thirty-one times zoom. The evidence is primary source heavy.
+Sarah: Primary source heavy. That is rare for a surveillance story. Usually it's leaks. Here it's contract numbers and policy sections.
+Laura: The secrecy was procedural. Not classified. Just... not announced. Hidden in plain sight on procurement portals.
+Sarah: "Video aggregation software." That phrase will haunt me.
+Laura: It is the euphemism that enabled the rollout. If the contract said "AI mass surveillance platform," someone might have asked a question.
+Sarah: Someone did ask. The article exists. Eastside Watch asked. Hacker News discussed. Now we are discussing.
+Laura: The next step is local. Redmond residents. Two council seats. Applications open in four days. The article is a platform. Run on: ban RTIC. Mandate algorithmic transparency. Require council vote for any AI surveillance procurement. Fund a civilian oversight board with subpoena power.
+Sarah: And the technology? The Sentries, the pattern of life, the thirty-day lake?
+Laura: The technology stays unless the policy removes it. The contracts have terms. The storage is bought. The cameras are mounted. The GPUs are running. Only a legislative act — or a court order — turns it off.
+Sarah: Or the power bill.
+Laura: Dark humor. But accurate. The infrastructure is physical. The policy is paper. Paper burns easier.
+Sarah: Laura, this story... it's not a "tech story." It's a governance story. The tech is commodity. The failure is human.
+Laura: The tech lowers the cost of total awareness. The governance failure buys it on the maintenance budget. That is the pattern everywhere. Redmond just got caught because a local journalist read the contracts.
+Sarah: Read the contracts. That is the takeaway.
+Laura: Read the contracts. Attend the meetings. Ask about the line items. "Video aggregation software." Ask what it aggregates. Ask where it goes. Ask who watches.
+Sarah: And if you live in Redmond... applications open November thirtieth.
+Laura: Two seats. Fourteen day window. The article is your briefing memo.
+Sarah: Weights and Measures. We'll be back next time with another system to weigh.
+Laura: Until then, check your local procurement portal.
+
+## Close
+Sarah: Try the three‑minute Open Model Gap Audit and see which model leads.
+Laura: The next episode is this evening, ready by 6 pm.
+Sarah: Catch you later on the drive home soon today.

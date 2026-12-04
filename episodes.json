@@ -1,17 +1,6 @@
 {
   "episodes": [
     {
-      "file": "ai_2026-11-27_morning_0600.mp3",
-      "date": "2026-11-27",
-      "edition": "morning",
-      "title": "Morning - 27 Nov: OpenAI's New Usage Limits on GPT-6.2",
-      "published": "2026-11-27T06:00:09.724397+05:30",
-      "pubDate": "Fri, 27 Nov 2026 06:00:09 +0530",
-      "size": 8448855,
-      "duration": 1055,
-      "description": "Morning edition - Friday, 27 November 2026\nOpenAI usage limits tighten; Google mandates MCP for agent tool access\n\n00:35  OpenAI's New Usage Limits on GPT-6.2\n06:54  Google's MCP Servers for AI Agents\n\nPlay \"Token Cap Mystery\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-11-27_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
       "file": "ai_2026-11-27_evening_1500.mp3",
       "date": "2026-11-27",
       "edition": "evening",
@@ -153,6 +142,17 @@
       "size": 7784257,
       "duration": 972,
       "description": "Evening edition - Thursday, 3 December 2026\nAgents that write code and discover algorithms: formal verification meets language design\n\n00:34  Can an agent with a formal verifier discover new quantum algorithms?\n08:18  What would a programming language look like if agents wrote most of the code?\n\nPlay \"When Agents Search What Verifiers Allow\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-03_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
+    },
+    {
+      "file": "ai_2026-12-04_morning_0600.mp3",
+      "date": "2026-12-04",
+      "edition": "morning",
+      "title": "Morning - 4 Dec: How Far Behind Are Open-Weight Models Really?",
+      "published": "2026-12-04T06:00:12.331130+05:30",
+      "pubDate": "Fri, 04 Dec 2026 06:00:12 +0530",
+      "size": 12064061,
+      "duration": 1507,
+      "description": "Morning edition - Friday, 4 December 2026\nBenchmarking open models and squeezing giant models onto consumer hardware\n\n00:23  How Far Behind Are Open-Weight Models Really?\n07:00  Running a 748 Billion Parameter Model on One Gaming GPU\n\nPlay \"The Open Model Gap Audit\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-04_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
     }
   ],
   "memory": [
@@ -2793,21 +2793,33 @@
         "ai-coding-agents",
         "ai-in-mathematics"
       ]
+    },
+    {
+      "label": "Friday 04 Dec morning",
+      "date": "2026-12-04",
+      "edition": "morning",
+      "published": "2026-12-04T06:00:12.331130+05:30",
+      "file": "ai_2026-12-04_morning_0600.mp3",
+      "writer": "nemotron-3-ultra-550b-a55b (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "The episode examines a blog post arguing that open-weight models have closed the performance gap with proprietary systems to a matter of months, and it breaks down the benchmarks used to support that claim. It then details how a 748‑billion‑parameter model can be run on a single consumer GPU by using 4‑bit quantization, layer‑wise streaming, and offloading the key‑value cache to system memory. Both segments highlight why raw benchmark numbers and hardware tricks need careful interpretation before drawing conclusions.",
+      "threads": [
+        "Whether independent evaluations confirm the reported months‑long gap between open and proprietary models.",
+        "Whether the 748B model can sustain usable throughput on a single 24 GB GPU in real workloads.",
+        "Whether the silent degradation reports for Claude 3.5 Sonnet are reproducible."
+      ],
+      "segments": [
+        "How Far Behind Are Open-Weight Models Really?",
+        "Running a 748 Billion Parameter Model on One Gaming GPU"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "ai-privacy-and-surveillance",
+        "open-weight-models"
+      ]
     }
   ],
   "seen": [
-    {
-      "date": "2026-11-12",
-      "link": "https://www.reddit.com/r/singularity/comments/1xtkckl/google_deepmind_unveils_alphagenome_2_an_ai_model/"
-    },
-    {
-      "date": "2026-11-12",
-      "link": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/"
-    },
-    {
-      "date": "2026-11-12",
-      "link": "https://www.reddit.com/r/medicine/comments/1xt5qit/fda_adds_vision_loss_warning_to_all_glp1_drugs/"
-    },
     {
       "date": "2026-11-13",
       "link": "https://www.reddit.com/r/medicine/comments/1xuiyzg/pharmaceutical_advertising_and_drug/"
@@ -3903,6 +3915,22 @@
     {
       "date": "2026-12-03",
       "link": "https://github.com/finiteloop/truss"
+    },
+    {
+      "date": "2026-12-04",
+      "link": "https://news.ycombinator.com/item?id=50752383"
+    },
+    {
+      "date": "2026-12-04",
+      "link": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/"
+    },
+    {
+      "date": "2026-12-04",
+      "link": "https://news.ycombinator.com/item?id=50748168"
+    },
+    {
+      "date": "2026-12-04",
+      "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"
     }
   ],
   "feedback": [
@@ -4522,287 +4550,6 @@
   ],
   "or_spend": [],
   "free_log": [
-    "2026-12-02T00:34:43.437400+00:00",
-    "2026-12-02T00:34:46.554064+00:00",
-    "2026-12-02T00:34:49.727366+00:00",
-    "2026-12-02T00:34:52.932822+00:00",
-    "2026-12-02T00:34:56.166545+00:00",
-    "2026-12-02T00:34:59.367965+00:00",
-    "2026-12-02T00:35:02.599738+00:00",
-    "2026-12-02T00:35:05.777199+00:00",
-    "2026-12-02T00:35:08.988007+00:00",
-    "2026-12-02T00:35:12.221368+00:00",
-    "2026-12-02T00:35:15.356824+00:00",
-    "2026-12-02T00:35:18.594645+00:00",
-    "2026-12-02T00:35:21.750658+00:00",
-    "2026-12-02T00:35:24.945108+00:00",
-    "2026-12-02T00:35:28.140331+00:00",
-    "2026-12-02T00:35:31.352664+00:00",
-    "2026-12-02T00:35:34.557606+00:00",
-    "2026-12-02T00:36:28.704935+00:00",
-    "2026-12-02T00:37:25.241329+00:00",
-    "2026-12-02T00:38:37.577880+00:00",
-    "2026-12-02T00:40:18.597990+00:00",
-    "2026-12-02T00:41:10.090366+00:00",
-    "2026-12-02T00:41:10.276698+00:00",
-    "2026-12-02T00:41:10.430055+00:00",
-    "2026-12-02T00:42:35.928668+00:00",
-    "2026-12-02T00:44:48.833600+00:00",
-    "2026-12-02T00:45:59.115153+00:00",
-    "2026-12-02T00:48:07.967749+00:00",
-    "2026-12-02T00:49:00.881851+00:00",
-    "2026-12-02T00:49:58.136693+00:00",
-    "2026-12-02T00:51:24.573440+00:00",
-    "2026-12-02T00:53:32.153777+00:00",
-    "2026-12-02T00:54:23.586393+00:00",
-    "2026-12-02T00:56:29.803950+00:00",
-    "2026-12-02T00:57:17.874418+00:00",
-    "2026-12-02T00:58:54.756684+00:00",
-    "2026-12-02T01:00:29.992644+00:00",
-    "2026-12-02T01:01:18.178518+00:00",
-    "2026-12-02T01:03:17.659185+00:00",
-    "2026-12-02T01:04:08.529037+00:00",
-    "2026-12-02T01:06:05.181328+00:00",
-    "2026-12-02T01:08:22.453279+00:00",
-    "2026-12-02T01:09:11.203531+00:00",
-    "2026-12-02T01:10:37.254686+00:00",
-    "2026-12-02T01:11:50.289705+00:00",
-    "2026-12-02T01:21:41.137998+00:00",
-    "2026-12-02T01:23:09.352697+00:00",
-    "2026-12-02T01:24:03.054381+00:00",
-    "2026-12-02T01:27:09.661815+00:00",
-    "2026-12-02T01:33:47.175705+00:00",
-    "2026-12-02T01:33:47.516707+00:00",
-    "2026-12-02T01:33:50.644881+00:00",
-    "2026-12-02T01:33:53.817359+00:00",
-    "2026-12-02T01:33:56.999584+00:00",
-    "2026-12-02T01:37:09.912659+00:00",
-    "2026-12-02T01:39:22.888513+00:00",
-    "2026-12-02T01:40:57.917720+00:00",
-    "2026-12-02T01:42:09.768483+00:00",
-    "2026-12-02T01:43:45.747779+00:00",
-    "2026-12-02T01:43:46.125818+00:00",
-    "2026-12-02T01:45:36.627651+00:00",
-    "2026-12-02T01:47:15.506114+00:00",
-    "2026-12-02T01:48:05.493563+00:00",
-    "2026-12-02T01:48:07.995007+00:00",
-    "2026-12-02T01:48:12.191794+00:00",
-    "2026-12-02T01:48:15.345446+00:00",
-    "2026-12-02T01:48:17.981519+00:00",
-    "2026-12-02T01:48:19.017690+00:00",
-    "2026-12-02T01:48:26.720043+00:00",
-    "2026-12-02T01:48:32.988587+00:00",
-    "2026-12-02T01:48:35.034624+00:00",
-    "2026-12-02T01:48:36.088030+00:00",
-    "2026-12-02T01:48:40.709239+00:00",
-    "2026-12-02T01:48:42.578696+00:00",
-    "2026-12-02T01:48:45.081703+00:00",
-    "2026-12-02T01:48:49.889502+00:00",
-    "2026-12-02T01:48:54.403306+00:00",
-    "2026-12-02T01:48:57.006124+00:00",
-    "2026-12-02T01:48:58.892042+00:00",
-    "2026-12-02T01:49:04.295697+00:00",
-    "2026-12-02T01:49:06.444440+00:00",
-    "2026-12-02T01:49:12.121402+00:00",
-    "2026-12-02T01:49:13.196346+00:00",
-    "2026-12-02T01:49:14.412397+00:00",
-    "2026-12-02T01:49:20.895490+00:00",
-    "2026-12-02T01:49:23.802368+00:00",
-    "2026-12-02T01:49:33.119361+00:00",
-    "2026-12-02T01:49:34.426677+00:00",
-    "2026-12-02T01:49:43.134069+00:00",
-    "2026-12-02T01:49:47.417485+00:00",
-    "2026-12-02T01:49:47.910674+00:00",
-    "2026-12-02T01:49:55.253889+00:00",
-    "2026-12-02T01:49:56.864081+00:00",
-    "2026-12-02T01:50:02.291131+00:00",
-    "2026-12-02T01:50:02.423206+00:00",
-    "2026-12-02T01:50:09.458974+00:00",
-    "2026-12-02T01:50:11.639142+00:00",
-    "2026-12-02T01:50:13.840301+00:00",
-    "2026-12-02T01:50:18.179211+00:00",
-    "2026-12-02T01:50:23.471857+00:00",
-    "2026-12-02T01:50:26.741508+00:00",
-    "2026-12-02T01:50:29.378230+00:00",
-    "2026-12-02T01:50:32.078171+00:00",
-    "2026-12-02T01:50:36.134266+00:00",
-    "2026-12-02T01:50:37.352965+00:00",
-    "2026-12-02T01:50:42.143541+00:00",
-    "2026-12-02T01:50:44.806057+00:00",
-    "2026-12-02T01:50:49.703707+00:00",
-    "2026-12-02T01:50:53.154801+00:00",
-    "2026-12-02T01:50:58.423975+00:00",
-    "2026-12-02T01:51:00.128020+00:00",
-    "2026-12-02T01:51:05.802640+00:00",
-    "2026-12-02T01:51:07.219297+00:00",
-    "2026-12-02T01:51:12.482529+00:00",
-    "2026-12-02T01:51:12.598772+00:00",
-    "2026-12-02T01:51:17.293993+00:00",
-    "2026-12-02T01:51:17.664931+00:00",
-    "2026-12-02T01:51:22.512294+00:00",
-    "2026-12-02T01:51:26.184391+00:00",
-    "2026-12-02T01:51:27.798270+00:00",
-    "2026-12-02T01:51:34.611751+00:00",
-    "2026-12-02T01:51:38.349823+00:00",
-    "2026-12-02T01:51:43.990372+00:00",
-    "2026-12-02T01:51:51.252692+00:00",
-    "2026-12-02T01:51:55.003314+00:00",
-    "2026-12-02T01:51:57.522393+00:00",
-    "2026-12-02T01:51:57.648094+00:00",
-    "2026-12-02T01:51:59.499020+00:00",
-    "2026-12-02T01:52:05.107944+00:00",
-    "2026-12-02T01:52:09.595661+00:00",
-    "2026-12-02T01:52:14.222825+00:00",
-    "2026-12-02T01:52:15.496401+00:00",
-    "2026-12-02T01:52:17.499555+00:00",
-    "2026-12-02T01:52:18.037609+00:00",
-    "2026-12-02T01:52:21.077172+00:00",
-    "2026-12-02T01:52:24.964348+00:00",
-    "2026-12-02T01:52:30.398251+00:00",
-    "2026-12-02T01:52:30.427936+00:00",
-    "2026-12-02T01:52:38.685845+00:00",
-    "2026-12-02T01:52:39.413338+00:00",
-    "2026-12-02T01:52:39.497763+00:00",
-    "2026-12-02T01:52:42.379897+00:00",
-    "2026-12-02T01:52:45.235482+00:00",
-    "2026-12-02T01:52:54.478381+00:00",
-    "2026-12-02T01:52:56.018979+00:00",
-    "2026-12-02T01:53:03.094845+00:00",
-    "2026-12-02T01:53:03.973504+00:00",
-    "2026-12-02T01:53:08.155378+00:00",
-    "2026-12-02T01:53:10.165290+00:00",
-    "2026-12-02T01:53:13.162384+00:00",
-    "2026-12-02T01:53:15.970829+00:00",
-    "2026-12-02T01:53:19.657361+00:00",
-    "2026-12-02T01:53:20.632000+00:00",
-    "2026-12-02T01:54:48.841851+00:00",
-    "2026-12-02T01:55:15.310301+00:00",
-    "2026-12-02T09:34:12.346732+00:00",
-    "2026-12-02T09:34:15.624902+00:00",
-    "2026-12-02T09:34:18.653777+00:00",
-    "2026-12-02T09:34:21.775886+00:00",
-    "2026-12-02T09:34:25.089068+00:00",
-    "2026-12-02T09:34:28.249341+00:00",
-    "2026-12-02T09:34:31.427842+00:00",
-    "2026-12-02T09:34:34.580334+00:00",
-    "2026-12-02T09:34:37.860335+00:00",
-    "2026-12-02T09:34:41.193986+00:00",
-    "2026-12-02T09:34:44.368817+00:00",
-    "2026-12-02T09:35:26.098543+00:00",
-    "2026-12-02T09:36:23.822405+00:00",
-    "2026-12-02T09:37:20.564690+00:00",
-    "2026-12-02T09:39:15.064636+00:00",
-    "2026-12-02T09:40:10.308985+00:00",
-    "2026-12-02T09:40:10.484885+00:00",
-    "2026-12-02T09:40:10.653314+00:00",
-    "2026-12-02T09:43:21.975026+00:00",
-    "2026-12-02T09:45:54.914103+00:00",
-    "2026-12-02T09:46:32.065343+00:00",
-    "2026-12-02T09:48:38.690534+00:00",
-    "2026-12-02T09:48:39.153828+00:00",
-    "2026-12-02T09:49:55.890447+00:00",
-    "2026-12-02T09:54:35.039941+00:00",
-    "2026-12-02T09:55:18.547223+00:00",
-    "2026-12-02T09:56:38.760419+00:00",
-    "2026-12-02T09:58:05.637209+00:00",
-    "2026-12-02T09:59:04.983348+00:00",
-    "2026-12-02T09:59:55.869718+00:00",
-    "2026-12-02T10:00:39.589742+00:00",
-    "2026-12-02T10:02:06.930105+00:00",
-    "2026-12-02T10:04:06.613317+00:00",
-    "2026-12-02T10:05:03.738748+00:00",
-    "2026-12-02T10:06:13.648476+00:00",
-    "2026-12-02T10:07:49.843703+00:00",
-    "2026-12-02T10:09:18.526758+00:00",
-    "2026-12-02T10:12:22.631106+00:00",
-    "2026-12-02T10:12:22.916007+00:00",
-    "2026-12-02T10:12:26.036334+00:00",
-    "2026-12-02T10:12:29.297639+00:00",
-    "2026-12-02T10:12:32.437174+00:00",
-    "2026-12-02T10:14:38.149776+00:00",
-    "2026-12-02T10:18:51.820079+00:00",
-    "2026-12-02T10:21:24.232055+00:00",
-    "2026-12-02T10:23:06.454890+00:00",
-    "2026-12-02T10:24:42.351041+00:00",
-    "2026-12-02T10:28:15.166470+00:00",
-    "2026-12-02T10:29:13.669120+00:00",
-    "2026-12-02T10:29:15.461556+00:00",
-    "2026-12-02T10:29:20.526742+00:00",
-    "2026-12-02T10:29:24.831475+00:00",
-    "2026-12-02T10:29:27.022615+00:00",
-    "2026-12-02T10:29:31.132729+00:00",
-    "2026-12-02T10:29:36.883828+00:00",
-    "2026-12-02T10:29:41.171281+00:00",
-    "2026-12-02T10:29:44.567087+00:00",
-    "2026-12-02T10:29:44.635868+00:00",
-    "2026-12-02T10:29:48.399719+00:00",
-    "2026-12-02T10:29:54.206070+00:00",
-    "2026-12-02T10:29:57.400813+00:00",
-    "2026-12-02T10:30:04.329912+00:00",
-    "2026-12-02T10:30:04.938327+00:00",
-    "2026-12-02T10:30:05.831797+00:00",
-    "2026-12-02T10:30:14.005618+00:00",
-    "2026-12-02T10:30:18.779418+00:00",
-    "2026-12-02T10:30:29.669966+00:00",
-    "2026-12-02T10:30:31.684114+00:00",
-    "2026-12-02T10:30:35.050181+00:00",
-    "2026-12-02T10:30:38.037588+00:00",
-    "2026-12-02T10:30:41.622483+00:00",
-    "2026-12-02T10:30:43.179902+00:00",
-    "2026-12-02T10:30:45.800318+00:00",
-    "2026-12-02T10:30:55.109566+00:00",
-    "2026-12-02T10:30:56.083065+00:00",
-    "2026-12-02T10:30:56.527863+00:00",
-    "2026-12-02T10:31:01.090853+00:00",
-    "2026-12-02T10:31:03.799434+00:00",
-    "2026-12-02T10:31:04.954881+00:00",
-    "2026-12-02T10:31:12.753464+00:00",
-    "2026-12-02T10:31:14.043612+00:00",
-    "2026-12-02T10:31:15.089839+00:00",
-    "2026-12-02T10:31:15.825789+00:00",
-    "2026-12-02T10:31:24.784996+00:00",
-    "2026-12-02T10:31:25.315678+00:00",
-    "2026-12-02T10:31:29.142110+00:00",
-    "2026-12-02T10:31:30.252726+00:00",
-    "2026-12-02T10:31:36.058065+00:00",
-    "2026-12-02T10:31:36.869187+00:00",
-    "2026-12-02T10:31:45.677371+00:00",
-    "2026-12-02T10:31:48.085831+00:00",
-    "2026-12-02T10:31:49.056093+00:00",
-    "2026-12-02T10:31:49.318753+00:00",
-    "2026-12-02T10:31:55.950400+00:00",
-    "2026-12-02T10:31:56.187801+00:00",
-    "2026-12-02T10:32:00.404713+00:00",
-    "2026-12-02T10:32:02.660833+00:00",
-    "2026-12-02T10:32:06.582671+00:00",
-    "2026-12-02T10:32:08.821803+00:00",
-    "2026-12-02T10:32:14.028916+00:00",
-    "2026-12-02T10:32:15.362110+00:00",
-    "2026-12-02T10:32:19.416740+00:00",
-    "2026-12-02T10:32:24.922490+00:00",
-    "2026-12-02T10:32:30.689216+00:00",
-    "2026-12-02T10:32:31.223593+00:00",
-    "2026-12-02T10:32:33.699798+00:00",
-    "2026-12-02T10:32:40.172198+00:00",
-    "2026-12-02T10:32:40.555190+00:00",
-    "2026-12-02T10:32:49.323612+00:00",
-    "2026-12-02T10:32:50.337392+00:00",
-    "2026-12-02T10:32:55.255540+00:00",
-    "2026-12-02T10:32:56.311299+00:00",
-    "2026-12-02T10:33:01.347638+00:00",
-    "2026-12-02T10:33:04.987113+00:00",
-    "2026-12-02T10:33:08.467492+00:00",
-    "2026-12-02T10:33:14.915328+00:00",
-    "2026-12-02T10:33:16.314980+00:00",
-    "2026-12-02T10:33:20.910078+00:00",
-    "2026-12-02T10:33:21.450295+00:00",
-    "2026-12-02T10:33:24.355883+00:00",
-    "2026-12-02T10:33:29.192034+00:00",
-    "2026-12-02T10:33:30.295365+00:00",
-    "2026-12-02T10:33:30.639715+00:00",
-    "2026-12-02T10:33:33.944504+00:00",
-    "2026-12-02T10:35:13.411462+00:00",
-    "2026-12-02T10:36:10.513490+00:00",
     "2026-12-03T00:34:13.728760+00:00",
     "2026-12-03T00:34:16.859339+00:00",
     "2026-12-03T00:34:20.047672+00:00",
@@ -5045,28 +4792,222 @@
     "2026-12-03T10:19:00.075976+00:00",
     "2026-12-03T10:19:00.382920+00:00",
     "2026-12-03T10:20:31.706072+00:00",
-    "2026-12-03T10:21:25.216477+00:00"
+    "2026-12-03T10:21:25.216477+00:00",
+    "2026-12-04T00:34:18.561309+00:00",
+    "2026-12-04T00:34:21.625362+00:00",
+    "2026-12-04T00:34:24.828757+00:00",
+    "2026-12-04T00:34:28.037354+00:00",
+    "2026-12-04T00:34:31.214105+00:00",
+    "2026-12-04T00:34:34.425817+00:00",
+    "2026-12-04T00:34:37.616138+00:00",
+    "2026-12-04T00:34:40.814855+00:00",
+    "2026-12-04T00:34:44.014015+00:00",
+    "2026-12-04T00:34:47.224949+00:00",
+    "2026-12-04T00:34:50.412357+00:00",
+    "2026-12-04T00:34:53.612719+00:00",
+    "2026-12-04T00:34:56.808438+00:00",
+    "2026-12-04T00:35:00.012371+00:00",
+    "2026-12-04T00:35:03.225319+00:00",
+    "2026-12-04T00:35:06.424793+00:00",
+    "2026-12-04T00:35:09.619217+00:00",
+    "2026-12-04T00:35:12.809456+00:00",
+    "2026-12-04T00:35:16.024631+00:00",
+    "2026-12-04T00:35:19.213100+00:00",
+    "2026-12-04T00:35:22.423813+00:00",
+    "2026-12-04T00:35:25.614322+00:00",
+    "2026-12-04T00:36:45.595574+00:00",
+    "2026-12-04T00:40:26.385039+00:00",
+    "2026-12-04T00:41:14.532874+00:00",
+    "2026-12-04T00:43:16.187298+00:00",
+    "2026-12-04T00:44:11.621851+00:00",
+    "2026-12-04T00:44:11.754961+00:00",
+    "2026-12-04T00:44:12.005417+00:00",
+    "2026-12-04T00:45:34.371663+00:00",
+    "2026-12-04T00:47:51.767976+00:00",
+    "2026-12-04T00:49:15.261976+00:00",
+    "2026-12-04T00:50:51.905798+00:00",
+    "2026-12-04T00:51:47.311488+00:00",
+    "2026-12-04T00:53:06.995025+00:00",
+    "2026-12-04T00:55:28.675871+00:00",
+    "2026-12-04T00:56:33.885323+00:00",
+    "2026-12-04T00:57:38.638548+00:00",
+    "2026-12-04T00:59:28.896966+00:00",
+    "2026-12-04T01:01:10.482600+00:00",
+    "2026-12-04T01:02:02.739108+00:00",
+    "2026-12-04T01:03:27.649202+00:00",
+    "2026-12-04T01:06:14.301027+00:00",
+    "2026-12-04T01:06:14.522150+00:00",
+    "2026-12-04T01:06:17.655667+00:00",
+    "2026-12-04T01:06:20.898328+00:00",
+    "2026-12-04T01:07:16.718962+00:00",
+    "2026-12-04T01:09:29.655923+00:00",
+    "2026-12-04T01:11:02.936253+00:00",
+    "2026-12-04T01:11:55.734267+00:00",
+    "2026-12-04T01:12:53.199526+00:00",
+    "2026-12-04T01:12:54.693074+00:00",
+    "2026-12-04T01:12:59.149691+00:00",
+    "2026-12-04T01:13:02.464519+00:00",
+    "2026-12-04T01:13:05.382808+00:00",
+    "2026-12-04T01:13:09.088566+00:00",
+    "2026-12-04T01:13:16.492918+00:00",
+    "2026-12-04T01:13:18.029420+00:00",
+    "2026-12-04T01:13:21.520767+00:00",
+    "2026-12-04T01:13:23.559727+00:00",
+    "2026-12-04T01:13:26.112978+00:00",
+    "2026-12-04T01:13:28.916128+00:00",
+    "2026-12-04T01:13:30.722904+00:00",
+    "2026-12-04T01:13:33.490660+00:00",
+    "2026-12-04T01:13:38.108500+00:00",
+    "2026-12-04T01:13:38.974779+00:00",
+    "2026-12-04T01:13:43.402387+00:00",
+    "2026-12-04T01:13:45.383407+00:00",
+    "2026-12-04T01:13:51.506804+00:00",
+    "2026-12-04T01:13:51.746742+00:00",
+    "2026-12-04T01:13:56.793083+00:00",
+    "2026-12-04T01:13:58.138122+00:00",
+    "2026-12-04T01:14:03.717983+00:00",
+    "2026-12-04T01:14:04.325809+00:00",
+    "2026-12-04T01:14:10.233372+00:00",
+    "2026-12-04T01:14:14.311634+00:00",
+    "2026-12-04T01:14:18.915943+00:00",
+    "2026-12-04T01:14:23.234936+00:00",
+    "2026-12-04T01:14:24.982890+00:00",
+    "2026-12-04T01:14:25.454799+00:00",
+    "2026-12-04T01:14:28.692354+00:00",
+    "2026-12-04T01:14:34.259449+00:00",
+    "2026-12-04T01:14:39.232890+00:00",
+    "2026-12-04T01:14:42.077979+00:00",
+    "2026-12-04T01:14:43.795512+00:00",
+    "2026-12-04T01:14:47.504102+00:00",
+    "2026-12-04T01:14:49.721764+00:00",
+    "2026-12-04T01:14:53.506606+00:00",
+    "2026-12-04T01:14:57.889749+00:00",
+    "2026-12-04T01:15:02.261188+00:00",
+    "2026-12-04T01:15:07.721831+00:00",
+    "2026-12-04T01:15:13.033661+00:00",
+    "2026-12-04T01:15:19.760253+00:00",
+    "2026-12-04T01:15:19.903164+00:00",
+    "2026-12-04T01:15:25.295050+00:00",
+    "2026-12-04T01:15:25.888627+00:00",
+    "2026-12-04T01:15:30.446939+00:00",
+    "2026-12-04T01:15:34.779743+00:00",
+    "2026-12-04T01:15:34.829299+00:00",
+    "2026-12-04T01:15:37.473700+00:00",
+    "2026-12-04T01:15:38.031975+00:00",
+    "2026-12-04T01:15:44.623841+00:00",
+    "2026-12-04T01:15:47.236454+00:00",
+    "2026-12-04T01:15:49.776464+00:00",
+    "2026-12-04T01:15:49.846146+00:00",
+    "2026-12-04T01:15:57.077069+00:00",
+    "2026-12-04T01:15:59.363874+00:00",
+    "2026-12-04T01:16:04.933904+00:00",
+    "2026-12-04T01:16:07.265370+00:00",
+    "2026-12-04T01:16:10.272156+00:00",
+    "2026-12-04T01:16:12.675573+00:00",
+    "2026-12-04T01:16:15.234432+00:00",
+    "2026-12-04T01:16:18.022869+00:00",
+    "2026-12-04T01:16:22.670040+00:00",
+    "2026-12-04T01:16:23.848688+00:00",
+    "2026-12-04T01:16:30.010113+00:00",
+    "2026-12-04T01:16:32.118364+00:00",
+    "2026-12-04T01:16:35.722902+00:00",
+    "2026-12-04T01:16:39.893391+00:00",
+    "2026-12-04T01:16:47.517569+00:00",
+    "2026-12-04T01:16:54.873576+00:00",
+    "2026-12-04T01:16:55.765587+00:00",
+    "2026-12-04T01:16:59.430344+00:00",
+    "2026-12-04T01:17:00.554106+00:00",
+    "2026-12-04T01:17:02.409336+00:00",
+    "2026-12-04T01:17:08.552166+00:00",
+    "2026-12-04T01:17:11.388294+00:00",
+    "2026-12-04T01:17:12.068941+00:00",
+    "2026-12-04T01:17:14.110045+00:00",
+    "2026-12-04T01:17:19.279620+00:00",
+    "2026-12-04T01:17:24.568205+00:00",
+    "2026-12-04T01:17:25.582345+00:00",
+    "2026-12-04T01:17:28.125693+00:00",
+    "2026-12-04T01:17:33.096154+00:00",
+    "2026-12-04T01:17:33.450170+00:00",
+    "2026-12-04T01:17:37.869542+00:00",
+    "2026-12-04T01:17:43.567117+00:00",
+    "2026-12-04T01:17:47.485291+00:00",
+    "2026-12-04T01:17:51.939815+00:00",
+    "2026-12-04T01:17:52.294577+00:00",
+    "2026-12-04T01:17:57.160664+00:00",
+    "2026-12-04T01:18:00.708414+00:00",
+    "2026-12-04T01:18:01.875796+00:00",
+    "2026-12-04T01:18:05.516300+00:00",
+    "2026-12-04T01:18:08.711459+00:00",
+    "2026-12-04T01:18:15.111324+00:00",
+    "2026-12-04T01:18:19.114040+00:00",
+    "2026-12-04T01:18:22.815078+00:00",
+    "2026-12-04T01:18:28.328048+00:00",
+    "2026-12-04T01:18:29.345412+00:00",
+    "2026-12-04T01:18:31.178669+00:00",
+    "2026-12-04T01:18:35.003669+00:00",
+    "2026-12-04T01:18:37.379389+00:00",
+    "2026-12-04T01:18:42.202404+00:00",
+    "2026-12-04T01:18:42.999298+00:00",
+    "2026-12-04T01:18:50.203853+00:00",
+    "2026-12-04T01:18:50.485539+00:00",
+    "2026-12-04T01:18:53.827373+00:00",
+    "2026-12-04T01:18:53.984229+00:00",
+    "2026-12-04T01:19:02.559935+00:00",
+    "2026-12-04T01:19:07.044150+00:00",
+    "2026-12-04T01:19:09.261632+00:00",
+    "2026-12-04T01:19:10.287397+00:00",
+    "2026-12-04T01:19:12.559519+00:00",
+    "2026-12-04T01:19:16.523223+00:00",
+    "2026-12-04T01:19:18.785580+00:00",
+    "2026-12-04T01:19:19.107226+00:00",
+    "2026-12-04T01:19:27.298380+00:00",
+    "2026-12-04T01:19:27.900907+00:00",
+    "2026-12-04T01:19:31.481650+00:00",
+    "2026-12-04T01:19:35.062440+00:00",
+    "2026-12-04T01:19:41.134051+00:00",
+    "2026-12-04T01:19:41.246649+00:00",
+    "2026-12-04T01:19:44.462890+00:00",
+    "2026-12-04T01:19:48.770762+00:00",
+    "2026-12-04T01:19:50.668352+00:00",
+    "2026-12-04T01:19:57.243831+00:00",
+    "2026-12-04T01:20:00.743918+00:00",
+    "2026-12-04T01:20:02.307279+00:00",
+    "2026-12-04T01:20:07.147565+00:00",
+    "2026-12-04T01:20:15.154221+00:00",
+    "2026-12-04T01:20:15.699715+00:00",
+    "2026-12-04T01:20:18.274232+00:00",
+    "2026-12-04T01:20:19.248319+00:00",
+    "2026-12-04T01:20:20.353552+00:00",
+    "2026-12-04T01:20:25.683130+00:00",
+    "2026-12-04T01:20:28.235205+00:00",
+    "2026-12-04T01:20:34.110311+00:00",
+    "2026-12-04T01:20:36.644181+00:00",
+    "2026-12-04T01:20:38.413060+00:00",
+    "2026-12-04T01:20:40.332156+00:00",
+    "2026-12-04T01:20:44.420668+00:00",
+    "2026-12-04T01:20:50.997704+00:00",
+    "2026-12-04T01:20:51.816580+00:00",
+    "2026-12-04T01:20:52.732239+00:00",
+    "2026-12-04T01:20:58.552988+00:00",
+    "2026-12-04T01:20:58.838353+00:00",
+    "2026-12-04T01:21:02.238454+00:00",
+    "2026-12-04T01:21:05.765539+00:00",
+    "2026-12-04T01:21:08.176089+00:00",
+    "2026-12-04T01:21:11.767377+00:00",
+    "2026-12-04T01:21:14.782043+00:00",
+    "2026-12-04T01:21:17.492120+00:00",
+    "2026-12-04T01:23:17.855807+00:00",
+    "2026-12-04T01:24:10.101764+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
     "2026-12-02T16:59:49.714850-08:00",
-    "2026-12-03T02:06:47.296196-08:00"
+    "2026-12-03T02:06:47.296196-08:00",
+    "2026-12-03T16:36:48.879978-08:00"
   ],
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "The 38-Year Fake Sports League",
-      "template": "chain",
-      "formats": [
-        "clues",
-        "lab",
-        "estimate",
-        "lab"
-      ],
-      "theme": "bench",
-      "date": "2026-11-18"
-    },
     {
       "title": "When Auditors Meet Their Match",
       "template": "",
@@ -5428,9 +5369,26 @@
       ],
       "theme": "exchange",
       "date": "2026-12-03"
+    },
+    {
+      "title": "The Open Model Gap Audit",
+      "template": "model_memory",
+      "formats": [
+        "duel",
+        "estimate",
+        "lab",
+        "estimate"
+      ],
+      "theme": "audit",
+      "date": "2026-12-04"
     }
   ],
-  "model_health": {},
+  "model_health": {
+    "gemini-4-hydrogen": {
+      "n": 1,
+      "until": "2026-12-04T17:24:12.582019+00:00"
+    }
+  },
   "topics": {
     "anthropic-claude-models": {
       "name": "Anthropic Claude Models",
@@ -5762,7 +5720,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "subs": [
         "ClaudeAI",
@@ -5773,15 +5732,8 @@
         "codex",
         "singularity"
       ],
-      "mentions": 79,
+      "mentions": 80,
       "refs": [
-        {
-          "date": "2026-11-17",
-          "title": "Someone Just Solved Google's Gemini Model Selection Problem",
-          "thread": "https://www.reddit.com/r/GeminiAI/comments/1xxtz3r/someone_just_solved_googles_gemini_model/",
-          "link": "",
-          "comment": "Google is already behind, they're taking too long to release Gemini 4 Oganesson..."
-        },
         {
           "date": "2026-11-17",
           "title": "Gemini 4 Oxygen aka the next flash checkpoint. Google ain't stopping now",
@@ -5872,10 +5824,17 @@
           "thread": "https://news.ycombinator.com/item?id=50732125",
           "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
           "comment": "I have been baffled why Anthropic hasn't released a full-duplex voice model yet. That's the only reason for me to keep the ChatGPT subscription."
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Gemini 4 Live and Gemini 4 Live Translate",
+          "thread": "https://news.ycombinator.com/item?id=50732125",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "comment": "I have been baffled why Anthropic hasn't released a full-duplex voice model yet. That's the only reason for me to keep the ChatGPT subscription."
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-04",
       "subject": "ai"
     },
     "ai-cybersecurity": {
@@ -5903,7 +5862,8 @@
         "2026-11-22",
         "2026-11-23",
         "2026-11-24",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-04"
       ],
       "subs": [
         "AI_Agents",
@@ -5921,15 +5881,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 46,
+      "mentions": 47,
       "refs": [
-        {
-          "date": "2026-11-18",
-          "title": "Google confirms an \"era of autonomous attacks has arrived\" as 178 companies including banks, airlines and more are hit",
-          "thread": "https://www.reddit.com/r/OpenAI/comments/1xyee33/google_confirms_an_era_of_autonomous_attacks_has/",
-          "link": "https://www.soapcentral.com/entertainment/google-confirms-era-autonomous-attacks-arrived-178-companies-including-banks-airlines-hit",
-          "comment": "AI-generated fact check, may contain errors: Truthfulness: 65/100 Missing Context: 80/100 Sensationalised: 85/100 Fear Mongering: 80/100 Clickbait: 85/100 Summary The Reddit post title and the linked SoapCentral article conflate two completely separate cybersecurity stories published on November 16,"
-        },
         {
           "date": "2026-11-18",
           "title": "Cyber Attack Hits 178 Major Websites including IKEA, SaleForce, GitLab, Zoom by using Optimizely.",
@@ -6020,10 +5973,17 @@
           "thread": "https://news.ycombinator.com/item?id=50665488",
           "link": "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8",
           "comment": "“In my estimation of raw mathematical difficulty, breaking public-key-cryptography is not harder than solving Riemann,” Scholze said."
+        },
+        {
+          "date": "2026-12-04",
+          "title": "A fictional, and simplified, account of an AI-enabled attack",
+          "thread": "https://news.ycombinator.com/item?id=50742477",
+          "link": "https://ai-killchain.airwars.org",
+          "comment": "That feeling of dread, when you're scrolling down and see the drone footage with the boxes being handed out, and immediately realize what's going on... but there's nothing you can do."
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-11-28",
+      "last_seen": "2026-12-04",
       "subject": "ai"
     },
     "ai-and-jobs": {
@@ -6049,7 +6009,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-29",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-04"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -6065,15 +6026,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 48,
+      "mentions": 49,
       "refs": [
-        {
-          "date": "2026-11-20",
-          "title": "DeepMind Employees Are Unionising",
-          "thread": "https://news.ycombinator.com/item?id=50557885",
-          "link": "https://www.gdmunion.co.uk",
-          "comment": "This world is so bizarre. I couldn't think of a group of workers more privileged in terms of pay and perks than DeepMind employees yet this is where i'm reading about worker unions as the term shifts to be about ethical use of company products."
-        },
         {
           "date": "2026-11-20",
           "title": "AI isn't replacing your job. It's turning it into low-paid gig work",
@@ -6164,10 +6118,17 @@
           "thread": "https://news.ycombinator.com/item?id=50679023",
           "link": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things",
           "comment": "It'll just be the biggest companies passing money around without any of it trickling down to civilians"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Goldman Sachs is seeing the first signs of AI taking American jobs",
+          "thread": "https://news.ycombinator.com/item?id=50749819",
+          "link": "https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html",
+          "comment": "TLDR: jobs in AI-heavy sectors are down, but companies that use AI report hiring more people, not less."
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-11-30",
+      "last_seen": "2026-12-04",
       "subject": "ai"
     },
     "ai-in-mathematics": {
@@ -6662,7 +6623,8 @@
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-04"
       ],
       "subs": [
         "AI_Agents",
@@ -6678,15 +6640,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 106,
+      "mentions": 107,
       "refs": [
-        {
-          "date": "2026-11-19",
-          "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
-          "thread": "https://news.ycombinator.com/item?id=50533270",
-          "link": "https://github.com/RunanywhereAI/trnrt",
-          "comment": "Tokens per minute is a strange metric, I usually see tok/s. A per-second figure would be more accessible in comparing this to alternatives."
-        },
         {
           "date": "2026-11-20",
           "title": "Pete warden on local AI, open models, voice interfaces, the future of hardware",
@@ -6777,10 +6732,17 @@
           "thread": "https://news.ycombinator.com/item?id=50676752",
           "link": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
           "comment": "Downloading and executing gigabyte-sized blobs would’ve been unthinkable in the past. Combine that with the size/popularity of a centralized, “trusted” (even thought it’s really not, it’s just user uploads after all) platform for distribution and it was only a matter of time until this would be expl"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+          "thread": "https://news.ycombinator.com/item?id=50751970",
+          "link": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "comment": "Yeah, but with an Epyc 9534 and presumably 512GB of DDR5 server RAM."
         }
       ],
       "deep_dive": "2026-11-29",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-12-04",
       "subject": "ai"
     },
     "openai-company-updates": {
@@ -7372,7 +7334,8 @@
         "2026-11-18",
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "subs": [
         "ClaudeAI",
@@ -7385,29 +7348,8 @@
         "artificial",
         "singularity"
       ],
-      "mentions": 69,
+      "mentions": 72,
       "refs": [
-        {
-          "date": "2026-11-16",
-          "title": "Jensen Huang, Just 3 Weeks Ago, Claimed To Have \"Saved The World\" By Thwarting A Growing Transnational Movement Against Open-Source AI",
-          "thread": "https://www.reddit.com/r/LocalLLM/comments/1xwodqa/jensen_huang_just_3_weeks_ago_claimed_to_have/",
-          "link": "",
-          "comment": "And their revenge wasn't even served cold"
-        },
-        {
-          "date": "2026-11-16",
-          "title": "Which uncensored version of Qwen3.8 FN should I download?",
-          "thread": "https://www.reddit.com/r/LocalLLM/comments/1xwkqae/which_uncensored_version_of_qwen38_fn_should_i/",
-          "link": "",
-          "comment": "Commenting so I can follow this thread to also figure out which to use"
-        },
-        {
-          "date": "2026-11-16",
-          "title": "Highly anticipated Qwen4 Max scores a disappointing 43 on Artificial Analysis.",
-          "thread": "https://www.reddit.com/r/singularity/comments/1xxe7en/highly_anticipated_qwen4_max_scores_a/",
-          "link": "",
-          "comment": "anti-distillation efforts paying off lmao"
-        },
         {
           "date": "2026-11-17",
           "title": "Why download abliterated Flash Next models when LoRA exists?",
@@ -7484,11 +7426,32 @@
           "thread": "https://news.ycombinator.com/item?id=50735572",
           "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
           "comment": "\"Recursive self-improvement is by far the most dangerous thing our species will ever do, \" ... no. AI people need to get outside touch grass. Or go bowling and talk to actual people."
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Prelude 9B open European model",
+          "thread": "https://news.ycombinator.com/item?id=50749376",
+          "link": "https://openeurollm.eu/blog/prelude-announcement",
+          "comment": "Always glad to see another fully open source LLM. > This release includes the base model, pre-anneal and post-anneal checkpoints (instruct pending), intermediate checkpoints, the training data, the training configuration and code, W&B training logs, and evaluation results — all under Apache 2.0."
+        },
+        {
+          "date": "2026-12-04",
+          "title": "How Far Behind Are Open-Weight Models?",
+          "thread": "https://news.ycombinator.com/item?id=50748168",
+          "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+          "comment": "> Chinese and US open-weight leaders about 3 months apart by this measure Only true if the labs don't figure out anti-distillation. But as of November it looks like they're actually trying, with the attack success rate going from 54% to 0.2% in OAI's case: https://openai.com/index/combatting-adversa"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+          "thread": "https://news.ycombinator.com/item?id=50747624",
+          "link": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "comment": "Blog post: https://www.minimax.io/blog/m4"
         }
       ],
       "deep_dive": "2026-10-25",
       "subject": "ai",
-      "last_seen": "2026-12-03"
+      "last_seen": "2026-12-04"
     },
     "anthropic-company-strategy": {
       "name": "Anthropic Company Strategy and Governance",
@@ -7765,7 +7728,8 @@
         "2026-11-22",
         "2026-11-23",
         "2026-11-29",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-04"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -7780,15 +7744,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 33,
+      "mentions": 34,
       "refs": [
-        {
-          "date": "2026-10-30",
-          "title": "AI misidentifies man. Despite overwhelming evidence that AI is wrong, police still arrest and charge him.",
-          "thread": "https://www.reddit.com/r/antiai/comments/1xii209/ai_misidentifies_man_despite_overwhelming/",
-          "link": "",
-          "comment": "Wow AI face recognition, it's supposed to know that some people have nearly identical faces"
-        },
         {
           "date": "2026-11-05",
           "title": "Singapore lawmaker proposes national digital identity system for AI agents in Parliament",
@@ -7879,11 +7836,18 @@
           "thread": "https://news.ycombinator.com/item?id=50681538",
           "link": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
           "comment": "Absolutely disgusting behavior. We can do very well without such unethical practitioners in the legal profession."
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Redmond WA Police secretly implemented AI mass surveillance",
+          "thread": "https://news.ycombinator.com/item?id=50752383",
+          "link": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
+          "comment": "Great research and writeup. This is... concerning to say the least."
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-11-30"
+      "last_seen": "2026-12-04"
     },
     "ai-company-updates": {
       "name": "AI Company Updates",
@@ -8114,7 +8078,8 @@
         "2026-11-19",
         "2026-11-21",
         "2026-11-24",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -8126,15 +8091,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 28,
+      "mentions": 29,
       "refs": [
-        {
-          "date": "2026-11-16",
-          "title": "Nvidia board director cashed out $1 billion in stock before Jensen Huang scandal — Mark Stevens sold 4.2 million shares without a trading plan",
-          "thread": "https://www.reddit.com/r/technology/comments/1xww9xh/nvidia_board_director_cashed_out_1_billion_in/",
-          "link": "https://www.tomshardware.com/tech-industry/nvidia-board-director-cashed-out-usd1-billion-in-stock-before-jensen-huang-scandal-mark-stevens-sold-4-2-million-shares-without-a-trading-plan",
-          "comment": "Don't executives of this level with inside information have to file a notice to trade large positions well before they actually execute it? To dispel the notion of any insider trading, upcoming knowledge, etc. I'm sure the SEC will get right on this."
-        },
         {
           "date": "2026-11-16",
           "title": "Jensen Huang discusses comeback as Nvidia CEO with allies / Tech supporters lobby chipmaker’s board to reinstate former CEO after he resigned following affair with alleged Chinese spy",
@@ -8225,11 +8183,18 @@
           "thread": "https://news.ycombinator.com/item?id=50731700",
           "link": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
           "comment": "Been fascinating to watch money people rally behind Jensen while everyone else is like ummm this ain’t right."
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Lawmakers describe 'willful blindness' by Nvidia's Huang about national security",
+          "thread": "https://news.ycombinator.com/item?id=50731700",
+          "link": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
+          "comment": "Been fascinating to watch money people rally behind Jensen while everyone else is like ummm this ain’t right."
         }
       ],
       "deep_dive": "2026-11-22",
       "subject": "ai",
-      "last_seen": "2026-12-03"
+      "last_seen": "2026-12-04"
     },
     "faa-ai-ground-stop": {
       "name": "FAA AI Air Traffic Tool and Nationwide Ground Stops",
@@ -9407,12 +9372,13 @@
       "days": [
         "2026-11-27",
         "2026-11-30",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "subs": [
         "HackerNews"
       ],
-      "mentions": 3,
+      "mentions": 4,
       "refs": [
         {
           "date": "2026-11-27",
@@ -9434,11 +9400,18 @@
           "thread": "https://news.ycombinator.com/item?id=50740535",
           "link": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
           "comment": "I don't understand why folks go with Claude Code for these things. You cannot read the source code- why do something 'researchy' on top of it?"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Agent harnesses need their eBPF",
+          "thread": "https://news.ycombinator.com/item?id=50740535",
+          "link": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+          "comment": "I don't understand why folks go with Claude Code for these things. You cannot read the source code- why do something 'researchy' on top of it?"
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-03"
+      "last_seen": "2026-12-04"
     },
     "deepcrossattention-architecture": {
       "name": "Google DeepCrossAttention Model Architecture",
@@ -9677,12 +9650,13 @@
       "name": "AI Policy Consistency in Game Engines",
       "first_seen": "2026-12-03",
       "days": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "subs": [
         "HackerNews"
       ],
-      "mentions": 2,
+      "mentions": 3,
       "refs": [
         {
           "date": "2026-12-03",
@@ -9697,22 +9671,30 @@
           "thread": "https://news.ycombinator.com/item?id=50729675",
           "link": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
           "comment": "Who cares? If LLM generated code can move faster and have higher quality it will win, if this policy can produce better quality, then it will win. Remember Notch? He was decrying AI usage just 12 months ago and now is all in vibe coding his next game."
+        },
+        {
+          "date": "2026-12-04",
+          "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+          "thread": "https://news.ycombinator.com/item?id=50729675",
+          "link": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+          "comment": "Who cares? If LLM generated code can move faster and have higher quality it will win, if this policy can produce better quality, then it will win. Remember Notch? He was decrying AI usage just 12 months ago and now is all in vibe coding his next game."
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-03"
+      "last_seen": "2026-12-04"
     },
     "ai-org-design": {
       "name": "AI Adoption as an Organization Design Problem",
       "first_seen": "2026-12-03",
       "days": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "subs": [
         "HackerNews"
       ],
-      "mentions": 2,
+      "mentions": 3,
       "refs": [
         {
           "date": "2026-12-03",
@@ -9727,11 +9709,18 @@
           "thread": "https://news.ycombinator.com/item?id=50733215",
           "link": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
           "comment": "> specifically about an employee’s suggestion to continue manually testing some manual security processes instead of using AI to do so. It did not help that his language was quite brusque (“that’s bullshit and loser thinking” was the headline quote). I have cancelled my proton sub because I do not b"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "AI adoption is an org design problem",
+          "thread": "https://news.ycombinator.com/item?id=50733215",
+          "link": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
+          "comment": "> specifically about an employee’s suggestion to continue manually testing some manual security processes instead of using AI to do so. It did not help that his language was quite brusque (“that’s bullshit and loser thinking” was the headline quote). I have cancelled my proton sub because I do not b"
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-03"
+      "last_seen": "2026-12-04"
     }
   }
 }
