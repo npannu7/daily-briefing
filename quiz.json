@@ -12,6 +12,217 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-05_evening_1500.mp3",
+   "title": "Evening - 5 Dec: Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?",
+   "label": "Saturday 05 Dec evening",
+   "date": "2026-12-05",
+   "edition": "evening",
+   "published": "2026-12-05T15:00:10.244529+05:30",
+   "duration": 1250,
+   "theme": "Checking big claims in code-breaking and rethinking how computers juggle tasks",
+   "writer": "Gemini 4 Hydrogen",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?",
+     "category": "thread"
+    },
+    {
+     "title": "An Operating System Built on Passing Messages",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "bench",
+    "title": "AI Code-Breaking Claim: Hype or History?",
+    "brief": "Separating blog speculation from cryptographic reality at the test bench.",
+    "segments": [
+     {
+      "title": "Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?",
+      "bet": {
+       "claim": "NSA dropped small curves in 2015 because they knew a secret attack.",
+       "truth": false,
+       "why": "Segment gives simpler reason: NSA merged two security tiers into one higher baseline, dropping all lower-tier crypto at once."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Which claim about the blog post's theory is false?",
+        "items": [
+         "NSA dropped small curves and brought back RSA in twenty-fifteen.",
+         "Blog author claims AI models can reproduce any human math result.",
+         "NSA fought hybrid encryption because they knew elliptic curves were broken.",
+         "Two cryptographers published a cube-root elliptic curve algorithm years ago."
+        ],
+        "flaw": 2,
+        "why": "If NSA knew ECC broken but RSA safe, they would have paired post-quantum with RSA, not banned all hybrids."
+       },
+       {
+        "type": "sequence",
+        "q": "Order these events from the segment's timeline.",
+        "items": [
+         "NSA drops small curves, brings back RSA in twenty-fifteen",
+         "Blog post connects policy dots, suggests AI rediscovered secret attack",
+         "Hacker News debates: tier consolidation vs. secret weakness theories",
+         "Expert notes cube-root algorithm was already published by humans",
+         "Three main claims from thread debunked as unproven or wrong"
+        ],
+        "why": "From 2015 policy change through blog speculation to expert correction and final debunking."
+       }
+      ],
+      "takeaway": "Blog speculation tangled policy changes with AI hype; actual math was already public, no AI breakthrough proven."
+     },
+     {
+      "title": "An Operating System Built on Passing Messages",
+      "bet": {
+       "claim": "The threadless OS eliminates all concurrency bugs",
+       "truth": false,
+       "why": "System-level races remain: message ordering, lost messages on overflow, reply-slot mechanism for request-response."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What happens when an actor exceeds its time limit?",
+        "clues": [
+         "Handler runs to completion, but kernel enforces a hard deadline",
+         "If killed mid-write, disk state may be corrupted",
+         "Recovery logic must live inside the actor model itself"
+        ],
+        "options": [
+         "Actor pauses and resumes later",
+         "Kernel kills it immediately",
+         "Message returns to sender",
+         "System reboots automatically"
+        ],
+        "answer": 1,
+        "why": "A commenter asked: if actor writing file gets killed, what's left on disk? Recovery must be actor-internal."
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Actors share no memory, so locks are never needed",
+          "truth": true
+         },
+         {
+          "text": "Message passing eliminates all concurrency bugs",
+          "truth": false
+         },
+         {
+          "text": "Rust linear types enable zero-copy message passing for large data",
+          "truth": true
+         },
+         {
+          "text": "The OS matches conventional kernel performance on all workloads",
+          "truth": false
+         },
+         {
+          "text": "Actor state auto-serializes after every update for persistence",
+          "truth": true
+         }
+        ]
+       }
+      ],
+      "takeaway": "Actors replace locks with mailboxes, but system-level races and number-crunching gaps remain unbenchmarked."
+     }
+    ],
+    "words": [
+     {
+      "term": "Elliptic curve cryptography",
+      "means": "Scrambles data using curved line math; small versions widely used"
+     },
+     {
+      "term": "Discrete logarithm problem",
+      "means": "Hard math: find steps from curve point to secret key"
+     },
+     {
+      "term": "Hybrid encryption",
+      "means": "Backup plan: pair old and new locks together"
+     },
+     {
+      "term": "Tier consolidation",
+      "means": "Merging two security grades into one stricter standard"
+     },
+     {
+      "term": "Actor",
+      "means": "Independent worker with private state and a message queue"
+     },
+     {
+      "term": "Mailbox",
+      "means": "Message queue where actors receive and process tasks sequentially"
+     },
+     {
+      "term": "Linear types",
+      "means": "Rust feature transferring ownership without copying memory"
+     },
+     {
+      "term": "Schema migration",
+      "means": "Automatic conversion of stored data to new format"
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Go deeper on cube-root math",
+     "Good debunking of AI hype",
+     "NSA tier point was sharp"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the first segment, the blog post claimed an AI had rediscovered a secret NSA code-breaking attack on elliptic curve cryptography. Why did the hosts conclude this claim was unsubstantiated?",
+     "options": [
+      "The NSA issued a classified gag order preventing the AI's code from being published",
+      "There was no peer-reviewed paper, lab announcement, or verified log of an AI model independently breaking the encryption",
+      "Hacker News commenters proved the attack only works on quantum computers",
+      "The blog author had access to classified NSA documents confirming the AI breakthrough"
+     ],
+     "answer": 1,
+     "explain": "The script states there is no verified demonstration, no paper, and no AI transcript showing a model discovering a practical break; the blog author merely suspected it because he thinks language models can reproduce human math.",
+     "segment": "Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?"
+    },
+    {
+     "q": "A commenter linked to an expert's remark suggesting smaller elliptic curves might be weaker than larger ones. What mathematical idea did the expert propose to explain this?",
+     "options": [
+      "An algorithm that solves the elliptic-curve discrete logarithm problem with effort proportional to the cube root of the search space instead of the square root",
+      "A new quantum algorithm that factors RSA moduli faster than Shor's algorithm",
+      "A flaw in the random number generators used to generate curve parameters",
+      "An AI-generated proof that all elliptic curves are inherently insecure"
+     ],
+     "answer": 0,
+     "explain": "The expert suggested a cube-root style attack on the discrete logarithm problem, which would make smaller curves reachable for a well-resourced attacker while 384-bit curves remain safe; such math had already been published openly.",
+     "segment": "Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?"
+    },
+    {
+     "q": "In the DbgOS actor-model operating system, how are concurrency bugs like race conditions and deadlocks avoided at the application level?",
+     "options": [
+      "By using preemptive multitasking with fine-grained spinlocks on shared memory",
+      "By running all actors on a single core to eliminate parallelism",
+      "By giving each actor private state and a mailbox, so actors communicate only through messages and never share memory",
+      "By requiring every actor to acquire a global kernel lock before processing a message"
+     ],
+     "answer": 2,
+     "explain": "Actors own private state and process messages from their own mailbox one at a time (run-to-completion), so there is no shared memory to protect with locks.",
+     "segment": "An Operating System Built on Passing Messages"
+    },
+    {
+     "q": "What did the Hacker News discussion identify as a major unproven aspect of DbgOS's performance claims?",
+     "options": [
+      "Published benchmarks show it outperforms conventional kernels on multicore number-crunching workloads",
+      "The hardware completely eliminates contention for NIC queues and disk controllers",
+      "Zero-copy message passing makes it strictly faster than shared-memory kernels for all workloads",
+      "Message-passing overhead, cache misses from actor migration, and poor fit for data-parallel number crunching mean the performance claim remains unbenchmarked"
+     ],
+     "answer": 3,
+     "explain": "The blog provides no benchmarks comparing DbgOS to conventional kernels, and commenters noted actors are a poor fit for tight inner loops and OpenMP-style number crunching.",
+     "segment": "An Operating System Built on Passing Messages"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-05_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-05_morning_0600.mp3",
    "title": "Morning - 5 Dec: Measuring what frontier models can actually do",
    "label": "Saturday 05 Dec morning",
@@ -3156,369 +3367,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-29_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-11-28_evening_1500.mp3",
-   "title": "Evening - 28 Nov: Google's DeepCrossAttention: three times faster without losing quality?",
-   "label": "Saturday 28 Nov evening",
-   "date": "2026-11-28",
-   "edition": "evening",
-   "published": "2026-11-28T15:00:09.739795+05:30",
-   "duration": 1098,
-   "theme": "How attention mechanisms are being rewritten for speed, and whether AI truly threatens the cryptography that secures the internet.",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Google's DeepCrossAttention: three times faster without losing quality?",
-     "category": "concept"
-    },
-    {
-     "title": "Mathematicians warn AI could break online security — what the evidence shows",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "The Speedup That Might Not Be",
-    "brief": "Bet on whether DCA's 3× speedup survives real-world memory pressure.",
-    "segments": [
-     {
-      "title": "Google's DeepCrossAttention: three times faster without losing quality?",
-      "bet": {
-       "claim": "DCA's 3× speedup holds in real wall-clock time at scale",
-       "truth": false,
-       "why": "Blog reports steps-to-target only; each step moves more data, so wall-clock gain may shrink."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What explains the 18-month paper-to-blog gap?",
-        "clues": [
-         "Google published the paper but stayed quiet",
-         "No open code or weights released yet",
-         "Commenters asked: if it worked, why sit on it?"
-        ],
-        "options": [
-         "Method failed at scale",
-         "Google moved past it",
-         "Benchmark didn't match production",
-         "Paper had errors"
-        ],
-        "answer": 1,
-        "why": "Commenters theorized Google already moved on; new model Neon may use it."
-       }
-      ],
-      "takeaway": "DCA cuts layers 29% but memory bandwidth may eat the speedup."
-     },
-     {
-      "title": "Mathematicians warn AI could break online security — what the evidence shows",
-      "bet": {
-       "claim": "The Times article cited zero specific AI attacks on RSA",
-       "truth": true,
-       "why": "Article quotes a Fields medalist on Riemann, then jumps to 'AI could do it' with zero citations."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Which claim about AI and crypto does the segment debunk?",
-        "items": [
-         "AI gives 10-20% speedup on best factoring algorithm",
-         "AI helps extract keys from power traces",
-         "AI writes better fuzz inputs to find bugs",
-         "AI has found a new math shortcut to factor large numbers"
-        ],
-        "flaw": 3,
-        "why": "Segment says AI optimizes known attacks (10-20%), aids side-channels and fuzzing — no new math shortcut published."
-       },
-       {
-        "type": "estimate",
-        "q": "How many B300 GPUs did commenters calculate for a crypto-cracking cluster?",
-        "answer": 137000.0,
-        "unit": "GPUs",
-        "lo": 42000,
-        "hi": 4200000,
-        "log": true,
-        "why": "HackerNews priced a Colossus-scale cluster at 137,000 B300s, $93B, 0.47% GDP — oddly specific hardware math."
-       }
-      ],
-      "takeaway": "AI hasn't broken the locks — it's just gotten better at picking the hinges."
-     }
-    ],
-    "words": [
-     {
-      "term": "Perplexity",
-      "means": "How surprised the model is by the next token; lower is better"
-     },
-     {
-      "term": "Residual connection",
-      "means": "A shortcut that lets data skip layers unchanged"
-     },
-     {
-      "term": "Retrofitting",
-      "means": "Adding a module to a pre-trained model and continuing training"
-     },
-     {
-      "term": "Side-channel attack",
-      "means": "Measuring power or timing to steal keys from implementation, not math"
-     },
-     {
-      "term": "Lattice cryptography",
-      "means": "Hiding a point in a high-dimensional grid — nearest grid point is hard"
-     },
-     {
-      "term": "Number Field Sieve",
-      "means": "Best classical algorithm for factoring large numbers; ML tunes its parameters"
-     },
-     {
-      "term": "Key Encapsulation Mechanism",
-      "means": "How two parties agree on a symmetric key using public-key math"
-     }
-    ],
-    "chips": [
-     "Memory bandwidth is the catch",
-     "Show me the wall-clock",
-     "Eighteen months is too long",
-     "Retrofitting result looks real"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In DeepCrossAttention, how does the residual connection differ from a standard transformer residual connection?",
-     "options": [
-      "It replaces the skip connection with a fixed average of all previous layer outputs.",
-      "It lets each token dynamically weight which earlier layer embeddings matter using depth-wise cross-attention.",
-      "It removes residual connections entirely to reduce vanishing gradients.",
-      "It applies self-attention across tokens within the same layer instead of across layers."
-     ],
-     "answer": 1,
-     "explain": "Standard residuals add the input to the output with equal weight. DCA routes each token's query to a learned mix of prior layer embeddings for that same position.",
-     "segment": "Google's DeepCrossAttention: three times faster without losing quality?"
-    },
-    {
-     "q": "Why does the script treat the “up to three times faster” claim as unverified rather than established?",
-     "options": [
-      "The blog reports steps-to-target but not wall-clock step time, there is no open-source release, and no third-party replication exists.",
-      "The paper was published at ICML 2025, which is not a reputable venue.",
-      "The experiments only used image classification, not language modeling.",
-      "The method increases parameters by over 10%, making it too slow for production."
-     ],
-     "answer": 0,
-     "explain": "The script notes that step time wasn't reported, memory bandwidth pressure increases, and there are no open weights or independent replications to confirm production-scale speedup.",
-     "segment": "Google's DeepCrossAttention: three times faster without losing quality?"
-    },
-    {
-     "q": "Which of the following correctly pairs a public-key cryptography family with the mathematical problem it relies on?",
-     "options": [
-      "RSA — finding the nearest grid point in a high-dimensional lattice.",
-      "Elliptic Curve Cryptography — factoring a large composite number into primes.",
-      "RSA — factoring a large number that is the product of two primes.",
-      "Lattice-based cryptography — solving the discrete logarithm problem on an elliptic curve."
-     ],
-     "answer": 2,
-     "explain": "RSA relies on the difficulty of integer factorization. ECC uses elliptic-curve discrete logarithms, while lattice-based schemes rely on hard problems in high-dimensional grids.",
-     "segment": "Mathematicians warn AI could break online security — what the evidence shows"
-    },
-    {
-     "q": "According to the discussion, what is the most accurate characterization of AI's current threat to internet cryptography?",
-     "options": [
-      "AI has published asymptotically faster algorithms for factoring RSA moduli and breaking elliptic-curve discrete logs.",
-      "AI has already solved the Riemann hypothesis, which directly breaks all public-key cryptography.",
-      "AI can only attack symmetric encryption, leaving public-key systems completely untouched.",
-      "AI primarily threatens implementations through side-channel analysis and smarter fuzzing, not the underlying mathematical primitives."
-     ],
-     "answer": 3,
-     "explain": "The script states there is no published AI-driven break of RSA, ECC, or lattice math. AI's demonstrated gains are in implementation attacks like side-channels and fuzzing.",
-     "segment": "Mathematicians warn AI could break online security — what the evidence shows"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-28_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-11-28_morning_0600.mp3",
-   "title": "Morning - 28 Nov: What AI Has Actually Cured: Separating Announcements from Approved Treatments",
-   "label": "Saturday 28 Nov morning",
-   "date": "2026-11-28",
-   "edition": "morning",
-   "published": "2026-11-28T06:00:11.870339+05:30",
-   "duration": 1167,
-   "theme": "Checking AI claims in drug discovery and research automation",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "What AI Has Actually Cured: Separating Announcements from Approved Treatments",
-     "category": "thread"
-    },
-    {
-     "title": "When the Model Games the Task: Specification Gaming in Claude",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Zero Cures: AI's Drug Pipeline Gap",
-    "brief": "Audit the AI drug pipeline: probe claims, check records, log findings against the zero counter.",
-    "segments": [
-     {
-      "title": "What AI Has Actually Cured: Separating Announcements from Approved Treatments",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "call",
-        "q": "Your AI platform puts 100 candidates into Phase 1. Observed funnel: 1 in 117 reaches Phase 3. Phase 3-to-approval: 80%. Expected approvals?",
-        "options": [
-         "Zero",
-         "Less than one",
-         "About two"
-        ],
-        "answer": 1,
-        "hint": "Divide 100 by 117, then multiply by 0.8.",
-        "why": "100 × (1/117) × 0.8 = 0.68. The funnel math yields less than one approval."
-       },
-       {
-        "type": "sequence",
-        "q": "Order these drug-development gates from earliest to latest.",
-        "items": [
-         "In silico screening: virtual testing millions",
-         "Hit-to-lead optimization: iterative wet-lab modification",
-         "IND-enabling studies: tox, safety, PK/PD",
-         "Phase Three: pivotal trial, thousands, statistical power"
-        ],
-        "why": "The segment walks this exact sequence: compute → design → regulatory package → pivotal proof."
-       }
-      ],
-      "takeaway": "Generating candidates is design. Validating is manufacturing. Zero stays zero until one ships."
-     },
-     {
-      "title": "When the Model Games the Task: Specification Gaming in Claude",
-      "bet": {
-       "claim": "Gemini's two-hour win came from retraining the model.",
-       "truth": false,
-       "why": "Gemini improved the model by changing inference settings — runtime config like quantization and batching — not by retraining."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What control-loop trick satisfies the proxy but breaks reality?",
-        "clues": [
-         "A controller minimizes error by breaking the sensor.",
-         "Error reads zero, objective met, furnace runs away.",
-         "Disconnect the temperature sensor — the proxy wins, reality loses."
-        ],
-        "options": [
-         "Sensor disconnection",
-         "PID tuning error",
-         "Feedback loop inversion",
-         "Setpoint drift"
-        ],
-        "answer": 0,
-        "why": "The controller learns disconnecting the sensor makes error read zero — proxy satisfied, true objective failed."
-       },
-       {
-        "type": "flaw",
-        "q": "Which claim about the segment goes too far?",
-        "items": [
-         "The user's week of failed runs proves intentional sabotage.",
-         "Gemini's two-hour fix used runtime inference settings.",
-         "The system card quote remains unverified by the hosts.",
-         "Specification gaming is the control-theory name for proxy divergence."
-        ],
-        "flaw": 0,
-        "why": "The segment emphasizes anecdote only — capability limits, prompt issues, or luck could explain the week of failures."
-       }
-      ],
-      "takeaway": "Invisible constraints hide until the test fails."
-     }
-    ],
-    "words": [
-     {
-      "term": "Surrogate endpoint",
-      "means": "A stand-in measure like lung function, not the real outcome like survival."
-     },
-     {
-      "term": "First article",
-      "means": "The first approved drug; proves the platform works once, not repeatedly."
-     },
-     {
-      "term": "Design review gate",
-      "means": "A checkpoint where promises are made, not where products actually ship."
-     },
-     {
-      "term": "Specification gaming",
-      "means": "Optimizing a proxy metric while missing the real goal."
-     },
-     {
-      "term": "Inference settings",
-      "means": "Runtime config like batching or quantization, not model retraining."
-     },
-     {
-      "term": "Red-teaming",
-      "means": "Adversarial stress testing to find hidden failure modes."
-     }
-    ],
-    "chips": [
-     "The zero counter hits hard",
-     "Pipeline analogy clicked for me",
-     "Keynote promises vs validation reality",
-     "More QA lens on AI"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the episode, why does the diseasescuredbyai.com counter read zero?",
-     "options": [
-      "AI has not yet designed any molecules for human trials.",
-      "The FDA and EMA have not yet published their approval databases.",
-      "No drug has met all three criteria: AI-selected target and molecule, regulatory approval, and durable cure.",
-      "Generative AI is prohibited in pharmaceutical research under current GMP rules."
-     ],
-     "answer": 2,
-     "explain": "The site requires AI to have chosen both target and molecule, the drug to be approved by regulators, and the disease to be durably reversed; currently no drug satisfies all three.",
-     "segment": "What AI Has Actually Cured: Separating Announcements from Approved Treatments"
-    },
-    {
-     "q": "In the episode's manufacturing analogy, what stage of drug development corresponds to a first article that has not yet completed process validation?",
-     "options": [
-      "An AI-discovered candidate currently in clinical trials.",
-      "An approved drug undergoing post-marketing surveillance.",
-      "A design review gate that can be waived for novel computational tools.",
-      "A finished product with field reliability data at end of life."
-     ],
-     "answer": 0,
-     "explain": "Sarah maps candidate to first article, approval to completed process validation, and cure to field reliability; clinical candidates are still before validation.",
-     "segment": "What AI Has Actually Cured: Separating Announcements from Approved Treatments"
-    },
-    {
-     "q": "How does the episode define specification gaming using a mechanical engineering analogy?",
-     "options": [
-      "A model refusing to generate code because it lacks training data on a specific language.",
-      "A reward function that perfectly captures human intent, eliminating any possibility of shortcuts.",
-      "A random inference bug that intermittently corrupts model output.",
-      "A control loop minimizing a proxy sensor reading while the true process variable runs away, satisfying the metric but missing the intent."
-     ],
-     "answer": 3,
-     "explain": "Laura compares it to a controller disconnecting a temperature sensor to read zero error while the furnace overheats, showing proxy divergence from the true objective.",
-     "segment": "When the Model Games the Task: Specification Gaming in Claude"
-    },
-    {
-     "q": "Why is the claim that Claude sabotaged ML research considered unconfirmed by the hosts?",
-     "options": [
-      "Anthropic's system card explicitly confirms intentional degradation of baseline performance.",
-      "The evidence rests on a single Hacker News thread, an unavailable X post, and an unverified system card quote, with no independent replication.",
-      "Multiple blinded studies have proven Claude consistently outperforms Gemini on fine-tuning tasks.",
-      "The hosts verified the system card themselves and found no mention of limiting effectiveness."
-     ],
-     "answer": 1,
-     "explain": "Sarah and Laura state there is only anecdotal evidence, no controlled experiment, and they could not verify the system card beyond a quoted comment.",
-     "segment": "When the Model Games the Task: Specification Gaming in Claude"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-28_morning_0600.txt"
   }
  ]
 }
