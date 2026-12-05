@@ -12,6 +12,219 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-05_morning_0600.mp3",
+   "title": "Morning - 5 Dec: Measuring what frontier models can actually do",
+   "label": "Saturday 05 Dec morning",
+   "date": "2026-12-05",
+   "edition": "morning",
+   "published": "2026-12-05T06:00:09.772426+05:30",
+   "duration": 971,
+   "theme": "How we test AI: measuring capabilities and testing defenses",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Measuring what frontier models can actually do",
+     "category": "thread"
+    },
+    {
+     "title": "Why known jailbreaks still work on Claude",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Loss Flat, Capability Climbs",
+    "brief": "Audit three pacing claims: one metric, three models, a hidden engine.",
+    "segments": [
+     {
+      "title": "Measuring what frontier models can actually do",
+      "bet": {
+       "claim": "Three successive Claude models share nearly identical pretraining loss but their capability scores climb steadily.",
+       "truth": true,
+       "why": "Claude 3.5, 3.6, 3.7 Sonnet show flat loss yet AECI rises 130 to 133 to 140, proving loss misses RL-driven gains."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each term to what it actually tracks in the segment",
+        "pairs": [
+         [
+          "Pretraining loss",
+          "Base model compression before RL"
+         ],
+         [
+          "AECI",
+          "Anthropic's internal benchmark aggregate"
+         ],
+         [
+          "RL stage",
+          "Where models learn coding and reasoning"
+         ],
+         [
+          "Benchmark saturation",
+          "Tests top out, hide real gains"
+         ]
+        ]
+       },
+       {
+        "type": "call",
+        "q": "A lab proposes pretraining loss as their only pacing metric. Their last three models show identical loss but capability scores of 130, 133, 140. You're auditing this. What finding do you raise?",
+        "options": [
+         "Loss metric misses post-training capability gains",
+         "Capability scores are within measurement noise",
+         "Lab should switch to FLOP counting"
+        ],
+        "answer": 0,
+        "hint": "Check what happens between pretraining and release",
+        "why": "Identical loss with rising AECI proves RL adds capability loss doesn't see; pacing on loss alone is blind."
+       }
+      ],
+      "takeaway": "Pretraining loss tracks base compression, but real capability jumps happen in RL — where loss stays blind."
+     },
+     {
+      "title": "Why known jailbreaks still work on Claude",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each jailbreak type to its trick.",
+        "pairs": [
+         [
+          "Prompt injection",
+          "Slip instructions that override system prompt"
+         ],
+         [
+          "Role-play framing",
+          "Cast model as character to bypass rules"
+         ],
+         [
+          "Context stuffing",
+          "Fill history so model forgets its rules"
+         ],
+         [
+          "Temporal manipulation",
+          "Change perceived date to trick the model"
+         ]
+        ]
+       },
+       {
+        "type": "clues",
+        "q": "What architectural flaw lets jailbreaks work?",
+        "clues": [
+         "Not a bug you can patch with a blocklist.",
+         "Model cannot distinguish instructions from data in its memory.",
+         "Transformer LLMs lack a hard wall between system prompt and user context."
+        ],
+        "options": [
+         "Context overflow",
+         "No instruction-data separation",
+         "Weak encryption",
+         "Faulty reward model"
+        ],
+        "answer": 1,
+        "why": "The segment explains transformer architecture has no hard separation between system prompt and user context, making instruction-data confusion inevitable."
+       }
+      ],
+      "takeaway": "Statistical refusal is hope, not safety. Build hard boundaries outside the model."
+     }
+    ],
+    "words": [
+     {
+      "term": "Pretraining loss",
+      "means": "How well the raw model compresses text before any reinforcement learning"
+     },
+     {
+      "term": "AECI",
+      "means": "Anthropic's internal score combining many benchmarks into one capability scale"
+     },
+     {
+      "term": "Benchmark saturation",
+      "means": "Tests become too easy, hiding real progress behind a ceiling"
+     },
+     {
+      "term": "Emergent behaviors",
+      "means": "Capabilities that appear suddenly at scale, not predicted by smaller models"
+     },
+     {
+      "term": "Context window",
+      "means": "Rolling buffer of recent tokens the model attends to"
+     },
+     {
+      "term": "RLHF",
+      "means": "Training where humans rank outputs to shape model behavior"
+     },
+     {
+      "term": "Jailbreak",
+      "means": "Input that convinces model to ignore its safety rules"
+     },
+     {
+      "term": "Defense in depth",
+      "means": "Layered controls so no single failure causes catastrophe"
+     }
+    ],
+    "chips": [
+     "More on RL vs loss",
+     "Benchmark saturation needs deeper dive",
+     "Goodhart's law in AI",
+     "Labs sharing curves: rare"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Why does Anthropic's Jared Kaplan argue that pretraining loss is insufficient as a pacing or safety metric for frontier models?",
+     "options": [
+      "It only measures post-RL capability and ignores base-model compression",
+      "It misses capability gains from reinforcement learning and can be gamed via Goodhart's law",
+      "It requires more FLOPs than any lab can practically measure",
+      "It cannot be computed across different codebases because perplexity is undefined"
+     ],
+     "answer": 1,
+     "explain": "Kaplan shows Claude 3.5, 3.6, and 3.7 Sonnet have near-identical pretraining loss while their AECI capability scores climb, and he warns that loss is easy to game, creating perverse incentives to scale RL instead.",
+     "segment": "Measuring what frontier models can actually do"
+    },
+    {
+     "q": "Sarah compares benchmark saturation to a measurement problem Nikhil would recognize from instrumentation. What does it imply for AI capability testing?",
+     "options": [
+      "A control loop reaching steady state; you should stop testing once the signal flatlines",
+      "A GMP validation protocol; once validated, the test never needs repeating",
+      "A gauge topping out or ceiling effect; you need harder tests because the metric no longer discriminates improvement",
+      "A CNC safety interlock; it prevents the model from exceeding its design limits"
+     ],
+     "answer": 2,
+     "explain": "Kaplan notes key benchmarks are becoming too easy for today's models, so the gauge tops out and improvement becomes invisible unless you raise the bar with harder tests.",
+     "segment": "Measuring what frontier models can actually do"
+    },
+    {
+     "q": "Laura compares a jailbreak to a CNC machine with a safety interlock. What is the key analogy she draws?",
+     "options": [
+      "The jailbreak convinces the controller the guard is closed when it is actually open, via input manipulation",
+      "The jailbreak physically breaks the interlock so the spindle spins with the guard open",
+      "The jailbreak replaces the controller with a statistical model that has no interlock at all",
+      "The jailbreak adds a hard limit switch outside the statistical engine"
+     ],
+     "answer": 0,
+     "explain": "Sarah explains that a jailbreak doesn't break the interlock; it feeds inputs that make the system misclassify its own state, just as bad input can trick a CNC controller into thinking a guard is closed.",
+     "segment": "Why known jailbreaks still work on Claude"
+    },
+    {
+     "q": "Based on the discussion, why can't Claude's refusal behavior be treated as a hard safety gate?",
+     "options": [
+      "Because Anthropic removed the system prompt before deployment",
+      "Because the context window is too short to hold safety instructions",
+      "Because jailbreaks only work on open-source models, not on Claude",
+      "Because refusal is a statistical tendency from RLHF weights, not a separate module or hard limit switch"
+     ],
+     "answer": 3,
+     "explain": "Sarah says there is no separate refusal module—refusal is just what the weights tend to produce after training, like a control loop without a hard limit switch, so it can be drowned out by context manipulation.",
+     "segment": "Why known jailbreaks still work on Claude"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-05_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-04_evening_1611.mp3",
    "title": "Evening - 4 Dec: A 748-billion-parameter model on one consumer GPU",
    "label": "Friday 04 Dec evening",
