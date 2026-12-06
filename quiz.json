@@ -12,6 +12,318 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-06_morning_0600.mp3",
+   "title": "Sunday - 6 Dec: Open-Weight Models",
+   "label": "Sunday 06 Dec morning deep dive",
+   "date": "2026-12-06",
+   "edition": "morning",
+   "published": "2026-12-06T06:00:12.196412+05:30",
+   "duration": 2449,
+   "theme": "Sunday edition: Open-Weight Models - plus the week's best threads that got away",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "Open-Weight Models: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "Open-Weight Models: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "Open-Weight Models: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "Nvidia delays its financial report",
+     "category": "thread"
+    },
+    {
+     "title": "New locks for private chats",
+     "category": "thread"
+    },
+    {
+     "title": "Google tool costs four times more",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Four Drops and a Reality Check",
+    "brief": "Four days of open-weight AI drops—stake your points on which claims and numbers actually hold up.",
+    "segments": [
+     {
+      "title": "Open-Weight Models: The week's story",
+      "bet": {
+       "claim": "The top open-weight AI model now trails leading closed models by just a few weeks.",
+       "truth": false,
+       "why": "An index-based analysis puts the leading open model about three months behind, while the top US open model trails by six months."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "A new 2.74-trillion-parameter model activates only a fraction of its brain per word. How many billion parameters run per token?",
+        "answer": 66.0,
+        "unit": "billion paramete",
+        "lo": 4.2,
+        "hi": 210,
+        "log": true,
+        "why": "MiniMax-M4 routes each token to specific smaller experts, so only 66 billion of its 2.74 trillion parameters do the math at any time."
+       },
+       {
+        "type": "duel",
+        "q": "Which open-weight AI lag behind the leading closed model is bigger?",
+        "unit": "months",
+        "a": {
+         "label": "US open model lag behind top closed",
+         "value": 6.0
+        },
+        "b": {
+         "label": "Chinese open model lag behind top closed",
+         "value": 3.0
+        },
+        "why": "By the Artificial Analysis Progress Index, China's top open model trails the leading closed model by 3 months, while the US open leader trails by 6 months."
+       }
+      ],
+      "takeaway": "Open-weight AI now spans frontier models and crash physics, yet independent verification still lags behind glossy release notes."
+     },
+     {
+      "title": "Open-Weight Models: How it actually works",
+      "bet": {
+       "claim": "Open-weight AI models lag years behind private frontier models on public benchmarks.",
+       "truth": false,
+       "why": "Third-party benchmarks show top open-weight models trail proprietary leaders by roughly three to six months, not years."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each open-model piece to what it actually does.",
+        "pairs": [
+         [
+          "Open weights",
+          "Downloadable model numbers, without the build recipe"
+         ],
+         [
+          "Mixture-of-Experts",
+          "Calls only specialist sub-networks for each token"
+         ],
+         [
+          "KV cache offloading",
+          "Moves short-term memory to SSD for huge context"
+         ],
+         [
+          "Base model",
+          "Predicts next token only, not ready for chat"
+         ]
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "Prelude is a 9B dense model at 16-bit precision—too big for a 12 GB card. Adjust parameters or bits per weight to make it fit.",
+        "inputs": [
+         {
+          "id": "P",
+          "label": "Parameters",
+          "unit": "billion",
+          "min": 1.0,
+          "max": 32.0,
+          "step": 0.5,
+          "value": 9.0
+         },
+         {
+          "id": "bits",
+          "label": "Bits per weight (quantization)",
+          "unit": "bits",
+          "min": 2.0,
+          "max": 16.0,
+          "step": 0.5,
+          "value": 16.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "size",
+          "label": "Memory needed (incl. ~10% extra)",
+          "unit": "GB",
+          "expr": "P*bits/8*1.1",
+          "digits": 1,
+          "lo": 0.275,
+          "hi": 70.4
+         },
+         {
+          "id": "free",
+          "label": "Left over on a 12 GB graphics card",
+          "unit": "GB",
+          "expr": "12-size",
+          "digits": 1,
+          "lo": -58.400000000000006,
+          "hi": 11.725
+         },
+         {
+          "id": "speed",
+          "label": "Tokens per second, at best",
+          "unit": "",
+          "expr": "500/(P*1*bits/8)",
+          "digits": 0,
+          "lo": 7.8125,
+          "hi": 2000.0
+         }
+        ],
+        "goal": {
+         "target": "free",
+         "min": 1.0,
+         "max": 10.0,
+         "text": "Get between 1 and 10 GB of free memory left over.",
+         "success": "Lowering bits per weight shrinks a model's footprint fast, letting a 9B dense model fit on consumer hardware."
+        },
+        "template": "model_memory",
+        "view": {
+         "kind": "memory",
+         "size": "size",
+         "speed": "speed",
+         "vram": 12.0,
+         "device": "a 12 GB graphics card",
+         "model": "Prelude 9B (dense)"
+        }
+       }
+      ],
+      "takeaway": "Open-weight models trail private ones by months, not years, but still need post-training before acting as assistants."
+     },
+     {
+      "title": "Open-Weight Models: Reality check",
+      "bet": {
+       "claim": "The top U.S. open-weight model launched nearly six months behind the proprietary frontier, twice the Chinese leader's gap.",
+       "truth": true,
+       "why": "The lag analysis put Amazon Ergo nearly six months behind the proprietary leader, while China's Kimi K3.1 Pro was only three months back."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "MiniMax-M4 has 2.7 trillion total parameters. How many billion actually wake up to process each token?",
+        "answer": 66.0,
+        "unit": "billion",
+        "lo": 16,
+        "hi": 810,
+        "log": true,
+        "why": "Its Mixture-of-Experts design activates just 66 billion parameters per token—about 2.4% of the total—like waking only the relevant specialists."
+       },
+       {
+        "type": "flaw",
+        "q": "Four claims about this week's open-weight releases. Which one misses the catch?",
+        "items": [
+         "Crashtral adapts to a new vehicle design using eighteen times less training data.",
+         "Prelude 9B includes training logs and intermediate checkpoints under an Apache 2.0 license.",
+         "Amazon Ergo's high benchmark rank means it matches today's top proprietary models.",
+         "MiniMax-M4 frees up GPU memory by offloading its token cache to SSDs."
+        ],
+        "flaw": 2,
+        "why": "Ergo leads U.S. open-weight models on coding, but the proprietary frontier kept moving—putting it nearly six months behind today's leader."
+       }
+      ],
+      "takeaway": "Open-weight models are advancing fast, yet still launch months behind—and 'open' means very different things."
+     }
+    ],
+    "words": [
+     {
+      "term": "Mixture-of-Experts",
+      "means": "A model that routes each token to small sub-networks instead of running everything."
+     },
+     {
+      "term": "Context window",
+      "means": "The short-term memory span, in tokens, a model can hold at once."
+     },
+     {
+      "term": "Base model",
+      "means": "A raw pretrained model with no chat tuning, alignment, or safety filters."
+     },
+     {
+      "term": "4-bit compression",
+      "means": "Shrinking model numbers from 16-bit to 4-bit so they fit in less memory."
+     },
+     {
+      "term": "Open weights",
+      "means": "Downloadable model parameters you can run locally, without necessarily getting the training recipe."
+     },
+     {
+      "term": "Distillation",
+      "means": "Training a smaller student model by learning from a larger teacher model's outputs."
+     },
+     {
+      "term": "Mixture of Experts",
+      "means": "An AI design that wakes only relevant specialist parts for each token."
+     },
+     {
+      "term": "Key-value cache",
+      "means": "Working memory storing what an AI has already read or generated."
+     }
+    ],
+    "chips": [
+     "More on the physics model",
+     "Track the verification gap",
+     "Too many model numbers",
+     "Keep the pub-quiz pace"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "The OpenEuroLLM consortium stressed that Prelude is a base model, not a chatbot. What does that mean for someone wanting to use it out of the box?",
+     "options": [
+      "It cannot run on consumer hardware because it needs a thousand GPUs",
+      "It performs next-token prediction only and lacks instruction tuning, alignment, and safety filters",
+      "It is only licensed for European languages and cannot process English",
+      "It has already been instruction-tuned but the weights are encrypted"
+     ],
+     "answer": 1,
+     "explain": "The hosts describe Prelude as a base model with no instruction tuning, alignment, or safety filtering—raw next-token prediction that should not be deployed as a chatbot without further fine-tuning.",
+     "segment": "What happened next"
+    },
+    {
+     "q": "How does an 'open-weight' AI model differ from traditional open-source software?",
+     "options": [
+      "Open-weight models require an API key and cannot run on your own hardware",
+      "Open-weight models are smaller than open-source models and cannot be fine-tuned",
+      "Open-weight models always include the training data and source code under a permissive license",
+      "You can download and run the parameter files locally, but the training code, data, and recipe may remain private"
+     ],
+     "answer": 3,
+     "explain": "Open weights are compared to receiving a binary without the build scripts: the parameters can be downloaded and run locally, while training code, data, and methodology often stay private.",
+     "segment": "Open-Weight Models: How it actually works"
+    },
+    {
+     "q": "In accounting terms, what does a 'material weakness' in internal controls over financial reporting indicate?",
+     "options": [
+      "The auditor believes the reporting process might not catch a significant error before publication, so management and auditor sign-off cannot proceed",
+      "The company's quarterly numbers are definitely fraudulent and must be restated",
+      "The delay is caused by a minor spreadsheet typo that will be fixed in hours",
+      "The company has failed to file its report with the SEC and faces automatic delisting"
+     ],
+     "answer": 0,
+     "explain": "A material weakness means the auditor believes the financial reporting process might miss a significant error before release, blocking the required management and auditor sign-off until it is fixed or disclosed.",
+     "segment": "Nvidia delays its financial report"
+    },
+    {
+     "q": "Why does WireGuard's optional pre-shared key protect a tunnel even if elliptic-curve cryptography is weakened by new attacks?",
+     "options": [
+      "It forces the connection to use post-quantum algorithms exclusively for all traffic",
+      "It automatically migrates the tunnel to WireGuard version two without user intervention",
+      "It replaces the public-key handshake with symmetric shared-secret encryption, so an attacker must brute-force the key rather than solve a math puzzle",
+      "It physically requires a USB drive to be inserted into both endpoints before connecting"
+     ],
+     "answer": 2,
+     "explain": "The pre-shared key uses symmetric encryption, removing the vulnerable public-key math puzzle so breaking the tunnel requires brute-forcing a 256-bit key instead.",
+     "segment": "New locks for private chats"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-06_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-05_evening_1500.mp3",
    "title": "Evening - 5 Dec: Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?",
    "label": "Saturday 05 Dec evening",
@@ -3031,342 +3343,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-29_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-11-29_morning_0600.mp3",
-   "title": "Sunday - 29 Nov: Local LLMs and Hardware",
-   "label": "Sunday 29 Nov morning deep dive",
-   "date": "2026-11-29",
-   "edition": "morning",
-   "published": "2026-11-29T06:00:10.519016+05:30",
-   "duration": 2141,
-   "theme": "Sunday edition: Local LLMs and Hardware - plus the week's best threads that got away",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": true,
-   "segments": [
-    {
-     "title": "What happened next",
-     "category": "followup"
-    },
-    {
-     "title": "Local LLMs and Hardware: The week's story",
-     "category": "deepdive"
-    },
-    {
-     "title": "Local LLMs and Hardware: How it actually works",
-     "category": "deepdive"
-    },
-    {
-     "title": "Local LLMs and Hardware: Reality check",
-     "category": "deepdive"
-    },
-    {
-     "title": "Visualize your coding sessions in one graph",
-     "category": "thread"
-    },
-    {
-     "title": "A wrong rent tip led to eviction",
-     "category": "thread"
-    },
-    {
-     "title": "Hidden payments might change what bots say",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Local AI's Hidden Trap",
-    "brief": "He tests model files for hidden exploits at the bench.",
-    "segments": [
-     {
-      "title": "Local LLMs and Hardware: The week's story",
-      "bet": {
-       "claim": "Antivirus engines scanning only the last few kilobytes of a model file will miss a compressed malicious payload hidden there.",
-       "truth": true,
-       "why": "The payload used raw Deflate compression with no file signature in the final kilobytes, so AV engines checking only the tail saw nothing."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the steps of the malicious GGUF exploit from upload to execution",
-        "items": [
-         "Attacker uploads GGUF model with malicious chat template",
-         "Template silently prepends invisible system directive to every prompt",
-         "Directive tells model to read file off disk and extract hidden tail bytes",
-         "Hidden payload executes on user's machine"
-        ],
-        "why": "The chat template runs first, then instructs the model to fetch and run the appended payload — a two-stage supply-chain attack."
-       },
-       {
-        "type": "estimate",
-        "q": "How many Hugging Face model templates were parsed statically in the scan?",
-        "answer": 572000.0,
-        "unit": "templates",
-        "lo": 10000,
-        "hi": 2000000,
-        "log": true,
-        "why": "The scanner fetched only file starts and ends, parsing 572,000 chat templates without downloading full models."
-       }
-      ],
-      "takeaway": "A model file's chat template can hide invisible instructions and a delayed malicious payload."
-     },
-     {
-      "title": "Local LLMs and Hardware: How it actually works",
-      "bet": {
-       "claim": "The malicious code hides inside the model weights themselves",
-       "truth": false,
-       "why": "Malware lives in the chat template metadata and appended bytes after the tensor table; weights stay clean"
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What container format has the vulnerability?",
-        "clues": [
-         "It's the container format most local LLMs use today, like a ZIP that knows its own layout",
-         "Its header points to tensor byte ranges; anything after the last tensor is ignored by the loader",
-         "A scanner called gguf-radar can parse its template and file tail statically to rebuild a clean file"
-        ],
-        "options": [
-         "GGUF",
-         "Safetensors",
-         "ONNX",
-         "PyTorch"
-        ],
-        "answer": 0,
-        "why": "GGUF's lenient parser leaves slack space after tensors; Safetensors refuses such files entirely"
-       },
-       {
-        "type": "match",
-        "q": "Match each term to its role",
-        "pairs": [
-         [
-          "GGUF",
-          "Container format with slack space after tensors"
-         ],
-         [
-          "Safetensors",
-          "Stricter format refusing files with extra bytes"
-         ],
-         [
-          "chat template",
-          "Jinja2 program shaping every model reply"
-         ],
-         [
-          "gguf-radar",
-          "Scanner reading template and tail statically"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "GGUF's slack space hides malware in metadata and file tail; weights stay clean. Scan every file before use."
-     },
-     {
-      "title": "Local LLMs and Hardware: Reality check",
-      "bet": {
-       "claim": "Safetensors format blocks both malware attack vectors used in the wild",
-       "truth": false,
-       "why": "Safetensors stops trailing-byte attacks by design, but chat-template poisoning works on any format carrying templates."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Most Hugging Face model repos contain malware.",
-          "truth": false
-         },
-         {
-          "text": "GGUF files can hide executable code after the model weights.",
-          "truth": true
-         },
-         {
-          "text": "Safetensors format is vulnerable to the same trailing-bytes attack.",
-          "truth": false
-         },
-         {
-          "text": "Chat template poisoning works on both GGUF and Safetensors models.",
-          "truth": true
-         },
-         {
-          "text": "The malware scan downloaded all model weights to analyze them.",
-          "truth": false
-         }
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Slide prevalence, sensitivity, specificity. See why even a great scanner flags mostly clean repos as malicious.",
-        "inputs": [
-         {
-          "id": "prev",
-          "label": "Share who are malicious",
-          "unit": "%",
-          "min": 0.01,
-          "max": 50.0,
-          "step": 0.5,
-          "value": 0.01
-         },
-         {
-          "id": "sens",
-          "label": "Catches real cases (sensitivity)",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 95.0
-         },
-         {
-          "id": "spec",
-          "label": "Clears the rest (specificity)",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 95.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "tp",
-          "label": "Real cases flagged, of 1000",
-          "unit": "",
-          "expr": "1000*prev/100*sens/100",
-          "digits": 1,
-          "lo": 0.05,
-          "hi": 499.5
-         },
-         {
-          "id": "fp",
-          "label": "Flagged by mistake, of 1000",
-          "unit": "",
-          "expr": "1000*(1-prev/100)*(1-spec/100)",
-          "digits": 1,
-          "lo": 0.49999999999994493,
-          "hi": 499.95
-         },
-         {
-          "id": "ppv",
-          "label": "Of those flagged, really are malicious",
-          "unit": "%",
-          "expr": "100*tp/(tp+fp)",
-          "digits": 1,
-          "lo": 0.01,
-          "hi": 99.9
-         }
-        ],
-        "goal": {
-         "target": "ppv",
-         "min": 50.0,
-         "max": 100.0,
-         "text": "Get PPV above 50%",
-         "success": "At real prevalence, even 95/95 scanner gives near-zero PPV. You need higher prevalence or near-perfect specificity."
-        },
-        "template": "base_rate",
-        "view": {
-         "kind": "dots",
-         "prev": "prev",
-         "tp": "tp",
-         "fp": "fp",
-         "who": "model repositories",
-         "condition": "are malicious",
-         "flagged": "flagged"
-        }
-       }
-      ],
-      "takeaway": "Model file format choice decides half your attack surface; the other half lives in the chat template."
-     }
-    ],
-    "words": [
-     {
-      "term": "GGUF",
-      "means": "The common model format that bundles weights, metadata, and a chat template together."
-     },
-     {
-      "term": "Chat template",
-      "means": "A mini-program in model metadata that formats every prompt before the model sees it."
-     },
-     {
-      "term": "Prefill",
-      "means": "The initial crunch through your prompt before token generation starts."
-     },
-     {
-      "term": "Supply-chain time bomb",
-      "means": "Malicious code activated days after upload to catch users off guard."
-     },
-     {
-      "term": "Safetensors",
-      "means": "Stricter model format that rejects any file with bytes beyond the declared tensors"
-     },
-     {
-      "term": "gguf-radar",
-      "means": "Open-source scanner that parses templates and file tails statically to detect and remove payloads"
-     },
-     {
-      "term": "LoRA adapter",
-      "means": "Small correction layer trained on your data; swaps in safely."
-     }
-    ],
-    "chips": [
-     "Scan every model file",
-     "Rebuild from clean weights",
-     "Run in isolation",
-     "More like this segment"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the discussion of OpenAI's claimed VP/VNP separation, what does Laura compare the Lean proof and GitHub commit history to, from a quality-assurance perspective?",
-     "options": [
-      "A marketing brochure that needs customer sign-off",
-      "A provisional patent filing",
-      "An audit log and machine-verifiable deliverable",
-      "A design review without test data"
-     ],
-     "answer": 2,
-     "explain": "Laura says the artifact trail—commits, hashes, proof objects—is the audit log, and the Lean proof is the exact, machine-verifiable deliverable; everything else is marketing.",
-     "segment": "What happened next"
-    },
-    {
-     "q": "Why can a malicious actor hide executable code at the end of a GGUF model file without the loader noticing?",
-     "options": [
-      "The loader reads only the byte ranges declared in the tensor table and ignores everything after the last tensor",
-      "The GGUF header encrypts the weight section, hiding trailing bytes from scanners",
-      "GGUF files are always transmitted over unencrypted channels, allowing mid-stream injection",
-      "The chat template automatically executes any binary appended to the file metadata"
-     ],
-     "answer": 0,
-     "explain": "The GGUF loader stops reading where the header says weights end; appended bytes are invisible to the loader unless a poisoned template explicitly reads them back from disk.",
-     "segment": "Local LLMs and Hardware: How it actually works"
-    },
-    {
-     "q": "What makes SessionGraph potentially useful for a QA-style change-control review, according to Laura?",
-     "options": [
-      "It automatically generates FDA-compliant validation reports for every agent session",
-      "It blocks any agent session that does not include a digital signature from the developer",
-      "It requires all agent code to be committed to a central repository before execution",
-      "It provides a local, queryable index of agent sessions that could serve as a traceability artifact"
-     ],
-     "answer": 3,
-     "explain": "Laura notes that a local, queryable index of agent sessions is the kind of traceability artifact that could feed a change-control review, assuming the index is stable and search is deterministic.",
-     "segment": "Visualize your coding sessions in one graph"
-    },
-    {
-     "q": "In the landlord AI-eviction thread, what legal principle from Moffatt v. Air Canada did commenters apply to the situation?",
-     "options": [
-      "Tenants are always liable for relying on automated messages, regardless of who sent them",
-      "The company is responsible for what its AI agent communicates, even if the message was generated by software",
-      "AI-generated lease modifications are void unless notarized by a human agent",
-      "Eviction proceedings cannot consider electronic communications as evidence"
-     ],
-     "answer": 1,
-     "explain": "Commenters cited the Canadian tribunal ruling that an airline owns what its chatbot says; by analogy, the landlord would be liable for the assistant's unauthorized rent extension.",
-     "segment": "A wrong rent tip led to eviction"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-29_morning_0600.txt"
   }
  ]
 }
