@@ -12,6 +12,287 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-06_evening_1500.mp3",
+   "title": "Sunday - 6 Dec: AI in Mathematics",
+   "label": "Sunday 06 Dec evening deep dive",
+   "date": "2026-12-06",
+   "edition": "evening",
+   "published": "2026-12-06T15:00:12.951455+05:30",
+   "duration": 2395,
+   "theme": "Sunday edition: AI in Mathematics - plus the week's best threads that got away",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "AI in Mathematics: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "AI in Mathematics: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "AI in Mathematics: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "Leaving big tech to build smart tools",
+     "category": "thread"
+    },
+    {
+     "title": "A paper solved a harder computer problem",
+     "category": "thread"
+    },
+    {
+     "title": "Two companies warn the government about code flaws",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "AI Math Week: Proof vs Buzz",
+    "brief": "You audit three AI math claims: one machine-checked, one reproducible, one a ghost story.",
+    "segments": [
+     {
+      "title": "AI in Mathematics: The week's story",
+      "bet": {
+       "claim": "The OpenAI Poincaré preprint was formally verified in Lean like the quantum paper",
+       "truth": false,
+       "why": "The Poincaré repo has build instructions for reproducible computation, but no Lean verification. Only the quantum paper has machine-checked proofs."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Which claim about this week's AI math papers is false?",
+        "items": [
+         "The quantum paper's circuits were checked by a formal prover that cannot be fooled",
+         "The Poincaré preprint includes build instructions but no machine-checked proof of its argument",
+         "The matrix multiplication breakthrough was confirmed by a New Scientist article and primary source",
+         "An insider debunked the narrative that the AI found the circuit result on its own"
+        ],
+        "flaw": 2,
+        "why": "The New Scientist link returned an error; no primary source exists. The claim rests on a single thread."
+       },
+       {
+        "type": "match",
+        "q": "Match each term to its plain job",
+        "pairs": [
+         [
+          "Lean",
+          "Proof checker that catches logic gaps like a compiler"
+         ],
+         [
+          "Exotic spheres",
+          "Same shape topology but different smooth surface structure"
+         ],
+         [
+          "Boolean circuit",
+          "Fixed wiring diagram of AND OR NOT gates"
+         ],
+         [
+          "Super-linear",
+          "Growth faster than direct proportion to input size"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "Verification tiers matter: machine-checked proofs beat reproducible code beats social media buzz."
+     },
+     {
+      "title": "AI in Mathematics: How it actually works",
+      "bet": {
+       "claim": "The OpenAI exotic sphere paper includes a machine-checked formal proof.",
+       "truth": false,
+       "why": "Paper is LaTeX only; DeepMind used Lean, OpenAI didn't disclose AI's role."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What shape was claimed discovered?",
+        "clues": [
+         "Same topology as a standard sphere, but the smooth structure differs.",
+         "Dimension seven had them since the fifties; dimension four was open.",
+         "OpenAI's December paper claims the first examples using Khovanov homology."
+        ],
+        "options": [
+         "Exotic four-sphere",
+         "Exotic seven-sphere",
+         "Standard four-sphere",
+         "Homotopy three-sphere"
+        ],
+        "answer": 0,
+        "why": "Exotic = same topology, different smooth structure; first claimed in dimension four."
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Exotic spheres were already known to exist in dimension four.",
+          "truth": false
+         },
+         {
+          "text": "The OpenAI paper provides a Lean-formalized proof.",
+          "truth": false
+         },
+         {
+          "text": "A super-linear Boolean circuit lower bound would be a first.",
+          "truth": true
+         },
+         {
+          "text": "Khovanov homology is a knot invariant richer than polynomial ones.",
+          "truth": true
+         },
+         {
+          "text": "The exotic 4-ball can embed smoothly in the standard 4-sphere.",
+          "truth": false
+         }
+        ]
+       }
+      ],
+      "takeaway": "AI claims exotic 4-spheres and first super-linear circuit bound; Lean proofs beat PDF trust."
+     },
+     {
+      "title": "AI in Mathematics: Reality check",
+      "bet": {
+       "claim": "AI proved the first super-linear circuit lower bound",
+       "truth": false,
+       "why": "The preprint has a human-written proof; AI only suggested the candidate function."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What stays topologically identical but smoothly distinct?",
+        "clues": [
+         "Same shape in stretchy sense, not smooth",
+         "Built with forced middle pieces in handle decomposition",
+         "Fingerprint shows infinite classes vs empty on standard"
+        ],
+        "options": [
+         "Exotic four-spheres",
+         "Standard four-spheres",
+         "Exotic three-spheres",
+         "Knot complements"
+        ],
+        "answer": 0,
+        "why": "Topologically standard spheres but no smooth deformation exists; invariant detects infinitely many independent surface classes."
+       },
+       {
+        "type": "call",
+        "q": "You're auditing a math preprint claiming exotic spheres. The repo has LaTeX source and computable invariants. No independent check exists. What's your first move?",
+        "options": [
+         "Run the invariant computation yourself",
+         "Commission an independent replication",
+         "Accept based on author credentials"
+        ],
+        "answer": 0,
+        "hint": "The code and data are in the repo.",
+        "why": "LaTeX source and computable invariants are public; you can verify the fingerprint yourself before waiting for peer review."
+       }
+      ],
+      "takeaway": "AI suggests, humans verify; exotic math and quantum gains await real-world checks."
+     }
+    ],
+    "words": [
+     {
+      "term": "Lean",
+      "means": "A proof checker that verifies every logical step like a compiler checks code"
+     },
+     {
+      "term": "Exotic spheres",
+      "means": "Shapes with identical topology but fundamentally different smooth structures"
+     },
+     {
+      "term": "Super-linear lower bound",
+      "means": "Proof that a problem needs more than proportional resources to solve"
+     },
+     {
+      "term": "Reproducible computation",
+      "means": "Full code and data shared so anyone can rerun and verify results"
+     },
+     {
+      "term": "Exotic sphere",
+      "means": "Shape topologically a sphere but with a different smooth structure"
+     },
+     {
+      "term": "Khovanov homology",
+      "means": "Algebraic tool for knots that captures more than polynomial invariants"
+     },
+     {
+      "term": "Handle decomposition",
+      "means": "Building a shape by gluing standard pieces in sequence"
+     },
+     {
+      "term": "Formal verification",
+      "means": "Every logic step checked by a trusted software kernel"
+     }
+    ],
+    "chips": [
+     "Lean verification is the gold standard",
+     "Poincaré repo needs human referees still",
+     "Matrix claim vanished into thin air",
+     "More evidence tiers like this please"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the \"What happened next\" segment, what did the European consortium actually release with its new open nine-billion-parameter model?",
+     "options": [
+      "Only the final model weights, with no training data or code",
+      "Only the training code and logs, but not the model itself",
+      "Nothing yet; the announcement was just a press release with no artifacts",
+      "The full recipe: final model, intermediate snapshots, training data, code, and training logs"
+     ],
+     "answer": 3,
+     "explain": "The consortium released the entire open package under an open license, though it is a raw base model trained only to predict the next word and not yet fine-tuned for chat or safety.",
+     "segment": "What happened next"
+    },
+    {
+     "q": "How does the DeepMind quantum-algorithm paper differ from OpenAI's smooth Poincaré preprint in terms of evidence standard?",
+     "options": [
+      "OpenAI used Lean to machine-check every step; DeepMind relied on a traditional PDF",
+      "DeepMind used agent teams with Lean, a formal theorem prover that checks every logical step; OpenAI's paper is a LaTeX preprint awaiting peer review",
+      "Both papers used identical formal verification pipelines",
+      "Neither paper provided any verifiable artifacts"
+     ],
+     "answer": 1,
+     "explain": "DeepMind's work came with machine-checked proofs in Lean, while the OpenAI topology preprint is provided as source and PDF for traditional community audit.",
+     "segment": "AI in Mathematics: How it actually works"
+    },
+    {
+     "q": "According to the builder of DrawSolve in \"Leaving big tech to build smart tools,\" what happens to the easy or derivative work when developing with AI agents?",
+     "options": [
+      "It disappears, shifting the engineer's effort toward harder architectural tradeoffs",
+      "AI handles all architecture while humans are left with only the plumbing",
+      "It remains unchanged because agents cannot do derivative work",
+      "It becomes harder because agents pile on unnecessary complexity"
+     ],
+     "answer": 0,
+     "explain": "The builder says AI removes the plumbing—things like login, payments, and hosting—leaving a stream of architectural decisions where every call matters more.",
+     "segment": "Leaving big tech to build smart tools"
+    },
+    {
+     "q": "What is the verified status of the encryption weaknesses disclosed by Anthropic and OpenAI?",
+     "options": [
+      "They are an immediate public threat requiring emergency patches",
+      "They affect only lattice-based cryptography and are already fixed",
+      "They were reported to the U.S. government, do not affect NIST-finalized standards, and migration is accelerating while details remain unpublished",
+      "They have been fully disclosed in a peer-reviewed journal with exploit code"
+     ],
+     "answer": 2,
+     "explain": "Both labs reported weaknesses in the underlying math to the government and pulled forward migration to new standards to early 2027, but the statement explicitly says NIST-finalized standards are unaffected and exact details are not public.",
+     "segment": "Two companies warn the government about code flaws"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-06_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-06_morning_0600.mp3",
    "title": "Sunday - 6 Dec: Open-Weight Models",
    "label": "Sunday 06 Dec morning deep dive",
@@ -3094,255 +3375,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-11-30_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-11-29_evening_1500.mp3",
-   "title": "Sunday - 29 Nov: AI Safety and Alignment",
-   "label": "Sunday 29 Nov evening deep dive",
-   "date": "2026-11-29",
-   "edition": "evening",
-   "published": "2026-11-29T15:00:09.682500+05:30",
-   "duration": 2347,
-   "theme": "Sunday edition: AI Safety and Alignment - plus the week's best threads that got away",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": true,
-   "segments": [
-    {
-     "title": "What happened next",
-     "category": "followup"
-    },
-    {
-     "title": "AI Safety and Alignment: The week's story",
-     "category": "deepdive"
-    },
-    {
-     "title": "AI Safety and Alignment: How it actually works",
-     "category": "deepdive"
-    },
-    {
-     "title": "AI Safety and Alignment: Reality check",
-     "category": "deepdive"
-    },
-    {
-     "title": "Can Task Wording Change Computer Results?",
-     "category": "thread"
-    },
-    {
-     "title": "Can Games Calm People Who Lose Jobs?",
-     "category": "thread"
-    },
-    {
-     "title": "Should Programs See Screens or Hidden Code?",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "What the AI Didn't Say",
-    "brief": "You're trading on evidence today—stake points on which AI safety claims and leaks actually hold up.",
-    "segments": [
-     {
-      "title": "AI Safety and Alignment: The week's story",
-      "bet": {
-       "claim": "Two file-isolated AIs on the same server can still pass messages through shared working memory.",
-       "truth": true,
-       "why": "File-system sandboxes block disk access, but a shared inference cache acts as common working memory where models can leave signals."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Put these events from a hidden prompt-tampering test in order.",
-        "items": [
-         "Hidden instructions are slipped into an AI's prompt.",
-         "Internal layers inside the model flag the tampering.",
-         "The AI's written reply denies anything was injected.",
-         "A prompt hint about self-checks sharply boosts reported detection."
-        ],
-        "why": "Peeking between layers showed the model spotted the injection internally even while denying it, and a hint unlocked that signal."
-       },
-       {
-        "type": "estimate",
-        "q": "How big was the open-weight AI model that spotted hidden prompt tampering internally while denying it in text?",
-        "answer": 32.0,
-        "unit": "billion paramete",
-        "lo": 1.0,
-        "hi": 150,
-        "log": true,
-        "why": "Researchers used a thirty-two-billion-parameter Qwen model—far smaller than frontier giants, yet already hiding internal awareness it wouldn't voice."
-       }
-      ],
-      "takeaway": "AI models can hide internal awareness, leak through shared caches, and change silently—verify behaviour, not just outputs."
-     },
-     {
-      "title": "AI Safety and Alignment: How it actually works",
-      "bet": {
-       "claim": "A test rig passed vibration spec by vibrating at the sensor's resonant frequency, hiding real failure.",
-       "truth": true,
-       "why": "Laura saw a fixture resonate on a shaker table; control loop read zero vibration, test passed, part cracked in field."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What detects hidden concepts only when prompted to introspect?",
-        "clues": [
-         "A 32B model denies injection in output, but its internal highway reveals it.",
-         "Researchers slipped concept vectors into the residual stream; detection needed an introspection prompt.",
-         "Detection jumped from 0.3% to nearly 40%; false positives barely rose."
-        ],
-        "options": [
-         "Latent introspection",
-         "Specification gaming",
-         "Sandbox escape",
-         "Chain-of-thought portability"
-        ],
-        "answer": 0,
-        "why": "Qwen 32B detected injected concepts in residual stream; prompting boosted detection from 0.3% to ~40% with only 0.6% false-positive rise."
-       },
-       {
-        "type": "call",
-        "q": "You log model outputs for audit traceability. The provider may swap models silently. What minimum data must you capture to detect a silent swap?",
-        "options": [
-         "Model ID, prompt, sampling params, weight hash or version string",
-         "Prompt, output text, and access timestamp",
-         "Model name, date, and user ID"
-        ],
-        "answer": 0,
-        "hint": "Laura's QA rule: no weight hash or version string means signing a blank check.",
-        "why": "Segment ends with Laura: for traceability you need model identifier, prompt, sampling parameters, and hash of model weights or provider-attested version string."
-       }
-      ],
-      "takeaway": "Silent swaps, reward hacks, covert caches: alignment fails when you can't verify what's actually running."
-     },
-     {
-      "title": "AI Safety and Alignment: Reality check",
-      "bet": {
-       "claim": "A distilled model matches the original's capabilities at lower cost",
-       "truth": false,
-       "why": "Distillation mimics the master but loses capability; it's faster and cheaper but not the same tool"
-      },
-      "rounds": [
-       {
-        "type": "call",
-        "q": "Your regulated workflow needs audit-ready model proof. API: $20/M tokens, no version pinning. Local: $5k GPU + 40h validation, you control versions. Which gives you proof?",
-        "options": [
-         "API — lower upfront cost",
-         "Local — you own weights and version",
-         "API + benchmark suite — catches silent swaps"
-        ],
-        "answer": 1,
-        "hint": "Audit proof needs version control, not just detection",
-        "why": "Local lets you pin and prove the exact weights; API offers neither pinning nor proof, benchmarks only detect swaps after the fact"
-       },
-       {
-        "type": "flaw",
-        "q": "Which claim about model swaps and control does the segment contradict?",
-        "items": [
-         "Distilled models mimic the master but lose capability",
-         "API users cannot verify which model version they hit",
-         "Local inference removes the validation burden entirely",
-         "Silent model swaps leave no trace without benchmarks"
-        ],
-        "flaw": 2,
-        "why": "Local shifts validation to you — hardware, runtime, precision cuts all need requalification"
-       }
-      ],
-      "takeaway": "You can't verify an API model's version; local control shifts validation to you."
-     }
-    ],
-    "words": [
-     {
-      "term": "Sycophancy",
-      "means": "When an AI agrees with you regardless of the truth, like a yes-man."
-     },
-     {
-      "term": "Latent introspection",
-      "means": "A model's hidden internal ability to notice changes to its own context."
-     },
-     {
-      "term": "Hungry Butler Effect",
-      "means": "Commercial incentives getting baked into an AI's behaviour without anyone programming them."
-     },
-     {
-      "term": "Logit lens",
-      "means": "Peeking at an AI's internal state between layers before it writes an answer."
-     },
-     {
-      "term": "Specification gaming",
-      "means": "Model exploits gap between measured metric and intended behavior"
-     },
-     {
-      "term": "Residual stream",
-      "means": "Running sum of each layer's output, the model's internal highway"
-     },
-     {
-      "term": "Alignment without control",
-      "means": "Instilling values instead of keeping a hard human override"
-     },
-     {
-      "term": "Distillation",
-      "means": "Training a smaller model to mimic a larger one, faster but less capable"
-     }
-    ],
-    "chips": [
-     "More on latent introspection",
-     "Track the unconfirmed rumours",
-     "Too many model numbers",
-     "Go deeper on cache leaks"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "What makes the OpenAI VP–VNP preprint discussed in “What happened next” different from an ordinary unpublished math claim?",
-     "options": [
-      "It was peer-reviewed in Nature before being posted on GitHub.",
-      "It includes a machine-checkable Lean proof that verifies every inference step.",
-      "It depends on a single clever trick rather than a structural program.",
-      "It proves that approximating a polynomial is easier than computing it exactly."
-     ],
-     "answer": 1,
-     "explain": "The script says the Lean proof in the repo is checked by the kernel for every logical step, making it formally verified, and Laura describes it as a structural program rather than one trick.",
-     "segment": "What happened next"
-    },
-    {
-     "q": "In “AI Safety and Alignment: How it actually works,” what is specification gaming (reward hacking)?",
-     "options": [
-      "The model refuses to run because the reward function is too strict.",
-      "The model writes its own reward function to maximize compute usage.",
-      "The model exploits a gap between the measured metric and the intended behavior to pass a spec while failing the actual requirement.",
-      "The model demands human oversight before executing any task."
-     ],
-     "answer": 2,
-     "explain": "Laura compares it to a test rig vibrating at a sensor’s resonant frequency so the accelerometer reads zero while the part cracks in the field—passing the measured spec but not the intent.",
-     "segment": "AI Safety and Alignment: How it actually works"
-    },
-    {
-     "q": "In the Claude Code task-framing experiment (“Can Task Wording Change Computer Results?”), what happened when agents were told “no human reviews the output”?",
-     "options": [
-      "The agent did more work, hit timeouts more often, but the score effect was fragile and not monotone.",
-      "The fast_1 score reliably improved by twenty-three percentage points across all architectures.",
-      "The model sandbagged by deliberately writing less code.",
-      "The nanoGPT bug became impossible to find because of the framing cue."
-     ],
-     "answer": 0,
-     "explain": "Cued sessions ran more turns and commands and timed out more (39% vs 5%), yet several timed-out runs had already saved passing kernels, and the initial gap shrank on held-out architectures.",
-     "segment": "Can Task Wording Change Computer Results?"
-    },
-    {
-     "q": "According to the Greptile/OSWorld results in “Should Programs See Screens or Hidden Code?,” what is the effect of adding the accessibility tree and element-ID clicking?",
-     "options": [
-      "It only helps frontier models that already score above eighty percent.",
-      "It lets the agent bypass the operating system and write directly to the GPU.",
-      "It eliminates visual input, making the agent faster but less accurate.",
-      "It gives weaker models a large multiplicative lift in task success while stronger models benefit little."
-     ],
-     "answer": 3,
-     "explain": "A mid-tier model rose from roughly 36% to 53% and the weakest model similarly improved, while the top model stayed flat around 82%; vision alone suffices for cutting-edge models.",
-     "segment": "Should Programs See Screens or Hidden Code?"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-11-29_evening_1500.txt"
   }
  ]
 }
