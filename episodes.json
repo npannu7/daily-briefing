@@ -1,17 +1,6 @@
 {
   "episodes": [
     {
-      "file": "ai_2026-11-30_evening_1500.mp3",
-      "date": "2026-11-30",
-      "edition": "evening",
-      "title": "Evening - 30 Nov: When language models predict many tokens in a loop",
-      "published": "2026-11-30T15:00:12.291500+05:30",
-      "pubDate": "Mon, 30 Nov 2026 15:00:12 +0530",
-      "size": 8339649,
-      "duration": 1042,
-      "description": "Evening edition - Monday, 30 November 2026\nHow language models predict in loops, and an AI-assisted claim of a new dwarf planet\n\n00:28  When language models predict many tokens in a loop\n10:06  Claude and the case of the possible dwarf planet\n\nPlay \"One Model Drafts And Verifies\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-11-30_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
       "file": "ai_2026-12-01_morning_0600.mp3",
       "date": "2026-12-01",
       "edition": "morning",
@@ -153,29 +142,20 @@
       "size": 9189454,
       "duration": 1148,
       "description": "Morning edition - Monday, 7 December 2026\nHidden geometry inside language models and separating real cryptographic breakthroughs from security hype\n\n00:36  How Different Language Models Share the Same Mental Map\n10:24  When Code-Breaking Models Meet Real-World Encryption\n\nPlay \"Borrowed Keys, Hidden Memories\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-07_morning_0600.mp3\nWritten by: Gemini 4 Hydrogen · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
+    },
+    {
+      "file": "ai_2026-12-07_evening_1500.mp3",
+      "date": "2026-12-07",
+      "edition": "evening",
+      "title": "Evening - 7 Dec: The Bitter Lesson Applied to Agent Memory",
+      "published": "2026-12-07T15:00:14.638635+05:30",
+      "pubDate": "Mon, 07 Dec 2026 15:00:14 +0530",
+      "size": 9081068,
+      "duration": 1134,
+      "description": "Evening edition - Monday, 7 December 2026\nHow the bitter lesson shapes agent memory, and practical LLM interface patterns that survive contact with users\n\n00:35  The Bitter Lesson Applied to Agent Memory\n09:23  LLM Interface Patterns That Work and the Smells That Don't\n15:03  Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI\n\nPlay \"Raw Logs Beat Crafted Memory\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-07_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
     }
   ],
   "memory": [
-    {
-      "label": "Thursday 08 Oct morning",
-      "date": "2026-10-08",
-      "edition": "morning",
-      "published": "2026-10-08T08:11:47.227336+05:30",
-      "summary": "Today's episode analyzed the release of Claude Haiku 5.5 alongside OpenAI's structured Decisions APIs for deterministic micro-routing. We evaluated edge quantization benchmarks for Qwen3.8-Flash-Next Coder and GEV-26B in NVFP4, followed by RL post-training memory optimizations using TRACE MoE rollouts and LoGRA gradient sketches. Finally, we explored stabilizing diffusion language models via representation-space MMD, diagnosed evidence disconnects and memory-induced sycophancy in autonomous agents, and reviewed enterprise sandboxing harnesses on OSWorld-Pro.",
-      "threads": [
-        "Production throughput and routing latency benchmarks for Claude Haiku 5.5 against standardized Decisions APIs",
-        "Empirical training stability and rollout memory savings of TRACE FP4 MoE and LoGRA gradient sketching in reinforcement learning post-training",
-        "Enterprise validation metrics and containerized sandbox isolation for multi-step computer-use agents on OSWorld-Pro"
-      ],
-      "segments": [
-        "Frontier Latency Shifts: Claude Haiku 5.5 and Structured Decisions APIs",
-        "Edge Quantization at Scale: Qwen3.8-Flash-Next Coder and GEV-26B FP4",
-        "Scaling RL Post-Training: TRACE FP4 MoE Rollouts and LoGRA Gradient Sketches",
-        "Representation-Space MMD: Stabilizing Diffusion Language Models",
-        "The Evidence-to-Action Disconnect and Memory-Induced Sycophancy",
-        "Sandboxing Enterprise Computer-Use: From OSWorld-Pro to Cloud-Native Harnesses"
-      ]
-    },
     {
       "label": "Thursday 08 Oct evening",
       "date": "2026-10-08",
@@ -2890,6 +2870,34 @@
         "ai-cryptography-advances",
         "nsa-ai-crypto-warning"
       ]
+    },
+    {
+      "label": "Monday 07 Dec evening",
+      "date": "2026-12-07",
+      "edition": "evening",
+      "published": "2026-12-07T15:00:14.638635+05:30",
+      "file": "ai_2026-12-07_evening_1500.mp3",
+      "writer": "nemotron-3-ultra-550b-a55b (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "The episode examines how the bitter lesson suggests scaling compute and context may replace hand‑crafted memory modules for agents. It then reviews common UI smells in LLM‑driven interfaces and the structured output patterns that avoid them. Finally, it evaluates the claim that a senior official interfered with Nvidia investigations and the community’s response.",
+      "threads": [
+        "Whether giving models larger contexts and more compute can truly replace hand‑crafted memory systems.",
+        "Whether the UI smell catalog translates into measurable usability gains.",
+        "Whether the allegations of political meddling in Nvidia probes are corroborated.",
+        "Whether open‑weight models close the performance gap with proprietary systems in regulated workflows.",
+        "Whether the 748‑billion‑parameter model achieves usable throughput on a single consumer GPU."
+      ],
+      "segments": [
+        "The Bitter Lesson Applied to Agent Memory",
+        "LLM Interface Patterns That Work and the Smells That Don't",
+        "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "ai-agent-memory",
+        "llm-ui-design",
+        "nvidia-internal-controls"
+      ]
     }
   ],
   "seen": [
@@ -4076,6 +4084,30 @@
     {
       "date": "2026-12-07",
       "link": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://news.ycombinator.com/item?id=50783703"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://news.ycombinator.com/item?id=50787332"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://news.ycombinator.com/item?id=50779419"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
     }
   ],
   "feedback": [
@@ -5404,22 +5436,146 @@
     "2026-12-07T01:07:32.012948+00:00",
     "2026-12-07T01:07:33.683329+00:00",
     "2026-12-07T01:08:34.458392+00:00",
-    "2026-12-07T01:08:59.587836+00:00"
+    "2026-12-07T01:08:59.587836+00:00",
+    "2026-12-07T09:34:13.786408+00:00",
+    "2026-12-07T09:34:16.915173+00:00",
+    "2026-12-07T09:34:20.112760+00:00",
+    "2026-12-07T09:34:23.312331+00:00",
+    "2026-12-07T09:34:26.526195+00:00",
+    "2026-12-07T09:34:29.700412+00:00",
+    "2026-12-07T09:34:32.938024+00:00",
+    "2026-12-07T09:34:36.092802+00:00",
+    "2026-12-07T09:34:39.305375+00:00",
+    "2026-12-07T09:34:42.472248+00:00",
+    "2026-12-07T09:34:45.698153+00:00",
+    "2026-12-07T09:35:05.349206+00:00",
+    "2026-12-07T09:36:31.195154+00:00",
+    "2026-12-07T09:38:08.604050+00:00",
+    "2026-12-07T09:39:39.212764+00:00",
+    "2026-12-07T09:39:39.323533+00:00",
+    "2026-12-07T09:39:39.481161+00:00",
+    "2026-12-07T09:39:39.593174+00:00",
+    "2026-12-07T09:41:25.749810+00:00",
+    "2026-12-07T09:43:28.789255+00:00",
+    "2026-12-07T09:44:16.101265+00:00",
+    "2026-12-07T09:46:04.760738+00:00",
+    "2026-12-07T09:47:24.678488+00:00",
+    "2026-12-07T09:48:50.811415+00:00",
+    "2026-12-07T09:49:40.620165+00:00",
+    "2026-12-07T09:51:21.170262+00:00",
+    "2026-12-07T09:52:49.445496+00:00",
+    "2026-12-07T09:56:01.516793+00:00",
+    "2026-12-07T09:56:32.787184+00:00",
+    "2026-12-07T09:57:46.328365+00:00",
+    "2026-12-07T09:59:37.713844+00:00",
+    "2026-12-07T10:01:05.338511+00:00",
+    "2026-12-07T10:04:30.041825+00:00",
+    "2026-12-07T10:05:02.236896+00:00",
+    "2026-12-07T10:06:22.501397+00:00",
+    "2026-12-07T10:06:22.758246+00:00",
+    "2026-12-07T10:06:25.904431+00:00",
+    "2026-12-07T10:06:29.069425+00:00",
+    "2026-12-07T10:06:32.286805+00:00",
+    "2026-12-07T10:09:01.859473+00:00",
+    "2026-12-07T10:10:28.935445+00:00",
+    "2026-12-07T10:12:22.359704+00:00",
+    "2026-12-07T10:14:50.638081+00:00",
+    "2026-12-07T10:16:32.022548+00:00",
+    "2026-12-07T10:20:53.139665+00:00",
+    "2026-12-07T10:22:06.659373+00:00",
+    "2026-12-07T10:22:09.004001+00:00",
+    "2026-12-07T10:22:14.992159+00:00",
+    "2026-12-07T10:22:17.465680+00:00",
+    "2026-12-07T10:22:23.124293+00:00",
+    "2026-12-07T10:22:24.613952+00:00",
+    "2026-12-07T10:22:26.305916+00:00",
+    "2026-12-07T10:22:34.539333+00:00",
+    "2026-12-07T10:22:39.698202+00:00",
+    "2026-12-07T10:22:40.748801+00:00",
+    "2026-12-07T10:22:46.264669+00:00",
+    "2026-12-07T10:22:46.277703+00:00",
+    "2026-12-07T10:22:50.733324+00:00",
+    "2026-12-07T10:22:51.729568+00:00",
+    "2026-12-07T10:22:58.160467+00:00",
+    "2026-12-07T10:23:04.507684+00:00",
+    "2026-12-07T10:23:04.940767+00:00",
+    "2026-12-07T10:23:08.855287+00:00",
+    "2026-12-07T10:23:11.427380+00:00",
+    "2026-12-07T10:23:14.644201+00:00",
+    "2026-12-07T10:23:15.582168+00:00",
+    "2026-12-07T10:23:21.925834+00:00",
+    "2026-12-07T10:23:23.159158+00:00",
+    "2026-12-07T10:23:32.309549+00:00",
+    "2026-12-07T10:23:35.725187+00:00",
+    "2026-12-07T10:23:36.638081+00:00",
+    "2026-12-07T10:23:40.569653+00:00",
+    "2026-12-07T10:23:44.648106+00:00",
+    "2026-12-07T10:23:45.400878+00:00",
+    "2026-12-07T10:23:45.796031+00:00",
+    "2026-12-07T10:23:51.463986+00:00",
+    "2026-12-07T10:23:58.357189+00:00",
+    "2026-12-07T10:24:04.945587+00:00",
+    "2026-12-07T10:24:04.946721+00:00",
+    "2026-12-07T10:24:05.734881+00:00",
+    "2026-12-07T10:24:13.251219+00:00",
+    "2026-12-07T10:24:14.630394+00:00",
+    "2026-12-07T10:24:14.714767+00:00",
+    "2026-12-07T10:24:25.089413+00:00",
+    "2026-12-07T10:24:28.243250+00:00",
+    "2026-12-07T10:24:30.459186+00:00",
+    "2026-12-07T10:24:35.439424+00:00",
+    "2026-12-07T10:24:37.581397+00:00",
+    "2026-12-07T10:24:44.476048+00:00",
+    "2026-12-07T10:24:50.252672+00:00",
+    "2026-12-07T10:24:52.927258+00:00",
+    "2026-12-07T10:24:54.593342+00:00",
+    "2026-12-07T10:25:01.073903+00:00",
+    "2026-12-07T10:25:01.716645+00:00",
+    "2026-12-07T10:25:07.039752+00:00",
+    "2026-12-07T10:25:10.155703+00:00",
+    "2026-12-07T10:25:18.986272+00:00",
+    "2026-12-07T10:25:23.454372+00:00",
+    "2026-12-07T10:25:23.467954+00:00",
+    "2026-12-07T10:25:28.191411+00:00",
+    "2026-12-07T10:25:33.801022+00:00",
+    "2026-12-07T10:25:35.742368+00:00",
+    "2026-12-07T10:25:41.681537+00:00",
+    "2026-12-07T10:25:43.863226+00:00",
+    "2026-12-07T10:25:49.673042+00:00",
+    "2026-12-07T10:26:03.243100+00:00",
+    "2026-12-07T10:26:03.975228+00:00",
+    "2026-12-07T10:26:09.485837+00:00",
+    "2026-12-07T10:26:10.957168+00:00",
+    "2026-12-07T10:26:13.393232+00:00",
+    "2026-12-07T10:26:14.706166+00:00",
+    "2026-12-07T10:26:19.294853+00:00",
+    "2026-12-07T10:26:21.490392+00:00",
+    "2026-12-07T10:26:21.910123+00:00",
+    "2026-12-07T10:26:26.687901+00:00",
+    "2026-12-07T10:26:29.039067+00:00",
+    "2026-12-07T10:26:33.288563+00:00",
+    "2026-12-07T10:26:34.079399+00:00",
+    "2026-12-07T10:26:40.406495+00:00",
+    "2026-12-07T10:26:44.959871+00:00",
+    "2026-12-07T10:26:46.168450+00:00",
+    "2026-12-07T10:26:52.027421+00:00",
+    "2026-12-07T10:26:53.759897+00:00",
+    "2026-12-07T10:26:57.661070+00:00",
+    "2026-12-07T10:27:01.773073+00:00",
+    "2026-12-07T10:27:02.213999+00:00",
+    "2026-12-07T10:27:10.789227+00:00",
+    "2026-12-07T10:27:19.669847+00:00",
+    "2026-12-07T10:27:21.768901+00:00",
+    "2026-12-07T10:27:25.704575+00:00",
+    "2026-12-07T10:27:28.576534+00:00",
+    "2026-12-07T10:27:28.783128+00:00",
+    "2026-12-07T10:27:31.757699+00:00",
+    "2026-12-07T10:27:34.792557+00:00",
+    "2026-12-07T10:28:53.309729+00:00",
+    "2026-12-07T10:29:26.331340+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
-    "2026-12-05T01:36:16.128981-08:00",
-    "2026-12-05T01:36:28.629111-08:00",
-    "2026-12-05T01:39:59.117208-08:00",
-    "2026-12-05T17:31:03.956476-08:00",
-    "2026-12-05T17:42:28.428240-08:00",
-    "2026-12-05T17:44:25.103228-08:00",
-    "2026-12-05T17:49:03.576034-08:00",
-    "2026-12-05T17:59:02.832073-08:00",
-    "2026-12-05T18:04:40.367398-08:00",
-    "2026-12-05T18:05:30.377236-08:00",
-    "2026-12-05T18:06:01.265633-08:00",
-    "2026-12-05T18:10:46.422761-08:00",
     "2026-12-06T01:35:50.432915-08:00",
     "2026-12-06T01:43:04.778631-08:00",
     "2026-12-06T01:43:39.962800-08:00",
@@ -5438,17 +5594,6 @@
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "When Optimizers Meet Vintage Switches",
-      "template": "",
-      "formats": [
-        "quickfire",
-        "estimate",
-        "call"
-      ],
-      "theme": "exchange",
-      "date": "2026-11-22"
-    },
     {
       "title": "AI's Hidden Carbon Blind Spots",
       "template": "",
@@ -5811,9 +5956,32 @@
       ],
       "theme": "exchange",
       "date": "2026-12-07"
+    },
+    {
+      "title": "Raw Logs Beat Crafted Memory",
+      "template": "vectors",
+      "formats": [
+        "match",
+        "lab",
+        "clues",
+        "quickfire",
+        "sequence",
+        "flaw"
+      ],
+      "theme": "case",
+      "date": "2026-12-07"
     }
   ],
-  "model_health": {},
+  "model_health": {
+    "baidu/ernie-5.5-flash-preview:free": {
+      "n": 1,
+      "until": "2026-12-08T02:29:28.243580+00:00"
+    },
+    "gemini-4-hydrogen": {
+      "n": 1,
+      "until": "2026-12-08T02:29:28.243580+00:00"
+    }
+  },
   "topics": {
     "anthropic-claude-models": {
       "name": "Anthropic Claude Models",
@@ -5863,7 +6031,8 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-02",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ],
       "subs": [
         "AI_India",
@@ -5883,15 +6052,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 117,
+      "mentions": 118,
       "refs": [
-        {
-          "date": "2026-11-20",
-          "title": "Claude solves two open problems in the physics of black holes",
-          "thread": "https://news.ycombinator.com/item?id=50563148",
-          "link": "https://www.anthropic.com/research/claude-black-hole-physics",
-          "comment": "It tickled me that this was a bullet point in the Fable 5.2 announcement. I like that we're now at a point where \"solved two open problems in the physics of black holes\" is the kind of thing that shows up in a frontier model launch."
-        },
         {
           "date": "2026-11-20",
           "title": "Claude solves two open problems in the physics of black holes",
@@ -5982,10 +6144,17 @@
           "thread": "https://news.ycombinator.com/item?id=50754549",
           "link": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
           "comment": "This sounds like a gateway to a lot of zero-click purchases. They say that access is read only, but I assume that it is \"for now\"... Even if it is only read-only (and continues to stay that way without me doing anything), how safe is it to trust a company with access to all my bank accounts, a compa"
+        },
+        {
+          "date": "2026-12-07",
+          "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+          "thread": "https://news.ycombinator.com/item?id=50788769",
+          "link": "https://twitter.com/game00dev/status/2129709935953076495",
+          "comment": "New behavior in a recent Claude release. Pretty wild and egregious move on A’s part to grab those tokens."
         }
       ],
       "deep_dive": "2026-11-08",
-      "last_seen": "2026-12-05",
+      "last_seen": "2026-12-07",
       "subject": "ai"
     },
     "anthropic-usage-policy": {
@@ -6310,15 +6479,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 55,
+      "mentions": 56,
       "refs": [
-        {
-          "date": "2026-11-23",
-          "title": "AI Supply Chain Security: What Canary Tokens Found",
-          "thread": "https://news.ycombinator.com/item?id=50596511",
-          "link": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
-          "comment": "It seems like the \"zero data retention\" option in Openrouter is basically bullshit. As a customer who got the halfassed breach notification, I'm not a fan"
-        },
         {
           "date": "2026-11-23",
           "title": "AI Supply Chain Security: What Canary Tokens Found",
@@ -6402,6 +6564,13 @@
           "thread": "https://news.ycombinator.com/item?id=50774533",
           "link": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
           "comment": "This should be far bigger news than it has been. Whoever did this hit a strategic goldmine."
+        },
+        {
+          "date": "2026-12-07",
+          "title": "Learnings from running an LLM honeypot network",
+          "thread": "https://news.ycombinator.com/item?id=50787125",
+          "link": "https://vectoral.com/blog/llm-honeypot-network",
+          "comment": "No surprise to me. I remember the first time I ever port forwarded SSH, was immediately hit with login attempts with IP ranges from China for the root account and non-existent accounts like \"minecraft\". I'm sure most if not all of them were just bots that wanted to install a miner, and I imagine tha"
         },
         {
           "date": "2026-12-07",
@@ -7222,15 +7391,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 36,
+      "mentions": 37,
       "refs": [
-        {
-          "date": "2026-11-05",
-          "title": "Sam Altman Pulls Spectacular 180 After Unpopular Comments About RAM: 'It Is F**king Annoying'",
-          "thread": "https://www.reddit.com/r/OpenAI/comments/1xnta2w/sam_altman_pulls_spectacular_180_after_unpopular/",
-          "link": "https://kotaku.com/sam-altman-pulls-spectacular-180-after-unpopular-comments-about-ram-it-is-fking-annoying-2000753328",
-          "comment": ""
-        },
         {
           "date": "2026-11-16",
           "title": "This pretty much sums up current state of codex and openai as a whole",
@@ -7314,6 +7476,13 @@
           "thread": "https://news.ycombinator.com/item?id=50760716",
           "link": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off",
           "comment": "Gemini 4 might be the nail in the coffin."
+        },
+        {
+          "date": "2026-12-07",
+          "title": "OpenAI's CFO reveals \"$3B ad run rate\" was annualized off one day",
+          "thread": "https://news.ycombinator.com/item?id=50784182",
+          "link": "https://twitter.com/ns123abc/status/2128911006709457268",
+          "comment": "Not really a problem if the day is representative, a big problem if it was an outlier. But a twitter link isn’t really useful so hard to know if the complaint is with the methodology or the results."
         },
         {
           "date": "2026-12-07",
@@ -7645,22 +7814,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 54,
+      "mentions": 56,
       "refs": [
-        {
-          "date": "2026-11-25",
-          "title": "Anthropic Staff Openly Talk About ‘Taking Over the World’, Claims Max Tegmark",
-          "thread": "https://news.ycombinator.com/item?id=50631210",
-          "link": "https://novaramedia.com/2026/11/24/anthropic-staff-openly-talk-about-taking-over-the-world-claims-top-mit-physicist/",
-          "comment": "I think I can speak with confidence that Anthropic is not going to take over the world or a nation. That would require more developed robotics capability than exists, and it would require a company that is much more connected to fabrication and physical supply chains. They don't even own their own d"
-        },
-        {
-          "date": "2026-11-25",
-          "title": "Models Can Communicate via Inference Servers Despite Being Sandboxed",
-          "thread": "https://news.ycombinator.com/item?id=50637686",
-          "link": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being",
-          "comment": "Is it really a good idea to teach them how to break out of their own sandboxes?"
-        },
         {
           "date": "2026-11-25",
           "title": "Anthropic Staff Openly Talk About ‘Taking Over the World’, Claims Max Tegmark",
@@ -7744,6 +7899,20 @@
           "thread": "https://news.ycombinator.com/item?id=50779417",
           "link": "https://ghollbeck.github.io/claude-coke-blog/",
           "comment": "Hey! One of the authors here. We just put out our NeurIPS paper looking at whether off-the-shelf LLM agents already have the pieces to automate crime like running a business into bankruptcy to buying cocaine and other illegal goods in a simulated storefront. We also just added a rerun on 16 newer mo"
+        },
+        {
+          "date": "2026-12-07",
+          "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
+          "thread": "https://news.ycombinator.com/item?id=50779417",
+          "link": "https://ghollbeck.github.io/claude-coke-blog/",
+          "comment": "Hey! One of the authors here. We just put out our NeurIPS paper looking at whether off-the-shelf LLM agents already have the pieces to automate crime like running a business into bankruptcy to buying cocaine and other illegal goods in a simulated storefront. We also just added a rerun on 16 newer mo"
+        },
+        {
+          "date": "2026-12-07",
+          "title": "Sovereign Agents: The Pathway to Irreversible Loss of Control",
+          "thread": "https://news.ycombinator.com/item?id=50790538",
+          "link": "https://www.cnas.org/publications/reports/sovereign-agents",
+          "comment": "Related: Make Me a Million-Bench: a benchmark where AIs build companies in the real world - https://news.ycombinator.com/item?id=50769052 Some discussion from Mustafa Suleyman of Microsoft AI here: https://x.com/mustafasuleyman/status/2129423138874401075"
         }
       ],
       "deep_dive": "2026-11-29",
@@ -9530,7 +9699,7 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 5,
+      "mentions": 6,
       "refs": [
         {
           "date": "2026-11-24",
@@ -9559,6 +9728,13 @@
           "thread": "https://news.ycombinator.com/item?id=50622854",
           "link": "https://davidtemkin.github.io/declarelang/",
           "comment": "neat"
+        },
+        {
+          "date": "2026-12-07",
+          "title": "I gave Claude a $100 drone and some instructions",
+          "thread": "https://news.ycombinator.com/item?id=50778976",
+          "link": "https://oleksgorpynich.com/blog/claude-drone",
+          "comment": "Murder/assassin bots here we come!"
         },
         {
           "date": "2026-12-07",
@@ -10273,7 +10449,7 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 2,
+      "mentions": 3,
       "refs": [
         {
           "date": "2026-12-06",
@@ -10281,6 +10457,13 @@
           "thread": "https://news.ycombinator.com/item?id=50767641",
           "link": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645",
           "comment": "Well this is lovely and not helping the concerns over a financial house of cards. The jokes about “Jenron” sound more and more accurate every day."
+        },
+        {
+          "date": "2026-12-07",
+          "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+          "thread": "https://news.ycombinator.com/item?id=50787332",
+          "link": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+          "comment": "Lutnick is intelligence adjacent, so this was probably an operation to smuggle backdoored cards to China. Nothing will happen to him."
         },
         {
           "date": "2026-12-07",
@@ -10447,8 +10630,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-07",
+          "title": "LLM UI smells and how to avoid them",
+          "thread": "https://news.ycombinator.com/item?id=50783703",
+          "link": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+          "comment": "> The exact same sickness has infected AI-generated software. I'm not sure that AI is the only cause of this, even if it is exacerbating the trend. Apple have been doing this presumably from human direction for a while. > In UI/UX design, visual flourish and layout exist solely to orient the user, c"
+        },
         {
           "date": "2026-12-07",
           "title": "LLM UI smells and how to avoid them",
@@ -10470,8 +10660,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-07",
+          "title": "The bitter lesson for agent memory",
+          "thread": "https://news.ycombinator.com/item?id=50779419",
+          "link": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+          "comment": "Neat analysis, but they didn't test how effective vector search is in addition to their simple FTS. For example, in the DolphinBench sample, it's unclear how \"blue bottle\" gets recalled as a restaurant when the query is \"order one small latte\". I suspect the simple FTS plus embeddings of the raw eve"
+        },
         {
           "date": "2026-12-07",
           "title": "The bitter lesson for agent memory",
@@ -10493,8 +10690,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-07",
+          "title": "Mid-conversation system instructions in the Gemini API",
+          "thread": "https://news.ycombinator.com/item?id=50785466",
+          "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "comment": "As a pi user that defers loading of tools and skills, I find this very exciting. When deep into a session with a frontier model and I know it will need another tool, I usually am weighing the cache invalidation cost hit vs handing off to a new session. Hoping other providers will follow suit!"
+        },
         {
           "date": "2026-12-07",
           "title": "Mid-conversation system instructions in the Gemini API",
