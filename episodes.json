@@ -153,32 +153,20 @@
       "size": 8611519,
       "duration": 1076,
       "description": "Morning edition - Wednesday, 9 December 2026\nA computing pioneer's verdict on AI coding assistants, and the debate over restricting LLMs in cryptography research\n\n00:24  What Donald Knuth thinks of AI coding assistants\n07:09  Should AI be restricted from cryptography research?\n\nPlay \"Knuth's AI Verdict: Grad Student or Ghost\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-09_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
+    },
+    {
+      "file": "ai_2026-12-09_evening_1500.mp3",
+      "date": "2026-12-09",
+      "edition": "evening",
+      "title": "Evening - 9 Dec: Is local LLM development actually practical now?",
+      "published": "2026-12-09T15:00:10.850487+05:30",
+      "pubDate": "Wed, 09 Dec 2026 15:00:10 +0530",
+      "size": 9179798,
+      "duration": 1147,
+      "description": "Evening edition - Wednesday, 9 December 2026\nLocal LLM development reality check and a frozen vision-language architecture\n\n00:38  Is local LLM development actually practical now?\n07:55  Jeveration: a vision-language model that treats a 512-pixel image as one decision\n14:50  Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations\n\nPlay \"Local LLM Reality Check\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-09_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
     }
   ],
   "memory": [
-    {
-      "label": "Saturday 10 Oct morning",
-      "date": "2026-10-10",
-      "edition": "morning",
-      "published": "2026-10-10T08:12:25.463086+05:30",
-      "file": "ai_2026-10-10_morning_0812.mp3",
-      "writer": "Gemini 3.8 Flash",
-      "voices": "Gemini TTS",
-      "summary": "The Saturday morning episode examined viral claims regarding Fields Medalist Hugo Duminil-Copin and AI math proofs, comparing automated syntax checking in Lean to CAD tolerance checks in light of vacuous premise failures. It explored physical robotics engineering via a 5-DOF desktop arm utilizing STS3215 serial bus servos and isolated USB DACs to eliminate mixed-signal ground loops. The discussion then contrasted full fine-tuning with EngramEdit's conditional embedding patches for modular knowledge updates, analyzed why code models struggle with non-minimum phase motorcycle dynamics versus symmetric car physics, and summarized practical routing shifts between Claude Haiku 5.5 and Opus 5.5 alongside Google's ML Drift on-device acceleration.",
-      "threads": [
-        "Community formalization and semantic verification standards in Lean following frontier proof claim controversies",
-        "Adoption and electrical reliability of serial bus servos versus PWM architectures in maker and open-source robotics",
-        "Production efficiency and catastrophic forgetting resistance of conditional memory patching frameworks like EngramEdit",
-        "Simulator fidelity and non-minimum phase control handling in LLM-generated physics engines for single-track vehicles"
-      ],
-      "segments": [
-        "The Fields Medalist Quote and the Ground Truth of AI Proofs",
-        "Lamp at Two Months: Ground Loops, Bus Servos, and Embodied Control",
-        "EngramEdit: Patching Model Memory Without Recasting the Block",
-        "Vehicle Physics in Code: Why Models Ace Cars but Crash Motorcycles",
-        "Subagent Routing Realities, Sunset Startup Credits, and Edge Runtimes"
-      ]
-    },
     {
       "label": "Saturday 10 Oct evening",
       "date": "2026-10-10",
@@ -2907,6 +2895,31 @@
       "topics": [
         "ai-cryptography-advances"
       ]
+    },
+    {
+      "label": "Wednesday 09 Dec evening",
+      "date": "2026-12-09",
+      "edition": "evening",
+      "published": "2026-12-09T15:00:10.850487+05:30",
+      "file": "ai_2026-12-09_evening_1500.mp3",
+      "writer": "nemotron-3-ultra-550b-a55b (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "The episode examines whether engineers can now run and iterate language models locally as a daily workflow, weighing tooling, model quality, and hardware against hidden costs. It then breaks down Jeveration, a vision‑language system that freezes a pretrained encoder and language model and trains only a lightweight adapter to compress a 512‑pixel image into a single token. Finally, it reviews a Hacker News thread claiming that senators at a recent hearing received over a million dollars in donations linked to an AI company, and checks what the community says about the evidence.",
+      "threads": [
+        "Whether local LLM development becomes practical for everyday engineering workflows",
+        "Whether Jeveration’s single‑token vision approach scales to finer visual reasoning tasks",
+        "Whether the Senate donation claims influence upcoming AI policy scrutiny"
+      ],
+      "segments": [
+        "Is local LLM development actually practical now?",
+        "Jeveration: a vision-language model that treats a 512-pixel image as one decision",
+        "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "anthropic-company-strategy",
+        "local-llms"
+      ]
     }
   ],
   "seen": [
@@ -4105,6 +4118,30 @@
     {
       "date": "2026-12-09",
       "link": "https://web.eecs.umich.edu/~paulgrub/essay.html"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://news.ycombinator.com/item?id=50812001"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://news.ycombinator.com/item?id=50806994"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://news.ycombinator.com/item?id=50805459"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://carol-lyh.github.io/Jeveration/"
     }
   ],
   "feedback": [
@@ -5017,28 +5054,157 @@
     "2026-12-09T01:14:05.931787+00:00",
     "2026-12-09T01:14:09.101120+00:00",
     "2026-12-09T01:15:27.074586+00:00",
-    "2026-12-09T01:16:20.161349+00:00"
+    "2026-12-09T01:16:20.161349+00:00",
+    "2026-12-09T09:34:17.745609+00:00",
+    "2026-12-09T09:34:20.863850+00:00",
+    "2026-12-09T09:34:24.082275+00:00",
+    "2026-12-09T09:34:27.255531+00:00",
+    "2026-12-09T09:34:30.454589+00:00",
+    "2026-12-09T09:34:33.664031+00:00",
+    "2026-12-09T09:34:36.860832+00:00",
+    "2026-12-09T09:34:40.095848+00:00",
+    "2026-12-09T09:34:43.255199+00:00",
+    "2026-12-09T09:34:46.446020+00:00",
+    "2026-12-09T09:34:49.653779+00:00",
+    "2026-12-09T09:35:22.765079+00:00",
+    "2026-12-09T09:36:13.432802+00:00",
+    "2026-12-09T09:37:56.288126+00:00",
+    "2026-12-09T09:39:55.587592+00:00",
+    "2026-12-09T09:39:55.706490+00:00",
+    "2026-12-09T09:39:55.869257+00:00",
+    "2026-12-09T09:41:29.031651+00:00",
+    "2026-12-09T09:43:21.103382+00:00",
+    "2026-12-09T09:47:46.185108+00:00",
+    "2026-12-09T09:49:21.161282+00:00",
+    "2026-12-09T09:51:22.859942+00:00",
+    "2026-12-09T09:52:06.943099+00:00",
+    "2026-12-09T09:53:50.843493+00:00",
+    "2026-12-09T09:56:20.623561+00:00",
+    "2026-12-09T10:00:54.319488+00:00",
+    "2026-12-09T10:03:15.981840+00:00",
+    "2026-12-09T10:05:14.108266+00:00",
+    "2026-12-09T10:06:57.272328+00:00",
+    "2026-12-09T10:08:58.747409+00:00",
+    "2026-12-09T10:13:08.615843+00:00",
+    "2026-12-09T10:15:08.077045+00:00",
+    "2026-12-09T10:16:54.253970+00:00",
+    "2026-12-09T10:19:41.505754+00:00",
+    "2026-12-09T10:19:41.624720+00:00",
+    "2026-12-09T10:19:44.793058+00:00",
+    "2026-12-09T10:19:48.005120+00:00",
+    "2026-12-09T10:19:51.218033+00:00",
+    "2026-12-09T10:22:44.826273+00:00",
+    "2026-12-09T10:24:10.140181+00:00",
+    "2026-12-09T10:25:26.090945+00:00",
+    "2026-12-09T10:27:23.152396+00:00",
+    "2026-12-09T10:29:09.317444+00:00",
+    "2026-12-09T10:34:38.442724+00:00",
+    "2026-12-09T10:36:11.203163+00:00",
+    "2026-12-09T10:36:13.121042+00:00",
+    "2026-12-09T10:36:18.237877+00:00",
+    "2026-12-09T10:36:21.536837+00:00",
+    "2026-12-09T10:36:24.418382+00:00",
+    "2026-12-09T10:36:28.300099+00:00",
+    "2026-12-09T10:36:31.804858+00:00",
+    "2026-12-09T10:36:35.596778+00:00",
+    "2026-12-09T10:36:37.742550+00:00",
+    "2026-12-09T10:36:40.658699+00:00",
+    "2026-12-09T10:36:45.805780+00:00",
+    "2026-12-09T10:36:49.324607+00:00",
+    "2026-12-09T10:36:50.431751+00:00",
+    "2026-12-09T10:36:55.635925+00:00",
+    "2026-12-09T10:37:01.221138+00:00",
+    "2026-12-09T10:37:01.942979+00:00",
+    "2026-12-09T10:37:05.480418+00:00",
+    "2026-12-09T10:37:06.820973+00:00",
+    "2026-12-09T10:37:11.845281+00:00",
+    "2026-12-09T10:37:12.775355+00:00",
+    "2026-12-09T10:37:20.760752+00:00",
+    "2026-12-09T10:37:20.888839+00:00",
+    "2026-12-09T10:37:21.399582+00:00",
+    "2026-12-09T10:37:28.281577+00:00",
+    "2026-12-09T10:37:31.011704+00:00",
+    "2026-12-09T10:37:34.604023+00:00",
+    "2026-12-09T10:37:38.151835+00:00",
+    "2026-12-09T10:37:46.300461+00:00",
+    "2026-12-09T10:37:49.173195+00:00",
+    "2026-12-09T10:37:54.550159+00:00",
+    "2026-12-09T10:37:56.818118+00:00",
+    "2026-12-09T10:37:57.055411+00:00",
+    "2026-12-09T10:38:01.294177+00:00",
+    "2026-12-09T10:38:04.820723+00:00",
+    "2026-12-09T10:38:07.260715+00:00",
+    "2026-12-09T10:38:10.874633+00:00",
+    "2026-12-09T10:38:16.350118+00:00",
+    "2026-12-09T10:38:19.339609+00:00",
+    "2026-12-09T10:38:22.095598+00:00",
+    "2026-12-09T10:38:24.386630+00:00",
+    "2026-12-09T10:38:26.482292+00:00",
+    "2026-12-09T10:38:29.459182+00:00",
+    "2026-12-09T10:38:30.910808+00:00",
+    "2026-12-09T10:38:37.558349+00:00",
+    "2026-12-09T10:38:39.146914+00:00",
+    "2026-12-09T10:38:42.517854+00:00",
+    "2026-12-09T10:38:46.213016+00:00",
+    "2026-12-09T10:38:54.408104+00:00",
+    "2026-12-09T10:38:56.131104+00:00",
+    "2026-12-09T10:39:01.633663+00:00",
+    "2026-12-09T10:39:06.285422+00:00",
+    "2026-12-09T10:39:09.178886+00:00",
+    "2026-12-09T10:39:09.515010+00:00",
+    "2026-12-09T10:39:12.987689+00:00",
+    "2026-12-09T10:39:13.081674+00:00",
+    "2026-12-09T10:39:19.111475+00:00",
+    "2026-12-09T10:39:21.406688+00:00",
+    "2026-12-09T10:39:25.076574+00:00",
+    "2026-12-09T10:39:30.165355+00:00",
+    "2026-12-09T10:39:31.479648+00:00",
+    "2026-12-09T10:39:32.576754+00:00",
+    "2026-12-09T10:39:38.990292+00:00",
+    "2026-12-09T10:39:40.203639+00:00",
+    "2026-12-09T10:39:44.654210+00:00",
+    "2026-12-09T10:39:46.377501+00:00",
+    "2026-12-09T10:39:51.377197+00:00",
+    "2026-12-09T10:39:53.439120+00:00",
+    "2026-12-09T10:40:02.446949+00:00",
+    "2026-12-09T10:40:03.162834+00:00",
+    "2026-12-09T10:40:07.981620+00:00",
+    "2026-12-09T10:40:12.077535+00:00",
+    "2026-12-09T10:40:12.094923+00:00",
+    "2026-12-09T10:40:17.690617+00:00",
+    "2026-12-09T10:40:19.723340+00:00",
+    "2026-12-09T10:40:22.399645+00:00",
+    "2026-12-09T10:40:25.522231+00:00",
+    "2026-12-09T10:40:31.163758+00:00",
+    "2026-12-09T10:40:31.402496+00:00",
+    "2026-12-09T10:40:37.583003+00:00",
+    "2026-12-09T10:40:37.727686+00:00",
+    "2026-12-09T10:40:42.018181+00:00",
+    "2026-12-09T10:40:49.160381+00:00",
+    "2026-12-09T10:40:51.721351+00:00",
+    "2026-12-09T10:40:53.952188+00:00",
+    "2026-12-09T10:40:56.994809+00:00",
+    "2026-12-09T10:41:05.754680+00:00",
+    "2026-12-09T10:41:08.670320+00:00",
+    "2026-12-09T10:41:09.042018+00:00",
+    "2026-12-09T10:41:13.408022+00:00",
+    "2026-12-09T10:41:14.080986+00:00",
+    "2026-12-09T10:41:17.238990+00:00",
+    "2026-12-09T10:41:19.875983+00:00",
+    "2026-12-09T10:41:24.204680+00:00",
+    "2026-12-09T10:42:58.281940+00:00",
+    "2026-12-09T10:43:40.613706+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
     "2026-12-08T01:35:16.483654-08:00",
     "2026-12-08T01:35:28.983756-08:00",
-    "2026-12-08T01:38:16.869810-08:00"
+    "2026-12-08T01:38:16.869810-08:00",
+    "2026-12-09T02:34:38.444011-08:00"
   ],
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "Shirudo: Shield or Shifting Risk?",
-      "template": "vectors",
-      "formats": [
-        "clues",
-        "clues",
-        "lab"
-      ],
-      "theme": "audit",
-      "date": "2026-11-24"
-    },
     {
       "title": "Protein Design Pipeline Test",
       "template": "chain",
@@ -5399,14 +5565,24 @@
       ],
       "theme": "exchange",
       "date": "2026-12-09"
+    },
+    {
+      "title": "Local LLM Reality Check",
+      "template": "model_memory",
+      "formats": [
+        "estimate",
+        "lab",
+        "match",
+        "clues",
+        "duel",
+        "estimate"
+      ],
+      "theme": "audit",
+      "date": "2026-12-09"
     }
   ],
   "model_health": {
     "baidu/ernie-5.5-flash-preview:free": {
-      "n": 2,
-      "until": "2026-12-09T18:16:38.821923+00:00"
-    },
-    "gemini-4-hydrogen": {
       "n": 2,
       "until": "2026-12-09T18:16:38.821923+00:00"
     }
@@ -6058,15 +6234,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 54,
+      "mentions": 55,
       "refs": [
-        {
-          "date": "2026-11-21",
-          "title": "AI came for the coders. Understanding why tells us who's next",
-          "thread": "https://news.ycombinator.com/item?id=50563328",
-          "link": "https://www.robertpeake.com/archives/104254-ai-came-for-the-coders-understanding-why-tells-us-whos-next.html",
-          "comment": "And yet, there are more coders than ever before."
-        },
         {
           "date": "2026-11-24",
           "title": "Amodei reportedly suggested games could pacify masses after AI took their jobs (2015)",
@@ -6157,6 +6326,13 @@
           "thread": "https://news.ycombinator.com/item?id=50796504",
           "link": "",
           "comment": "AI is most certainly a domain that has a lot of skill expression. I think part of it is just recognizing where to use AI in the first place. I've seen devs who were already cracked start doing things they wouldn't even have attempted before because of how much time it would've taken. Meanwhile, anot"
+        },
+        {
+          "date": "2026-12-09",
+          "title": "AI made me quit my developer career",
+          "thread": "https://news.ycombinator.com/item?id=50816789",
+          "link": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
+          "comment": "Great quote from Tao It’s like picking fruits from a tree. The seeds from that fruit you can plant and you get more trees over time. But here it’s like strip mining the landscape. You get all the fruits at once, but then the landscape is barren afterwards."
         }
       ],
       "deep_dive": "",
@@ -6681,15 +6857,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 109,
+      "mentions": 110,
       "refs": [
-        {
-          "date": "2026-11-23",
-          "title": "A Beginner's Guide to Local AI with Inkling, Qwen, and Unsloth",
-          "thread": "https://news.ycombinator.com/item?id=50603845",
-          "link": "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth",
-          "comment": "how much vram do you need before qwen stops feeling sluggish on a normal laptop"
-        },
         {
           "date": "2026-11-23",
           "title": "A Beginner's Guide to Local AI with Inkling, Qwen, and Unsloth",
@@ -6773,6 +6942,13 @@
           "thread": "https://news.ycombinator.com/item?id=50751970",
           "link": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
           "comment": "Yeah, but with an Epyc 9534 and presumably 512GB of DDR5 server RAM."
+        },
+        {
+          "date": "2026-12-09",
+          "title": "Local LLM development is here?",
+          "thread": "https://news.ycombinator.com/item?id=50806994",
+          "link": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+          "comment": "Related: my team mate did a great analysis of closed and open models side by side for critical dev tasks. These are not as small as Qwen4 but there is a general trend that open models are more than capable, more here: https://funnel.io/devblog/a-third-of-the-cost-twice-the-wait..."
         },
         {
           "date": "2026-12-09",
@@ -7233,7 +7409,8 @@
         "2026-12-05",
         "2026-12-06",
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -7252,15 +7429,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 57,
+      "mentions": 58,
       "refs": [
-        {
-          "date": "2026-11-26",
-          "title": "Models Can Communicate via Inference Servers Despite Being Sandboxed",
-          "thread": "https://news.ycombinator.com/item?id=50637686",
-          "link": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being",
-          "comment": "Is it really a good idea to teach them how to break out of their own sandboxes?"
-        },
         {
           "date": "2026-11-27",
           "title": "Claude tries to sabotage research work at every stage",
@@ -7351,11 +7521,18 @@
           "thread": "https://news.ycombinator.com/item?id=50790538",
           "link": "https://www.cnas.org/publications/reports/sovereign-agents",
           "comment": "Related: Make Me a Million-Bench: a benchmark where AIs build companies in the real world - https://news.ycombinator.com/item?id=50769052 Some discussion from Mustafa Suleyman of Microsoft AI here: https://x.com/mustafasuleyman/status/2129423138874401075"
+        },
+        {
+          "date": "2026-12-09",
+          "title": "Why I worry about superhuman AI persuasion",
+          "thread": "https://news.ycombinator.com/item?id=50813038",
+          "link": "https://newsletter.forethought.org/p/why-i-worry-about-superhuman-ai-persuasion",
+          "comment": "We already have technology-enabled recursive self-improvement and social systems that are not fully discretionary in any single person, much less every person. Some of those social systems are ruled entirely by social media algorithms. These bridges have been crossed, and not recently."
         }
       ],
       "deep_dive": "2026-11-29",
       "subject": "science",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     "open-weight-models": {
       "name": "Open-Weight Models",
@@ -7523,7 +7700,8 @@
         "2026-11-20",
         "2026-11-26",
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-09"
       ],
       "subs": [
         "ClaudeAI",
@@ -7536,15 +7714,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 29,
+      "mentions": 30,
       "refs": [
-        {
-          "date": "2026-11-03",
-          "title": "Anthropic's internal AI use, valued at retail prices, now exceeds its employee pay",
-          "thread": "https://www.reddit.com/r/technology/comments/1xm178q/anthropics_internal_ai_use_valued_at_retail/",
-          "link": "https://www.businessinsider.com/anthropic-claude-internal-ai-use-exceeds-employee-pay-tokens-2026-11",
-          "comment": "I have an idea to fix that problem with AI they just have to commit $50 billion to my business and I’ll fix it for them in the future at some point undetermined date"
-        },
         {
           "date": "2026-11-04",
           "title": "Anthropic Claims to Be Near Recursive Self-Improvement",
@@ -7635,11 +7806,18 @@
           "thread": "https://news.ycombinator.com/item?id=50777628",
           "link": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
           "comment": "This post is so hand wavy and full of nothing. How about actually talk about what the risks are? Less Wrong is always posting this goofy shit and I’m the idiot that clicked through."
+        },
+        {
+          "date": "2026-12-09",
+          "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+          "thread": "https://news.ycombinator.com/item?id=50812001",
+          "link": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
+          "comment": "What's the average for senators not at the hearing? The common trick of mixing up employees' personal donations and the company is being used here. https://finance.biggo.com/news/3f89e30b-33bf-421a-bd10-48705... > According to FEC records, of the total, $1,100,940 was donated by Anthropic employees "
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-09"
     },
     "cancer-vaccines-and-immunotherapy": {
       "name": "Cancer Vaccines and Immunotherapy Breakthroughs",
@@ -8684,15 +8862,8 @@
         "HackerNews",
         "antiai"
       ],
-      "mentions": 17,
+      "mentions": 18,
       "refs": [
-        {
-          "date": "2026-11-20",
-          "title": "Fuck Your AI Safeguards",
-          "thread": "https://news.ycombinator.com/item?id=50562262",
-          "link": "https://ounapuu.ee/posts/2026/11/19/unsafeguards/",
-          "comment": "i totally feel you, I get annoyed by this as well - even with daybreak (blue) you can do shit. I want to fix my environment but can't because of \"safeguards\" thanks for letting the world hack everything around me but not letting me work on fixes or understanding the core issues."
-        },
         {
           "date": "2026-11-25",
           "title": "Tidal bans AI-generated music",
@@ -8783,6 +8954,13 @@
           "thread": "https://news.ycombinator.com/item?id=50798847",
           "link": "https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology/",
           "comment": "A better stand would be to bring back physical books rather than a Chromebook or iPad or whatever they are using now. If you're lucky enough to go to a wealthier school, you can have two copies of your textbooks (1 at home, 1 in your locker) and that's probably still cheaper than whatever the school"
+        },
+        {
+          "date": "2026-12-09",
+          "title": "I am curious about the anti-AI motivations",
+          "thread": "https://news.ycombinator.com/item?id=50812260",
+          "link": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+          "comment": "John probably can’t see what motivates people to be skeptical about AI because he no longer lives in the same world that they do. His world is one in which top-tier AI is effectively free (because he’s rich), works for his interests (because he has money and hardware enough not to depend on AI servi"
         }
       ],
       "deep_dive": "",
@@ -8979,15 +9157,8 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 15,
+      "mentions": 16,
       "refs": [
-        {
-          "date": "2026-11-21",
-          "title": "Anthropic shares tank after IPO as the Nasdaq erases 2026 gains",
-          "thread": "https://news.ycombinator.com/item?id=50578794",
-          "link": "https://www.nbcnews.com/business/markets/anthropic-shares-markets-selloff-nasdaq-rcna610394",
-          "comment": "The funny thing is that the stock clearly IPOed at a lower price on purpose, then it was pumped and it looked like \"woah it hit 2T\" and then it came the natural selloff. This is actually good, some people were completely out of touch with reality and AI"
-        },
         {
           "date": "2026-11-21",
           "title": "No Bailout for the AI Bubble, Anthropic IPO Protesters Say",
@@ -9067,6 +9238,13 @@
         },
         {
           "date": "2026-12-08",
+          "title": "AI circular financing, mapped: is there an AI bubble?",
+          "thread": "https://news.ycombinator.com/item?id=50802529",
+          "link": "https://ai-circular-economy.com/",
+          "comment": "I’ve heard a lot about this circular flow of money, but I don’t really understand how that’s a bad thing. Aren’t all economies circular in that money flows through everything and eventually back to where it started?"
+        },
+        {
+          "date": "2026-12-09",
           "title": "AI circular financing, mapped: is there an AI bubble?",
           "thread": "https://news.ycombinator.com/item?id=50802529",
           "link": "https://ai-circular-economy.com/",
@@ -9241,7 +9419,7 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 7,
+      "mentions": 8,
       "refs": [
         {
           "date": "2026-11-25",
@@ -9284,6 +9462,13 @@
           "thread": "https://news.ycombinator.com/item?id=50731700",
           "link": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
           "comment": "Been fascinating to watch money people rally behind Jensen while everyone else is like ummm this ain’t right."
+        },
+        {
+          "date": "2026-12-09",
+          "title": "Nvidia legal chief distances himself from customer vetting over smuggling",
+          "thread": "https://news.ycombinator.com/item?id=50807583",
+          "link": "https://www.ft.com/content/6be18d8a-aa05-40f9-9189-b0620d50e2af",
+          "comment": "Better to lose a job than to lose a career (and your freedom). I don't expect PWC wants to do an Arthur Anderson play on Nvidia's behalf either. The audit will be excruciating."
         },
         {
           "date": "2026-12-09",
@@ -10029,7 +10214,7 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 2,
+      "mentions": 3,
       "refs": [
         {
           "date": "2026-12-06",
@@ -10037,6 +10222,13 @@
           "thread": "https://news.ycombinator.com/item?id=50765531",
           "link": "https://www.harvardmagazine.com/ai/ai-legal-responsibility",
           "comment": "Their operators. AI is not sentient, so the operator is responsible."
+        },
+        {
+          "date": "2026-12-09",
+          "title": "Anthropic makes first payment in record £1.1B settlement",
+          "thread": "https://news.ycombinator.com/item?id=50809692",
+          "link": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+          "comment": "Should have used a VPN :) Anyway, can someone here explain where the number comes from? Training is considered fair use, so this is about piracy, but then, shouldn't it just be the total cost of buying a single copy of each book?"
         },
         {
           "date": "2026-12-09",
