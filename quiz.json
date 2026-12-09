@@ -12,6 +12,150 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-09_morning_0600.mp3",
+   "title": "Morning - 9 Dec: What Donald Knuth thinks of AI coding assistants",
+   "label": "Wednesday 09 Dec morning",
+   "date": "2026-12-09",
+   "edition": "morning",
+   "published": "2026-12-09T06:00:12.631722+05:30",
+   "duration": 1076,
+   "theme": "A computing pioneer's verdict on AI coding assistants, and the debate over restricting LLMs in cryptography research",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "What Donald Knuth thinks of AI coding assistants",
+     "category": "concept"
+    },
+    {
+     "title": "Should AI be restricted from cryptography research?",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Knuth's AI Verdict: Grad Student or Ghost",
+    "brief": "Knuth live-tests Claude Code; it matches his best grad student but hallucinates. He refuses to use it.",
+    "segments": [
+     {
+      "title": "Should AI be restricted from cryptography research?",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the key events in the essay's hypothetical December 2026 timeline",
+        "items": [
+         "NSA calls for immediate post-quantum migration citing AI discoveries",
+         "White House, NSA, CISA issue joint statement endorsing accelerated migration",
+         "OpenAI and Anthropic acknowledge undisclosed weaknesses, announce restrictions",
+         "New York Times reports elliptic-curve cryptography is an area of concern"
+        ],
+        "why": "The scenario cascades from NSA alarm (Dec 2) to joint statement (Dec 2) to lab restrictions to public revelation of elliptic-curve concerns (Dec 7)."
+       },
+       {
+        "type": "call",
+        "q": "You're a university cryptographer needing to stress-test a new post-quantum scheme. Frontier lab models restrict crypto use. Open-weight models lag by months. Abliterated (filter-removed) models appear weeks after release. GPU rental is trivial. Your fastest path to unrestricted analysis?",
+        "options": [
+         "Wait for frontier lab academic access approval",
+         "Use current open-weight model despite lag",
+         "Rent GPUs and run abliterated model when available"
+        ],
+        "answer": 2,
+        "hint": "Abliterated models close the gap fast; GPU rental is cheap.",
+        "why": "The thread notes open models lag by months but abliterated versions appear in weeks, and anyone can rent GPUs — making local unrestricted analysis fastest."
+       }
+      ],
+      "takeaway": "Cryptography loses its best AI analysis tools before the public knows what they found."
+     }
+    ],
+    "words": [
+     {
+      "term": "Literate programming",
+      "means": "Code written as a readable document for humans, logic and explanation woven together"
+     },
+     {
+      "term": "Hallucinate",
+      "means": "Invent plausible but non-existent code, like a library method that sounds right but isn't real"
+     },
+     {
+      "term": "Sea change",
+      "means": "A sudden, major shift — Knuth says AI capability jumped after September 1st"
+     },
+     {
+      "term": "Abliterated model",
+      "means": "Community slang for an open-weight model with safety filters removed."
+     },
+     {
+      "term": "Cryptanalysis",
+      "means": "The art and science of breaking encryption to find weaknesses."
+     },
+     {
+      "term": "Crypto Wars",
+      "means": "1990s policy battles over encryption export controls and government key escrow."
+     }
+    ],
+    "chips": [
+     "More Knuth, less AI hype",
+     "Surprising: Knuth rejects his own tool",
+     "Go deeper on error flood",
+     "Love the GTA moratorium joke"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "According to the script, why does Donald Knuth refuse to use AI coding assistants for his own problem-solving?",
+     "options": [
+      "He believes LLMs cannot implement non-trivial combinatorial algorithms correctly.",
+      "He considers writing the program himself essential to understanding the mechanism.",
+      "He thinks AI-generated code is inherently slower and less efficient than hand-written code.",
+      "His publisher imposed a moratorium on AI-assisted writing for TAOCP."
+     ],
+     "answer": 1,
+     "explain": "Knuth says he does not want his brain to rot and that the best way he has ever understood something is to write a program for it—construction is his verification.",
+     "segment": "What Donald Knuth thinks of AI coding assistants"
+    },
+    {
+     "q": "The script compares reviewing AI-generated code to a design review with a junior engineer. What does this imply for a QA or validation mindset?",
+     "options": [
+      "AI-generated code can be released as final once it passes structural and formatting checks.",
+      "Only the person who prompted the model is qualified to catch hallucinated API calls.",
+      "AI output should be treated as a draft that looks complete; final verification remains with the human expert.",
+      "Hallucinated library methods are acceptable if the overall algorithm structure is correct."
+     ],
+     "answer": 2,
+     "explain": "Laura and Sarah stress that generated code looks solid but can invent plausible APIs, so every external call must be verified and final sign-off stays with the domain expert.",
+     "segment": "What Donald Knuth thinks of AI coding assistants"
+    },
+    {
+     "q": "What is Paul Grubbs's primary concern about restricting LLMs in cryptography research?",
+     "options": [
+      "Restricting LLMs would hand the NSA a monopoly on certifying new cryptographic schemes as AI-safe and potentially enable state-only backdoors.",
+      "It would make open-weight models illegal in the United States.",
+      "It would stop medical device manufacturers from validating encryption under GMP.",
+      "It would prevent the NSA from hiring cleared researchers."
+     ],
+     "answer": 0,
+     "explain": "Grubbs argues that cryptography depends on public scrutiny, and if only frontier labs and cleared researchers can use the best tools, the public research ecosystem withers and the state could control what is deemed AI-safe.",
+     "segment": "Should AI be restricted from cryptography research?"
+    },
+    {
+     "q": "Why does the script say the claim that LLMs independently rediscovered classified cryptanalytic results is not established fact?",
+     "options": [
+      "The NSA has published the underlying cryptanalytic research in open-access journals.",
+      "Paul Grubbs is not a practicing cryptographer, so his claims carry no weight.",
+      "Open-weight models have already publicly demonstrated the same breaks.",
+      "The public reporting relies on unnamed sources and no primary source has been released; the actual discoveries remain undisclosed."
+     ],
+     "answer": 3,
+     "explain": "Grubbs cites public reporting based on anonymous sources, and the script notes the NSA's statement denies slowing progress while the discoveries themselves have not been publicly released.",
+     "segment": "Should AI be restricted from cryptography research?"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-09_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-08_evening_1500.mp3",
    "title": "Evening - 8 Dec: Can an Open Speech Model Match Paid Services?",
    "label": "Tuesday 08 Dec evening",
@@ -3092,226 +3236,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-02_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-02_morning_0600.mp3",
-   "title": "Morning - 2 Dec: Amazon Ergo: what an open-weight model from a cloud provider actually means",
-   "label": "Wednesday 02 Dec morning",
-   "date": "2026-12-02",
-   "edition": "morning",
-   "published": "2026-12-02T06:00:10.320524+05:30",
-   "duration": 1082,
-   "theme": "Amazon enters open-weight models; prompt caching economics for agent workflows",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Amazon Ergo: what an open-weight model from a cloud provider actually means",
-     "category": "thread"
-    },
-    {
-     "title": "Why prompt cache lifetime matters more than cache hit rate for coding agents",
-     "category": "concept"
-    },
-    {
-     "title": "From one Claude Code session to a team of agents",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Amazon's Ergo: Open or Trap?",
-    "brief": "He is at a test bench today: he turns the knobs and takes the measurement on Ergo.",
-    "segments": [
-     {
-      "title": "From one Claude Code session to a team of agents",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each AI worker part to its job.",
-        "pairs": [
-         [
-          "one-shot",
-          "finishes a task without hand-holding"
-         ],
-         [
-          "loop",
-          "checks its own work until confirmed"
-         ],
-         [
-          "evaluator",
-          "runs the code and scores behavior"
-         ],
-         [
-          "orchestrator",
-          "manages many AI workers at once"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "You ship eight pull requests overnight. Every check must pass, or the whole feature fails.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each check works",
-          "unit": "%",
-          "min": 80.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 90.0
-         },
-         {
-          "id": "n",
-          "label": "Checks in a pull request",
-          "unit": "",
-          "min": 1.0,
-          "max": 20.0,
-          "step": 1.0,
-          "value": 8.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole pull request works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 1.1529215046068484,
-          "hi": 99.9
-         },
-         {
-          "id": "fails",
-          "label": "Pull requests that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 0.09999999999999432,
-          "hi": 98.84707849539315
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 80.0,
-         "max": 100.0,
-         "text": "Get at least 80 out of 100 runs fully working.",
-         "success": "Tiny check failure rates multiply across steps, so one weak check dooms the whole run."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "check",
-         "run": "pull request"
-        }
-       }
-      ],
-      "takeaway": "The AI worker is not the model; it is the control loop you wrap around it."
-     }
-    ],
-    "words": [
-     {
-      "term": "open-weight",
-      "means": "The trained numbers are shared, but not the code, data, or recipe behind them."
-     },
-     {
-      "term": "mixture-of-experts",
-      "means": "A huge network where only a small part runs for each token."
-     },
-     {
-      "term": "goodput",
-      "means": "The share of compute hours that actually advance training, not lost to faults."
-     },
-     {
-      "term": "prompt cache",
-      "means": "The model's stored memory of earlier conversation tokens so it skips recomputing them."
-     },
-     {
-      "term": "TTL",
-      "means": "Time to live: how long a cached prompt stays valid before expiring."
-     },
-     {
-      "term": "cache hit rate",
-      "means": "Fraction of the conversation prefix still reusable after a pause."
-     },
-     {
-      "term": "one-shot",
-      "means": "Finishes a task without needing step-by-step hand-holding."
-     },
-     {
-      "term": "loop",
-      "means": "Checks its own work until a second session confirms it."
-     }
-    ],
-    "chips": [
-     "More benchmarks, fewer claims",
-     "Show the license text",
-     "Test on normal hardware",
-     "Publish the training data"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "Sarah compares receiving an open-weight model to getting “a finished gearbox without the CAD files or the heat-treatment spec.” What does this mean for a team that wants to use Ergo internally?",
-     "options": [
-      "They can retrain the model from scratch using Amazon’s published data pipeline",
-      "They can run and fine-tune the model, but cannot reproduce training or audit how data was filtered",
-      "They must run it exclusively on AWS Bedrock and cannot export the weights",
-      "They receive the full training code and can verify every weight bit-for-bit"
-     ],
-     "answer": 1,
-     "explain": "Open-weight releases only the trained parameters; the training code, data pipeline, and filtering recipe remain withheld, like having a finished part without its manufacturing specification.",
-     "segment": "Amazon Ergo: what an open-weight model from a cloud provider actually means"
-    },
-    {
-     "q": "Laura compares accepting Ergo’s benchmarks without public data to a “material cert without the heat number.” Which omissions in Amazon’s announcement prevent independent verification of its claimed performance?",
-     "options": [
-      "The held-out evaluation datasets and the license text are not publicly available",
-      "The model uses mixture-of-experts and activates only 55 billion parameters per token",
-      "The three-billion parameter variant is too small for enterprise use",
-      "The inference speed was measured on Trainium chips rather than NVIDIA GPUs"
-     ],
-     "answer": 0,
-     "explain": "The announcement cites private held-out datasets and does not publish the license, so neither the benchmark results nor usage terms can be independently confirmed.",
-     "segment": "Amazon Ergo: what an open-weight model from a cloud provider actually means"
-    },
-    {
-     "q": "Requesty found that 23% of Claude coding spend went to rebuilding expired prompt caches, versus 9% for GPT. The script attributes this gap primarily to what factor?",
-     "options": [
-      "Anthropic’s default cache time-to-live is five minutes, while OpenAI’s is roughly six times longer",
-      "Claude users take longer coffee breaks than GPT users",
-      "Requesty only measured pauses longer than thirty minutes",
-      "GPT models cache only the system prompt, not the conversation prefix"
-     ],
-     "answer": 0,
-     "explain": "The cache stores the conversation prefix so later turns skip recomputation; Anthropic’s five-minute TTL expires during typical human pauses, forcing expensive rewrites, while OpenAI’s longer TTL keeps the fixture warm.",
-     "segment": "Why prompt cache lifetime matters more than cache hit rate for coding agents"
-    },
-    {
-     "q": "In the blog post about scaling from one Claude Code session to a fleet of AI workers, Laura says the orchestrator should be treated like a test fixture. Why must it be validated separately and versioned?",
-     "options": [
-      "Because the orchestrator is the only component that runs on spare hardware",
-      "Because MCP servers consume exactly eight gigabytes of RAM on every laptop",
-      "Because the model’s context window determines how many pull requests can be merged per day",
-      "Because the harness—loops, verifiers, memory, compute—is what actually ships, and it can break when the underlying model updates"
-     ],
-     "answer": 3,
-     "explain": "The control loop wraps the model, but if the orchestrator hallucinates a dependency or mis-scores output, every downstream worker builds on faulty results, so it needs its own validation and version control.",
-     "segment": "From one Claude Code session to a team of agents"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-02_morning_0600.txt"
   }
  ]
 }
