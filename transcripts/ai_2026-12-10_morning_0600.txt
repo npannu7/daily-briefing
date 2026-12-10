@@ -1,0 +1,133 @@
+## Welcome
+Sarah: Morning, Nikhil — Thursday, tenth of December, and your commute just got more interesting.
+Laura: We're digging into the real water and electricity bill behind every AI query, separating measured data from the extrapolations that keep circulating.
+Sarah: Then a new kind of model called Theta that learns by reading the weights of other neural networks — like studying the blueprint instead of the building.
+Laura: Quick bet for the drive: true or false — most water used by an AI query is consumed at the data center itself. Keep that in mind.
+
+## How much water and electricity AI really consumes
+Sarah: I was scrolling HackerNews last night and there's this Nature News piece — "AI's water use is colossal, scientists are now revealing just how big." Published December ninth, so basically yesterday. The thread exploded. Two hundred comments in a few hours.
+Laura: Nature News, not a paper. Important distinction.
+Sarah: Right. News desk. They're reporting on a Pacific Institute analysis and a preprint from Shaolei Ren's group at the University of California, Riverside. The headline number that got everyone arguing: US data centers consumed about a hundred and four million gallons per day in twenty twenty-four, on site plus power plants.
+Laura: A hundred and four million gallons a day. That's the number that stuck?
+Sarah: That's the one. Also a claim in the thread that global AI water withdrawal has supposedly doubled since twenty twenty-three.
+Laura: And the source for that doubling claim?
+Sarah: The Nature article says "studies are starting to emerge" and cites the Pacific Institute's September report. But the article itself says "present estimates for AI water use are wide." No single study is named for the doubling claim. It's an aggregation of emerging studies — and the HackerNews thread is where people are calling it a doubling.
+Laura: So the verdict on "doubled" is —
+Sarah: Too early to tell. The data isn't standardized. Ren's preprint says fourteen hundred fifty-one US centers consumed a hundred four million gallons daily in twenty twenty-four. But that's on-site plus power plants. And it's a preprint, not peer reviewed.
+Laura: Right. On-site plus power plants. That's the indirect piece. The Pacific Institute comment in the thread flagged this — indirect water consumption at power plants is two point four to twelve times greater than direct data center consumption.
+Sarah: So most of the water isn't even at the data center. It's at the power plant generating the electricity.
+Laura: Exactly. Thermal plants — coal, gas, nuclear — they withdraw massive amounts for cooling towers. That's your indirect use. The data center just sees electrons.
+Sarah: The Nature piece makes this distinction. Water withdrawal versus water consumption. Withdrawal is what you pull from the source — reservoir, municipal supply. Consumption is what you lose — evaporation, mostly — and don't return.
+Laura: Like make-up water in a cooling tower. You pull a thousand gallons, evaporate eight hundred, return two hundred warmer. Your withdrawal is a thousand, consumption is eight hundred.
+Sarah: And the article says across thirty-six centers that reported both, up to ninety-four percent of withdrawn water was consumed. Versus twelve percent for US residential users.
+Laura: That tracks. Residential — you shower, flush, water lawn. Most returns to sewer, gets treated, goes back to river. Data center evaporative cooling — it's designed to throw water away as vapor. That's the job.
+Sarah: Claim two — evaporative cooling accounts for the majority of water use in AI clusters.
+Laura: The OpenAI blog post dropped the same week. They actually measured their July twenty twenty-six inference fleet — that's the phase where the model answers questions, not the phase where it learns. Median query: zero point zero zero two milliliters consumed at the data center. Average: zero point nine seven milliliters. Ninetieth percentile: one milliliter.
+Sarah: A drop the size of a sesame seed for the median query. A fifth of a teaspoon for heavy queries.
+Laura: But here's the kicker — water consumed to generate electricity at US sites: median zero point nine one milliliters. Average eleven milliliters. The indirect water is ten times the direct water for a typical query.
+Sarah: So the majority of water use isn't even at the cluster. It's at the power plant.
+Laura: Right. And OpenAI says their figures reflect a mix of cooling systems. Some closed-loop — recirculating the same water, like a car radiator. Some evaporative — cooling tower — consumes water but can use less electricity.
+Sarah: Claim three — new closed-loop cooling designs can cut water use by ninety percent.
+Laura: OpenAI doesn't give a percentage. They just say "some use closed-loop cooling, recirculating the same water with very little ongoing water consumption." The ninety percent figure — I've seen that in vendor decks for hybrid coolers. But it's not in either source.
+Sarah: The HackerNews thread had a commenter who builds data centers. Said "massive freshwater usage was not the norm anymore for newly built data centers. Am I misinformed?"
+Laura: He's not wrong. Hyperscalers have been moving to closed-loop and hybrid systems for years. But AI clusters — dense GPU racks, high power per chip — the heat flux is brutal. Evaporative is still the cheapest way to reject that much heat. Especially in dry climates.
+Sarah: The Nature piece mentions data centers increasingly built in rural, water-scarce areas. Cooley says they "may not have as much capacity to manage impacts on the water or wastewater side."
+Laura: Hyper-local issue. National numbers hide it. Ren's preprint says those fourteen hundred fifty-one US centers drew from only eight hundred fifty-seven water utilities — affecting forty-two million residents.
+Sarah: Claim four — training one flagship model equals a hundred thousand US households for a year.
+Laura: That comparison comes from a comment in the HackerNews thread, not from the research sources.
+Sarah: OpenAI's blog buries this. "Headline numbers don't include training. For one recent flagship model, pretraining works out to about two point four three watt-hours per query so far, a figure that falls as the model serves more queries."
+Laura: Two point four three watt-hours per query amortized. That's not a training total. That's training divided by inference volume.
+Sarah: Right. If a model serves a billion queries, two point four three watt-hours per query is two point four three gigawatt-hours total training energy. The 'hundred thousand households' comparison from the thread doesn't hold up — that would imply far more energy than OpenAI's amortized figure suggests.
+Laura: So the training energy for one flagship model — if OpenAI's amortized number is right — is about two percent of that hundred-thousand-household figure. Not the whole thing.
+Sarah: The "small town" claim is likely conflating training plus inference, or using older estimates. The thread had a comment: "Of course the article buries the lead that their estimates are for inference only. You have to look at the actual paper to see they exclude all usage from training."
+Laura: So verdict on the training claim — wrong, or at least not supported by the OpenAI data. Training is significant but the "hundred thousand households" number doesn't come from these sources.
+Sarah: The OpenAI post also gives electricity per query. Median zero point three three watt-hours — fifteen seconds of TV. Average two point nine watt-hours — two minutes of TV. Ninetieth percentile two point seven watt-hours.
+Laura: Average higher than ninetieth percentile. That's a long tail. A few massive Codex jobs — "select a leading drug candidate based on lab data" — pull the average up.
+Sarah: Someone in the thread asked: "How does the average use two point nine watt-hours while the ninetieth percentile is two point seven? Shouldn't the ninetieth be higher?"
+Laura: Right. The average includes the extreme tail. The ninetieth percentile cuts it off. So the top ten percent of queries use more than two point seven, but they're rare enough that the ninetieth percentile sits below the mean. Classic skewed distribution.
+Sarah: The blog tries to make it tangible. A half-liter bottle of water — two hundred fifty thousand median queries, or five hundred at the ninetieth percentile. A shower — thirty million median, sixty thousand heavy. A day of home water use for an average American — a hundred fifty-five million median queries.
+Laura: And a billion queries with their usage mix would use less than three percent of the electricity that US TVs use in a day.
+Sarah: The thread had a comment: "Compare economic contribution per unit of water versus the average troglodyte complaining about it." Another: "Golf courses use substantially more — one point four six billion gallons a day versus forty-seven point eight million for data centers."
+Laura: That golf course comparison is from a HackerNews comment, not from the academic or corporate sources. But Cooley's point stands — water is hyper-local. A data center in Arizona pulling from a stressed aquifer is a different problem than one in Oregon.
+Sarah: The Nature piece ends with the UN initiative on environmental transparency in AI. Guterres called on companies to disclose footprints and power all data centers with renewables by twenty thirty.
+Laura: OpenAI's study covers just over a quarter of their inference capacity. US grid only for water and emissions. Snapshot of one month. Excludes training, API traffic, building construction, chip manufacturing.
+Sarah: And the Pacific Institute paper's key takeaway: "No one knows yet how this will impact the typical data center locality."
+Laura: So where do we land?
+Sarah: Claim one — doubled since twenty twenty-three — too early, no standardized data. Claim two — evaporative cooling is majority — mostly false, indirect power plant water dominates. Claim three — closed-loop cuts ninety percent — plausible for direct use but not in these sources, only in vendor decks. Claim four — training equals hundred thousand households — not supported, OpenAI's amortized training energy is much lower, and the comparison comes from a comment thread.
+Laura: The real story: we're finally getting measured numbers from a major provider. They're small per query. But the aggregate is growing, the locality matters, and the indirect water at power plants is the hidden majority.
+Sarah: One-line takeaway?
+Laura: Per-query water is drops. Per-query grid water is teaspoons. The bucket fills at the power plant, not the server rack — and nobody's measuring the bucket consistently yet.
+Sarah: That's the segment.
+
+## A foundation model trained on other models' weights
+Laura: So the other thread I bookmarked — this one showed up on Hacker News — is a company called Weight Space Labs releasing something they call Theta.
+Sarah: Weight Space Labs. That name says it all.
+Laura: Their own page says it's a three-billion-parameter model.
+Sarah: Three billion. That's the size of a small language model.
+Laura: Right. And it was trained on fifty thousand open-weight models from Hugging Face.
+Sarah: Hugging Face — that's the popular online platform where researchers share AI models.
+Laura: Exactly. So the training data isn't text or images. It's the parameter tensors themselves. The weights.
+Sarah: Okay, that's wild. So the training data is... other neural networks' brains?
+Laura: Essentially. They slice every weight matrix into chunks of two hundred fifty-six values, row by row, so each neuron's incoming weights stay together.
+Sarah: Two fifty-six per chunk. That's specific.
+Laura: They tested different chunk sizes. Below two fifty-six the sequence gets too long and memory blows up. Above it, each chunk carries too much information and the model struggles to learn. Two fifty-six was the sweet spot — same as the original Vision Transformer patch size, coincidentally.
+Sarah: So each chunk becomes a token.
+Laura: Yes. A token is a chunk of data the model processes, like a word in a sentence.
+Sarah: And a ResNet-50 — a standard vision model — becomes a sequence of these tokens. Position and layer information are encoded separately.
+Laura: That's the tokenization. Now, Theta is trained as a variational autoencoder.
+Sarah: Variational autoencoder — that's a model that compresses data into a compact form and then tries to reconstruct it.
+Laura: Right. It compresses the weights into a latent space.
+Sarah: Latent space — that's a compressed representation where similar items end up close together.
+Laura: Exactly. They say ninety-four percent of the time, a model's nearest neighbor in that space is from the same domain — text, vision, audio.
+Sarah: So it learns "this is what vision models look like" versus "this is what language models look like" just from the weight patterns.
+Laura: That's the claim. And then they show three main results. First: compress a standard vision model by two times, decode it, then refine in latent space for ten steps.
+Sarah: Ten steps. That's very few.
+Laura: They report sixty-seven percent accuracy on the ImageNet benchmark — a standard image classification test — versus the original seventy-six percent.
+Sarah: A nine-point drop. For a compressed-and-refined model, maybe acceptable. But we don't know the variance or compute cost.
+Laura: Second: train a convolutional neural network by moving through latent space instead of updating weights directly.
+Sarah: Instead of the usual optimizer — Adam — they optimize in the compressed space.
+Laura: They report two point eight times fewer steps to reach the target test accuracy.
+Sarah: That's the one that made me sit up. Optimizing in the compressed space, not the weight space.
+Laura: Third — and this is the one the Hacker News thread latched onto — the page says you can potentially edit and generate models in latent space.
+Sarah: People in the comments jumped straight to generating specialized models on the fly, like an LLM that builds other LLMs.
+Laura: Right, though the company only says models can be "read and optimized, as well as potentially edit and generate." Generating models on the fly is still speculative.
+Sarah: Also, the page mentions earlier work on predicting a network's accuracy from its weights, though it doesn't show Theta predicting loss on unseen designs.
+Laura: Right. That's cited as prior art in the field, not a Theta benchmark.
+Sarah: And the claim that performance scales with the diversity of checkpoints in the training set?
+Laura: Also not supported by the source.
+Sarah: The Hacker News comments ran the gamut. One person asked if this is basically a large language model that generates other large language models. Another called it "another level of the abstraction tower." Someone else said it's the most promising path toward recursive self-improvement they've seen.
+Laura: Recursive self-improvement — the idea that a model trains a better model which trains a better model.
+Sarah: One commenter initially thought the encoder was a fine-tuned Qwen — a language model — but then walked it back, saying Qwen was just a stand-in.
+Laura: Another brought up a PNAS paper — that's a scientific journal — on "encoding innate ability through a genomic bottleneck" as prior art.
+Sarah: Genomic bottleneck — a biological analogy where DNA compresses the wiring diagram for a brain.
+Laura: The company's own page cites a whole lineage: weight-space learning, predicting accuracy from weights, hypernetworks, symmetry-aware architectures, model zoos, an earlier method called SANE, diffusion over robot policies. They position Theta as the first scaled version — three billion parameters, fifty thousand models, variational latent space, text conditioning.
+Sarah: Text conditioning means you can prompt it with text. A commenter gave the example: "Make me a model good at Svelte and Go." That's not from the company.
+Laura: The page says: "What if we could simply generate the weights of a neural network model?" They reference a large language model called GPT-6 Astra that apparently edited, evaluated, and reasoned about networks directly in weight space.
+Sarah: It identified which game a reinforcement learning policy was trained on from raw weights. Repaired a broken car-driving policy by changing three point five percent of its weights.
+Laura: But — and this is key — Astra did it by reading weights as text. Two tokens per weight.
+Sarah: Even a sub-billion-parameter model would take one point five million tokens for one editing session.
+Laura: That's the bottleneck they're solving. Theta treats weights as a native modality, not text. Token size two fifty-six, sequence length manageable.
+Sarah: So it's not "large language model writes code that defines a model." It's "model is the weights."
+Laura: Precisely. And the attention mechanism — the part that learns relationships between tokens — here it learns relationships between layers across architectures.
+Sarah: That's the manufacturing grammar analogy you mentioned. Not inspecting individual parts — learning the process grammar that generates valid assemblies.
+Laura: Yes. Like on a CNC machine, you don't learn the job by measuring one finished bracket — you learn the process rules that produce any valid part. Theta learns the grammar of valid weight configurations across architectures.
+Sarah: And because it's seen fifty thousand models — vision, text, audio, reinforcement learning policies — it internalizes the shared structure. The "manufacturing rules" for neural networks.
+Laura: That's the hypothesis. Now — independent check. All of this comes from the company's own page, weightspacelabs.ai. No arXiv paper yet. No peer-reviewed publication. No reproducible benchmark on a third-party suite. The Hacker News thread literally has a comment: "A PDF paper... would be nice. Webpages have to serve a marketing purpose."
+Sarah: So the evidence stops at the company's demo page.
+Laura: Stops there. The scaling-with-diversity claim is unverified, and one commenter asked how many of the fifty thousand models are just Qwen fine-tunes. Good question — if many are fine-tunes of one base model, the diversity thins out.
+Sarah: And the ResNet-50 result — sixty-seven percent after ten latent steps versus seventy-six original. We don't know the variance, the compute cost of those ten steps, whether it generalizes.
+Laura: Right. The two-point-eight-times-fewer-steps claim for CNN training — same deal. No error bars, no comparison to other latent-space optimizers, no ablation on token size.
+Sarah: So where does that leave us? Cool idea, genuine prior art lineage, company page with numbers, no paper, no independent replication.
+Laura: That's the snapshot. The concept — weight-space foundation models — is real and has been building for years. A foundation model is a large model trained on broad data that can be adapted to many tasks. SANE, HuggingSANE, the genomic-bottleneck work. Theta is the first large-scale pretrained instance. Whether the specific claims hold... we'll know when the paper drops and people run the code on Hugging Face.
+Sarah: They are releasing on Hugging Face with GitHub examples. GitHub is a website for hosting and sharing code. So replication is possible.
+Laura: It is. And that's more than many announcements give you.
+Sarah: My take for someone in QA: if this eventually lets you verify a model's expected behavior from its initial weights — or merge validated checkpoints without re-running full validation suites — that's a change in how you'd think about model change control. But right now it's a research artifact with a demo page.
+Laura: Agreed. Quick recap: Theta tokenizes neural network weights — two hundred fifty-six values per token, neuron by neuron — and trains a three-billion-parameter variational autoencoder on fifty thousand models. The latent space clusters by domain. Claims: compressed refinement, latent-space optimization, potential editing and generation. Evidence: company page only. Paper and independent benchmarks pending.
+Sarah: And the manufacturing grammar — learning the rules that generate valid weight configurations, not memorizing individual models.
+Laura: That's the concept. Whether Theta is the one that makes it practical... we'll watch the Hugging Face repo.
+Sarah: I'm keeping an eye on it. The "prompt for a model" idea — if that works, it changes what "model development" even means.
+Laura: It does. And that's a good place to leave it.
+
+## Close
+Sarah: That's it for this morning — we'll be back this evening, ready by six.
+Laura: Before you go, Nikhil, try the three-minute game on the episode page and see how your water guess stacks up against the real numbers.

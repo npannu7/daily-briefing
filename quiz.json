@@ -12,6 +12,215 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-10_morning_0600.mp3",
+   "title": "Morning - 10 Dec: How much water and electricity AI really consumes",
+   "label": "Thursday 10 Dec morning",
+   "date": "2026-12-10",
+   "edition": "morning",
+   "published": "2026-12-10T06:00:10.923424+05:30",
+   "duration": 1213,
+   "theme": "AI's physical resource footprint and a new model architecture that learns from other models' weights",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "How much water and electricity AI really consumes",
+     "category": "thread"
+    },
+    {
+     "title": "A foundation model trained on other models' weights",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "bench",
+    "title": "AI's Hidden Water Bill",
+    "brief": "He measures per-query drops and grid-scale buckets at the AI water test bench",
+    "segments": [
+     {
+      "title": "How much water and electricity AI really consumes",
+      "bet": {
+       "claim": "Most water used by an AI query is consumed at the data center itself",
+       "truth": false,
+       "why": "Indirect water at power plants dominates: OpenAI shows median 0.91 mL grid water vs 0.002 mL on-site — 455× more"
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "Median water consumed at the data center per AI query, in milliliters?",
+        "answer": 0.002,
+        "unit": "mL",
+        "lo": 0.0005,
+        "hi": 5.0,
+        "log": true,
+        "why": "OpenAI measured their July 2026 inference fleet: median query uses 0.002 mL on-site — a sesame-seed drop"
+       },
+       {
+        "type": "duel",
+        "q": "Which is higher: the average or the 90th-percentile electricity per AI query?",
+        "unit": "Wh",
+        "a": {
+         "label": "Average query",
+         "value": 2.9
+        },
+        "b": {
+         "label": "90th-percentile query",
+         "value": 2.7
+        },
+        "why": "Long tail of massive Codex jobs pulls the average above the 90th percentile — rare huge queries skew the mean"
+       }
+      ],
+      "takeaway": "Per-query water is drops; grid water is teaspoons. The bucket fills at the power plant, not the rack"
+     },
+     {
+      "title": "A foundation model trained on other models' weights",
+      "bet": {
+       "claim": "Theta's 2.8x faster CNN training claim has independent verification.",
+       "truth": false,
+       "why": "Episode confirms only company page exists; no paper, no third-party benchmarks, no error bars reported."
+      },
+      "rounds": [
+       {
+        "type": "lab",
+        "text": "Adjust the angle between vision and language weight directions until their similarity drops below 0.3 — domains separate.",
+        "inputs": [
+         {
+          "id": "angle",
+          "label": "Angle between vision model weights and language model we",
+          "unit": "°",
+          "min": 0.0,
+          "max": 180.0,
+          "step": 1.0,
+          "value": 30.0
+         },
+         {
+          "id": "len",
+          "label": "Length of vision model weights",
+          "unit": "",
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.05,
+          "value": 1.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "sim",
+          "label": "Cosine similarity",
+          "unit": "",
+          "expr": "cos(angle*pi/180)",
+          "digits": 2,
+          "lo": -1.0,
+          "hi": 1.0
+         },
+         {
+          "id": "along",
+          "label": "Part pointing along language model weights",
+          "unit": "",
+          "expr": "len*cos(angle*pi/180)",
+          "digits": 2,
+          "lo": -2.0,
+          "hi": 2.0
+         },
+         {
+          "id": "left",
+          "label": "Left after removing that direction",
+          "unit": "",
+          "expr": "len*abs(sin(angle*pi/180))",
+          "digits": 2,
+          "lo": 0.0,
+          "hi": 2.0
+         }
+        ],
+        "goal": {
+         "target": "sim",
+         "min": 0.0,
+         "max": 0.3,
+         "text": "Find the angle where vision and language weight patterns become distinct (sim < 0.3).",
+         "success": "At ~72°, vision and language model weights point in different directions — Theta's latent space separates domains."
+        },
+        "template": "vectors",
+        "view": {
+         "kind": "arrows",
+         "angle": "angle",
+         "len": "len",
+         "a_label": "vision model weights",
+         "b_label": "language model weights"
+        }
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Theta's training data is parameter tensors of 50,000 models, not text or images.",
+          "truth": true
+         },
+         {
+          "text": "The 256-token chunk size was chosen because it matches Vision Transformer patch size exactly.",
+          "truth": false
+         },
+         {
+          "text": "Theta's latent space clusters models by domain — 94% of nearest neighbors share domain.",
+          "truth": true
+         },
+         {
+          "text": "The 2.8x faster CNN training result has been peer-reviewed and independently replicated.",
+          "truth": false
+         },
+         {
+          "text": "GPT-6 Astra edits weights by reading them as text, requiring millions of tokens.",
+          "truth": true
+         }
+        ]
+       }
+      ],
+      "takeaway": "Theta learns the 'manufacturing grammar' of neural networks by compressing 50K models' weights into a structured latent space."
+     }
+    ],
+    "words": [
+     {
+      "term": "Water withdrawal",
+      "means": "Water pulled from a source like a reservoir or municipal supply"
+     },
+     {
+      "term": "Water consumption",
+      "means": "Water lost to evaporation and not returned to the source"
+     },
+     {
+      "term": "Indirect water",
+      "means": "Water used at power plants to generate electricity for data centers"
+     },
+     {
+      "term": "Amortized training energy",
+      "means": "Total training energy divided by number of queries the model serves"
+     },
+     {
+      "term": "Variational autoencoder",
+      "means": "A model that compresses data into a compact latent space and reconstructs it"
+     },
+     {
+      "term": "Latent space",
+      "means": "Compressed representation where similar items cluster together"
+     },
+     {
+      "term": "Weight-space learning",
+      "means": "Training on neural network parameters directly instead of text or images"
+     }
+    ],
+    "chips": [
+     "More on power plant water",
+     "Surprising average vs percentile",
+     "Local impact needs depth",
+     "Good myth-busting format"
+    ]
+   },
+   "quiz": [],
+   "transcript": "transcripts/ai_2026-12-10_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-09_evening_1500.mp3",
    "title": "Evening - 9 Dec: Is local LLM development actually practical now?",
    "label": "Wednesday 09 Dec evening",
@@ -3063,480 +3272,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-03_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-03_morning_0600.mp3",
-   "title": "Morning - 3 Dec: Model checking on a GPU: Warpspec claims 4,600× speedup over TLC",
-   "label": "Thursday 03 Dec morning",
-   "date": "2026-12-03",
-   "edition": "morning",
-   "published": "2026-12-03T06:00:10.737634+05:30",
-   "duration": 989,
-   "theme": "Formal verification gets a GPU engine; the bitter lesson reaches the AI factory floor",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Model checking on a GPU: Warpspec claims 4,600× speedup over TLC",
-     "category": "concept"
-    },
-    {
-     "title": "The bitter lesson ate your AI factory",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "case",
-    "title": "GPU Model Checking: 4,600× Speedup?",
-    "brief": "Investigate the GPU checker that claims 4,600× speedup over the CPU standard.",
-    "segments": [
-     {
-      "title": "Model checking on a GPU: Warpspec claims 4,600× speedup over TLC",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "lab",
-        "text": "Adjust stage capacities to unblock the GPU model checker's throughput.",
-        "inputs": [
-         {
-          "id": "c1",
-          "label": "Action Enable",
-          "unit": "M states/s",
-          "min": 10.0,
-          "max": 200.0,
-          "step": 2.0,
-          "value": 80.0
-         },
-         {
-          "id": "c2",
-          "label": "Atomic Hash Insert",
-          "unit": "M states/s",
-          "min": 10.0,
-          "max": 200.0,
-          "step": 2.0,
-          "value": 40.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "thr",
-          "label": "Line output",
-          "unit": "M states/s",
-          "expr": "min(c1,c2)",
-          "lo": 10.0,
-          "hi": 200.0
-         },
-         {
-          "id": "u1",
-          "label": "Action Enable busy",
-          "unit": "%",
-          "expr": "100*thr/c1",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 100.0
-         },
-         {
-          "id": "u2",
-          "label": "Atomic Hash Insert busy",
-          "unit": "%",
-          "expr": "100*thr/c2",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 100.0
-         }
-        ],
-        "goal": {
-         "target": "thr",
-         "min": 60.0,
-         "max": 200.0,
-         "text": "Make throughput reach 60 M states/s",
-         "success": "The atomic hash insert was the bottleneck; raising its capacity lifts total throughput."
-        },
-        "template": "bottleneck",
-        "view": {
-         "kind": "pipes",
-         "caps": [
-          "c1",
-          "c2"
-         ],
-         "thr": "thr",
-         "labels": [
-          "Action Enable",
-          "Atomic Hash Insert"
-         ],
-         "unit": "M states/s"
-        }
-       },
-       {
-        "type": "estimate",
-        "q": "What percentage of TLC's runtime goes to computing next states?",
-        "answer": 76.0,
-        "unit": "%",
-        "lo": 30,
-        "hi": 95,
-        "log": false,
-        "why": "Profiling showed 76% of TLC's time spent computing next states due to dynamic typing over nested sets, records, functions."
-       }
-      ],
-      "takeaway": "Bit-packing specs lets GPU threads exhaustively check states 4,600× faster — if they fit in memory."
-     },
-     {
-      "title": "The bitter lesson ate your AI factory",
-      "bet": {
-       "claim": "AI workflows peak in popularity after frontier models make them obsolete",
-       "truth": true,
-       "why": "Blog post shows workflows grew or stayed popular only after becoming mostly useless for frontier models"
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the bitter lesson's takeover in computer vision",
-        "items": [
-         "Engineers hand-craft edge detectors and texture filters",
-         "Convolutional networks learn features from raw pixels",
-         "Vision transformers treat image patches as tokens with no spatial bias",
-         "Scale alone lets unbiased transformers beat biased convolutions"
-        ],
-        "why": "Each stage removes more human knowledge; the least biased architecture wins given enough compute and data"
-       },
-       {
-        "type": "call",
-        "q": "Your team codes a new feature. Frontier model API costs $15/1M tokens, zero workflow needed. Local 27B model costs $5/1M tokens but needs prompt templates and reviewer checks. Which do you choose for reliable, unsupervised output?",
-        "options": [
-         "Frontier API — no scaffolding needed",
-         "Local 27B — cheaper tokens",
-         "Local 27B — data stays on-premise"
-        ],
-        "answer": 0,
-        "hint": "Segment says workflows still matter for local models, not frontier ones",
-        "why": "Frontier models now handle coding tasks without prompt templates or reviewers; local 27B models still need that scaffolding"
-       }
-      ],
-      "takeaway": "Frontier models eat workflows faster each generation; only local models still need scaffolding"
-     }
-    ],
-    "words": [
-     {
-      "term": "TLA+",
-      "means": "A formal spec language for states and transitions in distributed systems."
-     },
-     {
-      "term": "Model checking",
-      "means": "Exhaustively exploring all reachable states to prove invariants hold."
-     },
-     {
-      "term": "Bit-packing",
-      "means": "Encoding variables as fixed-width bit fields for fast parallel operations."
-     },
-     {
-      "term": "Bitter lesson",
-      "means": "Computation and scale eventually beat human-crafted knowledge in AI"
-     },
-     {
-      "term": "Inductive bias",
-      "means": "An architectural assumption baked in, like patterns repeat everywhere"
-     },
-     {
-      "term": "Transfer line",
-      "means": "A hyper-optimized, brittle production line for one fixed task"
-     },
-     {
-      "term": "Machining cell",
-      "means": "A flexible, reprogrammable station that handles new tasks easily"
-     }
-    ],
-    "chips": [
-     "Bit-packing is the real hero",
-     "4,600× includes memory advantage",
-     "Want independent reproduction",
-     "FPGA angle intriguing"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the Warpspec benchmark, why should the reported 4,600× speedup over TLC be interpreted with caution?",
-     "options": [
-      "TLC was run on fewer CPU cores than the GPU had threads",
-      "TLC was not run on the last two benchmark rows because they exceeded CPU RAM, so the claim mixes a memory-fit advantage with raw speed",
-      "Warpspec only explored a sampled subset of the state space",
-      "Warpspec used a different TLA+ specification than TLC"
-     ],
-     "answer": 1,
-     "explain": "The script notes TLC wasn't run on the last two rows because neither fit in CPU RAM, meaning the speedup partly reflects 'it fits' versus 'it doesn't.' On models where both finish, Warpspec matches TLC's state counts and depth exactly.",
-     "segment": "Model checking on a GPU: Warpspec claims 4,600× speedup over TLC"
-    },
-    {
-     "q": "What is the primary reason Warpspec is faster than TLC even before running on the GPU?",
-     "options": [
-      "By replacing exhaustive search with a heuristic-guided best-first search",
-      "By interpreting TLA+ specs directly on GPU threads without compilation",
-      "By compiling specs to fixed-width, bit-packed states and folding constants at compile time, removing dynamic typing and allocations",
-      "By running multiple independent TLC instances in parallel and merging results"
-     ],
-     "answer": 2,
-     "explain": "Warpspec's compiler converts TLA+ specs into fixed machine-word representations—bitsets, enums, split records, bounded slots—so state transitions become bit math with no allocations or dynamic dispatch. That alone gave 13–73× over the next best Rust checker on 24 CPU cores.",
-     "segment": "Model checking on a GPU: Warpspec claims 4,600× speedup over TLC"
-    },
-    {
-     "q": "According to the 'bitter lesson' discussed in the episode, what historically overtakes AI methods that encode human knowledge?",
-     "options": [
-      "Hand-crafted features and domain-specific heuristics",
-      "Methods that leverage raw computation, search, and learning at massive scale",
-      "Small models trained on highly curated datasets",
-      "Deterministic rule-based expert systems"
-     ],
-     "answer": 1,
-     "explain": "Rich Sutton's essay argues that over seventy years of AI, general methods that scale with computation—search, learning, and massive data—eventually beat approaches built on hand-encoded human knowledge and domain-specific heuristics.",
-     "segment": "The bitter lesson ate your AI factory"
-    },
-    {
-     "q": "The episode compares AI workflows to manufacturing equipment. What is the analogy used to explain why today's AI factory workflows may become obsolete?",
-     "options": [
-      "AI workflows are dedicated transfer lines—hyper-optimized and brittle—while new model generations act like flexible machining cells",
-      "Custom AI workflows are flexible machining cells, while models are fixed transfer lines",
-      "Both workflows and models require identical factory retooling for every change",
-      "Workflows are like 3D printers and models are like injection molds"
-     ],
-     "answer": 0,
-     "explain": "The blog argues today's prompt templates, reviewer loops, and spec-driven harnesses are like dedicated transfer lines optimized for current models, while each new model generation is a flexible machining cell that makes the old line obsolete without retooling.",
-     "segment": "The bitter lesson ate your AI factory"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-03_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-02_evening_1500.mp3",
-   "title": "Evening - 2 Dec: A language model trained to propose cancer drug candidates",
-   "label": "Wednesday 02 Dec evening",
-   "date": "2026-12-02",
-   "edition": "evening",
-   "published": "2026-12-02T15:00:11.917752+05:30",
-   "duration": 1021,
-   "theme": "A model built for cancer drug discovery and a European inference API put to the test",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "A language model trained to propose cancer drug candidates",
-     "category": "concept"
-    },
-    {
-     "title": "Hetzner's new inference API: what the benchmarks show",
-     "category": "thread"
-    },
-    {
-     "title": "It seems a Gemini ban might not be limited to just Gemini",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Virtual Screen: Half Right, Half Unknown",
-    "brief": "Audit CellGemma's claims: 50% benchmark, GPU speed, and the missing lab proof.",
-    "segments": [
-     {
-      "title": "A language model trained to propose cancer drug candidates",
-      "bet": {
-       "claim": "CellGemma's 50% accuracy means half its predicted gene changes hold up in wet-lab tests.",
-       "truth": false,
-       "why": "The 50% beats a 33% baseline on retrospective benchmarks only; no prospective lab validation of novel candidates shown."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What design choice fits whole genomes in context?",
-        "clues": [
-         "It treats each gene as a single token, not chopped pieces.",
-         "Nearly twenty thousand dedicated tokens preserve each gene's identity.",
-         "Standard language models would split gene names into fragments."
-        ],
-        "options": [
-         "Per-gene token vocabulary",
-         "Compressed gene embeddings",
-         "Hierarchical gene encoding",
-         "Shared subword tokens"
-        ],
-        "answer": 0,
-        "why": "CellGemma uses ~20,000 unique tokens — one per human gene — so the active-gene 'sentence' stays readable."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "CellGemma predicts all gene readouts, not just treatment-specific changes.",
-          "truth": false
-         },
-         {
-          "text": "The model runs virtual screens on a single workstation GPU.",
-          "truth": true
-         },
-         {
-          "text": "The 50% accuracy reflects prospective lab validation of new candidates.",
-          "truth": false
-         },
-         {
-          "text": "Standard language models split gene names into fragment tokens.",
-          "truth": true
-         }
-        ]
-       }
-      ],
-      "takeaway": "CellGemma cuts search space in half on known tasks, but lab proof for new drugs is still missing."
-     },
-     {
-      "title": "Hetzner's new inference API: what the benchmarks show",
-      "bet": {
-       "claim": "Hetzner's inference API has no rate limits.",
-       "truth": false,
-       "why": "Default is 100 requests per minute per model per API key, configurable but real."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which is larger: the HTTP error code on limit hit, or the default RPM limit?",
-        "unit": "number",
-        "a": {
-         "label": "HTTP error code",
-         "value": 429.0
-        },
-        "b": {
-         "label": "Default RPM limit",
-         "value": 100.0
-        },
-        "why": "429 is the 'Too Many Requests' status code; 100 is the default RPM per model per API key. The error code is numerically larger."
-       }
-      ],
-      "takeaway": "EU inference with prompt caching, but verify pricing vs specialists and watch default rate limits."
-     },
-     {
-      "title": "It seems a Gemini ban might not be limited to just Gemini",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the events from trial activation to policy fix",
-        "items": [
-         "Gifted trial activated on dormant Google account",
-         "Fraud system locks entire account — Gmail, Drive, photos",
-         "Screenshot posted, developer panic spreads on Twitter",
-         "Google confirms false positive, not Antigravity-related",
-         "New terms limit penalties to Antigravity access only"
-        ],
-        "why": "Inactivity plus trial activation tripped hijacking alarms; Google clarified mechanism and contractually walled off Antigravity from core account."
-       },
-       {
-        "type": "flaw",
-        "q": "Which claim about the ban scare does not hold up?",
-        "items": [
-         "Noah's lock came from fraud signals, not from Antigravity usage at all",
-         "New terms now wall off Antigravity penalties from your core Google account",
-         "The screenshot proved AI policy enforcement can delete your entire digital life",
-         "SMS verification now lets most locked users unlock accounts in seconds flat"
-        ],
-        "flaw": 2,
-        "why": "The lock was a fraud-system false positive from inactivity plus trial activation; Google confirmed no Antigravity link."
-       }
-      ],
-      "takeaway": "The ban scare was a fraud-system misfire, not AI policy; Google now walls off Antigravity penalties."
-     }
-    ],
-    "words": [
-     {
-      "term": "Foundation model",
-      "means": "A large model pre-trained broadly, then adapted to specific tasks."
-     },
-     {
-      "term": "Virtual screen",
-      "means": "Computationally testing thousands of compounds before any lab work."
-     },
-     {
-      "term": "Cell sentence",
-      "means": "An ordered list of active genes the model reads as text."
-     },
-     {
-      "term": "Surrogate model",
-      "means": "A fast statistical stand-in that replaces an expensive simulation."
-     },
-     {
-      "term": "Prompt caching",
-      "means": "Reuses model's memory of prompt prefix to skip recomputation and cut input cost."
-     },
-     {
-      "term": "KV cache",
-      "means": "Model's internal memory of read text, stored as vectors, enables prompt caching."
-     },
-     {
-      "term": "Zero retention",
-      "means": "Prompt parts cached in RAM briefly, auto-discarded, never stored or retrievable."
-     },
-     {
-      "term": "Antigravity",
-      "means": "Google's coding tool that can run from other tools and headless mode"
-     }
-    ],
-    "chips": [
-     "More on false-positive rates",
-     "Show me prospective data",
-     "Great topology optimization analogy",
-     "Tokenization trick was clever"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "Sarah and Laura note that CellGemma's ~50% accuracy is a retrospective benchmark. For someone in QA, why would this alone be insufficient to support regulated use in drug discovery?",
-     "options": [
-      "Because the model only predicts treatment-specific gene deltas, not full gene-expression readouts.",
-      "Because the model cannot run on a single workstation GPU and requires cloud credits.",
-      "Because the per-gene token vocabulary is too large to fit in standard context windows.",
-      "Because the evidence is based on held-out known perturbations, not prospective lab confirmation of novel candidates."
-     ],
-     "answer": 3,
-     "explain": "The script states the technical report shows retrospective benchmarking on known perturbations, and there was no prospective lab confirmation of novel candidates in the linked materials.",
-     "segment": "A language model trained to propose cancer drug candidates"
-    },
-    {
-     "q": "Laura explains Hetzner's prompt caching using a manufacturing analogy for Nikhil. What does prompt caching most closely resemble in CNC machining?",
-     "options": [
-      "Recalibrating every tool and fixture for each new part, even if the setup is identical.",
-      "Outsourcing the first-article inspection to a third-party lab before production.",
-      "Skipping setup on repeat jobs because the program, tools, and fixtures are already loaded and verified.",
-      "Increasing the spindle speed to reduce cycle time per part."
-     ],
-     "answer": 2,
-     "explain": "The script compares prompt processing to loading a CNC program and touching off tools; with a cached prompt prefix, the model skips recomputing attention over the prefix, just as a repeat CNC job skips setup.",
-     "segment": "Hetzner's new inference API: what the benchmarks show"
-    },
-    {
-     "q": "The script says Hetzner's \"no rate limits\" claim is wrong. What actually exists by default?",
-     "options": [
-      "Unlimited requests per minute with no spending cap, only a soft email warning at €10.",
-      "A default of 100 requests per minute per model per API token, configurable in the console, with a €10 default spending cap per token.",
-      "A hard global limit of 10 requests per minute across all models that cannot be raised.",
-      "No rate limits, but a mandatory one-second delay between every inference call."
-     ],
-     "answer": 1,
-     "explain": "Laura states each inference token gets 100 requests per minute per model, concurrent requests count toward it, it can be raised in the console, and there is a default ten-euro spending cap per token.",
-     "segment": "Hetzner's new inference API: what the benchmarks show"
-    },
-    {
-     "q": "What was the actual cause of the Google account ban that sparked fears about Antigravity and Gemini usage?",
-     "options": [
-      "Automated fraud/security systems flagged account inactivity combined with activation of a gifted trial period.",
-      "Google's AI policy enforcement detected prohibited use of the Antigravity coding tool.",
-      "A manual review by Google employees after a developer tweeted about using Gemini for grey-zone activities.",
-      "A coordinated PR smear campaign by Anthropic to discredit Google's AI products."
-     ],
-     "answer": 0,
-     "explain": "Noah's account was restored after it was found the lock resulted from inactivity plus a gifted trial tripping automated fraud signals; Varun Mohan and Google confirmed it was unrelated to Antigravity or Gemini usage.",
-     "segment": "It seems a Gemini ban might not be limited to just Gemini"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-02_evening_1500.txt"
   }
  ]
 }
