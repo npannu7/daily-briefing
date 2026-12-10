@@ -12,6 +12,262 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-10_evening_1500.mp3",
+   "title": "Evening - 10 Dec: One encoder for five brain implants: what a universal neural decoder means",
+   "label": "Thursday 10 Dec evening",
+   "date": "2026-12-10",
+   "edition": "evening",
+   "published": "2026-12-10T15:00:12.014408+05:30",
+   "duration": 1009,
+   "theme": "A universal brain encoder across devices, and Anthropic's new policy blocking cryptography research with Claude",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "One encoder for five brain implants: what a universal neural decoder means",
+     "category": "concept"
+    },
+    {
+     "title": "Anthropic prohibits using Claude for cryptography research — what the policy actually says",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Universal Brain Decoder: Audit Findings",
+    "brief": "You're auditing Meta's universal brain decoder — each card a claim to verify, errors are findings.",
+    "segments": [
+     {
+      "title": "One encoder for five brain implants: what a universal neural decoder means",
+      "bet": {
+       "claim": "The universal encoder beats specialist models on fMRI and fNIRS without fine-tuning.",
+       "truth": false,
+       "why": "Zero-shot transfer to fMRI and fNIRS not explicitly shown; unclear if held out of pre-training."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "How many hours of brain data pre-trained the universal encoder?",
+        "answer": 100000.0,
+        "unit": "hours",
+        "lo": 1000,
+        "hi": 1000000,
+        "log": true,
+        "why": "Over 100,000 hours — more than a decade of continuous recording across five device types."
+       },
+       {
+        "type": "lab",
+        "text": "Slide the angle between EEG and fMRI signal directions. Find where shared encoding breaks down.",
+        "inputs": [
+         {
+          "id": "angle",
+          "label": "Angle between EEG signals and fMRI signals",
+          "unit": "°",
+          "min": 0.0,
+          "max": 180.0,
+          "step": 1.0,
+          "value": 60.0
+         },
+         {
+          "id": "len",
+          "label": "Length of EEG signals",
+          "unit": "",
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.05,
+          "value": 1.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "sim",
+          "label": "Cosine similarity",
+          "unit": "",
+          "expr": "cos(angle*pi/180)",
+          "digits": 2,
+          "lo": -1.0,
+          "hi": 1.0
+         },
+         {
+          "id": "along",
+          "label": "Part pointing along fMRI signals",
+          "unit": "",
+          "expr": "len*cos(angle*pi/180)",
+          "digits": 2,
+          "lo": -2.0,
+          "hi": 2.0
+         },
+         {
+          "id": "left",
+          "label": "Left after removing that direction",
+          "unit": "",
+          "expr": "len*abs(sin(angle*pi/180))",
+          "digits": 2,
+          "lo": 0.0,
+          "hi": 2.0
+         }
+        ],
+        "goal": {
+         "target": "sim",
+         "min": 0.0,
+         "max": 0.3,
+         "text": "Find the angle where cosine similarity drops below 0.3",
+         "success": "When physics differ too much, shared encoding collapses — fMRI transfer needs more than hope."
+        },
+        "template": "vectors",
+        "view": {
+         "kind": "arrows",
+         "angle": "angle",
+         "len": "len",
+         "a_label": "EEG signals",
+         "b_label": "fMRI signals"
+        }
+       }
+      ],
+      "takeaway": "One encoder handles five brain sensors, but fMRI transfer isn't proven — clinical use needs a whole new programme."
+     },
+     {
+      "title": "Anthropic prohibits using Claude for cryptography research — what the policy actually says",
+      "bet": {
+       "claim": "Claude refuses to factor a real 4096-bit RSA modulus when asked",
+       "truth": true,
+       "why": "HackerNews thread tested it; Claude refused the posted certificate-authority modulus, confirming technical enforcement"
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Anthropic's policy ranks crypto research beside human trafficking",
+          "truth": true
+         },
+         {
+          "text": "The security exception covers cryptanalysis for post-quantum work",
+          "truth": false
+         },
+         {
+          "text": "Claude's crypto refusals are just policy words, not code",
+          "truth": false
+         },
+         {
+          "text": "The policy bans improving techniques for crypto's underlying math",
+          "truth": true
+         },
+         {
+          "text": "OpenAI and Anthropic disclosed the specific crypto flaws they found",
+          "truth": false
+         }
+        ]
+       },
+       {
+        "type": "call",
+        "q": "A professor owns a lab cluster and wants Claude to test a new factoring algorithm on a 512-bit RSA toy problem for a post-quantum paper. Allowed?",
+        "options": [
+         "Yes, they own the system",
+         "No, the policy bans improving math techniques for crypto",
+         "Only via the Cyber Verification Program"
+        ],
+        "answer": 1,
+        "hint": "The exception covers system testing, not math research",
+        "why": "Policy explicitly bans developing improved techniques for crypto's underlying math; exception only permits authorized testing of specific systems"
+       }
+      ],
+      "takeaway": "Anthropic bans cryptanalysis via policy and code; the security-research exception doesn't cover math research that keeps encryption trustworthy."
+     }
+    ],
+    "words": [
+     {
+      "term": "Universal encoder",
+      "means": "Shared compressor that turns any brain signal into a common format"
+     },
+     {
+      "term": "NeuralBench",
+      "means": "Test suite checking decoder performance across five brain device types"
+     },
+     {
+      "term": "Pre-train then adapt",
+      "means": "Learn general brain patterns first, then specialise for each device"
+     },
+     {
+      "term": "Cryptanalysis",
+      "means": "Breaking encryption by attacking the math, not stealing keys"
+     },
+     {
+      "term": "Side-channel research",
+      "means": "Learning secrets by measuring physical effects like timing or power use"
+     },
+     {
+      "term": "Post-quantum cryptography",
+      "means": "Encryption designed to resist future quantum computers"
+     },
+     {
+      "term": "Dual-use",
+      "means": "Same techniques that break encryption also verify its strength"
+     }
+    ],
+    "chips": [
+     "Surprising benchmark sweep claim",
+     "fMRI transfer evidence missing",
+     "Non-commercial weights limit use",
+     "Clinical gap is huge"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the Universal Brain Model, what is shared across all five brain-recording devices, and what is device-specific?\n",
+     "options": [
+      "The entire model including input layers is shared; only the output heads change per device.",
+      "Only the training data is shared; each device gets its own separate encoder and input layer.",
+      "The encoder that compresses raw signals into representations is shared, while each device has its own input layer/signal conditioning.",
+      "Nothing is shared; five separate specialist models are ensembled at inference."
+     ],
+     "answer": 2,
+     "explain": "The script says the encoder is shared and only the input layer changes per device, like one feature extractor with different front-end signal conditioning for each sensor type.",
+     "segment": "One encoder for five brain implants: what a universal neural decoder means"
+    },
+    {
+     "q": "Why do Sarah and Laura say the Universal Brain Model is not yet ready for regulated clinical use despite topping NeuralBench?\n",
+     "options": [
+      "Because the model was trained only on synthetic data and never on real human subjects.",
+      "Because the released weights are a non-commercial subset, there is no independent replication, no locked protocol, and no regulatory-grade validation on specific clinical populations.",
+      "Because the model cannot run on CPUs and requires specialized hardware unavailable in hospitals.",
+      "Because the benchmark only tests on fMRI and fNIRS, ignoring EEG and MEG entirely."
+     ],
+     "answer": 1,
+     "explain": "The script notes the released checkpoints are a subset trained on limited data, weights are non-commercial, there is no independent replication or locked protocol, and no regulatory-grade validation—paralleling QA concerns about design control.",
+     "segment": "One encoder for five brain implants: what a universal neural decoder means"
+    },
+    {
+     "q": "Anthropic's updated usage policy prohibits developing methods to break widely used cryptography. Which activity is explicitly NOT covered by the policy's exception for authorized security testing?\n",
+     "options": [
+      "Pure cryptanalysis research, such as exploring a new factoring algorithm on a toy mathematical problem.",
+      "Penetration testing on a system you own with the owner's authorization.",
+      "Bug bounty research conducted within the scope of a company's vulnerability disclosure policy.",
+      "Testing a specific implementation for side-channel leakage under a signed authorization."
+     ],
+     "answer": 0,
+     "explain": "The script says the exception covers authorized system testing and bug bounty work, but not pure math research like developing improved techniques for solving underlying cryptographic problems, even on toy problems.",
+     "segment": "Anthropic prohibits using Claude for cryptography research — what the policy actually says"
+    },
+    {
+     "q": "How does Anthropic enforce the cryptography restriction beyond the contractual policy language?\n",
+     "options": [
+      "By requiring all users to submit a research proposal before any API call.",
+      "By automatically reporting all cryptography-related prompts to the NSA.",
+      "By disabling the API entirely for users in countries with export control restrictions.",
+      "By implementing model-level safeguards—a classifier or rule set—that detect and refuse cryptanalysis prompts in practice."
+     ],
+     "answer": 3,
+     "explain": "The script distinguishes the contractual policy from technical enforcement, describing model-level safeguards that trigger refusals, such as Claude refusing to factor a posted RSA modulus.",
+     "segment": "Anthropic prohibits using Claude for cryptography research — what the policy actually says"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-10_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-10_morning_0600.mp3",
    "title": "Morning - 10 Dec: How much water and electricity AI really consumes",
    "label": "Thursday 10 Dec morning",
@@ -3050,228 +3306,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-04_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-03_evening_1500.mp3",
-   "title": "Evening - 3 Dec: Can an agent with a formal verifier discover new quantum algorithms?",
-   "label": "Thursday 03 Dec evening",
-   "date": "2026-12-03",
-   "edition": "evening",
-   "published": "2026-12-03T15:00:11.328168+05:30",
-   "duration": 972,
-   "theme": "Agents that write code and discover algorithms: formal verification meets language design",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Can an agent with a formal verifier discover new quantum algorithms?",
-     "category": "concept"
-    },
-    {
-     "title": "What would a programming language look like if agents wrote most of the code?",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "When Agents Search What Verifiers Allow",
-    "brief": "He bets on which claimed speedups survive scrutiny.",
-    "segments": [
-     {
-      "title": "Can an agent with a formal verifier discover new quantum algorithms?",
-      "bet": {
-       "claim": "The agent that found the 290x speedup understood quantum mechanics.",
-       "truth": false,
-       "why": "The agent has no intuition; it only searches gate sequences that Lean's spec allows."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each term to its plain meaning",
-        "pairs": [
-         [
-          "Lean",
-          "Theorem prover that checks math exhaustively"
-         ],
-         [
-          "Query complexity",
-          "How many times algorithm asks black box"
-         ],
-         [
-          "Error-corrected qubits",
-          "Logical qubits from many noisy physical ones"
-         ],
-         [
-          "Cost metric",
-          "Combines qubits and operations into one score"
-         ]
-        ]
-       },
-       {
-        "type": "clues",
-        "q": "What routine saw a 290x speedup?",
-        "clues": [
-         "A common arithmetic routine used by many quantum algorithms",
-         "Loads numbers into quantum states; blog calls it a common routine",
-         "Sarah named it: arcsin, used for loading numbers into states"
-        ],
-        "options": [
-         "Grover's search implementation",
-         "Arcsin arithmetic routine",
-         "Fusion simulation kernel",
-         "Drug metabolism enzyme circuit"
-        ],
-        "answer": 1,
-        "why": "Arcsin loads numbers into quantum states; the agent found a 290x faster circuit for this specific implementation."
-       }
-      ],
-      "takeaway": "The verifier defines the search space; the agent explores all of it, not just human intuition paths."
-     },
-     {
-      "title": "What would a programming language look like if agents wrote most of the code?",
-      "bet": {
-       "claim": "No AI model has ever seen a single token of Truss code during training.",
-       "truth": true,
-       "why": "Segment states Truss has zero training tokens while models see trillions of Python, Rust, C++ tokens."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Truss is a brand-new language, not a subset of Rust or any existing language.",
-          "truth": true
-         },
-         {
-          "text": "A Truss contract is just a test suite you cannot execute.",
-          "truth": false
-         },
-         {
-          "text": "The compiler already guarantees bit-for-bit identical builds on every architecture.",
-          "truth": false
-         },
-         {
-          "text": "Agents write both the implementation and its machine-checked proof.",
-          "truth": true
-         },
-         {
-          "text": "Checking a proof takes far less time than generating it.",
-          "truth": true
-         }
-        ]
-       },
-       {
-        "type": "clues",
-        "q": "What does a Truss contract's effect set declare?",
-        "clues": [
-         "Like a permit listing every station a machined part visits and every tool touching it.",
-         "It lists what memory the function may read or write and whether it must terminate.",
-         "It forbids hidden side channels and unbounded loops by making effects a compile-time subset."
-        ],
-        "options": [
-         "Memory permissions and termination promise",
-         "List of imported libraries",
-         "Test cases agent must pass",
-         "Compiler optimization flags"
-        ],
-        "answer": 0,
-        "why": "Effect set declares allowed memory reads, writes, and termination — a compile-time permit that blocks hidden side effects."
-       }
-      ],
-      "takeaway": "Contracts plus machine-checked proofs could make code a first-class quality record — if agents can actually write them."
-     }
-    ],
-    "words": [
-     {
-      "term": "Lean",
-      "means": "A theorem prover that checks math proofs exhaustively"
-     },
-     {
-      "term": "Query complexity",
-      "means": "How many times an algorithm asks a black box"
-     },
-     {
-      "term": "Error-corrected qubits",
-      "means": "Logical qubits made from many noisy physical ones"
-     },
-     {
-      "term": "Cost metric",
-      "means": "A single score combining qubit count and operations"
-     },
-     {
-      "term": "Contract",
-      "means": "Universal spec with requirements, guarantees, and memory bounds for all inputs"
-     },
-     {
-      "term": "Effect set",
-      "means": "Permit listing what memory code may read, write, and if it must stop"
-     },
-     {
-      "term": "Separate compilation",
-      "means": "Shipping code with its proof so consumers verify without re-proving"
-     }
-    ],
-    "chips": [
-     "More on the agent teams",
-     "Go deeper on Lean verification",
-     "Too many speedup numbers",
-     "Want the replication status"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the DeepMind workflow described, what is Lean's role when a Gemini agent proposes a quantum circuit?",
-     "options": [
-      "It simulates the circuit on classical hardware to estimate speedup.",
-      "It acts as a theorem prover that mathematically checks whether the circuit meets the specification.",
-      "It trains the Gemini agents on valid quantum gate sequences.",
-      "It measures the physical error rates of error-corrected qubits."
-     ],
-     "answer": 1,
-     "explain": "Laura explicitly describes Lean as a theorem prover, not a simulator, that exhaustively checks the specification—probability preservation, correctness, and query bounds—so a passing circuit is correct by construction.",
-     "segment": "Can an agent with a formal verifier discover new quantum algorithms?"
-    },
-    {
-     "q": "How does the script characterize the reported speedups, such as 290x on arcsin and 11.8x on fusion simulation?",
-     "options": [
-      "Constant-factor optimizations on concrete circuit constructions.",
-      "Asymptotic complexity class improvements that change big-O scaling.",
-      "Reductions in physical qubit count only, with no impact on logical qubits.",
-      "Results that have already been independently replicated by third parties."
-     ],
-     "answer": 0,
-     "explain": "Laura notes these are not asymptotic complexity class improvements but constant-factor optimizations on concrete circuit constructions, and she notes no third-party replication has been reported yet.",
-     "segment": "Can an agent with a formal verifier discover new quantum algorithms?"
-    },
-    {
-     "q": "In Truss, what does a contract's 'effect set' declare?",
-     "options": [
-      "The exact runtime performance and memory footprint of the function.",
-      "The unit tests the implementation must pass before compilation.",
-      "Which memory the function may read or write and whether it must terminate, acting as a permit for allowed effects.",
-      "The quantum gate sequence that the function compiles down to."
-     ],
-     "answer": 2,
-     "explain": "Sarah compares the effect set to a permit listing every station and tool; the compiler verifies that the implementation's actual effects are a subset of the declared set, blocking hidden side channels.",
-     "segment": "What would a programming language look like if agents wrote most of the code?"
-    },
-    {
-     "q": "How does Laura distinguish a Truss contract from a conventional test suite?",
-     "options": [
-      "A contract is enforced at runtime by the operating system, while tests run only during compilation.",
-      "A contract checks only a single input, while a test suite checks all possible inputs.",
-      "A contract replaces the need for any implementation code; tests are still required to generate the proof.",
-      "A contract is a universal mathematical specification—'for all inputs meeting requirements, guarantees hold'—whereas a test checks only sampled inputs."
-     ],
-     "answer": 3,
-     "explain": "Laura says a test checks one input, while a contract is a universal statement over all inputs meeting the requirement, similar to a geometric tolerance callout versus a go-no-go gauge on one part.",
-     "segment": "What would a programming language look like if agents wrote most of the code?"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-03_evening_1500.txt"
   }
  ]
 }

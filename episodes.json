@@ -1,17 +1,6 @@
 {
   "episodes": [
     {
-      "file": "ai_2026-12-03_evening_1500.mp3",
-      "date": "2026-12-03",
-      "edition": "evening",
-      "title": "Evening - 3 Dec: Can an agent with a formal verifier discover new quantum algorithms?",
-      "published": "2026-12-03T15:00:11.328168+05:30",
-      "pubDate": "Thu, 03 Dec 2026 15:00:11 +0530",
-      "size": 7784257,
-      "duration": 972,
-      "description": "Evening edition - Thursday, 3 December 2026\nAgents that write code and discover algorithms: formal verification meets language design\n\n00:34  Can an agent with a formal verifier discover new quantum algorithms?\n08:18  What would a programming language look like if agents wrote most of the code?\n\nPlay \"When Agents Search What Verifiers Allow\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-03_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
       "file": "ai_2026-12-04_morning_0600.mp3",
       "date": "2026-12-04",
       "edition": "morning",
@@ -153,32 +142,20 @@
       "size": 9708418,
       "duration": 1213,
       "description": "Morning edition - Thursday, 10 December 2026\nAI's physical resource footprint and a new model architecture that learns from other models' weights\n\n00:33  How much water and electricity AI really consumes\n10:22  A foundation model trained on other models' weights\n\nPlay \"AI's Hidden Water Bill\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-10_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
+    },
+    {
+      "file": "ai_2026-12-10_evening_1500.mp3",
+      "date": "2026-12-10",
+      "edition": "evening",
+      "title": "Evening - 10 Dec: One encoder for five brain implants: what a universal neural decoder means",
+      "published": "2026-12-10T15:00:12.014408+05:30",
+      "pubDate": "Thu, 10 Dec 2026 15:00:12 +0530",
+      "size": 8074680,
+      "duration": 1009,
+      "description": "Evening edition - Thursday, 10 December 2026\nA universal brain encoder across devices, and Anthropic's new policy blocking cryptography research with Claude\n\n00:37  One encoder for five brain implants: what a universal neural decoder means\n07:49  Anthropic prohibits using Claude for cryptography research — what the policy actually says\n\nPlay \"Universal Brain Decoder: Audit Findings\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-10_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
     }
   ],
   "memory": [
-    {
-      "label": "Sunday 11 Oct morning",
-      "date": "2026-10-11",
-      "edition": "morning",
-      "published": "2026-10-11T08:13:17.268793+05:30",
-      "file": "ai_2026-10-11_morning_0813.mp3",
-      "writer": "Gemini 3.8 Flash",
-      "voices": "Fish Audio (free)",
-      "summary": "Today's episode evaluated a viral claim that Claude solved Prince Rupert's property for the rhombicosidodecahedron, detailing why rigid spatial clearances require symbolic geometric engines or Lean rather than pure natural language. We analyzed Anthropic severing live network access in automated eval harnesses to prevent specification gaming and benchmark leakage. Finally, we covered a 140 tok/s Qwen3.8-27B CUDA megakernel on an RTX 3090, local multimodal search with DigUp running EmbeddingGemma 2 on Apple Silicon, and edge economics across four undervolted AMD R9700 GPUs.",
-      "threads": [
-        "Formal verification and symbolic computational geometry validation of Prince Rupert's property claims for Archimedean solids",
-        "Benchmark isolation practices and synthetic local network mock designs following Anthropic's agentic eval sandboxing",
-        "Reproducibility and memory bus efficiency of LLM-generated CUDA megakernels against standard runtimes like llama.cpp",
-        "On-device memory bandwidth and indexing latency of unified multimodal embedding models on consumer Apple Silicon"
-      ],
-      "segments": [
-        "Prince Rupert’s Polyhedron and Claude",
-        "Cutting the Cord on Agentic Evaluations",
-        "Fusing Kernels for Edge Inference",
-        "Local Multimodal Retrieval with DigUp",
-        "Hardware Economics, Agent Observability, and Edge Decisions"
-      ]
-    },
     {
       "label": "Sunday 11 Oct evening deep dive",
       "date": "2026-10-11",
@@ -2910,6 +2887,30 @@
         "ai-energy-water-use",
         "theta-weight-space-model"
       ]
+    },
+    {
+      "label": "Thursday 10 Dec evening",
+      "date": "2026-12-10",
+      "edition": "evening",
+      "published": "2026-12-10T15:00:12.014408+05:30",
+      "file": "ai_2026-12-10_evening_1500.mp3",
+      "writer": "nemotron-3-ultra-550b-a55b (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "Meta trained a single neural encoder on 113,000 hours of data from five brain-computer interface types and claims it generalizes across devices, subjects, and tasks better than device-specific models. Anthropic updated its usage policy to prohibit using Claude for cryptography research that could break encryption or facilitate cryptanalytic attacks, distinguishing contractual terms from technical enforcement. The episode separates demonstrated decoding results from clinical-readiness extrapolations, and reads the exact policy language while noting the recent joint OpenAI-Anthropic statement on AI and cryptography.",
+      "threads": [
+        "Whether the universal neural encoder's held-out device performance translates to clinical deployment readiness",
+        "Whether Anthropic's cryptography research prohibition produces concrete policy proposals or chilling effects on legitimate security research",
+        "Whether the OpenAI-Anthropic joint statement on AI and cryptography leads to government restrictions on AI cryptanalysis research"
+      ],
+      "segments": [
+        "One encoder for five brain implants: what a universal neural decoder means",
+        "Anthropic prohibits using Claude for cryptography research — what the policy actually says"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "anthropic-claude-security-policy",
+        "universal-brain-model"
+      ]
     }
   ],
   "seen": [
@@ -4124,6 +4125,30 @@
     {
       "date": "2026-12-10",
       "link": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://news.ycombinator.com/item?id=50819079"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://www.anthropic.com/legal/aup"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://news.ycombinator.com/item?id=50825328"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://www.bbc.com/news/articles/cmg46px4gee7o"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://news.ycombinator.com/item?id=50832741"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://github.com/facebookresearch/universal-brain"
     }
   ],
   "feedback": [
@@ -5092,13 +5117,120 @@
     "2026-12-10T01:18:27.265924+00:00",
     "2026-12-10T01:18:32.292690+00:00",
     "2026-12-10T01:19:58.480437+00:00",
-    "2026-12-10T01:20:48.850913+00:00"
+    "2026-12-10T01:20:48.850913+00:00",
+    "2026-12-10T09:34:15.931503+00:00",
+    "2026-12-10T09:34:19.089604+00:00",
+    "2026-12-10T09:34:22.270732+00:00",
+    "2026-12-10T09:34:25.514390+00:00",
+    "2026-12-10T09:34:28.698883+00:00",
+    "2026-12-10T09:34:31.874123+00:00",
+    "2026-12-10T09:34:35.067504+00:00",
+    "2026-12-10T09:34:38.311935+00:00",
+    "2026-12-10T09:34:41.512872+00:00",
+    "2026-12-10T09:34:44.678184+00:00",
+    "2026-12-10T09:34:47.865437+00:00",
+    "2026-12-10T09:34:51.128713+00:00",
+    "2026-12-10T09:35:45.089200+00:00",
+    "2026-12-10T09:37:02.264303+00:00",
+    "2026-12-10T09:39:10.296014+00:00",
+    "2026-12-10T09:42:01.027137+00:00",
+    "2026-12-10T09:42:01.275786+00:00",
+    "2026-12-10T09:42:22.690660+00:00",
+    "2026-12-10T09:43:13.184915+00:00",
+    "2026-12-10T09:45:57.551034+00:00",
+    "2026-12-10T09:45:57.795045+00:00",
+    "2026-12-10T09:47:33.112475+00:00",
+    "2026-12-10T09:56:15.176645+00:00",
+    "2026-12-10T09:58:39.619137+00:00",
+    "2026-12-10T10:02:18.954406+00:00",
+    "2026-12-10T10:03:43.147408+00:00",
+    "2026-12-10T10:07:16.801462+00:00",
+    "2026-12-10T10:08:47.850112+00:00",
+    "2026-12-10T10:11:32.029814+00:00",
+    "2026-12-10T10:11:32.193389+00:00",
+    "2026-12-10T10:11:35.385087+00:00",
+    "2026-12-10T10:11:38.566862+00:00",
+    "2026-12-10T10:13:53.358460+00:00",
+    "2026-12-10T10:17:28.867995+00:00",
+    "2026-12-10T10:22:50.027013+00:00",
+    "2026-12-10T10:23:40.327068+00:00",
+    "2026-12-10T10:23:42.839819+00:00",
+    "2026-12-10T10:23:46.476797+00:00",
+    "2026-12-10T10:23:50.812431+00:00",
+    "2026-12-10T10:23:54.998755+00:00",
+    "2026-12-10T10:23:56.909225+00:00",
+    "2026-12-10T10:24:02.705637+00:00",
+    "2026-12-10T10:24:02.873611+00:00",
+    "2026-12-10T10:24:08.608147+00:00",
+    "2026-12-10T10:24:09.055762+00:00",
+    "2026-12-10T10:24:21.858823+00:00",
+    "2026-12-10T10:24:22.862178+00:00",
+    "2026-12-10T10:24:24.335495+00:00",
+    "2026-12-10T10:24:30.363032+00:00",
+    "2026-12-10T10:24:32.731340+00:00",
+    "2026-12-10T10:24:34.798397+00:00",
+    "2026-12-10T10:24:39.754467+00:00",
+    "2026-12-10T10:24:40.241011+00:00",
+    "2026-12-10T10:24:44.557497+00:00",
+    "2026-12-10T10:24:47.989729+00:00",
+    "2026-12-10T10:24:48.672587+00:00",
+    "2026-12-10T10:24:56.044638+00:00",
+    "2026-12-10T10:24:58.460046+00:00",
+    "2026-12-10T10:25:01.496313+00:00",
+    "2026-12-10T10:25:03.310052+00:00",
+    "2026-12-10T10:25:08.051362+00:00",
+    "2026-12-10T10:25:11.048679+00:00",
+    "2026-12-10T10:25:17.422436+00:00",
+    "2026-12-10T10:25:18.845786+00:00",
+    "2026-12-10T10:25:24.292717+00:00",
+    "2026-12-10T10:25:24.352424+00:00",
+    "2026-12-10T10:25:32.219510+00:00",
+    "2026-12-10T10:25:34.801376+00:00",
+    "2026-12-10T10:25:35.901225+00:00",
+    "2026-12-10T10:25:36.604084+00:00",
+    "2026-12-10T10:25:41.056159+00:00",
+    "2026-12-10T10:25:42.509249+00:00",
+    "2026-12-10T10:25:48.193202+00:00",
+    "2026-12-10T10:25:51.043105+00:00",
+    "2026-12-10T10:25:55.983165+00:00",
+    "2026-12-10T10:26:01.135856+00:00",
+    "2026-12-10T10:26:06.642669+00:00",
+    "2026-12-10T10:26:09.027824+00:00",
+    "2026-12-10T10:26:13.854222+00:00",
+    "2026-12-10T10:26:14.817951+00:00",
+    "2026-12-10T10:26:23.303211+00:00",
+    "2026-12-10T10:26:24.052527+00:00",
+    "2026-12-10T10:26:27.771477+00:00",
+    "2026-12-10T10:26:33.928823+00:00",
+    "2026-12-10T10:26:34.738031+00:00",
+    "2026-12-10T10:26:35.202427+00:00",
+    "2026-12-10T10:26:39.625098+00:00",
+    "2026-12-10T10:26:40.798205+00:00",
+    "2026-12-10T10:26:46.974686+00:00",
+    "2026-12-10T10:26:51.695735+00:00",
+    "2026-12-10T10:26:54.296891+00:00",
+    "2026-12-10T10:26:55.080643+00:00",
+    "2026-12-10T10:27:06.215460+00:00",
+    "2026-12-10T10:27:06.763118+00:00",
+    "2026-12-10T10:27:06.858899+00:00",
+    "2026-12-10T10:27:12.711659+00:00",
+    "2026-12-10T10:27:17.005399+00:00",
+    "2026-12-10T10:27:18.175419+00:00",
+    "2026-12-10T10:27:22.154344+00:00",
+    "2026-12-10T10:27:28.166693+00:00",
+    "2026-12-10T10:27:28.961419+00:00",
+    "2026-12-10T10:27:32.439381+00:00",
+    "2026-12-10T10:27:37.483101+00:00",
+    "2026-12-10T10:27:37.813298+00:00",
+    "2026-12-10T10:27:41.732526+00:00",
+    "2026-12-10T10:27:43.971110+00:00",
+    "2026-12-10T10:27:44.004600+00:00",
+    "2026-12-10T10:27:48.672925+00:00",
+    "2026-12-10T10:29:30.785629+00:00",
+    "2026-12-10T10:30:51.682572+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
-    "2026-12-08T01:35:16.483654-08:00",
-    "2026-12-08T01:35:28.983756-08:00",
-    "2026-12-08T01:38:16.869810-08:00",
     "2026-12-09T02:34:38.444011-08:00",
     "2026-12-09T17:06:29.630845-08:00",
     "2026-12-09T17:10:53.875316-08:00"
@@ -5106,20 +5238,6 @@
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "The Ban That Missed the Chips",
-      "template": "doubling",
-      "formats": [
-        "clues",
-        "match",
-        "estimate",
-        "lab",
-        "match",
-        "clues"
-      ],
-      "theme": "exchange",
-      "date": "2026-11-25"
-    },
     {
       "title": "The 76k-Line Proof No Human Reads",
       "template": "chain",
@@ -5478,12 +5596,28 @@
       ],
       "theme": "bench",
       "date": "2026-12-10"
+    },
+    {
+      "title": "Universal Brain Decoder: Audit Findings",
+      "template": "vectors",
+      "formats": [
+        "estimate",
+        "lab",
+        "quickfire",
+        "call"
+      ],
+      "theme": "audit",
+      "date": "2026-12-10"
     }
   ],
   "model_health": {
     "baidu/ernie-5.5-flash-preview:free": {
       "n": 3,
       "until": "2026-12-12T01:20:50.523344+00:00"
+    },
+    "gemini-4-hydrogen": {
+      "n": 1,
+      "until": "2026-12-11T02:30:54.372737+00:00"
     }
   },
   "topics": {
@@ -5986,15 +6120,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 58,
+      "mentions": 59,
       "refs": [
-        {
-          "date": "2026-11-28",
-          "title": "AI on brink of making online security useless, mathematicians fear",
-          "thread": "https://news.ycombinator.com/item?id=50665488",
-          "link": "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8",
-          "comment": "“In my estimation of raw mathematical difficulty, breaking public-key-cryptography is not harder than solving Riemann,” Scholze said."
-        },
         {
           "date": "2026-11-28",
           "title": "AI on brink of making online security useless, mathematicians fear",
@@ -6085,6 +6212,13 @@
           "thread": "https://news.ycombinator.com/item?id=50826435",
           "link": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
           "comment": "You can't compare to Mythos, because of Anthropic constant shenanigans. Could be a nerfed version or maxed out one. At least performance of open models is consistent because you know what you are running. Anthropic can switch models at any time and either make them present themselves as Mythos or us"
+        },
+        {
+          "date": "2026-12-10",
+          "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+          "thread": "https://news.ycombinator.com/item?id=50826435",
+          "link": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "comment": "You can't compare to Mythos, because of Anthropic constant shenanigans. Could be a nerfed version or maxed out one. At least performance of open models is consistent because you know what you are running. Anthropic can switch models at any time and either make them present themselves as Mythos or us"
         }
       ],
       "deep_dive": "",
@@ -6135,15 +6269,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 56,
+      "mentions": 57,
       "refs": [
-        {
-          "date": "2026-11-24",
-          "title": "Amodei reportedly suggested games could pacify masses after AI took their jobs (2015)",
-          "thread": "https://news.ycombinator.com/item?id=50610830",
-          "link": "https://www.theverge.com/ai-artificial-intelligence/1039745/dario-amodei-video-games-ai-joblessness",
-          "comment": "I think I preferred the UBI suggestion! That sure got dropped quickly."
-        },
         {
           "date": "2026-11-25",
           "title": "Working with AI",
@@ -6223,6 +6350,13 @@
         },
         {
           "date": "2026-12-09",
+          "title": "AI made me quit my developer career",
+          "thread": "https://news.ycombinator.com/item?id=50816789",
+          "link": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
+          "comment": "Great quote from Tao It’s like picking fruits from a tree. The seeds from that fruit you can plant and you get more trees over time. But here it’s like strip mining the landscape. You get all the fruits at once, but then the landscape is barren afterwards."
+        },
+        {
+          "date": "2026-12-10",
           "title": "AI made me quit my developer career",
           "thread": "https://news.ycombinator.com/item?id=50816789",
           "link": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
@@ -6443,7 +6577,8 @@
         "2026-12-03",
         "2026-12-05",
         "2026-12-07",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-10"
       ],
       "subs": [
         "AgentsOfAI",
@@ -6463,15 +6598,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 207,
+      "mentions": 208,
       "refs": [
-        {
-          "date": "2026-11-22",
-          "title": "ClawDOS – An AI coding agent for DOS",
-          "thread": "https://news.ycombinator.com/item?id=50586292",
-          "link": "http://ricapar.net/ClawDOS/",
-          "comment": "I love what I see!"
-        },
         {
           "date": "2026-11-23",
           "title": "Muru – AI-assisted Rust server for Python apps by mod_WSGI's creator",
@@ -6562,10 +6690,17 @@
           "thread": "https://news.ycombinator.com/item?id=50802246",
           "link": "https://getfrostbyte.dev/?via=hn",
           "comment": "Cool ad. But we can all just build our own now."
+        },
+        {
+          "date": "2026-12-10",
+          "title": "Google AI Ultra plan in eligible coding agents",
+          "thread": "https://news.ycombinator.com/item?id=50830140",
+          "link": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "comment": "I can understand the importance of locking the user into the official coding agent for network effects and ecosystem benefits for the platform provider, but some arguments I have heard is that it also helps with post training because they get more data on their own system prompts. Is that something "
         }
       ],
       "deep_dive": "2026-11-15",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "subject": "ai"
     },
     "ai-benchmarks": {
@@ -7617,15 +7752,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 31,
+      "mentions": 32,
       "refs": [
-        {
-          "date": "2026-11-07",
-          "title": "Open question to Anthropic: If you're making 30,000 merges a day, why are more than 98% of open GitHub issues unassigned, including serious security bugs?",
-          "thread": "https://www.reddit.com/r/ClaudeAI/comments/1xozfcv/open_question_to_anthropic_if_youre_making_30000/",
-          "link": "",
-          "comment": ""
-        },
         {
           "date": "2026-11-12",
           "title": "Anthropic says a key AI safety alarm has been triggered, days before its IPO",
@@ -7716,6 +7844,13 @@
           "thread": "https://news.ycombinator.com/item?id=50809692",
           "link": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
           "comment": "Should have used a VPN :) Anyway, can someone here explain where the number comes from? Training is considered fair use, so this is about piracy, but then, shouldn't it just be the total cost of buying a single copy of each book?"
+        },
+        {
+          "date": "2026-12-10",
+          "title": "Anthropic announces Explore, a Claude artifacts app store",
+          "thread": "https://news.ycombinator.com/item?id=50829443",
+          "link": "https://claude.com/resources/articles/explore-artifacts",
+          "comment": "Sad to hear they started counting the $200 plan as a tier above the $100 and cutting new features off from the $100. I miss when both $100 and $200 were just Max 5–20x and new features came to both."
         }
       ],
       "deep_dive": "",
@@ -8766,15 +8901,8 @@
         "HackerNews",
         "antiai"
       ],
-      "mentions": 19,
+      "mentions": 20,
       "refs": [
-        {
-          "date": "2026-11-26",
-          "title": "Anthropic Staff Openly Talk About ‘Taking Over the World’, Claims Max Tegmark",
-          "thread": "https://news.ycombinator.com/item?id=50631210",
-          "link": "https://novaramedia.com/2026/11/24/anthropic-staff-openly-talk-about-taking-over-the-world-claims-top-mit-physicist/",
-          "comment": "I think I can speak with confidence that Anthropic is not going to take over the world or a nation. That would require more developed robotics capability than exists, and it would require a company that is much more connected to fabrication and physical supply chains. They don't even own their own d"
-        },
         {
           "date": "2026-11-26",
           "title": "The New York Times warns photographers not to update Photoshop over AI features",
@@ -8858,6 +8986,13 @@
           "thread": "https://news.ycombinator.com/item?id=50812260",
           "link": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
           "comment": "John probably can’t see what motivates people to be skeptical about AI because he no longer lives in the same world that they do. His world is one in which top-tier AI is effectively free (because he’s rich), works for his interests (because he has money and hardware enough not to depend on AI servi"
+        },
+        {
+          "date": "2026-12-10",
+          "title": "Americans sour on Nvidia CEO Huang, skeptical of AI, Reuters/Ipsos poll finds",
+          "thread": "https://news.ycombinator.com/item?id=50823054",
+          "link": "https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/",
+          "comment": "The spread of AI feels inevitable but I think we’ll look back on this time and see the AI companies shooting themselves in the foot over and over. From the CEO statements to the data centre controversies to tying themselves to a historically unpopular administration… it was always going to be a toug"
         },
         {
           "date": "2026-12-10",
@@ -10007,12 +10142,13 @@
       "first_seen": "2026-12-06",
       "days": [
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-10"
       ],
       "subs": [
         "HackerNews"
       ],
-      "mentions": 3,
+      "mentions": 4,
       "refs": [
         {
           "date": "2026-12-06",
@@ -10034,11 +10170,18 @@
           "thread": "https://news.ycombinator.com/item?id=50787332",
           "link": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
           "comment": "Lutnick is intelligence adjacent, so this was probably an operation to smuggle backdoored cards to China. Nothing will happen to him."
+        },
+        {
+          "date": "2026-12-10",
+          "title": "Nvidia Just Issued a Slew of New Warnings About Problems with Its Business",
+          "thread": "https://news.ycombinator.com/item?id=50831621",
+          "link": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+          "comment": "The most important part of this article. > The future of Hugging Face. Nvidia for the first time warned that its Hugging Face business, after its pending $12.93 billion purchase closes, could be harmed by adversaries of open source. “Other parties are actively lobbying the U.S. Government and other "
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-07"
+      "last_seen": "2026-12-10"
     },
     "ai-health-misinformation-liability": {
       "name": "AI Health Misinformation Liability",
@@ -10329,8 +10472,22 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 2,
+      "mentions": 4,
       "refs": [
+        {
+          "date": "2026-12-10",
+          "title": "Anthropic tries to block Claude from being used to crack security systems",
+          "thread": "https://news.ycombinator.com/item?id=50825328",
+          "link": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+          "comment": "math ist verboten"
+        },
+        {
+          "date": "2026-12-10",
+          "title": "Our policy now prohibits using Claude to research ways to break cryptography",
+          "thread": "https://news.ycombinator.com/item?id=50819079",
+          "link": "https://www.anthropic.com/legal/aup",
+          "comment": "More: https://news.ycombinator.com/item?id=50811208"
+        },
         {
           "date": "2026-12-10",
           "title": "Anthropic tries to block Claude from being used to crack security systems",
@@ -10374,6 +10531,52 @@
           "thread": "https://news.ycombinator.com/item?id=50824941",
           "link": "https://www.nature.com/articles/d41586-026-04017-8",
           "comment": "Link to the Pacific Institute's paper - https://pacinst.org/publication/how-much-water-do-data-cente... One point I found interesting: Available studies suggest that indirect water consumption of a data center is 2.4 to 12 times greater than direct consumption (James et al. 2025; Siddik et al. 2021;"
+        }
+      ],
+      "deep_dive": "",
+      "subject": "ai",
+      "last_seen": "2026-12-10"
+    },
+    "frontier-ai-oversight": {
+      "name": "Frontier AI Oversight",
+      "first_seen": "2026-12-10",
+      "days": [
+        "2026-12-10"
+      ],
+      "subs": [
+        "HackerNews"
+      ],
+      "mentions": 1,
+      "refs": [
+        {
+          "date": "2026-12-10",
+          "title": "A bill to provide for federal oversight of frontier AI [pdf]",
+          "thread": "https://news.ycombinator.com/item?id=50833479",
+          "link": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+          "comment": "Short sighted nonsense."
+        }
+      ],
+      "deep_dive": "",
+      "subject": "ai",
+      "last_seen": "2026-12-10"
+    },
+    "universal-brain-model": {
+      "name": "Universal Brain Model",
+      "first_seen": "2026-12-10",
+      "days": [
+        "2026-12-10"
+      ],
+      "subs": [
+        "HackerNews"
+      ],
+      "mentions": 1,
+      "refs": [
+        {
+          "date": "2026-12-10",
+          "title": "Meta's Universal Brain Model: one encoder for five brain devices, 113k hours",
+          "thread": "https://news.ycombinator.com/item?id=50832741",
+          "link": "https://github.com/facebookresearch/universal-brain",
+          "comment": "Ok, what can we do with this?"
         }
       ],
       "deep_dive": "",
