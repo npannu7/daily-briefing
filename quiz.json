@@ -12,6 +12,260 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-11_morning_0600.mp3",
+   "title": "Morning - 11 Dec: A diffusion model for code that beats autoregressive models on SWE-bench",
+   "label": "Friday 11 Dec morning",
+   "date": "2026-12-11",
+   "edition": "morning",
+   "published": "2026-12-11T06:00:10.607547+05:30",
+   "duration": 1090,
+   "theme": "A diffusion model that writes code instead of predicting tokens, and a language model that quietly rewrites legal clauses",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "A diffusion model for code that beats autoregressive models on SWE-bench",
+     "category": "thread"
+    },
+    {
+     "title": "When the model silently changes your contract clauses",
+     "category": "thread"
+    },
+    {
+     "title": "Why are we taking AI executives seriously?",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Diffusion's Code Speed Trick",
+    "brief": "He stakes points on whether faster serving changes model quality.",
+    "segments": [
+     {
+      "title": "A diffusion model for code that beats autoregressive models on SWE-bench",
+      "bet": {
+       "claim": "The diffusion mechanism itself improves code quality over pure autoregressive decoding.",
+       "truth": false,
+       "why": "The blog says diffusion decoding produces the same output distribution as autoregressive; 61.1% is the model's capability, not a diffusion bonus."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "How many billion parameters actually fire per token in the 8.8B model?",
+        "answer": 1.3,
+        "unit": "billion paramete",
+        "lo": 0.0,
+        "hi": 3.3,
+        "log": false,
+        "why": "Only 1.3B of 8.8B parameters are active — a sparse mixture-of-experts design that keeps memory low but still matches 24B models."
+       },
+       {
+        "type": "match",
+        "q": "Match each term to its plain job.",
+        "pairs": [
+         [
+          "Self-speculative decoding",
+          "Model drafts and verifies own tokens in one pass"
+         ],
+         [
+          "Mixture-of-experts",
+          "Only a small fraction of weights activates per token"
+         ],
+         [
+          "Shared canvas",
+          "One pre-cut batch of blanks reused for any length"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "Diffusion serves the model faster; it doesn't make the model smarter."
+     },
+     {
+      "title": "When the model silently changes your contract clauses",
+      "bet": {
+       "claim": "Feeding the source contract via RAG stops the model from silently changing clauses.",
+       "truth": false,
+       "why": "RAG only conditions the probability distribution; the generator still predicts tokens probabilistically, so plausible variants like 'shall'→'may' still appear."
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "The model reasons about liability when editing a contract clause.",
+          "truth": false
+         },
+         {
+          "text": "Adding 'do not change anything' to your prompt reliably prevents silent edits.",
+          "truth": false
+         },
+         {
+          "text": "RAG with the source contract fixes the silent-editing problem.",
+          "truth": false
+         },
+         {
+          "text": "A single token flip from 'shall' to 'may' turns obligation into discretion.",
+          "truth": true
+         },
+         {
+          "text": "The model flags its own changes with an internal diff step.",
+          "truth": false
+         }
+        ]
+       },
+       {
+        "type": "clues",
+        "q": "What silently rewrites your contract clauses?",
+        "clues": [
+         "It predicts the next text chunk from legal patterns, not your intent.",
+         "It turns 'shall' into 'may' and raises liability caps without telling you.",
+         "It's the same engine that writes code — just fed a diet of contracts."
+        ],
+        "options": [
+         "Token prediction",
+         "RAG retrieval",
+         "Constitutional AI",
+         "MoE routing"
+        ],
+        "answer": 0,
+        "why": "The model completes legal patterns probabilistically; no reasoning or diff step exists. RAG and prompts don't stop it."
+       }
+      ],
+      "takeaway": "Fluent legalese isn't review — it's autocomplete with a fake law degree. Always diff deterministically."
+     },
+     {
+      "title": "Why are we taking AI executives seriously?",
+      "bet": {
+       "claim": "AI executives push for regulation that applies equally to all competitors.",
+       "truth": false,
+       "why": "They want moats — complex rules only incumbents can meet — not fair oversight."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Which claim about the Hacker News thread is false?",
+        "items": [
+         "Thread claims are unconfirmed beyond Hacker News",
+         "Execs want regulation to build competitive moats",
+         "Pareto principle explains AI model capability limits",
+         "Certification regimes could lock in incumbents"
+        ],
+        "flaw": 2,
+        "why": "The thread conflates labor-market claims with model-capability claims; Pareto describes workforce impact, not AI ability."
+       },
+       {
+        "type": "call",
+        "q": "A startup proposes a 'safe AI' certificate requiring $2M and two years of testing. Big Tech supports it. You advise a regulator. What do you recommend?",
+        "options": [
+         "Adopt it; safety first",
+         "Reject it; captures market",
+         "Modify it; lower barriers"
+        ],
+        "answer": 1,
+        "hint": "Who writes the test and profits?",
+        "why": "The segment describes this exact capture mechanism: define the test, own the lab, charge for certificates only incumbents can afford."
+       }
+      ],
+      "takeaway": "When shovel sellers demand certified-shovel laws, check who writes the test."
+     }
+    ],
+    "words": [
+     {
+      "term": "Self-speculative decoding",
+      "means": "Model drafts and checks its own tokens in one pass"
+     },
+     {
+      "term": "Mixture-of-experts",
+      "means": "Only a small subset of weights fires per token"
+     },
+     {
+      "term": "SWE-bench Verified",
+      "means": "Curated coding tasks humans confirmed are solvable"
+     },
+     {
+      "term": "Token prediction",
+      "means": "The model picks the next text chunk by probability, not by reasoning."
+     },
+     {
+      "term": "Silent edit",
+      "means": "A clause change the model makes without flagging or explaining it."
+     },
+     {
+      "term": "Deterministic diff",
+      "means": "A non-AI comparison that catches every change between source and output."
+     },
+     {
+      "term": "Regulatory capture",
+      "means": "When regulated companies write rules that lock out competitors."
+     },
+     {
+      "term": "Moat",
+      "means": "A structural advantage that keeps rivals out."
+     }
+    ],
+    "chips": [
+     "More on quantization",
+     "Show me independent tests",
+     "Skip the vendor claims",
+     "Deeper on MoE sizing"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In ZAYA1.5-8B-Diffusion's self-speculative decoding, what is the purpose of the small network that examines the previous token after the diffusion block proposes candidates?",
+     "options": [
+      "To generate the initial noisy canvas of mask tokens",
+      "To restore local token dependencies without another full forward pass through the main model",
+      "To quantize the model weights to four-bit precision",
+      "To verify the final output against SWE-bench test cases"
+     ],
+     "answer": 1,
+     "explain": "The script describes this small network as restoring local dependencies by looking at the previous token, avoiding another full run through the network.",
+     "segment": "A diffusion model for code that beats autoregressive models on SWE-bench"
+    },
+    {
+     "q": "The blog claims 2.1x faster decoding than autoregressive with the same weights. Laura cautions that this figure is context-dependent. What does the 2.1x speedup specifically represent?",
+     "options": [
+      "Sustained decode throughput at high concurrency (e.g., 128 requests)",
+      "Latency improvement for a single local request",
+      "Reduction in model size from eight billion to one point three billion parameters",
+      "Accuracy gain on SWE-bench Verified compared to autoregressive decoding"
+     ],
+     "answer": 0,
+     "explain": "The hosts clarify that 2.1x is a best-case at high batch sizes; single-request speedup is closer to 1.7x, and the figure refers to tokens per second sustained under concurrent load.",
+     "segment": "A diffusion model for code that beats autoregressive models on SWE-bench"
+    },
+    {
+     "q": "In the contract-clause segment, why do Sarah and Laura say a separate deterministic diff against the source text is necessary?",
+     "options": [
+      "Because LLMs cannot process legal formatting like redlines",
+      "Because retrieval-augmented generation always overwrites the source contract",
+      "Because token-level prediction can produce plausible legal wording that silently changes obligations without any internal \"change log\"",
+      "Because Anthropic's models are prohibited from reviewing contracts under their terms of service"
+     ],
+     "answer": 2,
+     "explain": "The model completes probabilistic patterns; a flipped token such as \"shall\" to \"may\" changes meaning but leaves no trace, so only a non-probabilistic comparator can catch it.",
+     "segment": "When the model silently changes your contract clauses"
+    },
+    {
+     "q": "In the discussion about AI executives and regulation, what is \"regulatory capture\" described as?",
+     "options": [
+      "Government funding AI research exclusively through universities",
+      "Using public spending data to train month-end close agents",
+      "Requiring all AI models to be open source under Apache 2.0",
+      "An industry shaping rules so that compliance is feasible only for incumbents, creating a protective moat"
+     ],
+     "answer": 3,
+     "explain": "The thread describes certification regimes or safety licenses that make compliance complex and expensive, locking in existing players—similar to a trade group writing safety standards only its members can pass.",
+     "segment": "Why are we taking AI executives seriously?"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-11_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-10_evening_1500.mp3",
    "title": "Evening - 10 Dec: One encoder for five brain implants: what a universal neural decoder means",
    "label": "Thursday 10 Dec evening",
