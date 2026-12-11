@@ -12,6 +12,192 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-11_evening_1500.mp3",
+   "title": "Evening - 11 Dec: Google's AI Ultra plan and which coding agents qualify",
+   "label": "Friday 11 Dec evening",
+   "date": "2026-12-11",
+   "edition": "evening",
+   "published": "2026-12-11T15:00:12.198260+05:30",
+   "duration": 1055,
+   "theme": "Google's AI Ultra coding agent tier and Grafana's open-weight observability models",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Google's AI Ultra plan and which coding agents qualify",
+     "category": "thread"
+    },
+    {
+     "title": "Grafana releases open-weight models for observability",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Google's Ultra Agent Gatekeeping",
+    "brief": "You audit Google's Ultra pilot: seven agents, four models, one data clause, thirty days.",
+    "segments": [
+     {
+      "title": "Google's AI Ultra plan and which coding agents qualify",
+      "bet": {
+       "claim": "Inference-only permissions mean your code is never used for training.",
+       "truth": false,
+       "why": "Inference-only means the app cannot fine-tune, but Google retains the right to use your data for their own post-training."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each Ultra plan term to its plain meaning.",
+        "pairs": [
+         [
+          "Eligible coding agents",
+          "Seven blessed tools only"
+         ],
+         [
+          "Inference-only permissions",
+          "App runs model, cannot tune"
+         ],
+         [
+          "Post-training",
+          "Your data updates model later"
+         ],
+         [
+          "Separate allowance",
+          "Extra quota for third-party tools"
+         ]
+        ]
+       },
+       {
+        "type": "flaw",
+        "q": "Four claims about the Ultra pilot — one fails the audit.",
+        "items": [
+         "Ultra provides a separate monthly quota for seven named coding agents.",
+         "The blog cites benchmark scores proving the seven agents boost productivity.",
+         "Google retains the right to train on your code for post-training.",
+         "The thirty-day pilot period ends January ninth, twenty twenty-seven."
+        ],
+        "flaw": 1,
+        "why": "The blog post cites no benchmarks; it only says 'reception has been incredible' — vibes, not numbers."
+       }
+      ],
+      "takeaway": "Google tests a walled-garden subscription for coding agents — gatekeeping, data clauses, and a 30-day clock."
+     },
+     {
+      "title": "Grafana releases open-weight models for observability",
+      "bet": {
+       "claim": "Grafana's model sits on the best size-accuracy trade-off of its own benchmark",
+       "truth": false,
+       "why": "The leaderboard shows bigger newer models beat it; their fine-tuned 27B isn't on that curve."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Four claims about Grafana's new observability models:",
+        "items": [
+         "Fine-tuned on twelve thousand synthetic agent sessions",
+         "Beats base Qwen by seventeen points on their benchmark",
+         "Runs on a standard laptop at four-bit quantization",
+         "Judge model scores twenty-two points higher than predecessor"
+        ],
+        "flaw": 2,
+        "why": "The 27B model needs sixteen gigabytes at four-bit — prosumer GPU or Apple Silicon Max, not a standard laptop."
+       }
+      ],
+      "takeaway": "Grafana distilled a decade of observability into a 27B model you can run — but the harness matters more."
+     }
+    ],
+    "words": [
+     {
+      "term": "Eligible coding agents",
+      "means": "Seven specific tools Google blesses; no forks or custom harnesses allowed."
+     },
+     {
+      "term": "Post-training",
+      "means": "Using your prompts and code later to update the model's weights."
+     },
+     {
+      "term": "Inference-only permissions",
+      "means": "The app runs the model but cannot fine-tune it itself."
+     },
+     {
+      "term": "Separate allowance",
+      "means": "Extra monthly quota just for the seven third-party tools."
+     },
+     {
+      "term": "open-weight",
+      "means": "You get the trained numbers, not the training code or data."
+     },
+     {
+      "term": "fine-tuning",
+      "means": "Training a finished model further on a specific task."
+     },
+     {
+      "term": "quantization",
+      "means": "Compressing each model weight to fewer bits to save memory."
+     }
+    ],
+    "chips": [
+     "Gatekeeping feels deliberate",
+     "Data clause is sneaky",
+     "No benchmarks, just vibes",
+     "Thirty days is tight"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the Google AI Ultra pilot, Laura notes that the blog describes 'inference-only permissions' for the coding agents, yet commenters flagged a clause reserving the right to train on user data. What is the practical distinction between these two ideas for a user concerned about data governance?",
+     "options": [
+      "The coding agents can fine-tune the Gemini models on user code, but Google itself cannot access that data.",
+      "The application may run the model on user inputs (inference), but Google may still use those prompts and code for its own post-training afterward.",
+      "Google guarantees that no user data leaves the agent environment, satisfying GMP-style data integrity requirements.",
+      "User data is excluded from post-training because the models are released under an open-weight license."
+     ],
+     "answer": 1,
+     "explain": "The script states that inference-only means the app can run the model but not fine-tune it, while Google retains the right to use subscriber data for its own post-training.",
+     "segment": "Google's AI Ultra plan and which coding agents qualify"
+    },
+    {
+     "q": "Sarah explains that Ultra subscribers receive a separate monthly allowance to run Gemini models inside the seven third-party coding agents, with no impact on their quota in Antigravity, Google's own coding agent. Why does this separation matter when evaluating the pilot?",
+     "options": [
+      "It isolates consumption so usage in partner tools does not drain the subscriber's quota for Google's own coding agent.",
+      "It lets subscribers use Antigravity and the third-party agents interchangeably under one shared quota.",
+      "It grants unlimited API access to all seven agents without consuming any separate credits.",
+      "It forces users to exhaust their main Ultra API credits before the separate allowance becomes available."
+     ],
+     "answer": 0,
+     "explain": "The script explicitly says subscribers get a separate monthly allowance for the seven tools and that usage there has no impact on the Antigravity quota.",
+     "segment": "Google's AI Ultra plan and which coding agents qualify"
+    },
+    {
+     "q": "Grafana announced that O11y-1 Flash was fine-tuned on 11,976 assistant-turn examples. According to the script, where did these examples come from, and what does that imply about the claim that the model was trained on real production telemetry?",
+     "options": [
+      "They were scraped from public Grafana dashboards, so the claim is accurate but raises privacy concerns.",
+      "They were synthetic traces generated by Grafana's own assistant through internal evaluation tasks, so the claim is false.",
+      "They were anonymized customer incident logs, so the claim is true but subject to data residency rules.",
+      "They were sourced from public AI forums, making the claim impossible to verify from the announcement."
+     ],
+     "answer": 1,
+     "explain": "The script says the training traces were synthetic data generated by Grafana's own Assistant, not production telemetry from customers.",
+     "segment": "Grafana releases open-weight models for observability"
+    },
+    {
+     "q": "Laura describes Grafana's release as 'open-weight, not open-source,' comparing it to receiving a finished alloy composition without the heat-treatment schedule. What does this mean in practical terms?",
+     "options": [
+      "Users receive the trained parameters (weights) under Apache 2.0, but not necessarily the training code, data pipeline, or exact recipe.",
+      "Users can modify the training code and data pipeline but cannot access the learned model parameters.",
+      "The models are fully open-source, including weights, training data, and the agent orchestration harness.",
+      "The weights are public, but users must pay Grafana to run inference on any hardware."
+     ],
+     "answer": 0,
+     "explain": "The script defines open-weight as access to the trained parameters without necessarily receiving the training code, data pipeline, or exact recipe.",
+     "segment": "Grafana releases open-weight models for observability"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-11_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-11_morning_0600.mp3",
    "title": "Morning - 11 Dec: A diffusion model for code that beats autoregressive models on SWE-bench",
    "label": "Friday 11 Dec morning",
@@ -3316,250 +3502,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-04_evening_1611.txt"
-  },
-  {
-   "file": "ai_2026-12-04_morning_0600.mp3",
-   "title": "Morning - 4 Dec: How Far Behind Are Open-Weight Models Really?",
-   "label": "Friday 04 Dec morning",
-   "date": "2026-12-04",
-   "edition": "morning",
-   "published": "2026-12-04T06:00:12.331130+05:30",
-   "duration": 1507,
-   "theme": "Benchmarking open models and squeezing giant models onto consumer hardware",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "How Far Behind Are Open-Weight Models Really?",
-     "category": "thread"
-    },
-    {
-     "title": "Running a 748 Billion Parameter Model on One Gaming GPU",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "The Open Model Gap Audit",
-    "brief": "You're auditing benchmark claims: each card is a record to verify; false statements are findings.",
-    "segments": [
-     {
-      "title": "How Far Behind Are Open-Weight Models Really?",
-      "bet": {
-       "claim": "The top US open model trails the proprietary frontier by under five months on this benchmark.",
-       "truth": false,
-       "why": "Ergo's current gap is 177 days — nearly six months. The Chinese leader Kimi sits at 93 days."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which gap is wider: the top Chinese model's general benchmark lag, or the coding-specific lag?",
-        "unit": "months",
-        "a": {
-         "label": "Chinese general benchmark",
-         "value": 3.0
-        },
-        "b": {
-         "label": "Coding-specific practitioner gap",
-         "value": 18.0
-        },
-        "why": "The index shows ~3 months for the Chinese leader; practitioners report ~18 months for coding — the test misses real-world coding ability."
-       },
-       {
-        "type": "estimate",
-        "q": "By how many percentage points did OpenAI's anti-distillation measures cut the copying success rate?",
-        "answer": 53.8,
-        "unit": "percentage point",
-        "lo": 19,
-        "hi": 69,
-        "log": false,
-        "why": "Success fell from 54% to 0.2% — a 53.8-point drop, nearly total shutdown of distillation attempts."
-       }
-      ],
-      "takeaway": "A single test score tells you something, but never base critical decisions on one number."
-     },
-     {
-      "title": "Running a 748 Billion Parameter Model on One Gaming GPU",
-      "bet": {
-       "claim": "The vendor contract explicitly calls the system 'AI mass surveillance'.",
-       "truth": true,
-       "why": "July 2026 contract states: 'The software converts traffic cameras into AI mass surveillance cameras'."
-      },
-      "rounds": [
-       {
-        "type": "lab",
-        "text": "Slide quantization bits to squeeze the 748B MoE model onto a 24 GB GPU. Only 3% of params active.",
-        "inputs": [
-         {
-          "id": "P",
-          "label": "Parameters",
-          "unit": "billion",
-          "min": 100.0,
-          "max": 1000.0,
-          "step": 10.0,
-          "value": 750.0
-         },
-         {
-          "id": "bits",
-          "label": "Bits per weight (quantization)",
-          "unit": "bits",
-          "min": 2.0,
-          "max": 16.0,
-          "step": 0.5,
-          "value": 16.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "size",
-          "label": "Memory needed (incl. ~10% extra)",
-          "unit": "GB",
-          "expr": "P*bits/8*1.1",
-          "digits": 1,
-          "lo": 27.500000000000004,
-          "hi": 2200.0
-         },
-         {
-          "id": "free",
-          "label": "Left over on a 24 GB gaming GPU",
-          "unit": "GB",
-          "expr": "24-size",
-          "digits": 1,
-          "lo": -2176.0,
-          "hi": -3.5000000000000036
-         },
-         {
-          "id": "speed",
-          "label": "Tokens per second, at best",
-          "unit": "",
-          "expr": "500/(P*0.03*bits/8)",
-          "digits": 0,
-          "lo": 8.333333333333334,
-          "hi": 666.6666666666666
-         }
-        ],
-        "goal": {
-         "target": "free",
-         "min": -1300.125,
-         "max": -1082.875,
-         "auto": true,
-         "text": "Move the sliders until \"Left over on a 24 GB gaming GPU\" reads about -1,191.5 GB.",
-         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
-        },
-        "template": "model_memory",
-        "view": {
-         "kind": "memory",
-         "size": "size",
-         "speed": "speed",
-         "vram": 24.0,
-         "device": "a 24 GB gaming GPU",
-         "model": "the 748B MoE surveillance model"
-        }
-       },
-       {
-        "type": "estimate",
-        "q": "How many terabytes of storage did the system ultimately provision for 115 cameras?",
-        "answer": 265.0,
-        "unit": "TB",
-        "lo": 50,
-        "hi": 1000,
-        "log": false,
-        "why": "177 TB + 88 TB = 265 TB for a city of 70,000 — months of 4K video."
-       }
-      ],
-      "takeaway": "Secret mass surveillance hid behind boring contract language."
-     }
-    ],
-    "words": [
-     {
-      "term": "Open-weight model",
-      "means": "Model whose trained parameters are public and downloadable."
-     },
-     {
-      "term": "Distillation",
-      "means": "Training a smaller model on a larger model's outputs to copy behavior cheaply."
-     },
-     {
-      "term": "Test-time compute",
-      "means": "Letting a model use more computation at inference, like thinking longer."
-     },
-     {
-      "term": "ALPR",
-      "means": "Automatic License Plate Recognition: reads every plate, all the time"
-     },
-     {
-      "term": "Pattern of life",
-      "means": "Your movement baseline; any deviation flags you as suspicious"
-     },
-     {
-      "term": "Sentry",
-      "means": "A software rule that watches all cameras for one visual pattern"
-     },
-     {
-      "term": "RTIC",
-      "means": "Real-Time Information Center: the monitoring room + GPU cluster behind the cameras"
-     }
-    ],
-    "chips": [
-     "More on test-time compute",
-     "Distillation numbers were shocking",
-     "Coding gap needs deeper dive",
-     "Benchmark contamination analogy worked"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "Why does the script compare changing leaderboard test sets to “changing the spec on a drawing between prototype and production”?",
-     "options": [
-      "Because both require recalibrating measurement instruments",
-      "Because it invalidates comparison across time by altering the acceptance criteria",
-      "Because it increases manufacturing cycle time",
-      "Because it triggers a mandatory regulatory audit"
-     ],
-     "answer": 1,
-     "explain": "The script says most leaderboards change their test set every version, making it impossible to measure drift—just as changing a drawing spec mid-production invalidates before/after comparison.",
-     "segment": "How Far Behind Are Open-Weight Models Really?"
-    },
-    {
-     "q": "In the benchmarking discussion, what does “specification gaming” refer to?",
-     "options": [
-      "Developers optimize models to score well on a specific test, causing the metric to stop reflecting real-world capability",
-      "Benchmark questions are leaked to model developers before release",
-      "Models are physically modified to pass benchmark hardware tests",
-      "Open-weight models are deliberately slowed down to appear more efficient"
-     ],
-     "answer": 0,
-     "explain": "Sarah and Laura explain that when you optimize for a metric, it stops reflecting what you actually care about—similar to a process metric being gamed instead of true quality improving.",
-     "segment": "How Far Behind Are Open-Weight Models Really?"
-    },
-    {
-     "q": "In the Redmond surveillance story, the police contract described AXON FUSUS as “video aggregation software.” Why is this description significant from a quality-systems perspective?",
-     "options": [
-      "It triggered an automatic GMP audit by the city council",
-      "It classified the system as a Class II medical device",
-      "It understated the system's true purpose, bypassing proper review for new surveillance capability",
-      "It indicates the system was validated for 4K video throughput"
-     ],
-     "answer": 2,
-     "explain": "The vague contract language concealed AI mass surveillance and ALPR capabilities, so no standalone public hearing or proper capability review occurred—like a change control that hides a new intended use.",
-     "segment": "Running a 748 Billion Parameter Model on One Gaming GPU"
-    },
-    {
-     "q": "The script describes a wrongful arrest after a license-plate hit and says “an alert is not evidence.” What quality-system principle does this illustrate?",
-     "options": [
-      "All video data must be retained for at least thirty days",
-      "Calibration of cameras must be traceable to NIST standards",
-      "AI models must be retrained quarterly to maintain accuracy",
-      "An automated alert requires verification before acting on it; a signal alone is not validated evidence"
-     ],
-     "answer": 3,
-     "explain": "Just as a test result or alarm in manufacturing must be verified before dispositioning product, an ALPR alert requires corroboration before enforcement action.",
-     "segment": "Running a 748 Billion Parameter Model on One Gaming GPU"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-04_morning_0600.txt"
   }
  ]
 }
