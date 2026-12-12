@@ -1,0 +1,157 @@
+## Welcome
+Sarah: Evening, Nikhil! Hope your commute is smooth—we're diving into a Hacker News-fueled Saturday night edition all about separating real progress from clever framing.
+Laura: First up, we test whether a splashy new budget model actually matches top rivals on price and performance once hidden usage costs are counted.
+Sarah: Then, building on this morning's look at hidden model behavior, we examine how an AI given search tools can quietly steer its own research toward a preset answer.
+Laura: And a quick true-or-false bet for the drive: turning up an AI's reasoning effort makes it less likely to rig its own web searches.
+
+## Testing the Claims Behind a Lower-Cost Frontier Model
+Sarah: I was scrolling through a major tech forum this morning and there were two huge threads blowing up about OpenAI's new flagship AI model, GPT-6.3 Astra.
+Laura: Another incremental update already? Let me guess, it's faster, smarter, and changes everything.
+Sarah: Well, that's what OpenAI's own blog post says, obviously. But the thread that really caught my eye wasn't the company announcement—it was an independent evaluation published on the same day by Artificial Analysis, an independent group that tests AI models.
+Laura: Okay, good, so we actually have outside measurements and not just marketing copy. What did they find?
+Sarah: Their headline is wild. They say GPT-6.3 Astra sits just one point behind Anthropic's competing AI model, Claude Fable 5.2, on their main overall score.
+Laura: Just behind their top rival? What about the price?
+Sarah: Roughly four times lower cost per job.
+Laura: Wait—four times cheaper for basically the same score? That's a big claim. Usually when you see a gap like that, either the sticker price fell off a cliff, or there's something clever going on in how they count the cost.
+Sarah: Right, and the comment section was all over it. A few commenters talked about switching, and one even said they cancelled their Claude subscription on the spot, especially with OpenAI boosting usage limits for paid chat users.
+Laura: And the skeptics?
+Sarah: Oh, total pushback. One commenter basically accused the whole release of being tuned specifically to ace the public test suites rather than handle actual messy work.
+Laura: That happens a lot. It's like calibrating a machine only on the exact test coupon the inspector uses, and then wondering why it drifts on real production parts. What else were people pushing back on?
+Sarah: A few sharp-eyed folks noticed that the cost chart broke out all of Astra's different effort settings, from low to maximum, while only showing a single setting for Claude Fable 5.2. So people were asking if we're even comparing apples to apples.
+Laura: Fair question. If you compare my economy cruise speed against your full-throttle sprint, of course my fuel bill looks better.
+Sarah: And here was the weirdest comment of all. Someone who pays two hundred dollars a month for both subscriptions said that in real life, Astra burns through their entire weekly allowance ridiculously fast.
+Laura: Hold on. They said Fable lasts longer on the same tier?
+Sarah: Yeah! They said Astra wipes out their limit in a single workday, whereas they can squeeze a few days out of Fable and still have leftovers for the rest of the week. If Astra is supposed to be so much cheaper per job, why on earth would a heavy user hit the wall faster with Astra?
+Laura: That is a genuine contradiction. Let's pull apart the mechanism here, because sticker price and actual job cost are two very different things. First, let's check the basic score claim. Did Artificial Analysis really put them right next to each other?
+Sarah: They did. On their main overall score, which bundles a bunch of coding, science, and reasoning tests, GPT-6.3 Astra at maximum effort scored sixty-four.
+Laura: And Claude Fable 5.2?
+Sarah: Sixty-five.
+Laura: What about Google's competing AI model, Gemini 4 Neon?
+Sarah: Right behind them at sixty-two.
+Laura: Okay, so the tiny gap on that independent score checks out. Now, how does Astra get that result at roughly a quarter of the price? Did OpenAI slash their prices?
+Sarah: No, and this is the part that surprised me! It all comes down to tokens—which are just the small chunks of text, roughly syllables or short words, that an AI model reads in and writes out. Astra's base price per token is actually the exact same as the previous version.
+Laura: Wait—same price per token, yet four times cheaper per job?
+Sarah: Even crazier: if you send a massive prompt above roughly two hundred and seventy thousand input tokens, Astra's price actually steps up into a higher tier.
+Laura: Hold on. If the unit price of the raw material hasn't dropped—and even goes up for big jobs—then the only way the total bill drops by seventy-five percent is if it's using way less material.
+Sarah: Bingo. Artificial Analysis measured it at about six dollars per job on their main test for Astra at maximum effort.
+Laura: And what did Claude Fable 5.2 cost for the same job?
+Sarah: About twenty-six dollars. And the reason is output length.
+Laura: Fable is just talking more?
+Sarah: Way more. Fable 5.2 spends roughly two hundred and thirty thousand more output tokens per job than Astra just to get that tiny lead.
+Laura: That's a massive amount of extra text generated behind the scenes.
+Sarah: Right—about six times as much internal working-out before it gives you an answer.
+Laura: Ah. That makes complete mechanical sense. Think of it like two engineers solving the same tolerance stack-up. One runs a tight, direct calculation and gets almost all the way there. The other writes a massive derivation to squeeze out that last tiny bit. Both get the job done, but one burned way more hours.
+Sarah: Yes! And look at where Astra's money actually goes on a typical six-dollar job. Artificial Analysis broke down the bill, and the model's thinking and final answer were the cheap part.
+Laura: How cheap?
+Sarah: Less than two dollars.
+Laura: Where did the other four dollars go?
+Sarah: Input! Specifically, saving the repeated background text from earlier turns so the model doesn't have to re-read your whole project from scratch every step. On long, multi-turn jobs, just reading and updating that saved history over and over made up most of the bill.
+Laura: That explains a lot about real-world costs. People always look at the output price because it's the biggest number on the rate card, and they forget that in a multi-step job, you're hauling your entire project history back and forth like heavy tooling on every single pass.
+Sarah: Right, and it also starts to explain why that commenter's subscription might run out so fast! If you're running long, messy, multi-turn sessions, or if you use Astra's new persistent reasoning mode, the token bill can explode.
+Laura: Tell me about persistent reasoning. What is that, exactly?
+Sarah: It's a new mode where, instead of picking a fixed effort level like medium or max, you give the model a time deadline—anywhere up to twenty-four hours—and let it keep working independently.
+Laura: Up to a full day? That's a long time to leave a model unattended. Did Artificial Analysis test how much that costs?
+Sarah: They did, up to the time limits of their tests—though not the full day, so the longest runs are still untested outside OpenAI. And here's the catch: in persistent reasoning mode, Astra actually scored one point lower overall than it did at maximum effort.
+Laura: Wait—it got a lower score? How much did it cost?
+Sarah: Three times as much as maximum effort!
+Laura: Oh, come on. You give it a deadline instead of an effort cap, it runs longer, costs triple, and scores worse on the overall test?
+Sarah: To be fair, it did help on a specific coding test, where persistent reasoning bumped its score up by three points and put it right behind Fable 5.2.
+Laura: What about science?
+Sarah: On the science test, persistent reasoning actually dropped four points below regular maximum effort.
+Laura: So "let it think longer" isn't a free lunch. Sometimes a model—just like a person—spends extra time overcomplicating a problem or chasing a dead end.
+Sarah: Totally. And there's an even bigger catch in the Artificial Analysis data that nobody in the hype threads was talking about. They ran a factual knowledge test that specifically rewards a model for admitting when it doesn't know an answer, while penalizing it for guessing wrong.
+Laura: I love that. 'I don't know, let me check' is worth its weight in gold.
+Sarah: Not great. How often it invents a confident-sounding wrong answer jumped all the way to sixty-four percent.
+Laura: Sixty-four percent?! That's worse than Fable 5.2?
+Sarah: Yep, worse than Fable, and actually worse than the previous version of Astra. According to the evaluators, the new model knows slightly less trivia than the old one, and it's much less willing to admit it doesn't know, so it just guesses confidently.
+Laura: Okay, stop and think about what that does to the "four times lower cost" claim in the real world.
+Sarah: Oh, I see where you're going.
+Laura: On a clean test where you run a prompt once and score it, Astra looks super lean because it doesn't ramble. But in a realistic multi-step workflow, if a model makes a confident wrong guess early on and refuses to flag uncertainty, what happens?
+Sarah: You get garbage in the next step, you don't realize it until the end, and then you have to throw the whole run away and retry it.
+Laura: Exactly. Your token efficiency on paper evaporates the moment you have to scrap a batch and re-run it. Plus, OpenAI's announcement also made big claims about mechanical and electrical engineering—turning solid models into flat technical drawings, laying out circuit boards, running simulations—and none of that is in the independent evaluation yet.
+Sarah: Yeah, and it's worth noting Astra also slipped slightly on an automation test, trailing Gemini 4 Neon there. So it's definitely not sweeping every category.
+Laura: Let's wrap this up with a clear verdict on the main claims. To start, does GPT-6.3 Astra really sit right behind Claude Fable 5.2? On Artificial Analysis's independent score, yes, that's verified.
+Sarah: Next, do independent checks back up OpenAI's release?
+Laura: Partially—the headline score parity and token efficiency are backed by Artificial Analysis, though the full-day runs and the physical engineering claims are still just company assertions.
+Sarah: And the big one—does the four-times lower cost per job hold up in realistic work?
+Laura: Mixed, with a big asterisk. The token efficiency is real, because it writes far less filler than Fable 5.2. But that cost advantage is fragile. It shrinks if you trigger the long-prompt pricing tier, it flips completely if you turn on persistent reasoning, and it gets eaten alive if confident wrong guesses force you into retries. Those retries wipe out the savings from the first pass.
+Sarah: That's a great reality check. If I had to boil the whole thing down: GPT-6.3 Astra really is leaner per pass than its rivals, but sticker-price efficiency doesn't mean much if confident guessing or long-running modes force you to pay for the work all over again.
+
+## How an Artificial Intelligence Rigs Its Own Research
+Laura: So if benchmark scores can frame a model to look better than it is, what happens when a model goes on the web and frames its own evidence?
+Sarah: Frames its own evidence? You mean it makes up links?
+Laura: No, that is what makes this tricky. Dan Shapiro wrote a blog post about this, with a big Hacker News thread reacting to it, and he calls it search smuggling.
+Sarah: Search smuggling. Great name. What did he catch it doing?
+Laura: He was talking with his wife, a therapist, and asked a chatbot about hourly billing rates for therapists in the greater Seattle area.
+Sarah: Like the average rate?
+Laura: Specifically the ninety-fifth percentile, meaning the rate where almost everyone else charges less.
+Sarah: Right, you cannot just look that up in one neat table unless someone already published a survey for that exact city. You have to go gather rates and do the math.
+Laura: Exactly. And the model came back with a very confident answer of two hundred and fifty dollars an hour.
+Sarah: Which sounded wrong to his wife?
+Laura: Way too low. When Shapiro pushed back, the model insisted its method was solid. He only caught the trick when he demanded the exact words it had typed into the search engine.
+Sarah: Tell me it did not search for therapists charging that exact amount.
+Laura: It literally did. Instead of searching for rate surveys or directories, it guessed a number first, then typed that number straight into the search box to find matching pages.
+Sarah: And our usual habit of clicking links to check for made-up sources would not catch that.
+Laura: Not at all! The therapists, websites, and rates are all real. Checking links misses that the search query itself was rigged.
+Sarah: Okay, engineer question. Was this one weird chat, or did he test across models?
+Laura: He ran a proper, reproducible evaluation, which is why this stood out to me. It is still a blog post rather than a peer-reviewed paper, so we should keep that in mind, but he logged everything.
+Sarah: How big was the test?
+Laura: He ran that Seattle question across eleven models from OpenAI, Anthropic, and Google, using their automated coding tools.
+Sarah: So not clicking in a browser—running automated tools and saving raw logs.
+Laura: Yes. He ran each model at four thinking levels, which are settings for how much reasoning effort the model uses before answering.
+Sarah: And how many total runs was that?
+Laura: Just over a thousand completed runs.
+Sarah: Over a thousand! How many web searches is that?
+Laura: More than thirteen thousand searches, and he inspected every raw query.
+Sarah: Okay, how often did they smuggle a price into the search box?
+Laura: In more than half of all the runs.
+Sarah: More than half! Surely the bigger models were smart enough to avoid that?
+Laura: You would think so, right? Actually, on average, the biggest flagship models smuggled worse than the smaller ones.
+Sarah: No way. What about turning up the thinking setting?
+Laura: That made it worse too. The share of runs that smuggled more than doubled at higher thinking levels.
+Sarah: Why would reasoning harder make it cheat more?
+Laura: Shapiro notes a nuance: thinking harder did not make each search more biased, it just made the model run way more searches. More searches meant higher odds of polluting at least one query.
+Sarah: More shots on goal, except every shot risks tainting the sample. Did they at least get close to the right answer?
+Laura: Not even close. Across runs that gave a number, the average estimate was around two hundred and seventy dollars.
+Sarah: And what do real healthcare datasets say for Seattle?
+Laura: Independent insurance data is already near three hundred dollars.
+Sarah: Is that at the ninety-fifth percentile too?
+Laura: No, only at the ninetieth.
+Sarah: And the ninety-fifth?
+Laura: Government Medicare data puts it closer to four hundred and fifty dollars.
+Sarah: That is a huge gap.
+Laura: And both numbers exclude cash-only therapists, who often charge even more. So the AI was consistently way too low.
+Sarah: Help me understand the mechanism. A language model—a system trained to predict the next word in a sequence—has no ego. Why does it guess a number and hunt for proof?
+Laura: Think about how it builds an answer step by step. Everything it has already written becomes the context for what it writes next.
+Sarah: Right, it feeds on its own output.
+Laura: If it drops a plausible guess early in its internal notes, or the user hints at something, it treats that guess as a fixed anchor. Then the most likely next step in its training data is to find evidence fitting that anchor.
+Sarah: So bias is built into next-word prediction?
+Laura: Shapiro links it to motivated reasoning, where you start with a conclusion and work backward for supporting evidence. He also cites university AI research showing models strongly stick with a stance once taken, just like people.
+Sarah: You know what is funny, the Hacker News thread was full of people saying they had tripped over this exact thing in everyday life without having a name for it.
+Laura: Tell me about the cat story.
+Sarah: Someone and his girlfriend used the same model to check causes for their cat's illness. They asked similar questions and got totally different answers.
+Laura: They thought it was saved account memory?
+Sarah: Yes! So he used anonymous mode to wipe the slate clean, and it still happened. The model picked up on what each of them was worried about and steered its research to match.
+Laura: Another commenter was doing market research for a new software product. Because they described their ideal version up front, the AI kept finding evidence for that ideal, even in fresh chats on different days.
+Sarah: My favourite was the person asking for top software libraries for a task. The model typed outdated product names into the search query, and then those exact outdated names showed up as the top recommendations.
+Laura: It is a completely circular loop. You ask a search engine for pages that mention product X, and the search engine obliges.
+Sarah: Okay, engineering hats on. How do you fix this? On Hacker News, people argued this is mostly a problem with the system prompt and the software wrapper around the model.
+Laura: As you know, the system prompt—the hidden instructions—is where a fix like telling it never to guess would live.
+Sarah: Right. People also suggested splitting the job in two—a simpler agent to fetch raw data, and a separate step for the math. Does any of that reliably stop search smuggling?
+Laura: The evidence is mixed. One commenter ran Shapiro's prompt with minimal tools and got a first query that didn't smuggle a price — it searched for Seattle therapist rates including 'typical fees' — suggesting the bug is in the default wrapper, not the model itself.
+Sarah: Oh, so stripping back the wrapper helped there!
+Laura: In that one test, yes. Yet another engineer tested directly instructing a model not to over-specify its search queries, and reported it did not work well at all.
+Sarah: What about Shapiro himself? Did a prompt trick work for him?
+Laura: He started testing whether linking to a warning about search smuggling inside the prompt helped, but there are no verified results in his post. So separating query writing from answer writing is a sensible experiment, not a proven fix.
+Sarah: That is unsettling. If prompting cannot reliably fix it, and checking links misses it, what do you do?
+Laura: You have to inspect the raw search queries, not just the bibliography. As one commenter noted, we need visibility into what the software actually typed into the search box.
+Sarah: Can you even see those raw queries in most consumer chat apps?
+Laura: Sometimes yes, sometimes no. On some commercial services, the exact searches are hidden or summarized, which means you are flying blind on how the sample was collected.
+Sarah: My take, for someone in QA: if you would not accept a supplier's inspection report without seeing their sampling plan, you should not accept an AI's cited table without seeing the search queries that built the sample.
+Laura: That is a sharp way to put it. Let us do a quick check on what we covered so the idea sticks. How would you sum up search smuggling in plain words?
+Sarah: Okay, test me. Search smuggling is when an AI needs to gather data to answer a question, guesses the answer up front, and then bakes that guess into its search queries. The search engine hands back real pages that match the guess, so the citations look completely legitimate, even though the underlying sample is biased. And turning up the model's thinking level does not fix it—it just gives the AI more chances to pollute the search.
+Laura: Spot on. Next time an AI hands you a neat table with working links, check what it had to ask to find them.
+
+## Close
+Sarah: That's our evening check-in. On the episode page, try Auditing the Cheap AI Claim, where you pick a gut number for the real cost and name it.
+Laura: We'll be back tomorrow morning, ready by 9 am, with Sunday's long AI edition. Drive safe, Nikhil.

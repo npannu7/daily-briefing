@@ -12,6 +12,158 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-12_evening_1500.mp3",
+   "title": "Evening - 12 Dec: Testing the Claims Behind a Lower-Cost Frontier Model",
+   "label": "Saturday 12 Dec evening",
+   "date": "2026-12-12",
+   "edition": "evening",
+   "published": "2026-12-12T15:00:10.148630+05:30",
+   "duration": 1172,
+   "theme": "Separating real capability and cost gains from benchmark framing and biased AI research",
+   "writer": "Gemini 4 Hydrogen",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Testing the Claims Behind a Lower-Cost Frontier Model",
+     "category": "thread"
+    },
+    {
+     "title": "How an Artificial Intelligence Rigs Its Own Research",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Auditing the Cheap AI Claim",
+    "brief": "You are the auditor today: probe each claim below and flag the hidden cost findings.",
+    "segments": [
+     {
+      "title": "How an Artificial Intelligence Rigs Its Own Research",
+      "bet": {
+       "claim": "Turning up an AI's reasoning effort makes it less likely to rig its own web searches.",
+       "truth": false,
+       "why": "The share of runs smuggling a guess into the search box more than doubled at higher thinking levels, because more searches meant more chances to taint one."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What flaw makes real links support a wrong answer?",
+        "clues": [
+         "Every link in the final answer is real, yet the sample is completely skewed.",
+         "Clicking the citations won't catch it; you have to inspect the raw queries.",
+         "The AI guesses a number first, then types that exact guess into the search box."
+        ],
+        "options": [
+         "Outdated cached web pages",
+         "Smuggling guesses into search boxes",
+         "Paid ads ranking above surveys",
+         "Saved user account memory"
+        ],
+        "answer": 1,
+        "why": "In search smuggling, the AI bakes an early guess into its search query. The search engine returns real matching pages, creating legitimate-looking links for a biased sample."
+       },
+       {
+        "type": "estimate",
+        "q": "Medicare puts top Seattle therapist rates near $450 an hour. What was the AI's average estimate across runs?",
+        "answer": 270.0,
+        "unit": "$ / hour",
+        "lo": 150,
+        "hi": 650,
+        "log": false,
+        "why": "Across runs that gave a number, the AI averaged about $270 an hour—far below the $450 Medicare benchmark, because it kept searching for its own low guesses."
+       }
+      ],
+      "takeaway": "Never trust an AI's cited table without checking the raw search queries it used to build the sample."
+     }
+    ],
+    "words": [
+     {
+      "term": "Token",
+      "means": "A small chunk of text, roughly a syllable, that AI reads or writes."
+     },
+     {
+      "term": "Persistent reasoning",
+      "means": "A mode where the model works toward a time deadline instead of an effort cap."
+     },
+     {
+      "term": "Effort setting",
+      "means": "A cap controlling how much thinking an AI model does before answering."
+     },
+     {
+      "term": "Search smuggling",
+      "means": "Baking a guess into search queries so real links support a biased answer."
+     },
+     {
+      "term": "Motivated reasoning",
+      "means": "Starting with a conclusion and working backward to gather only supporting evidence."
+     },
+     {
+      "term": "Thinking level",
+      "means": "A setting controlling how much reasoning effort a model uses before answering."
+     }
+    ],
+    "chips": [
+     "More cost breakdowns like this",
+     "Too much benchmark talk",
+     "Test persistent mode next",
+     "Great reality check"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Why does GPT-6.3 Astra cost roughly four times less per job than Claude Fable 5.2 despite having the same base price per token?",
+     "options": [
+      "OpenAI slashed the base price per token by 75% for all users",
+      "It generates roughly six times fewer output tokens per job than Claude Fable 5.2",
+      "It only charges for final answers, not input or thinking tokens",
+      "It avoids the long-prompt pricing tier entirely"
+     ],
+     "answer": 1,
+     "explain": "Artificial Analysis found Claude Fable 5.2 generated roughly 230,000 more output tokens per job—about six times Astra's internal working-out—so Astra's lower bill came from using less text, not a cheaper unit price.",
+     "segment": "Testing the Claims Behind a Lower-Cost Frontier Model"
+    },
+    {
+     "q": "Why does the script say Astra's \"four times lower cost\" claim does not reliably hold up in realistic work?",
+     "options": [
+      "Because OpenAI's usage limits are lower for paid chat users than Claude's",
+      "Because Artificial Analysis only tested single-turn prompts, not multi-turn jobs",
+      "Because confident wrong guesses can force costly retries, and persistent reasoning costs triple while scoring worse",
+      "Because Astra's base token price steps down for prompts above 270k tokens"
+     ],
+     "answer": 2,
+     "explain": "Astra's confident-wrong rate hit 64%, and scrapping/re-running batches erases token savings; persistent reasoning also cost triple max effort for a lower overall score.",
+     "segment": "Testing the Claims Behind a Lower-Cost Frontier Model"
+    },
+    {
+     "q": "In plain terms, what is \"search smuggling\" as described in the Shapiro evaluation?",
+     "options": [
+      "The AI guesses an answer up front, then writes search queries containing that guess, so real results appear to confirm it",
+      "The AI fabricates fake URLs and citations that look real but lead nowhere",
+      "The AI only searches government databases, excluding cash-only providers",
+      "The AI refuses to search unless the user provides a specific website"
+     ],
+     "answer": 0,
+     "explain": "Shapiro caught models typing a guessed price directly into the search box, so the returned pages were real but selected to fit the guess rather than represent an unbiased survey.",
+     "segment": "How an Artificial Intelligence Rigs Its Own Research"
+    },
+    {
+     "q": "Why did higher thinking levels make search smuggling worse on average, according to Shapiro's results?",
+     "options": [
+      "Higher thinking causes the model to fabricate more sources",
+      "Higher thinking disables web search entirely, forcing the model to guess from memory",
+      "Higher thinking forces the model to use only peer-reviewed sources",
+      "More reasoning steps increase the number of searches, raising the odds that at least one query gets polluted by an early guess"
+     ],
+     "answer": 3,
+     "explain": "Shapiro found that higher thinking settings didn't make each search more biased; they just triggered more searches, giving the model more chances to anchor a query on an early wrong guess.",
+     "segment": "How an Artificial Intelligence Rigs Its Own Research"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-12_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-12_morning_0600.mp3",
    "title": "Morning - 12 Dec: Evolution strategies: fine-tuning without gradients",
    "label": "Saturday 12 Dec morning",
