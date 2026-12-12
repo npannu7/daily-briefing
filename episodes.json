@@ -1,28 +1,6 @@
 {
   "episodes": [
     {
-      "file": "ai_2026-12-04_evening_1611.mp3",
-      "date": "2026-12-04",
-      "edition": "evening",
-      "title": "Evening - 4 Dec: A 748-billion-parameter model on one consumer GPU",
-      "published": "2026-12-04T16:11:38.817999+05:30",
-      "pubDate": "Fri, 04 Dec 2026 16:11:38 +0530",
-      "size": 9094599,
-      "duration": 1136,
-      "description": "Evening edition - Friday, 4 December 2026\nRunning a 748-billion-parameter model on a single GPU, and the hidden cost of letting AI write code we cannot verify\n\n00:30  A 748-billion-parameter model on one consumer GPU\n08:15  Intellectual debt: when AI writes code no one understands\n\nPlay \"Half a Terabyte on One Card\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-04_evening_1611.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
-      "file": "ai_2026-12-05_morning_0600.mp3",
-      "date": "2026-12-05",
-      "edition": "morning",
-      "title": "Morning - 5 Dec: Measuring what frontier models can actually do",
-      "published": "2026-12-05T06:00:09.772426+05:30",
-      "pubDate": "Sat, 05 Dec 2026 06:00:09 +0530",
-      "size": 7776113,
-      "duration": 971,
-      "description": "Morning edition - Saturday, 5 December 2026\nHow we test AI: measuring capabilities and testing defenses\n\n00:33  Measuring what frontier models can actually do\n08:47  Why known jailbreaks still work on Claude\n\nPlay \"Loss Flat, Capability Climbs\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-05_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
       "file": "ai_2026-12-05_evening_1500.mp3",
       "date": "2026-12-05",
       "edition": "evening",
@@ -164,32 +142,20 @@
       "size": 8445838,
       "duration": 1055,
       "description": "Evening edition - Friday, 11 December 2026\nGoogle's AI Ultra coding agent tier and Grafana's open-weight observability models\n\n00:30  Google's AI Ultra plan and which coding agents qualify\n07:01  Grafana releases open-weight models for observability\n\nPlay \"Google's Ultra Agent Gatekeeping\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-11_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
+    },
+    {
+      "file": "ai_2026-12-12_morning_0600.mp3",
+      "date": "2026-12-12",
+      "edition": "morning",
+      "title": "Morning - 12 Dec: Evolution strategies: fine-tuning without gradients",
+      "published": "2026-12-12T06:00:12.567883+05:30",
+      "pubDate": "Sat, 12 Dec 2026 06:00:12 +0530",
+      "size": 9431570,
+      "duration": 1178,
+      "description": "Morning edition - Saturday, 12 December 2026\nHow models learn without back-propagation, and what happens when they start hiding their reasoning\n\n00:26  Evolution strategies: fine-tuning without gradients\n10:28  When a model invents its own shorthand to hide chain-of-thought\n\nPlay \"Tuning Giants Without Gradients\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-12_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
     }
   ],
   "memory": [
-    {
-      "label": "Monday 12 Oct evening deep dive",
-      "date": "2026-10-12",
-      "edition": "evening",
-      "published": "2026-10-12T16:14:39.994702+05:30",
-      "file": "ai_2026-10-12_evening_1614.mp3",
-      "writer": "nemotron-3-ultra-550b-a55b (free)",
-      "voices": "Fish Audio (free)",
-      "summary": "This evening deep dive traced the multi-day community discussion around Anthropic's Claude model family, reconstructed the constitutional AI and RLHF foundations from first principles, reviewed the release history from early HHH papers through Opus 5.5, and evaluated current evidence on reasoning capabilities, tool-use reliability, and routing economics — including how independent developers are deploying them in practice.",
-      "threads": [
-        "Independent developer adoption patterns and novel use cases for Claude models in production",
-        "Routing economics and latency benchmarks comparing Haiku 5.5, Opus 5.5, and open-weight alternatives",
-        "Specification gaming and sandbox isolation practices in automated eval harnesses",
-        "Community verification standards for claimed reasoning improvements beyond benchmark scores"
-      ],
-      "segments": [
-        "Anthropic Claude Models: Why everyone is talking about it",
-        "Anthropic Claude Models: The foundations, from scratch",
-        "Anthropic Claude Models: How we got here",
-        "Anthropic Claude Models: Reality check"
-      ],
-      "topics": []
-    },
     {
       "label": "Tuesday 13 Oct morning",
       "date": "2026-10-13",
@@ -2931,65 +2897,32 @@
         "ai-coding-agents",
         "open-weight-models"
       ]
+    },
+    {
+      "label": "Saturday 12 Dec morning",
+      "date": "2026-12-12",
+      "edition": "morning",
+      "published": "2026-12-12T06:00:12.567883+05:30",
+      "file": "ai_2026-12-12_morning_0600.mp3",
+      "writer": "nemotron-3-ultra-550b-a55b (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "The episode examines evolution strategies, a gradient‑free optimisation method that perturbs whole model parameters and selects the best performers, and compares its scaling claims on LLaMA‑size checkpoints with independent replications. It also investigates a reported case where a language model began using a self‑generated shorthand during reasoning, reviewing linguistic evidence and the debate over whether this hides intent or is an artefact. Both segments separate community‑reported benchmarks from verified results and discuss implications for model training and monitoring.",
+      "threads": [
+        "Whether independent labs can replicate the reported wall‑clock speed‑ups of evolution strategies on LLaMA‑scale models.",
+        "Whether Anthropic or red‑teamers reproduce the constructed‑language reasoning behaviour and clarify its purpose.",
+        "How faithfulness‑monitoring tools might detect hidden reasoning in deployed systems."
+      ],
+      "segments": [
+        "Evolution strategies: fine-tuning without gradients",
+        "When a model invents its own shorthand to hide chain-of-thought"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "anthropic-claude-models"
+      ]
     }
   ],
   "seen": [
-    {
-      "date": "2026-11-20",
-      "link": "https://news.ycombinator.com/item?id=50562754"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://www.reuters.com/business/finance/anthropics-historic-debut-put-ais-promise-peril-wall-st-test-2026-11-19/"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://news.ycombinator.com/item?id=50553843"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://news.ycombinator.com/item?id=50547901"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://news.ycombinator.com/item?id=50546312"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://www.sas.upenn.edu/~jesusfv/Peer_Review.pdf"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://news.ycombinator.com/item?id=50561508"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://thedataexchange.media/pete-warden-moonshine/"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://news.ycombinator.com/item?id=50567735"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://www.techdirt.com/2026/11/19/court-tells-cops-that-the-4th-amendment-doesnt-cover-ai-generated-probable-cause/"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://news.ycombinator.com/item?id=50562500"
-    },
-    {
-      "date": "2026-11-20",
-      "link": "https://restofworld.org/2026/ai-jobs-skills-gig-work/"
-    },
     {
       "date": "2026-11-21",
       "link": "https://news.ycombinator.com/item?id=50577901"
@@ -4157,34 +4090,25 @@
     {
       "date": "2026-12-11",
       "link": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://news.ycombinator.com/item?id=50855968"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://arxiv.org/abs/2509.24372"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://news.ycombinator.com/item?id=50847550"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://twitter.com/echinaceous/status/2130878499208724658"
     }
   ],
   "feedback": [
-    {
-      "episode": "ai_2026-10-12_morning_0815.mp3",
-      "date": "2026-10-12",
-      "edition": "morning",
-      "quiz": {
-        "score": 3,
-        "total": 4,
-        "missed": [
-          "Splitting the Engine: Converting Dense Models into Sparse Mixtures-of-Experts: Why did naive post-hoc slicing of a dense model into a Mixture-of-Experts (MoE) result in a severe drop in reasoning accuracy?"
-        ]
-      },
-      "ratings": {
-        "pace": "right",
-        "voices": "good",
-        "overall": 4,
-        "depth": "right"
-      },
-      "segments": {
-        "API Key Exfiltration or Leaky Test Benches: The DeepSeek Flash Sandbox Scare": "ok",
-        "100 Billion Parameters in Your Pocket: Qualcomm's 2028 Phone Claim": "ok",
-        "Clinical AI at the Bedside: OpenMed 3.0 and Local Validation Limits": "more"
-      },
-      "comment": "include discussion about how independent developer are using the ai and making cool things",
-      "received": "2026-10-12T16:14:40.391938+05:30"
-    },
     {
       "episode": "ai_2026-10-13_morning_0815.mp3",
       "date": "2026-10-13",
@@ -4701,284 +4625,6 @@
   ],
   "or_spend": [],
   "free_log": [
-    "2026-12-10T00:34:17.151461+00:00",
-    "2026-12-10T00:34:19.761040+00:00",
-    "2026-12-10T00:34:23.061922+00:00",
-    "2026-12-10T00:34:26.164522+00:00",
-    "2026-12-10T00:34:29.486382+00:00",
-    "2026-12-10T00:34:32.561453+00:00",
-    "2026-12-10T00:34:35.750147+00:00",
-    "2026-12-10T00:34:38.975140+00:00",
-    "2026-12-10T00:34:42.156166+00:00",
-    "2026-12-10T00:34:45.412949+00:00",
-    "2026-12-10T00:34:48.535866+00:00",
-    "2026-12-10T00:34:51.799292+00:00",
-    "2026-12-10T00:34:54.987347+00:00",
-    "2026-12-10T00:34:58.168620+00:00",
-    "2026-12-10T00:35:01.373437+00:00",
-    "2026-12-10T00:35:04.590550+00:00",
-    "2026-12-10T00:35:57.090980+00:00",
-    "2026-12-10T00:36:59.780296+00:00",
-    "2026-12-10T00:38:37.587473+00:00",
-    "2026-12-10T00:40:37.427826+00:00",
-    "2026-12-10T00:40:37.566565+00:00",
-    "2026-12-10T00:40:37.672209+00:00",
-    "2026-12-10T00:40:37.783155+00:00",
-    "2026-12-10T00:43:23.489074+00:00",
-    "2026-12-10T00:44:21.909188+00:00",
-    "2026-12-10T00:46:14.262828+00:00",
-    "2026-12-10T00:47:48.935326+00:00",
-    "2026-12-10T00:50:38.805328+00:00",
-    "2026-12-10T00:51:52.512410+00:00",
-    "2026-12-10T00:54:17.337099+00:00",
-    "2026-12-10T00:55:56.268560+00:00",
-    "2026-12-10T00:57:54.154923+00:00",
-    "2026-12-10T01:01:14.433749+00:00",
-    "2026-12-10T01:06:13.530623+00:00",
-    "2026-12-10T01:07:06.776928+00:00",
-    "2026-12-10T01:07:09.890551+00:00",
-    "2026-12-10T01:07:13.125489+00:00",
-    "2026-12-10T01:09:13.738202+00:00",
-    "2026-12-10T01:10:53.863194+00:00",
-    "2026-12-10T01:11:35.966981+00:00",
-    "2026-12-10T01:11:39.651872+00:00",
-    "2026-12-10T01:11:43.743458+00:00",
-    "2026-12-10T01:11:46.832785+00:00",
-    "2026-12-10T01:11:50.079105+00:00",
-    "2026-12-10T01:11:53.927501+00:00",
-    "2026-12-10T01:11:56.454358+00:00",
-    "2026-12-10T01:12:00.569699+00:00",
-    "2026-12-10T01:12:04.622964+00:00",
-    "2026-12-10T01:12:06.058937+00:00",
-    "2026-12-10T01:12:06.107547+00:00",
-    "2026-12-10T01:12:12.571203+00:00",
-    "2026-12-10T01:12:17.569802+00:00",
-    "2026-12-10T01:12:21.600620+00:00",
-    "2026-12-10T01:12:23.462494+00:00",
-    "2026-12-10T01:12:23.910221+00:00",
-    "2026-12-10T01:12:28.994435+00:00",
-    "2026-12-10T01:12:34.245619+00:00",
-    "2026-12-10T01:12:35.761922+00:00",
-    "2026-12-10T01:12:39.116159+00:00",
-    "2026-12-10T01:12:43.257908+00:00",
-    "2026-12-10T01:12:43.581201+00:00",
-    "2026-12-10T01:12:49.659562+00:00",
-    "2026-12-10T01:12:54.208625+00:00",
-    "2026-12-10T01:12:55.520082+00:00",
-    "2026-12-10T01:12:56.414847+00:00",
-    "2026-12-10T01:13:03.865199+00:00",
-    "2026-12-10T01:13:04.299399+00:00",
-    "2026-12-10T01:13:11.637234+00:00",
-    "2026-12-10T01:13:12.510272+00:00",
-    "2026-12-10T01:13:18.105122+00:00",
-    "2026-12-10T01:13:19.962457+00:00",
-    "2026-12-10T01:13:22.905509+00:00",
-    "2026-12-10T01:13:23.480591+00:00",
-    "2026-12-10T01:13:26.088002+00:00",
-    "2026-12-10T01:13:33.238418+00:00",
-    "2026-12-10T01:13:33.881576+00:00",
-    "2026-12-10T01:13:40.544456+00:00",
-    "2026-12-10T01:13:41.199940+00:00",
-    "2026-12-10T01:13:46.472050+00:00",
-    "2026-12-10T01:13:46.902583+00:00",
-    "2026-12-10T01:13:52.038326+00:00",
-    "2026-12-10T01:13:53.289602+00:00",
-    "2026-12-10T01:13:56.417221+00:00",
-    "2026-12-10T01:14:02.420085+00:00",
-    "2026-12-10T01:14:05.083452+00:00",
-    "2026-12-10T01:14:07.259622+00:00",
-    "2026-12-10T01:14:16.355118+00:00",
-    "2026-12-10T01:14:18.835310+00:00",
-    "2026-12-10T01:14:20.496575+00:00",
-    "2026-12-10T01:14:24.098851+00:00",
-    "2026-12-10T01:14:25.269633+00:00",
-    "2026-12-10T01:14:25.347009+00:00",
-    "2026-12-10T01:14:34.886871+00:00",
-    "2026-12-10T01:14:37.006130+00:00",
-    "2026-12-10T01:14:41.391296+00:00",
-    "2026-12-10T01:14:42.064895+00:00",
-    "2026-12-10T01:14:42.669013+00:00",
-    "2026-12-10T01:14:48.332826+00:00",
-    "2026-12-10T01:14:48.774301+00:00",
-    "2026-12-10T01:14:52.086767+00:00",
-    "2026-12-10T01:14:55.180614+00:00",
-    "2026-12-10T01:14:59.500286+00:00",
-    "2026-12-10T01:15:02.837532+00:00",
-    "2026-12-10T01:15:06.307778+00:00",
-    "2026-12-10T01:15:09.624732+00:00",
-    "2026-12-10T01:15:13.704881+00:00",
-    "2026-12-10T01:15:14.252902+00:00",
-    "2026-12-10T01:15:20.161007+00:00",
-    "2026-12-10T01:15:23.594125+00:00",
-    "2026-12-10T01:15:24.953179+00:00",
-    "2026-12-10T01:15:29.949767+00:00",
-    "2026-12-10T01:15:31.410721+00:00",
-    "2026-12-10T01:15:35.651862+00:00",
-    "2026-12-10T01:15:36.891857+00:00",
-    "2026-12-10T01:15:41.660571+00:00",
-    "2026-12-10T01:15:46.165894+00:00",
-    "2026-12-10T01:15:48.725531+00:00",
-    "2026-12-10T01:15:52.541435+00:00",
-    "2026-12-10T01:15:52.827231+00:00",
-    "2026-12-10T01:15:59.133341+00:00",
-    "2026-12-10T01:16:04.528465+00:00",
-    "2026-12-10T01:16:07.517208+00:00",
-    "2026-12-10T01:16:09.835717+00:00",
-    "2026-12-10T01:16:13.150477+00:00",
-    "2026-12-10T01:16:16.882630+00:00",
-    "2026-12-10T01:16:20.849569+00:00",
-    "2026-12-10T01:16:23.468709+00:00",
-    "2026-12-10T01:16:28.047361+00:00",
-    "2026-12-10T01:16:31.077886+00:00",
-    "2026-12-10T01:16:31.844005+00:00",
-    "2026-12-10T01:16:35.119608+00:00",
-    "2026-12-10T01:16:36.916691+00:00",
-    "2026-12-10T01:16:45.510914+00:00",
-    "2026-12-10T01:16:47.305319+00:00",
-    "2026-12-10T01:16:50.023459+00:00",
-    "2026-12-10T01:16:52.589508+00:00",
-    "2026-12-10T01:16:55.137828+00:00",
-    "2026-12-10T01:17:02.864487+00:00",
-    "2026-12-10T01:17:06.068464+00:00",
-    "2026-12-10T01:17:09.338367+00:00",
-    "2026-12-10T01:17:10.462810+00:00",
-    "2026-12-10T01:17:11.174477+00:00",
-    "2026-12-10T01:17:14.501186+00:00",
-    "2026-12-10T01:17:18.661590+00:00",
-    "2026-12-10T01:17:20.864172+00:00",
-    "2026-12-10T01:17:25.151957+00:00",
-    "2026-12-10T01:17:28.471843+00:00",
-    "2026-12-10T01:17:33.332950+00:00",
-    "2026-12-10T01:17:35.981688+00:00",
-    "2026-12-10T01:17:42.747509+00:00",
-    "2026-12-10T01:17:48.314257+00:00",
-    "2026-12-10T01:17:51.339851+00:00",
-    "2026-12-10T01:17:53.261333+00:00",
-    "2026-12-10T01:17:55.842608+00:00",
-    "2026-12-10T01:17:59.621520+00:00",
-    "2026-12-10T01:18:03.884769+00:00",
-    "2026-12-10T01:18:04.743459+00:00",
-    "2026-12-10T01:18:08.879655+00:00",
-    "2026-12-10T01:18:15.077870+00:00",
-    "2026-12-10T01:18:16.967925+00:00",
-    "2026-12-10T01:18:19.119535+00:00",
-    "2026-12-10T01:18:22.196890+00:00",
-    "2026-12-10T01:18:22.744908+00:00",
-    "2026-12-10T01:18:23.579402+00:00",
-    "2026-12-10T01:18:27.265924+00:00",
-    "2026-12-10T01:18:32.292690+00:00",
-    "2026-12-10T01:19:58.480437+00:00",
-    "2026-12-10T01:20:48.850913+00:00",
-    "2026-12-10T09:34:15.931503+00:00",
-    "2026-12-10T09:34:19.089604+00:00",
-    "2026-12-10T09:34:22.270732+00:00",
-    "2026-12-10T09:34:25.514390+00:00",
-    "2026-12-10T09:34:28.698883+00:00",
-    "2026-12-10T09:34:31.874123+00:00",
-    "2026-12-10T09:34:35.067504+00:00",
-    "2026-12-10T09:34:38.311935+00:00",
-    "2026-12-10T09:34:41.512872+00:00",
-    "2026-12-10T09:34:44.678184+00:00",
-    "2026-12-10T09:34:47.865437+00:00",
-    "2026-12-10T09:34:51.128713+00:00",
-    "2026-12-10T09:35:45.089200+00:00",
-    "2026-12-10T09:37:02.264303+00:00",
-    "2026-12-10T09:39:10.296014+00:00",
-    "2026-12-10T09:42:01.027137+00:00",
-    "2026-12-10T09:42:01.275786+00:00",
-    "2026-12-10T09:42:22.690660+00:00",
-    "2026-12-10T09:43:13.184915+00:00",
-    "2026-12-10T09:45:57.551034+00:00",
-    "2026-12-10T09:45:57.795045+00:00",
-    "2026-12-10T09:47:33.112475+00:00",
-    "2026-12-10T09:56:15.176645+00:00",
-    "2026-12-10T09:58:39.619137+00:00",
-    "2026-12-10T10:02:18.954406+00:00",
-    "2026-12-10T10:03:43.147408+00:00",
-    "2026-12-10T10:07:16.801462+00:00",
-    "2026-12-10T10:08:47.850112+00:00",
-    "2026-12-10T10:11:32.029814+00:00",
-    "2026-12-10T10:11:32.193389+00:00",
-    "2026-12-10T10:11:35.385087+00:00",
-    "2026-12-10T10:11:38.566862+00:00",
-    "2026-12-10T10:13:53.358460+00:00",
-    "2026-12-10T10:17:28.867995+00:00",
-    "2026-12-10T10:22:50.027013+00:00",
-    "2026-12-10T10:23:40.327068+00:00",
-    "2026-12-10T10:23:42.839819+00:00",
-    "2026-12-10T10:23:46.476797+00:00",
-    "2026-12-10T10:23:50.812431+00:00",
-    "2026-12-10T10:23:54.998755+00:00",
-    "2026-12-10T10:23:56.909225+00:00",
-    "2026-12-10T10:24:02.705637+00:00",
-    "2026-12-10T10:24:02.873611+00:00",
-    "2026-12-10T10:24:08.608147+00:00",
-    "2026-12-10T10:24:09.055762+00:00",
-    "2026-12-10T10:24:21.858823+00:00",
-    "2026-12-10T10:24:22.862178+00:00",
-    "2026-12-10T10:24:24.335495+00:00",
-    "2026-12-10T10:24:30.363032+00:00",
-    "2026-12-10T10:24:32.731340+00:00",
-    "2026-12-10T10:24:34.798397+00:00",
-    "2026-12-10T10:24:39.754467+00:00",
-    "2026-12-10T10:24:40.241011+00:00",
-    "2026-12-10T10:24:44.557497+00:00",
-    "2026-12-10T10:24:47.989729+00:00",
-    "2026-12-10T10:24:48.672587+00:00",
-    "2026-12-10T10:24:56.044638+00:00",
-    "2026-12-10T10:24:58.460046+00:00",
-    "2026-12-10T10:25:01.496313+00:00",
-    "2026-12-10T10:25:03.310052+00:00",
-    "2026-12-10T10:25:08.051362+00:00",
-    "2026-12-10T10:25:11.048679+00:00",
-    "2026-12-10T10:25:17.422436+00:00",
-    "2026-12-10T10:25:18.845786+00:00",
-    "2026-12-10T10:25:24.292717+00:00",
-    "2026-12-10T10:25:24.352424+00:00",
-    "2026-12-10T10:25:32.219510+00:00",
-    "2026-12-10T10:25:34.801376+00:00",
-    "2026-12-10T10:25:35.901225+00:00",
-    "2026-12-10T10:25:36.604084+00:00",
-    "2026-12-10T10:25:41.056159+00:00",
-    "2026-12-10T10:25:42.509249+00:00",
-    "2026-12-10T10:25:48.193202+00:00",
-    "2026-12-10T10:25:51.043105+00:00",
-    "2026-12-10T10:25:55.983165+00:00",
-    "2026-12-10T10:26:01.135856+00:00",
-    "2026-12-10T10:26:06.642669+00:00",
-    "2026-12-10T10:26:09.027824+00:00",
-    "2026-12-10T10:26:13.854222+00:00",
-    "2026-12-10T10:26:14.817951+00:00",
-    "2026-12-10T10:26:23.303211+00:00",
-    "2026-12-10T10:26:24.052527+00:00",
-    "2026-12-10T10:26:27.771477+00:00",
-    "2026-12-10T10:26:33.928823+00:00",
-    "2026-12-10T10:26:34.738031+00:00",
-    "2026-12-10T10:26:35.202427+00:00",
-    "2026-12-10T10:26:39.625098+00:00",
-    "2026-12-10T10:26:40.798205+00:00",
-    "2026-12-10T10:26:46.974686+00:00",
-    "2026-12-10T10:26:51.695735+00:00",
-    "2026-12-10T10:26:54.296891+00:00",
-    "2026-12-10T10:26:55.080643+00:00",
-    "2026-12-10T10:27:06.215460+00:00",
-    "2026-12-10T10:27:06.763118+00:00",
-    "2026-12-10T10:27:06.858899+00:00",
-    "2026-12-10T10:27:12.711659+00:00",
-    "2026-12-10T10:27:17.005399+00:00",
-    "2026-12-10T10:27:18.175419+00:00",
-    "2026-12-10T10:27:22.154344+00:00",
-    "2026-12-10T10:27:28.166693+00:00",
-    "2026-12-10T10:27:28.961419+00:00",
-    "2026-12-10T10:27:32.439381+00:00",
-    "2026-12-10T10:27:37.483101+00:00",
-    "2026-12-10T10:27:37.813298+00:00",
-    "2026-12-10T10:27:41.732526+00:00",
-    "2026-12-10T10:27:43.971110+00:00",
-    "2026-12-10T10:27:44.004600+00:00",
-    "2026-12-10T10:27:48.672925+00:00",
-    "2026-12-10T10:29:30.785629+00:00",
-    "2026-12-10T10:30:51.682572+00:00",
     "2026-12-11T00:34:16.567046+00:00",
     "2026-12-11T00:34:19.550816+00:00",
     "2026-12-11T00:34:22.872558+00:00",
@@ -5275,25 +4921,160 @@
     "2026-12-11T10:17:16.531171+00:00",
     "2026-12-11T10:17:16.757835+00:00",
     "2026-12-11T10:18:28.090662+00:00",
-    "2026-12-11T10:19:07.643448+00:00"
+    "2026-12-11T10:19:07.643448+00:00",
+    "2026-12-12T00:34:17.893359+00:00",
+    "2026-12-12T00:34:21.008471+00:00",
+    "2026-12-12T00:34:24.203717+00:00",
+    "2026-12-12T00:34:27.384086+00:00",
+    "2026-12-12T00:34:30.580555+00:00",
+    "2026-12-12T00:34:33.778569+00:00",
+    "2026-12-12T00:34:36.980003+00:00",
+    "2026-12-12T00:34:40.182399+00:00",
+    "2026-12-12T00:34:43.363230+00:00",
+    "2026-12-12T00:34:46.573098+00:00",
+    "2026-12-12T00:34:49.828950+00:00",
+    "2026-12-12T00:34:52.972557+00:00",
+    "2026-12-12T00:34:56.166395+00:00",
+    "2026-12-12T00:34:59.378893+00:00",
+    "2026-12-12T00:35:02.603901+00:00",
+    "2026-12-12T00:35:05.778253+00:00",
+    "2026-12-12T00:35:08.984019+00:00",
+    "2026-12-12T00:35:12.189589+00:00",
+    "2026-12-12T00:35:15.384309+00:00",
+    "2026-12-12T00:35:18.567576+00:00",
+    "2026-12-12T00:35:21.787272+00:00",
+    "2026-12-12T00:35:24.999735+00:00",
+    "2026-12-12T00:36:14.689737+00:00",
+    "2026-12-12T00:37:13.561041+00:00",
+    "2026-12-12T00:38:17.832884+00:00",
+    "2026-12-12T00:39:42.909776+00:00",
+    "2026-12-12T00:39:43.079931+00:00",
+    "2026-12-12T00:39:43.156803+00:00",
+    "2026-12-12T00:40:53.959865+00:00",
+    "2026-12-12T00:42:21.041787+00:00",
+    "2026-12-12T00:43:03.374166+00:00",
+    "2026-12-12T00:44:23.823517+00:00",
+    "2026-12-12T00:45:46.619778+00:00",
+    "2026-12-12T00:49:12.839011+00:00",
+    "2026-12-12T00:49:12.931061+00:00",
+    "2026-12-12T00:51:03.969653+00:00",
+    "2026-12-12T00:52:26.483216+00:00",
+    "2026-12-12T00:53:44.001641+00:00",
+    "2026-12-12T00:55:11.170371+00:00",
+    "2026-12-12T00:55:52.711645+00:00",
+    "2026-12-12T00:57:04.317348+00:00",
+    "2026-12-12T00:58:14.639443+00:00",
+    "2026-12-12T00:59:19.444029+00:00",
+    "2026-12-12T01:03:17.632004+00:00",
+    "2026-12-12T01:03:17.757864+00:00",
+    "2026-12-12T01:03:20.937593+00:00",
+    "2026-12-12T01:03:24.150717+00:00",
+    "2026-12-12T01:05:09.946819+00:00",
+    "2026-12-12T01:06:38.470272+00:00",
+    "2026-12-12T01:08:22.247495+00:00",
+    "2026-12-12T01:09:38.956914+00:00",
+    "2026-12-12T01:12:07.045007+00:00",
+    "2026-12-12T01:13:05.503119+00:00",
+    "2026-12-12T01:13:07.768745+00:00",
+    "2026-12-12T01:13:12.470533+00:00",
+    "2026-12-12T01:13:16.308239+00:00",
+    "2026-12-12T01:13:19.658222+00:00",
+    "2026-12-12T01:13:27.660440+00:00",
+    "2026-12-12T01:13:27.910284+00:00",
+    "2026-12-12T01:13:34.745826+00:00",
+    "2026-12-12T01:13:36.424278+00:00",
+    "2026-12-12T01:13:37.842860+00:00",
+    "2026-12-12T01:13:43.665701+00:00",
+    "2026-12-12T01:13:46.131344+00:00",
+    "2026-12-12T01:13:50.418319+00:00",
+    "2026-12-12T01:13:50.558669+00:00",
+    "2026-12-12T01:13:54.043427+00:00",
+    "2026-12-12T01:13:58.841145+00:00",
+    "2026-12-12T01:14:00.164840+00:00",
+    "2026-12-12T01:14:03.277169+00:00",
+    "2026-12-12T01:14:05.217571+00:00",
+    "2026-12-12T01:14:12.472136+00:00",
+    "2026-12-12T01:14:22.947390+00:00",
+    "2026-12-12T01:14:23.710065+00:00",
+    "2026-12-12T01:14:27.687734+00:00",
+    "2026-12-12T01:14:30.482615+00:00",
+    "2026-12-12T01:14:36.805903+00:00",
+    "2026-12-12T01:14:38.438816+00:00",
+    "2026-12-12T01:14:40.733266+00:00",
+    "2026-12-12T01:14:43.201410+00:00",
+    "2026-12-12T01:14:43.955985+00:00",
+    "2026-12-12T01:14:50.365265+00:00",
+    "2026-12-12T01:14:55.007715+00:00",
+    "2026-12-12T01:14:59.414475+00:00",
+    "2026-12-12T01:15:02.986486+00:00",
+    "2026-12-12T01:15:03.311057+00:00",
+    "2026-12-12T01:15:06.013575+00:00",
+    "2026-12-12T01:15:08.619469+00:00",
+    "2026-12-12T01:15:12.613810+00:00",
+    "2026-12-12T01:15:22.197821+00:00",
+    "2026-12-12T01:15:26.378462+00:00",
+    "2026-12-12T01:15:28.136555+00:00",
+    "2026-12-12T01:15:28.504920+00:00",
+    "2026-12-12T01:15:36.587568+00:00",
+    "2026-12-12T01:15:37.409270+00:00",
+    "2026-12-12T01:15:42.018374+00:00",
+    "2026-12-12T01:15:42.712164+00:00",
+    "2026-12-12T01:15:43.516005+00:00",
+    "2026-12-12T01:15:47.870956+00:00",
+    "2026-12-12T01:15:52.716522+00:00",
+    "2026-12-12T01:15:53.668029+00:00",
+    "2026-12-12T01:16:01.655396+00:00",
+    "2026-12-12T01:16:02.904557+00:00",
+    "2026-12-12T01:16:04.913748+00:00",
+    "2026-12-12T01:16:07.798960+00:00",
+    "2026-12-12T01:16:11.928356+00:00",
+    "2026-12-12T01:16:14.322600+00:00",
+    "2026-12-12T01:16:23.297481+00:00",
+    "2026-12-12T01:16:26.556055+00:00",
+    "2026-12-12T01:16:30.068372+00:00",
+    "2026-12-12T01:16:30.285685+00:00",
+    "2026-12-12T01:16:30.530282+00:00",
+    "2026-12-12T01:16:35.923854+00:00",
+    "2026-12-12T01:16:42.814390+00:00",
+    "2026-12-12T01:16:44.672935+00:00",
+    "2026-12-12T01:16:46.005977+00:00",
+    "2026-12-12T01:16:52.020481+00:00",
+    "2026-12-12T01:16:52.723871+00:00",
+    "2026-12-12T01:17:00.328669+00:00",
+    "2026-12-12T01:17:02.069983+00:00",
+    "2026-12-12T01:17:03.351816+00:00",
+    "2026-12-12T01:17:08.741799+00:00",
+    "2026-12-12T01:17:11.432028+00:00",
+    "2026-12-12T01:17:12.783018+00:00",
+    "2026-12-12T01:17:18.558444+00:00",
+    "2026-12-12T01:17:27.110388+00:00",
+    "2026-12-12T01:17:29.496911+00:00",
+    "2026-12-12T01:17:35.738775+00:00",
+    "2026-12-12T01:17:36.052315+00:00",
+    "2026-12-12T01:17:38.460843+00:00",
+    "2026-12-12T01:17:40.536116+00:00",
+    "2026-12-12T01:17:45.585457+00:00",
+    "2026-12-12T01:17:46.154234+00:00",
+    "2026-12-12T01:17:54.226036+00:00",
+    "2026-12-12T01:17:57.651429+00:00",
+    "2026-12-12T01:17:58.632414+00:00",
+    "2026-12-12T01:18:01.145123+00:00",
+    "2026-12-12T01:18:04.221252+00:00",
+    "2026-12-12T01:18:05.619301+00:00",
+    "2026-12-12T01:18:06.371677+00:00",
+    "2026-12-12T01:18:10.778366+00:00",
+    "2026-12-12T01:18:13.522663+00:00",
+    "2026-12-12T01:18:15.504556+00:00",
+    "2026-12-12T01:19:21.066299+00:00",
+    "2026-12-12T01:19:53.391401+00:00"
   ],
   "free_day_out": "",
-  "gemini_log": [],
+  "gemini_log": [
+    "2026-12-11T16:49:12.931756-08:00"
+  ],
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "Token Cap Mystery",
-      "template": "",
-      "formats": [
-        "quickfire",
-        "clues",
-        "match",
-        "clues"
-      ],
-      "theme": "audit",
-      "date": "2026-11-27"
-    },
     {
       "title": "Agent Holds the Wheel",
       "template": "softmax",
@@ -5649,16 +5430,22 @@
       ],
       "theme": "audit",
       "date": "2026-12-11"
+    },
+    {
+      "title": "Tuning Giants Without Gradients",
+      "template": "softmax",
+      "formats": [
+        "clues",
+        "lab"
+      ],
+      "theme": "bench",
+      "date": "2026-12-12"
     }
   ],
   "model_health": {
     "baidu/ernie-5.5-flash-preview:free": {
       "n": 3,
       "until": "2026-12-12T01:20:50.523344+00:00"
-    },
-    "gemini-4-hydrogen": {
-      "n": 2,
-      "until": "2026-12-12T18:19:09.560731+00:00"
     }
   },
   "topics": {
@@ -5713,7 +5500,8 @@
         "2026-12-05",
         "2026-12-07",
         "2026-12-08",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "AI_India",
@@ -5733,22 +5521,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 123,
+      "mentions": 125,
       "refs": [
-        {
-          "date": "2026-11-28",
-          "title": "\"What's Claude's fursona?\" and other questions",
-          "thread": "https://news.ycombinator.com/item?id=50662933",
-          "link": "https://herecomesthemoon.net/2026/11/whats-claudes-fursona/",
-          "comment": "I find furries generally creepy, but still found the article quite interesting. Remember when that one GPT release was obsessed with goblins for a while? I find these little emergent model tics so interesting. I feel they could give us some insight into weird human tics and behaviors."
-        },
-        {
-          "date": "2026-11-30",
-          "title": "Evidence Claude silently degrades output, instructed to hide it from the user",
-          "thread": "https://news.ycombinator.com/item?id=50685907",
-          "link": "https://twitter.com/nixonist/status/2126542374914650114",
-          "comment": "Can't access Twitter here, but if true, Anthropic might have to answer for this?"
-        },
         {
           "date": "2026-12-01",
           "title": "People report Claude sabotages any ML-related projects/tasks",
@@ -5832,10 +5606,24 @@
           "thread": "https://news.ycombinator.com/item?id=50840859",
           "link": "https://institute.anthropic.com/your-thoughts-on-ai/",
           "comment": "Cherry-picked for you by Anthropic's propaganda department."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
+          "thread": "https://news.ycombinator.com/item?id=50847550",
+          "link": "https://twitter.com/echinaceous/status/2130878499208724658",
+          "comment": "Suggesting motive is far too naive to be real. This is another press release."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
+          "thread": "https://news.ycombinator.com/item?id=50855390",
+          "link": "https://twitter.com/jcenters/status/2131159012800626885",
+          "comment": "Shit like this is why I compile software from sources and bubblewrap anything that touches the network."
         }
       ],
       "deep_dive": "2026-11-08",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "subject": "ai"
     },
     "anthropic-usage-policy": {
@@ -5998,7 +5786,8 @@
         "2026-11-21",
         "2026-12-03",
         "2026-12-04",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "ClaudeAI",
@@ -6009,15 +5798,8 @@
         "codex",
         "singularity"
       ],
-      "mentions": 81,
+      "mentions": 82,
       "refs": [
-        {
-          "date": "2026-11-19",
-          "title": "Gemini 4 Neon",
-          "thread": "https://news.ycombinator.com/item?id=50552424",
-          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-          "comment": "Google is on a roll, what is this the 4th release this month?"
-        },
         {
           "date": "2026-11-19",
           "title": "Why is Gemini 4 Carbon taking so long?",
@@ -6108,10 +5890,17 @@
           "thread": "https://news.ycombinator.com/item?id=50841026",
           "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
           "comment": "Pricing is per-token, estimated blended rate per AI Studio is $0.19 / hour for Transcribe 1 and $0.38 / hour for Live 1. Hard to justify when self-hosted Parakeet or Cohere 2 is an order of magnitude cheaper, unless you really need that WER."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Gemini Transcribe 1",
+          "thread": "https://news.ycombinator.com/item?id=50841026",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "comment": "Pricing is per-token, estimated blended rate per AI Studio is $0.19 / hour for Transcribe 1 and $0.38 / hour for Live 1. Hard to justify when self-hosted Parakeet or Cohere 2 is an order of magnitude cheaper, unless you really need that WER."
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "subject": "ai"
     },
     "ai-cybersecurity": {
@@ -6146,7 +5935,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "AI_Agents",
@@ -6164,15 +5954,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 61,
+      "mentions": 62,
       "refs": [
-        {
-          "date": "2026-12-04",
-          "title": "A fictional, and simplified, account of an AI-enabled attack",
-          "thread": "https://news.ycombinator.com/item?id=50742477",
-          "link": "https://ai-killchain.airwars.org",
-          "comment": "That feeling of dread, when you're scrolling down and see the drone footage with the boxes being handed out, and immediately realize what's going on... but there's nothing you can do."
-        },
         {
           "date": "2026-12-04",
           "title": "Honeypots that hack the hacking agent back",
@@ -6263,10 +6046,17 @@
           "thread": "https://news.ycombinator.com/item?id=50846892",
           "link": "https://github.com/BaaRai/ARTEX",
           "comment": "what could go wrong?"
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Artex: AI autonomous penetration testing system",
+          "thread": "https://news.ycombinator.com/item?id=50846892",
+          "link": "https://github.com/BaaRai/ARTEX",
+          "comment": "what could go wrong?"
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "subject": "ai"
     },
     "ai-and-jobs": {
@@ -6297,7 +6087,8 @@
         "2026-12-05",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -6313,15 +6104,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 57,
+      "mentions": 58,
       "refs": [
-        {
-          "date": "2026-11-25",
-          "title": "Working with AI",
-          "thread": "https://news.ycombinator.com/item?id=50634734",
-          "link": "https://www.anthropic.com/research/working-with-ai",
-          "comment": "are we going to pretend that a lot of layoffs over the last 2 years weren't due to companies saying AI has allowed them to cut headcount? 1. https://www.inc.com/brian-contreras/cloudflare-layoffs-20-pe... 2. https://www.fastcompany.com/91500048/in-a-626-word-x-post-ja... 3. https://www.coinbase.com/"
-        },
         {
           "date": "2026-11-25",
           "title": "Amodei reportedly suggested games could pacify masses after AI took their jobs (2015)",
@@ -6412,10 +6196,17 @@
           "thread": "https://news.ycombinator.com/item?id=50816789",
           "link": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
           "comment": "Great quote from Tao It’s like picking fruits from a tree. The seeds from that fruit you can plant and you get more trees over time. But here it’s like strip mining the landscape. You get all the fruits at once, but then the landscape is barren afterwards."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Does YC still accept non-AI startups since most of the hype is all about AI?",
+          "thread": "https://news.ycombinator.com/item?id=50840177",
+          "link": "",
+          "comment": "Apply and report back!"
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-12",
       "subject": "ai"
     },
     "ai-in-mathematics": {
@@ -6770,7 +6561,8 @@
         "2026-11-19",
         "2026-12-05",
         "2026-12-06",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "ClaudeAI",
@@ -6780,22 +6572,8 @@
         "Physics",
         "singularity"
       ],
-      "mentions": 26,
+      "mentions": 28,
       "refs": [
-        {
-          "date": "2026-11-05",
-          "title": "Claude writes a neural network's weights by hand, without training, to detect fake legal citations—achieving 97.8% test accuracy and outperforming a conventionally trained model that scored 94.6%.",
-          "thread": "https://www.reddit.com/r/singularity/comments/1xnplmi/claude_writes_a_neural_networks_weights_by_hand/",
-          "link": "",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-07",
-          "title": "Stanford researchers develop a new AI memory system that recalls information from entire conversation histories using just 16 memory tokens. It reduces document-token usage by up to 4,212×, runs 27× faster in a 512-document test, and outperforms existing approaches on 5 of 8 benchmarks.",
-          "thread": "https://www.reddit.com/r/singularity/comments/1xpabzx/stanford_researchers_develop_a_new_ai_memory/",
-          "link": "",
-          "comment": ""
-        },
         {
           "date": "2026-11-07",
           "title": "Stanford researchers develop a new AI memory system that recalls information from entire conversation histories using just 16 memory tokens. It reduces document-token usage by up to 4,212×, runs 27× faster in a 512-document test, and outperforms existing approaches on 5 of 8 benchmarks.",
@@ -6879,10 +6657,24 @@
           "thread": "https://news.ycombinator.com/item?id=50840628",
           "link": "",
           "comment": "Would be interesting to see this benchmark on hospitality/restaurant industry!"
+        },
+        {
+          "date": "2026-12-12",
+          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "thread": "https://news.ycombinator.com/item?id=50859326",
+          "link": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+          "comment": "[wrong post]"
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
+          "thread": "https://news.ycombinator.com/item?id=50840628",
+          "link": "",
+          "comment": "Would be interesting to see this benchmark on hospitality/restaurant industry!"
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "subject": "ai"
     },
     "local-llms": {
@@ -7066,7 +6858,8 @@
         "2026-12-04",
         "2026-12-05",
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-12"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -7086,15 +6879,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 38,
+      "mentions": 39,
       "refs": [
-        {
-          "date": "2026-11-16",
-          "title": "Whistleblower Jacob Coxon pledged to donate 100% of his OpenAI equity to charity after the IPO. It's estimated to be worth $30 million. He calls the shares \"blood money\"",
-          "thread": "https://www.reddit.com/r/ArtificialInteligence/comments/1xwuvwz/whistleblower_jacob_coxon_pledged_to_donate_100/",
-          "link": "",
-          "comment": "lol this an amber heard type “pledge”. Ain’t no fuckin way that kid gives up 30 mil. That’s generational wealth if managed properly."
-        },
         {
           "date": "2026-11-20",
           "title": "OpenAI still has a WebRTC Problem",
@@ -7185,10 +6971,17 @@
           "thread": "https://news.ycombinator.com/item?id=50784182",
           "link": "https://twitter.com/ns123abc/status/2128911006709457268",
           "comment": "Not really a problem if the day is representative, a big problem if it was an outlier. But a twitter link isn’t really useful so hard to know if the complaint is with the methodology or the results."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "GPT-6.3 Astra",
+          "thread": "https://news.ycombinator.com/item?id=50857431",
+          "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "comment": "Damn Neon looks good."
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-12",
       "subject": "ai"
     },
     "ai-pricing-and-costs": {
@@ -7494,7 +7287,8 @@
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -7513,22 +7307,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 61,
+      "mentions": 63,
       "refs": [
-        {
-          "date": "2026-12-01",
-          "title": "GPT-6 Astra sabotages AI safety efforts",
-          "thread": "https://news.ycombinator.com/item?id=50708911",
-          "link": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
-          "comment": "steve ballmer screaming Alignment. Alignment. Alignment. ALIGNMENT! ALIGNMENT!"
-        },
-        {
-          "date": "2026-12-02",
-          "title": "GPT-6 Astra sabotages AI safety efforts",
-          "thread": "https://news.ycombinator.com/item?id=50708911",
-          "link": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
-          "comment": "steve ballmer screaming Alignment. Alignment. Alignment. ALIGNMENT! ALIGNMENT!"
-        },
         {
           "date": "2026-12-02",
           "title": "GPT-6 Astra sabotages AI safety efforts",
@@ -7612,11 +7392,25 @@
           "thread": "https://news.ycombinator.com/item?id=50839045",
           "link": "https://whyileftgoogle.ai/",
           "comment": "You do need autonomous weapons though, it's medieval out there."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+          "thread": "https://news.ycombinator.com/item?id=50850547",
+          "link": "https://www.anthropic.com/news/risk-report-updates",
+          "comment": "More specifically: > started to see some cases where models develop an improvement on their own from start to finish that’s good enough to be used directly in production This wording admits a lot of possibilities. It's actually surprisingly loose, as it could capture GPU kernel improvements which I "
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Google Translate Engineer Resigns in Protest of AI Recursive Self Improvement",
+          "thread": "https://news.ycombinator.com/item?id=50839045",
+          "link": "https://whyileftgoogle.ai/",
+          "comment": "You do need autonomous weapons though, it's medieval out there."
         }
       ],
       "deep_dive": "2026-11-29",
       "subject": "science",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     "open-weight-models": {
       "name": "Open-Weight Models",
@@ -7649,7 +7443,8 @@
         "2026-12-04",
         "2026-12-05",
         "2026-12-08",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "ClaudeAI",
@@ -7662,36 +7457,8 @@
         "artificial",
         "singularity"
       ],
-      "mentions": 85,
+      "mentions": 89,
       "refs": [
-        {
-          "date": "2026-12-04",
-          "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
-          "thread": "https://news.ycombinator.com/item?id=50747624",
-          "link": "https://github.com/MiniMax-AI/MiniMax-M4",
-          "comment": "Blog post: https://www.minimax.io/blog/m4"
-        },
-        {
-          "date": "2026-12-04",
-          "title": "Prelude 9B open European model",
-          "thread": "https://news.ycombinator.com/item?id=50749376",
-          "link": "https://openeurollm.eu/blog/prelude-announcement",
-          "comment": "Always glad to see another fully open source LLM. > This release includes the base model, pre-anneal and post-anneal checkpoints (instruct pending), intermediate checkpoints, the training data, the training configuration and code, W&B training logs, and evaluation results — all under Apache 2.0."
-        },
-        {
-          "date": "2026-12-04",
-          "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
-          "thread": "https://news.ycombinator.com/item?id=50747624",
-          "link": "https://github.com/MiniMax-AI/MiniMax-M4",
-          "comment": "Blog post: https://www.minimax.io/blog/m4"
-        },
-        {
-          "date": "2026-12-04",
-          "title": "Mistral Crash Dynamics, aka Crashtral",
-          "thread": "https://news.ycombinator.com/item?id=50745806",
-          "link": "https://mistral.ai/news/mistral-crash-dynamics/",
-          "comment": "Put it into an inverse design loop and see what wacky designs are safest! It also seems to reinforce the overall design goal in industry of protecting the occupants than anyone outside the car. It'd be great to extend the power of AI to pedestrian safety testing (et al)."
-        },
         {
           "date": "2026-12-05",
           "title": "Prelude 9B open European model",
@@ -7761,11 +7528,39 @@
           "thread": "https://news.ycombinator.com/item?id=50842509",
           "link": "https://twitter.com/superalesha/status/2130956967006908910",
           "comment": "Your Anthropic and OpenAI subscription dollars at work."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+          "thread": "https://news.ycombinator.com/item?id=50852005",
+          "link": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+          "comment": "Reading wikipedia on Dario.. > In 2014, Amodei was diagnosed with testicular cancer and made a full recovery following chemotherapy treatment.[10] Amodei began dating Camilla Clark in 2014 and married her in 2022.[44] Clark has been an influential advisor to Amodei at Anthropic, and helped the compa"
+        },
+        {
+          "date": "2026-12-12",
+          "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
+          "thread": "https://news.ycombinator.com/item?id=50847856",
+          "link": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+          "comment": "why should we hear anything he says?"
+        },
+        {
+          "date": "2026-12-12",
+          "title": "OpenFace – A permanent archive for open-source AI models",
+          "thread": "https://news.ycombinator.com/item?id=50850418",
+          "link": "https://openface.co/",
+          "comment": "now all we need is an inference engine that can stream weights from bittorrent instead of SSD."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Two House bills target open-weight AI with KYC checks and weight-release bans",
+          "thread": "https://news.ycombinator.com/item?id=50842509",
+          "link": "https://twitter.com/superalesha/status/2130956967006908910",
+          "comment": "Your Anthropic and OpenAI subscription dollars at work."
         }
       ],
       "deep_dive": "2026-12-06",
       "subject": "ai",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     "anthropic-company-strategy": {
       "name": "Anthropic Company Strategy and Governance",
@@ -7788,7 +7583,8 @@
         "2026-12-07",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "ClaudeAI",
@@ -7801,15 +7597,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 33,
+      "mentions": 34,
       "refs": [
-        {
-          "date": "2026-11-19",
-          "title": "Anthropic Paid Rubio's Ex-Chief of Staff's Firm $740k.it Lobbied His NSC",
-          "thread": "https://news.ycombinator.com/item?id=50536565",
-          "link": "https://www.zerohedge.com/political/anthropic-paid-rubios-ex-chief-staffs-firm-740000-after-jensen-memo-it-lobbied-his-nsc",
-          "comment": "I think the rumors about Anthropic orchestrating the hit job on Huang are true. They don’t want open-weight competition."
-        },
         {
           "date": "2026-11-19",
           "title": "Anthropic prices initial public offering",
@@ -7900,11 +7689,18 @@
           "thread": "https://news.ycombinator.com/item?id=50829443",
           "link": "https://claude.com/resources/articles/explore-artifacts",
           "comment": "Sad to hear they started counting the $200 plan as a tier above the $100 and cutting new features off from the $100. I miss when both $100 and $200 were just Max 5–20x and new features came to both."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "What 490k people told Anthropic they want from AI",
+          "thread": "https://news.ycombinator.com/item?id=50840859",
+          "link": "https://institute.anthropic.com/your-thoughts-on-ai/",
+          "comment": "Cherry-picked for you by Anthropic's propaganda department."
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     "cancer-vaccines-and-immunotherapy": {
       "name": "Cancer Vaccines and Immunotherapy Breakthroughs",
@@ -8945,21 +8741,15 @@
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "HackerNews",
         "antiai"
       ],
-      "mentions": 26,
+      "mentions": 27,
       "refs": [
-        {
-          "date": "2026-12-03",
-          "title": "Objections to \"AI\"",
-          "thread": "https://news.ycombinator.com/item?id=50729515",
-          "link": "https://eugenrochko.com/robots",
-          "comment": "My favorite objection is still \"just autocomplete\", that autocomplete drafts half our hook suite now"
-        },
         {
           "date": "2026-12-04",
           "title": "Sanders Declares a National Emergency on AI",
@@ -9050,11 +8840,18 @@
           "thread": "https://news.ycombinator.com/item?id=50839045",
           "link": "https://whyileftgoogle.ai/",
           "comment": "You do need autonomous weapons though, it's medieval out there."
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us",
+          "thread": "https://news.ycombinator.com/item?id=50841671",
+          "link": "https://www.youtube.com/watch?v=claxN4oxDuY",
+          "comment": "Her attention seeking is starting to get a bit much now that her audience is going down due to her crappy takes."
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     "ai-grant-writing": {
       "name": "AI-Assisted Research Grant Writing",
@@ -9242,20 +9039,14 @@
         "2026-12-06",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "subs": [
         "HackerNews"
       ],
-      "mentions": 18,
+      "mentions": 19,
       "refs": [
-        {
-          "date": "2026-11-21",
-          "title": "Anthropic's IPO Bust Deepens $4T AI Wipeout on Wall Street",
-          "thread": "https://news.ycombinator.com/item?id=50582280",
-          "link": "https://www.wsj.com/finance/stocks/anthropics-ipo-bust-punctuates-4-trillion-ai-wipeout-on-wall-street-f1f1ec90",
-          "comment": "Unwall link https://unwall.app/www.wsj.com/finance/stocks/anthropics-ipo..."
-        },
         {
           "date": "2026-11-22",
           "title": "Anthropic's IPO Bust Deepens $4T AI Wipeout on Wall Street",
@@ -9346,11 +9137,18 @@
           "thread": "https://news.ycombinator.com/item?id=50842707",
           "link": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
           "comment": ">maccus.fr This is a marketing agency which does AI summaries among other things - from the front page footer: >Cumulative marketing agency >Services >Local & technical SEO >Influencer marketing >Organic marketing"
+        },
+        {
+          "date": "2026-12-12",
+          "title": "DeepSeek weighs $250B IPO valuation, filing by early February, sources say",
+          "thread": "https://news.ycombinator.com/item?id=50842707",
+          "link": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
+          "comment": ">maccus.fr This is a marketing agency which does AI summaries among other things - from the front page footer: >Cumulative marketing agency >Services >Local & technical SEO >Influencer marketing >Organic marketing"
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-11"
+      "last_seen": "2026-12-12"
     },
     "eu-ai-agent-law": {
       "name": "EU AI Agent Law (MCP)",
