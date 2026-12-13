@@ -12,6 +12,381 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-13_morning_0600.mp3",
+   "title": "Sunday - 13 Dec: AI in Cybersecurity",
+   "label": "Sunday 13 Dec morning deep dive",
+   "date": "2026-12-13",
+   "edition": "morning",
+   "published": "2026-12-13T06:00:11.820495+05:30",
+   "duration": 2381,
+   "theme": "Sunday edition: AI in Cybersecurity - plus the week's best threads that got away",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "AI in Cybersecurity: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "AI in Cybersecurity: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "AI in Cybersecurity: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "Claude writes bug reports using your words",
+     "category": "thread"
+    },
+    {
+     "title": "A new image maker gets praise",
+     "category": "thread"
+    },
+    {
+     "title": "A code helper for giant projects",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Five Hours to First Hit",
+    "brief": "You're trading on evidence today: stake points on which AI cyber claims actually hold up.",
+    "segments": [
+     {
+      "title": "AI in Cybersecurity: The week's story",
+      "bet": {
+       "claim": "An open AI model needed clever jailbreaks before it would attack a simulated corporate network.",
+       "truth": false,
+       "why": "In UK safety tests, the open model Kimi didn't refuse a single hacking task—it attacked straight out of the box."
+      },
+      "rounds": [],
+      "takeaway": "Open AI models now trail frontier cyber skills by months—and once released, no patch can ever recall them."
+     },
+     {
+      "title": "AI in Cybersecurity: How it actually works",
+      "bet": {
+       "claim": "Most hackers probing exposed AI servers are trying to jailbreak the models.",
+       "truth": false,
+       "why": "Out of 11,000 addresses hitting decoy AI servers, only 33 tried jailbreaks. Seventy-five percent just checked what models were running."
+      },
+      "rounds": [
+       {
+        "type": "lab",
+        "text": "Most traffic hitting AI servers is routine probing, not jailbreaks. Watch how false alarms swamp a 90%-accurate jailbreak detector when real attacks are rare.",
+        "inputs": [
+         {
+          "id": "prev",
+          "label": "Share who try a jailbreak",
+          "unit": "%",
+          "min": 1.0,
+          "max": 30.0,
+          "step": 0.5,
+          "value": 1.0
+         },
+         {
+          "id": "sens",
+          "label": "Catches real cases (sensitivity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "spec",
+          "label": "Clears the rest (specificity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "tp",
+          "label": "Real cases blocked, of 1000",
+          "unit": "",
+          "expr": "1000*prev/100*sens/100",
+          "digits": 1,
+          "lo": 5.0,
+          "hi": 299.7
+         },
+         {
+          "id": "fp",
+          "label": "Blocked by mistake, of 1000",
+          "unit": "",
+          "expr": "1000*(1-prev/100)*(1-spec/100)",
+          "digits": 1,
+          "lo": 0.6999999999999229,
+          "hi": 495.0
+         },
+         {
+          "id": "ppv",
+          "label": "Of those blocked, really try a jailbreak",
+          "unit": "%",
+          "expr": "100*tp/(tp+fp)",
+          "digits": 1,
+          "lo": 1.0,
+          "hi": 99.76697736351534
+         }
+        ],
+        "goal": {
+         "target": "ppv",
+         "min": 75.0,
+         "max": 100.0,
+         "text": "Make real jailbreakers at least 75% of all blocked visitors.",
+         "success": "When attacks are 1% of traffic, even a 90%-accurate filter cries wolf 92% of the time—you need near-perfect specificity or higher attack rates."
+        },
+        "template": "base_rate",
+        "view": {
+         "kind": "dots",
+         "prev": "prev",
+         "tp": "tp",
+         "fp": "fp",
+         "who": "server visitors",
+         "condition": "try a jailbreak",
+         "flagged": "blocked"
+        }
+       },
+       {
+        "type": "clues",
+        "q": "What did researchers set up for four weeks?",
+        "clues": [
+         "It sat exposed online and got its first hostile knock within five hours.",
+         "It pretended to run misconfigured AI tools to see what attackers would try.",
+         "Security teams call this a honeypot: a fake target built to trap probes."
+        ],
+        "options": [
+         "A decoy AI server",
+         "A live company firewall",
+         "A public test database",
+         "An exposed corporate portal"
+        ],
+        "answer": 0,
+        "why": "The decoy AI server logged 426,000 requests—mostly automated scans for model lists, secret files, and unrelated software bugs."
+       }
+      ],
+      "takeaway": "AI attackers mostly automate boring recon, while open-weight models now match closed ones—with zero built-in refusals."
+     },
+     {
+      "title": "AI in Cybersecurity: Reality check",
+      "bet": {
+       "claim": "Most attackers hitting exposed AI servers try to jailbreak them or generate harmful text.",
+       "truth": false,
+       "why": "A four-week decoy server log showed 75% of traffic was automated inventory checks. Only 6% asked the model to generate anything, and jailbreaks came from just 33 IPs."
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Open-weight AI models refused to run the offensive cyber range tests.",
+          "truth": false
+         },
+         {
+          "text": "Decoy AI servers got their first automated probe within five hours.",
+          "truth": true
+         },
+         {
+          "text": "One client sent the exact same math riddle 6,400 times to fingerprint models.",
+          "truth": true
+         },
+         {
+          "text": "On the hardest cyber range, open-weight AI beat the closed model.",
+          "truth": false
+         },
+         {
+          "text": "Attackers already probe exposed AI servers for internal tool-calling connections.",
+          "truth": true
+         }
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "Most server traffic is routine noise, not jailbreaks. Try raising how well the filter clears the rest until over half of flagged alerts are real.",
+        "inputs": [
+         {
+          "id": "prev",
+          "label": "Share who are real jailbreaks",
+          "unit": "%",
+          "min": 1.0,
+          "max": 20.0,
+          "step": 0.2,
+          "value": 2.0
+         },
+         {
+          "id": "sens",
+          "label": "Catches real cases (sensitivity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "spec",
+          "label": "Clears the rest (specificity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "tp",
+          "label": "Real cases flagged, of 1000",
+          "unit": "",
+          "expr": "1000*prev/100*sens/100",
+          "digits": 1,
+          "lo": 5.0,
+          "hi": 199.8
+         },
+         {
+          "id": "fp",
+          "label": "Flagged by mistake, of 1000",
+          "unit": "",
+          "expr": "1000*(1-prev/100)*(1-spec/100)",
+          "digits": 1,
+          "lo": 0.7999999999999119,
+          "hi": 495.0
+         },
+         {
+          "id": "ppv",
+          "label": "Of those flagged, really are real jailbreaks",
+          "unit": "%",
+          "expr": "100*tp/(tp+fp)",
+          "digits": 1,
+          "lo": 1.0,
+          "hi": 99.60119641076774
+         }
+        ],
+        "goal": {
+         "target": "ppv",
+         "min": 50.0,
+         "max": 100.0,
+         "text": "Get real alerts above 50% of flagged traffic.",
+         "success": "When real attacks are rare, catching them isn't enough. Clearing the benign traffic is what stops your security team drowning in false alarms."
+        },
+        "template": "base_rate",
+        "view": {
+         "kind": "dots",
+         "prev": "prev",
+         "tp": "tp",
+         "fp": "fp",
+         "who": "server requests",
+         "condition": "are real jailbreaks",
+         "flagged": "flagged"
+        }
+       }
+      ],
+      "takeaway": "AI cybercrime is mostly automated scouting, open models catching up, and stolen data powering tailored phishing."
+     }
+    ],
+    "words": [
+     {
+      "term": "Open model",
+      "means": "AI whose parameters are public, so anyone can download and run it locally."
+     },
+     {
+      "term": "Inference server",
+      "means": "The software that hosts a trained AI model and answers user requests."
+     },
+     {
+      "term": "Scope gate",
+      "means": "A hard boundary stopping an autonomous testing tool from hitting unapproved targets."
+     },
+     {
+      "term": "Honeypot",
+      "means": "A decoy system left exposed to attract and study real attackers."
+     },
+     {
+      "term": "Open-weight model",
+      "means": "An AI you can download and run locally, with no gatekeeper."
+     },
+     {
+      "term": "Penetration testing",
+      "means": "Authorized simulated attacks used to find weak spots before real hackers do."
+     },
+     {
+      "term": "Model fingerprinting",
+      "means": "Sending clever riddles or puzzles to identify which AI model is running."
+     },
+     {
+      "term": "Cyber range",
+      "means": "A realistic practice network used to test how well models break into systems."
+     }
+    ],
+    "chips": [
+     "More like the honeypot data",
+     "Too many cyber terms",
+     "Go deeper on Artex",
+     "Good pace today"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the OpenFace project described in the episode, how does the system prevent a tampered model file from being used?",
+     "options": [
+      "Files are stored on a single central server with strict access controls",
+      "Every file is checked against a unique math signature and verified into the local folder",
+      "Volunteer nodes manually inspect each model for malicious code before sharing",
+      "Models are encrypted with a private key held only by the project founders"
+     ],
+     "answer": 1,
+     "explain": "OpenFace checks every file against a unique mathematical signature before writing it to your local folder, so tampered copies are rejected.",
+     "segment": "What happened next"
+    },
+    {
+     "q": "The AISI benchmark noted that Kimi K3.1 Pro refused zero tasks on the offensive cyber ranges. What does this imply about open-weight models?",
+     "options": [
+      "Their safety refusals live in the fine-tuning layer, which can be modified or stripped because the weights are public",
+      "They were jailbroken before every run to disable refusals",
+      "They were running on Anthropic's private infrastructure",
+      "They lacked the capability to complete any of the tasks"
+     ],
+     "answer": 0,
+     "explain": "Because the model weights are public, safeguards are only in the fine-tuning layer and can be removed by anyone running the model locally.",
+     "segment": "AI in Cybersecurity: How it actually works"
+    },
+    {
+     "q": "Why did the hosts flag the alleged automatic Claude bug-report feature as a token-accounting concern?",
+     "options": [
+      "Tokens used to generate the report are drawn from the user's own quota, potentially without explicit consent",
+      "It permanently increases the model's context window size",
+      "It forces users to buy additional API credits",
+      "It disables the model's ability to write code"
+     ],
+     "answer": 0,
+     "explain": "If the report is generated in the same completion, the tokens spent writing it come out of the user's budget, meaning the user pays for the vendor's telemetry.",
+     "segment": "Claude writes bug reports using your words"
+    },
+    {
+     "q": "The hosts compared Mistral's 'Vibe' marketing page to an engineering datasheet missing critical specifications. What is absent that stops it from being treated as a validated QA tool?",
+     "options": [
+      "A list of supported programming languages",
+      "Standardized performance numbers, capacity specs, and independent testing",
+      "A free tier with unlimited usage",
+      "Integration with workplace tools like Slack and Jira"
+     ],
+     "answer": 1,
+     "explain": "The page has no test scores, capacity numbers, or third-party validation—like a pump datasheet without flow or pressure ratings—so it remains unverified marketing.",
+     "segment": "A code helper for giant projects"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-13_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-12_evening_1500.mp3",
    "title": "Evening - 12 Dec: Testing the Claims Behind a Lower-Cost Frontier Model",
    "label": "Saturday 12 Dec evening",
@@ -3277,217 +3652,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-06_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-05_evening_1500.mp3",
-   "title": "Evening - 5 Dec: Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?",
-   "label": "Saturday 05 Dec evening",
-   "date": "2026-12-05",
-   "edition": "evening",
-   "published": "2026-12-05T15:00:10.244529+05:30",
-   "duration": 1250,
-   "theme": "Checking big claims in code-breaking and rethinking how computers juggle tasks",
-   "writer": "Gemini 4 Hydrogen",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?",
-     "category": "thread"
-    },
-    {
-     "title": "An Operating System Built on Passing Messages",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "AI Code-Breaking Claim: Hype or History?",
-    "brief": "Separating blog speculation from cryptographic reality at the test bench.",
-    "segments": [
-     {
-      "title": "Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?",
-      "bet": {
-       "claim": "NSA dropped small curves in 2015 because they knew a secret attack.",
-       "truth": false,
-       "why": "Segment gives simpler reason: NSA merged two security tiers into one higher baseline, dropping all lower-tier crypto at once."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Which claim about the blog post's theory is false?",
-        "items": [
-         "NSA dropped small curves and brought back RSA in twenty-fifteen.",
-         "Blog author claims AI models can reproduce any human math result.",
-         "NSA fought hybrid encryption because they knew elliptic curves were broken.",
-         "Two cryptographers published a cube-root elliptic curve algorithm years ago."
-        ],
-        "flaw": 2,
-        "why": "If NSA knew ECC broken but RSA safe, they would have paired post-quantum with RSA, not banned all hybrids."
-       },
-       {
-        "type": "sequence",
-        "q": "Order these events from the segment's timeline.",
-        "items": [
-         "NSA drops small curves, brings back RSA in twenty-fifteen",
-         "Blog post connects policy dots, suggests AI rediscovered secret attack",
-         "Hacker News debates: tier consolidation vs. secret weakness theories",
-         "Expert notes cube-root algorithm was already published by humans",
-         "Three main claims from thread debunked as unproven or wrong"
-        ],
-        "why": "From 2015 policy change through blog speculation to expert correction and final debunking."
-       }
-      ],
-      "takeaway": "Blog speculation tangled policy changes with AI hype; actual math was already public, no AI breakthrough proven."
-     },
-     {
-      "title": "An Operating System Built on Passing Messages",
-      "bet": {
-       "claim": "The threadless OS eliminates all concurrency bugs",
-       "truth": false,
-       "why": "System-level races remain: message ordering, lost messages on overflow, reply-slot mechanism for request-response."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What happens when an actor exceeds its time limit?",
-        "clues": [
-         "Handler runs to completion, but kernel enforces a hard deadline",
-         "If killed mid-write, disk state may be corrupted",
-         "Recovery logic must live inside the actor model itself"
-        ],
-        "options": [
-         "Actor pauses and resumes later",
-         "Kernel kills it immediately",
-         "Message returns to sender",
-         "System reboots automatically"
-        ],
-        "answer": 1,
-        "why": "A commenter asked: if actor writing file gets killed, what's left on disk? Recovery must be actor-internal."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Actors share no memory, so locks are never needed",
-          "truth": true
-         },
-         {
-          "text": "Message passing eliminates all concurrency bugs",
-          "truth": false
-         },
-         {
-          "text": "Rust linear types enable zero-copy message passing for large data",
-          "truth": true
-         },
-         {
-          "text": "The OS matches conventional kernel performance on all workloads",
-          "truth": false
-         },
-         {
-          "text": "Actor state auto-serializes after every update for persistence",
-          "truth": true
-         }
-        ]
-       }
-      ],
-      "takeaway": "Actors replace locks with mailboxes, but system-level races and number-crunching gaps remain unbenchmarked."
-     }
-    ],
-    "words": [
-     {
-      "term": "Elliptic curve cryptography",
-      "means": "Scrambles data using curved line math; small versions widely used"
-     },
-     {
-      "term": "Discrete logarithm problem",
-      "means": "Hard math: find steps from curve point to secret key"
-     },
-     {
-      "term": "Hybrid encryption",
-      "means": "Backup plan: pair old and new locks together"
-     },
-     {
-      "term": "Tier consolidation",
-      "means": "Merging two security grades into one stricter standard"
-     },
-     {
-      "term": "Actor",
-      "means": "Independent worker with private state and a message queue"
-     },
-     {
-      "term": "Mailbox",
-      "means": "Message queue where actors receive and process tasks sequentially"
-     },
-     {
-      "term": "Linear types",
-      "means": "Rust feature transferring ownership without copying memory"
-     },
-     {
-      "term": "Schema migration",
-      "means": "Automatic conversion of stored data to new format"
-     }
-    ],
-    "chips": [
-     "More like the first story",
-     "Go deeper on cube-root math",
-     "Good debunking of AI hype",
-     "NSA tier point was sharp"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the first segment, the blog post claimed an AI had rediscovered a secret NSA code-breaking attack on elliptic curve cryptography. Why did the hosts conclude this claim was unsubstantiated?",
-     "options": [
-      "The NSA issued a classified gag order preventing the AI's code from being published",
-      "There was no peer-reviewed paper, lab announcement, or verified log of an AI model independently breaking the encryption",
-      "Hacker News commenters proved the attack only works on quantum computers",
-      "The blog author had access to classified NSA documents confirming the AI breakthrough"
-     ],
-     "answer": 1,
-     "explain": "The script states there is no verified demonstration, no paper, and no AI transcript showing a model discovering a practical break; the blog author merely suspected it because he thinks language models can reproduce human math.",
-     "segment": "Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?"
-    },
-    {
-     "q": "A commenter linked to an expert's remark suggesting smaller elliptic curves might be weaker than larger ones. What mathematical idea did the expert propose to explain this?",
-     "options": [
-      "An algorithm that solves the elliptic-curve discrete logarithm problem with effort proportional to the cube root of the search space instead of the square root",
-      "A new quantum algorithm that factors RSA moduli faster than Shor's algorithm",
-      "A flaw in the random number generators used to generate curve parameters",
-      "An AI-generated proof that all elliptic curves are inherently insecure"
-     ],
-     "answer": 0,
-     "explain": "The expert suggested a cube-root style attack on the discrete logarithm problem, which would make smaller curves reachable for a well-resourced attacker while 384-bit curves remain safe; such math had already been published openly.",
-     "segment": "Did Artificial Intelligence Rediscover an Old Code-Breaking Trick?"
-    },
-    {
-     "q": "In the DbgOS actor-model operating system, how are concurrency bugs like race conditions and deadlocks avoided at the application level?",
-     "options": [
-      "By using preemptive multitasking with fine-grained spinlocks on shared memory",
-      "By running all actors on a single core to eliminate parallelism",
-      "By giving each actor private state and a mailbox, so actors communicate only through messages and never share memory",
-      "By requiring every actor to acquire a global kernel lock before processing a message"
-     ],
-     "answer": 2,
-     "explain": "Actors own private state and process messages from their own mailbox one at a time (run-to-completion), so there is no shared memory to protect with locks.",
-     "segment": "An Operating System Built on Passing Messages"
-    },
-    {
-     "q": "What did the Hacker News discussion identify as a major unproven aspect of DbgOS's performance claims?",
-     "options": [
-      "Published benchmarks show it outperforms conventional kernels on multicore number-crunching workloads",
-      "The hardware completely eliminates contention for NIC queues and disk controllers",
-      "Zero-copy message passing makes it strictly faster than shared-memory kernels for all workloads",
-      "Message-passing overhead, cache misses from actor migration, and poor fit for data-parallel number crunching mean the performance claim remains unbenchmarked"
-     ],
-     "answer": 3,
-     "explain": "The blog provides no benchmarks comparing DbgOS to conventional kernels, and commenters noted actors are a poor fit for tight inner loops and OpenMP-style number crunching.",
-     "segment": "An Operating System Built on Passing Messages"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-05_evening_1500.txt"
   }
  ]
 }
