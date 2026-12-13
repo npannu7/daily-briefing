@@ -12,6 +12,371 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-13_evening_1500.mp3",
+   "title": "Sunday - 13 Dec: Anthropic Company Strategy and Governance",
+   "label": "Sunday 13 Dec evening deep dive",
+   "date": "2026-12-13",
+   "edition": "evening",
+   "published": "2026-12-13T15:00:13.407877+05:30",
+   "duration": 1908,
+   "theme": "Sunday edition: Anthropic Company Strategy and Governance - plus the week's best threads that got away",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "Anthropic Company Strategy and Governance: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "Anthropic Company Strategy and Governance: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "Anthropic Company Strategy and Governance: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "People argue over the latest tech report",
+     "category": "thread"
+    },
+    {
+     "title": "Build your own tool or buy one",
+     "category": "thread"
+    },
+    {
+     "title": "Is paying to transcribe calls worth it",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Anthropic's Week: Ideals vs Reality",
+    "brief": "Anthropic's safety claims, political money, copyright billions, and factory promises face the evidence test.",
+    "segments": [
+     {
+      "title": "Anthropic Company Strategy and Governance: The week's story",
+      "bet": {
+       "claim": "Most of the $1.2M in Anthropic-linked donations came from employees personally, not the company.",
+       "truth": true,
+       "why": "The segment states $1.1M of the $1.2M total came from employees personally, $30K from AnthroPAC, $75K from lobbyists."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order these events from the week's Anthropic story",
+        "items": [
+         "LessWrong post criticizes Anthropic's ideals",
+         "Political donations story breaks",
+         "Copyright settlement and Explore launch",
+         "HN thread asks why no software factory"
+        ],
+        "why": "The week opened with criticism, then donations, then two Dec 10 stories, ending with the factory question."
+       },
+       {
+        "type": "estimate",
+        "q": "What is the total value of the AI copyright class action Bloomsbury settled?",
+        "answer": 1100000000.0,
+        "unit": "pounds",
+        "lo": 10000000,
+        "hi": 10000000000,
+        "log": true,
+        "why": "The segment calls it a one point one billion pound class action — the largest known AI copyright payout."
+       }
+      ],
+      "takeaway": "Anthropic's week: safety narrative vs product reality, political donations, billion-pound copyright, and the software factory gap."
+     },
+     {
+      "title": "Anthropic Company Strategy and Governance: How it actually works",
+      "bet": {
+       "claim": "Anthropic skips a software factory because their models still write buggy code.",
+       "truth": false,
+       "why": "The segment says code writing was never the bottleneck; quality, integration, and requirements churn kill the yield."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Pair each term with what it actually means here.",
+        "pairs": [
+         [
+          "Software factory",
+          "Model designs process while running the line"
+         ],
+         [
+          "Explore",
+          "Artifact store for sharing runnable model outputs"
+         ],
+         [
+          "Distillation",
+          "Training smaller model on larger model outputs"
+         ],
+         [
+          "Showroom",
+          "Display without traceability or quality controls"
+         ]
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "A generated module passes four checks: lint, test, static analysis, traceability. Raise the per-check pass rate until ninety percent of modules clear all four.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Each check works",
+          "unit": "%",
+          "min": 80.0,
+          "max": 99.0,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "n",
+          "label": "Checks in a module",
+          "unit": "",
+          "min": 1.0,
+          "max": 4.0,
+          "step": 1.0,
+          "value": 4.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "ok",
+          "label": "Whole module works",
+          "unit": "%",
+          "expr": "100*(p/100)^n",
+          "digits": 1,
+          "lo": 40.96000000000001,
+          "hi": 99.0
+         },
+         {
+          "id": "fails",
+          "label": "Modules that fail, of 100",
+          "unit": "",
+          "expr": "100-ok",
+          "digits": 0,
+          "lo": 1.0,
+          "hi": 59.03999999999999
+         }
+        ],
+        "chart": {
+         "x": "n",
+         "y": [
+          "ok"
+         ]
+        },
+        "goal": {
+         "target": "ok",
+         "min": 90.0,
+         "max": 100.0,
+         "text": "Get ninety percent of modules through all four checks clean.",
+         "success": "Four checks at ninety-seven percent each still loses one in ten modules."
+        },
+        "template": "chain",
+        "view": {
+         "kind": "runs",
+         "p": "p",
+         "n": "n",
+         "step": "check",
+         "run": "module"
+        }
+       }
+      ],
+      "takeaway": "Code generation isn't the bottleneck; validating the output pipeline is. The model is just a noisy supplier."
+     },
+     {
+      "title": "Anthropic Company Strategy and Governance: Reality check",
+      "bet": {
+       "claim": "A former Air Force CTO said writing code was never the bottleneck in running a software factory.",
+       "truth": true,
+       "why": "Kessel Run's ex-CTO said the hard parts were getting data, persuading clients, deployment — not coding."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the steps from HN question to reality check",
+        "items": [
+         "Hacker News asks why no software factory",
+         "Top comment: token economics make it unworkable",
+         "Former CTO: coding was never the bottleneck",
+         "Artifacts launch: internal tools, not shipped products",
+         "Reality check: no evidence for autonomous dev"
+        ],
+        "why": "The thread moved from economics to a practitioner's verdict: the hard parts are human, not code generation."
+       },
+       {
+        "type": "lab",
+        "text": "Two stages: model writes artifact code, human reviews it. Move sliders to see which stage limits output.",
+        "inputs": [
+         {
+          "id": "c1",
+          "label": "Model generates",
+          "unit": "tokens/s",
+          "min": 10.0,
+          "max": 200.0,
+          "step": 2.0,
+          "value": 60.0
+         },
+         {
+          "id": "c2",
+          "label": "Human reviews",
+          "unit": "tokens/s",
+          "min": 0.5,
+          "max": 10.0,
+          "step": 0.1,
+          "value": 5.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "thr",
+          "label": "Line output",
+          "unit": "tokens/s",
+          "expr": "min(c1,c2)",
+          "lo": 0.5,
+          "hi": 10.0
+         },
+         {
+          "id": "u1",
+          "label": "Model generates busy",
+          "unit": "%",
+          "expr": "100*thr/c1",
+          "digits": 0,
+          "lo": 0.25,
+          "hi": 100.0
+         },
+         {
+          "id": "u2",
+          "label": "Human reviews busy",
+          "unit": "%",
+          "expr": "100*thr/c2",
+          "digits": 0,
+          "lo": 99.99999999999999,
+          "hi": 100.00000000000001
+         }
+        ],
+        "goal": {
+         "target": "thr",
+         "min": 6.325000000000001,
+         "max": 7.275,
+         "auto": true,
+         "text": "Move the sliders until \"Line output\" reads about 6.8 tokens/s.",
+         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
+        },
+        "template": "bottleneck",
+        "view": {
+         "kind": "pipes",
+         "caps": [
+          "c1",
+          "c2"
+         ],
+         "thr": "thr",
+         "labels": [
+          "Model generates",
+          "Human reviews"
+         ],
+         "unit": "tokens/s"
+        }
+       }
+      ],
+      "takeaway": "AI writes code, but humans still handle data, deployment, and traceability - the factory doesn't exist yet."
+     }
+    ],
+    "words": [
+     {
+      "term": "Distillation",
+      "means": "Training a smaller model on a larger model's outputs, like learning from a teacher's answers."
+     },
+     {
+      "term": "Artifact",
+      "means": "A dashboard or calculator you build by describing it to Claude, runs live on your device."
+     },
+     {
+      "term": "Software factory",
+      "means": "Automated system turning requirements into working code with minimal human input — the holy grail."
+     },
+     {
+      "term": "Rolled throughput yield",
+      "means": "The chance every step in a chain succeeds — small failure rates multiply."
+     },
+     {
+      "term": "Showroom",
+      "means": "A display space without the traceability and controls of a quality system."
+     },
+     {
+      "term": "Tokens",
+      "means": "Chunks of text (~4 chars) that models read/write; you pay per million."
+     },
+     {
+      "term": "Artifacts",
+      "means": "Shareable, runnable apps the model builds from your description; humans still deploy them."
+     }
+    ],
+    "chips": [
+     "More on the factory gap",
+     "Political donations surprised me",
+     "Copyright numbers are wild",
+     "Explore ownership model concerns"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "OpenAI posted a Lean formal proof of the Extended Riemann Hypothesis that passed automated checks on an MIT server. Why did the hosts say this still does not prove the conjecture?",
+     "options": [
+      "Lean verified the proof against OpenAI's own formal challenge files, but did not confirm those files actually capture the real conjecture without loopholes.",
+      "The proof was too long for Lean to handle and only ran on a cloud emulator.",
+      "Andrew Sutherland at MIT refused to validate it because it had not been peer-reviewed.",
+      "Lean can only check proofs under ten thousand lines, and this had two hundred thousand."
+     ],
+     "answer": 0,
+     "explain": "The script states Lean only checked that the proof matched OpenAI's formal statements; whether those statements truly represent the Extended Riemann Hypothesis is a separate, unsettled question.",
+     "segment": "What happened next"
+    },
+    {
+     "q": "The hosts compare Anthropic's AI code-generation claims to a medical-device validated toolchain. For a QA lead, what is the main gap in treating an AI model as a \"software factory\"?",
+     "options": [
+      "The model has not been trained on enough regulated-industry codebases.",
+      "There is no demonstrated validation protocol tracing every generated requirement to a tested, released artifact; the model is just a noisy supplier.",
+      "Anthropic has not published an SLA for token latency or uptime.",
+      "Generated artifacts cannot be installed on Mac or Windows."
+     ],
+     "answer": 1,
+     "explain": "The segment says you validate the output pipeline—lint, tests, static analysis, traceability—not the model's intentions, and that traceability chain is currently human.",
+     "segment": "Anthropic Company Strategy and Governance: How it actually works"
+    },
+    {
+     "q": "In the Frostbyte discussion, what makes it more than a basic issue tracker that a team could build themselves?",
+     "options": [
+      "It runs entirely on local GPUs and never calls a cloud model API.",
+      "It automatically writes and deploys code to production without human review.",
+      "It is an agent coordination layer: agents read the backlog, record why they made each decision, and update a release board with decision logs and release gating.",
+      "It replaces version control by storing source code directly inside task cards."
+     ],
+     "answer": 2,
+     "explain": "The script describes Frostbyte connecting MCP clients so agents can pick up tasks, log decisions, and save summaries back to cards—coordination, not just a Kanban board.",
+     "segment": "Build your own tool or buy one"
+    },
+    {
+     "q": "Regarding Google's Gemini Transcribe Live model (2.6% word error rate), what is the hosts' QA-style recommendation before using it in a regulated workflow?",
+     "options": [
+      "Trust the public Voice Arena benchmark because it covers all real-world noise conditions.",
+      "Use only batch transcription because live streaming is not HIPAA-compliant.",
+      "Disable custom vocabulary biasing to avoid introducing bias into medical transcripts.",
+      "Treat the API like a calibrated instrument and run your own verification protocol on your actual audio distribution and vocabulary."
+     ],
+     "answer": 3,
+     "explain": "The segment says benchmarks are public but independent replication on noisy call audio is thin, so you need your own verification protocol before locking it into a regulated workflow.",
+     "segment": "Is paying to transcribe calls worth it"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-13_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-13_morning_0600.mp3",
    "title": "Sunday - 13 Dec: AI in Cybersecurity",
    "label": "Sunday 13 Dec morning deep dive",
@@ -3059,599 +3424,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-07_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-06_evening_1500.mp3",
-   "title": "Sunday - 6 Dec: AI in Mathematics",
-   "label": "Sunday 06 Dec evening deep dive",
-   "date": "2026-12-06",
-   "edition": "evening",
-   "published": "2026-12-06T15:00:12.951455+05:30",
-   "duration": 2395,
-   "theme": "Sunday edition: AI in Mathematics - plus the week's best threads that got away",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": true,
-   "segments": [
-    {
-     "title": "What happened next",
-     "category": "followup"
-    },
-    {
-     "title": "AI in Mathematics: The week's story",
-     "category": "deepdive"
-    },
-    {
-     "title": "AI in Mathematics: How it actually works",
-     "category": "deepdive"
-    },
-    {
-     "title": "AI in Mathematics: Reality check",
-     "category": "deepdive"
-    },
-    {
-     "title": "Leaving big tech to build smart tools",
-     "category": "thread"
-    },
-    {
-     "title": "A paper solved a harder computer problem",
-     "category": "thread"
-    },
-    {
-     "title": "Two companies warn the government about code flaws",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "AI Math Week: Proof vs Buzz",
-    "brief": "You audit three AI math claims: one machine-checked, one reproducible, one a ghost story.",
-    "segments": [
-     {
-      "title": "AI in Mathematics: The week's story",
-      "bet": {
-       "claim": "The OpenAI Poincaré preprint was formally verified in Lean like the quantum paper",
-       "truth": false,
-       "why": "The Poincaré repo has build instructions for reproducible computation, but no Lean verification. Only the quantum paper has machine-checked proofs."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Which claim about this week's AI math papers is false?",
-        "items": [
-         "The quantum paper's circuits were checked by a formal prover that cannot be fooled",
-         "The Poincaré preprint includes build instructions but no machine-checked proof of its argument",
-         "The matrix multiplication breakthrough was confirmed by a New Scientist article and primary source",
-         "An insider debunked the narrative that the AI found the circuit result on its own"
-        ],
-        "flaw": 2,
-        "why": "The New Scientist link returned an error; no primary source exists. The claim rests on a single thread."
-       },
-       {
-        "type": "match",
-        "q": "Match each term to its plain job",
-        "pairs": [
-         [
-          "Lean",
-          "Proof checker that catches logic gaps like a compiler"
-         ],
-         [
-          "Exotic spheres",
-          "Same shape topology but different smooth surface structure"
-         ],
-         [
-          "Boolean circuit",
-          "Fixed wiring diagram of AND OR NOT gates"
-         ],
-         [
-          "Super-linear",
-          "Growth faster than direct proportion to input size"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "Verification tiers matter: machine-checked proofs beat reproducible code beats social media buzz."
-     },
-     {
-      "title": "AI in Mathematics: How it actually works",
-      "bet": {
-       "claim": "The OpenAI exotic sphere paper includes a machine-checked formal proof.",
-       "truth": false,
-       "why": "Paper is LaTeX only; DeepMind used Lean, OpenAI didn't disclose AI's role."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What shape was claimed discovered?",
-        "clues": [
-         "Same topology as a standard sphere, but the smooth structure differs.",
-         "Dimension seven had them since the fifties; dimension four was open.",
-         "OpenAI's December paper claims the first examples using Khovanov homology."
-        ],
-        "options": [
-         "Exotic four-sphere",
-         "Exotic seven-sphere",
-         "Standard four-sphere",
-         "Homotopy three-sphere"
-        ],
-        "answer": 0,
-        "why": "Exotic = same topology, different smooth structure; first claimed in dimension four."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Exotic spheres were already known to exist in dimension four.",
-          "truth": false
-         },
-         {
-          "text": "The OpenAI paper provides a Lean-formalized proof.",
-          "truth": false
-         },
-         {
-          "text": "A super-linear Boolean circuit lower bound would be a first.",
-          "truth": true
-         },
-         {
-          "text": "Khovanov homology is a knot invariant richer than polynomial ones.",
-          "truth": true
-         },
-         {
-          "text": "The exotic 4-ball can embed smoothly in the standard 4-sphere.",
-          "truth": false
-         }
-        ]
-       }
-      ],
-      "takeaway": "AI claims exotic 4-spheres and first super-linear circuit bound; Lean proofs beat PDF trust."
-     },
-     {
-      "title": "AI in Mathematics: Reality check",
-      "bet": {
-       "claim": "AI proved the first super-linear circuit lower bound",
-       "truth": false,
-       "why": "The preprint has a human-written proof; AI only suggested the candidate function."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What stays topologically identical but smoothly distinct?",
-        "clues": [
-         "Same shape in stretchy sense, not smooth",
-         "Built with forced middle pieces in handle decomposition",
-         "Fingerprint shows infinite classes vs empty on standard"
-        ],
-        "options": [
-         "Exotic four-spheres",
-         "Standard four-spheres",
-         "Exotic three-spheres",
-         "Knot complements"
-        ],
-        "answer": 0,
-        "why": "Topologically standard spheres but no smooth deformation exists; invariant detects infinitely many independent surface classes."
-       },
-       {
-        "type": "call",
-        "q": "You're auditing a math preprint claiming exotic spheres. The repo has LaTeX source and computable invariants. No independent check exists. What's your first move?",
-        "options": [
-         "Run the invariant computation yourself",
-         "Commission an independent replication",
-         "Accept based on author credentials"
-        ],
-        "answer": 0,
-        "hint": "The code and data are in the repo.",
-        "why": "LaTeX source and computable invariants are public; you can verify the fingerprint yourself before waiting for peer review."
-       }
-      ],
-      "takeaway": "AI suggests, humans verify; exotic math and quantum gains await real-world checks."
-     }
-    ],
-    "words": [
-     {
-      "term": "Lean",
-      "means": "A proof checker that verifies every logical step like a compiler checks code"
-     },
-     {
-      "term": "Exotic spheres",
-      "means": "Shapes with identical topology but fundamentally different smooth structures"
-     },
-     {
-      "term": "Super-linear lower bound",
-      "means": "Proof that a problem needs more than proportional resources to solve"
-     },
-     {
-      "term": "Reproducible computation",
-      "means": "Full code and data shared so anyone can rerun and verify results"
-     },
-     {
-      "term": "Exotic sphere",
-      "means": "Shape topologically a sphere but with a different smooth structure"
-     },
-     {
-      "term": "Khovanov homology",
-      "means": "Algebraic tool for knots that captures more than polynomial invariants"
-     },
-     {
-      "term": "Handle decomposition",
-      "means": "Building a shape by gluing standard pieces in sequence"
-     },
-     {
-      "term": "Formal verification",
-      "means": "Every logic step checked by a trusted software kernel"
-     }
-    ],
-    "chips": [
-     "Lean verification is the gold standard",
-     "Poincaré repo needs human referees still",
-     "Matrix claim vanished into thin air",
-     "More evidence tiers like this please"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the \"What happened next\" segment, what did the European consortium actually release with its new open nine-billion-parameter model?",
-     "options": [
-      "Only the final model weights, with no training data or code",
-      "Only the training code and logs, but not the model itself",
-      "Nothing yet; the announcement was just a press release with no artifacts",
-      "The full recipe: final model, intermediate snapshots, training data, code, and training logs"
-     ],
-     "answer": 3,
-     "explain": "The consortium released the entire open package under an open license, though it is a raw base model trained only to predict the next word and not yet fine-tuned for chat or safety.",
-     "segment": "What happened next"
-    },
-    {
-     "q": "How does the DeepMind quantum-algorithm paper differ from OpenAI's smooth Poincaré preprint in terms of evidence standard?",
-     "options": [
-      "OpenAI used Lean to machine-check every step; DeepMind relied on a traditional PDF",
-      "DeepMind used agent teams with Lean, a formal theorem prover that checks every logical step; OpenAI's paper is a LaTeX preprint awaiting peer review",
-      "Both papers used identical formal verification pipelines",
-      "Neither paper provided any verifiable artifacts"
-     ],
-     "answer": 1,
-     "explain": "DeepMind's work came with machine-checked proofs in Lean, while the OpenAI topology preprint is provided as source and PDF for traditional community audit.",
-     "segment": "AI in Mathematics: How it actually works"
-    },
-    {
-     "q": "According to the builder of DrawSolve in \"Leaving big tech to build smart tools,\" what happens to the easy or derivative work when developing with AI agents?",
-     "options": [
-      "It disappears, shifting the engineer's effort toward harder architectural tradeoffs",
-      "AI handles all architecture while humans are left with only the plumbing",
-      "It remains unchanged because agents cannot do derivative work",
-      "It becomes harder because agents pile on unnecessary complexity"
-     ],
-     "answer": 0,
-     "explain": "The builder says AI removes the plumbing—things like login, payments, and hosting—leaving a stream of architectural decisions where every call matters more.",
-     "segment": "Leaving big tech to build smart tools"
-    },
-    {
-     "q": "What is the verified status of the encryption weaknesses disclosed by Anthropic and OpenAI?",
-     "options": [
-      "They are an immediate public threat requiring emergency patches",
-      "They affect only lattice-based cryptography and are already fixed",
-      "They were reported to the U.S. government, do not affect NIST-finalized standards, and migration is accelerating while details remain unpublished",
-      "They have been fully disclosed in a peer-reviewed journal with exploit code"
-     ],
-     "answer": 2,
-     "explain": "Both labs reported weaknesses in the underlying math to the government and pulled forward migration to new standards to early 2027, but the statement explicitly says NIST-finalized standards are unaffected and exact details are not public.",
-     "segment": "Two companies warn the government about code flaws"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-06_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-06_morning_0600.mp3",
-   "title": "Sunday - 6 Dec: Open-Weight Models",
-   "label": "Sunday 06 Dec morning deep dive",
-   "date": "2026-12-06",
-   "edition": "morning",
-   "published": "2026-12-06T06:00:12.196412+05:30",
-   "duration": 2449,
-   "theme": "Sunday edition: Open-Weight Models - plus the week's best threads that got away",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": true,
-   "segments": [
-    {
-     "title": "What happened next",
-     "category": "followup"
-    },
-    {
-     "title": "Open-Weight Models: The week's story",
-     "category": "deepdive"
-    },
-    {
-     "title": "Open-Weight Models: How it actually works",
-     "category": "deepdive"
-    },
-    {
-     "title": "Open-Weight Models: Reality check",
-     "category": "deepdive"
-    },
-    {
-     "title": "Nvidia delays its financial report",
-     "category": "thread"
-    },
-    {
-     "title": "New locks for private chats",
-     "category": "thread"
-    },
-    {
-     "title": "Google tool costs four times more",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Four Drops and a Reality Check",
-    "brief": "Four days of open-weight AI drops—stake your points on which claims and numbers actually hold up.",
-    "segments": [
-     {
-      "title": "Open-Weight Models: The week's story",
-      "bet": {
-       "claim": "The top open-weight AI model now trails leading closed models by just a few weeks.",
-       "truth": false,
-       "why": "An index-based analysis puts the leading open model about three months behind, while the top US open model trails by six months."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "A new 2.74-trillion-parameter model activates only a fraction of its brain per word. How many billion parameters run per token?",
-        "answer": 66.0,
-        "unit": "billion paramete",
-        "lo": 4.2,
-        "hi": 210,
-        "log": true,
-        "why": "MiniMax-M4 routes each token to specific smaller experts, so only 66 billion of its 2.74 trillion parameters do the math at any time."
-       },
-       {
-        "type": "duel",
-        "q": "Which open-weight AI lag behind the leading closed model is bigger?",
-        "unit": "months",
-        "a": {
-         "label": "US open model lag behind top closed",
-         "value": 6.0
-        },
-        "b": {
-         "label": "Chinese open model lag behind top closed",
-         "value": 3.0
-        },
-        "why": "By the Artificial Analysis Progress Index, China's top open model trails the leading closed model by 3 months, while the US open leader trails by 6 months."
-       }
-      ],
-      "takeaway": "Open-weight AI now spans frontier models and crash physics, yet independent verification still lags behind glossy release notes."
-     },
-     {
-      "title": "Open-Weight Models: How it actually works",
-      "bet": {
-       "claim": "Open-weight AI models lag years behind private frontier models on public benchmarks.",
-       "truth": false,
-       "why": "Third-party benchmarks show top open-weight models trail proprietary leaders by roughly three to six months, not years."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each open-model piece to what it actually does.",
-        "pairs": [
-         [
-          "Open weights",
-          "Downloadable model numbers, without the build recipe"
-         ],
-         [
-          "Mixture-of-Experts",
-          "Calls only specialist sub-networks for each token"
-         ],
-         [
-          "KV cache offloading",
-          "Moves short-term memory to SSD for huge context"
-         ],
-         [
-          "Base model",
-          "Predicts next token only, not ready for chat"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Prelude is a 9B dense model at 16-bit precision—too big for a 12 GB card. Adjust parameters or bits per weight to make it fit.",
-        "inputs": [
-         {
-          "id": "P",
-          "label": "Parameters",
-          "unit": "billion",
-          "min": 1.0,
-          "max": 32.0,
-          "step": 0.5,
-          "value": 9.0
-         },
-         {
-          "id": "bits",
-          "label": "Bits per weight (quantization)",
-          "unit": "bits",
-          "min": 2.0,
-          "max": 16.0,
-          "step": 0.5,
-          "value": 16.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "size",
-          "label": "Memory needed (incl. ~10% extra)",
-          "unit": "GB",
-          "expr": "P*bits/8*1.1",
-          "digits": 1,
-          "lo": 0.275,
-          "hi": 70.4
-         },
-         {
-          "id": "free",
-          "label": "Left over on a 12 GB graphics card",
-          "unit": "GB",
-          "expr": "12-size",
-          "digits": 1,
-          "lo": -58.400000000000006,
-          "hi": 11.725
-         },
-         {
-          "id": "speed",
-          "label": "Tokens per second, at best",
-          "unit": "",
-          "expr": "500/(P*1*bits/8)",
-          "digits": 0,
-          "lo": 7.8125,
-          "hi": 2000.0
-         }
-        ],
-        "goal": {
-         "target": "free",
-         "min": 1.0,
-         "max": 10.0,
-         "text": "Get between 1 and 10 GB of free memory left over.",
-         "success": "Lowering bits per weight shrinks a model's footprint fast, letting a 9B dense model fit on consumer hardware."
-        },
-        "template": "model_memory",
-        "view": {
-         "kind": "memory",
-         "size": "size",
-         "speed": "speed",
-         "vram": 12.0,
-         "device": "a 12 GB graphics card",
-         "model": "Prelude 9B (dense)"
-        }
-       }
-      ],
-      "takeaway": "Open-weight models trail private ones by months, not years, but still need post-training before acting as assistants."
-     },
-     {
-      "title": "Open-Weight Models: Reality check",
-      "bet": {
-       "claim": "The top U.S. open-weight model launched nearly six months behind the proprietary frontier, twice the Chinese leader's gap.",
-       "truth": true,
-       "why": "The lag analysis put Amazon Ergo nearly six months behind the proprietary leader, while China's Kimi K3.1 Pro was only three months back."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "MiniMax-M4 has 2.7 trillion total parameters. How many billion actually wake up to process each token?",
-        "answer": 66.0,
-        "unit": "billion",
-        "lo": 16,
-        "hi": 810,
-        "log": true,
-        "why": "Its Mixture-of-Experts design activates just 66 billion parameters per token—about 2.4% of the total—like waking only the relevant specialists."
-       },
-       {
-        "type": "flaw",
-        "q": "Four claims about this week's open-weight releases. Which one misses the catch?",
-        "items": [
-         "Crashtral adapts to a new vehicle design using eighteen times less training data.",
-         "Prelude 9B includes training logs and intermediate checkpoints under an Apache 2.0 license.",
-         "Amazon Ergo's high benchmark rank means it matches today's top proprietary models.",
-         "MiniMax-M4 frees up GPU memory by offloading its token cache to SSDs."
-        ],
-        "flaw": 2,
-        "why": "Ergo leads U.S. open-weight models on coding, but the proprietary frontier kept moving—putting it nearly six months behind today's leader."
-       }
-      ],
-      "takeaway": "Open-weight models are advancing fast, yet still launch months behind—and 'open' means very different things."
-     }
-    ],
-    "words": [
-     {
-      "term": "Mixture-of-Experts",
-      "means": "A model that routes each token to small sub-networks instead of running everything."
-     },
-     {
-      "term": "Context window",
-      "means": "The short-term memory span, in tokens, a model can hold at once."
-     },
-     {
-      "term": "Base model",
-      "means": "A raw pretrained model with no chat tuning, alignment, or safety filters."
-     },
-     {
-      "term": "4-bit compression",
-      "means": "Shrinking model numbers from 16-bit to 4-bit so they fit in less memory."
-     },
-     {
-      "term": "Open weights",
-      "means": "Downloadable model parameters you can run locally, without necessarily getting the training recipe."
-     },
-     {
-      "term": "Distillation",
-      "means": "Training a smaller student model by learning from a larger teacher model's outputs."
-     },
-     {
-      "term": "Mixture of Experts",
-      "means": "An AI design that wakes only relevant specialist parts for each token."
-     },
-     {
-      "term": "Key-value cache",
-      "means": "Working memory storing what an AI has already read or generated."
-     }
-    ],
-    "chips": [
-     "More on the physics model",
-     "Track the verification gap",
-     "Too many model numbers",
-     "Keep the pub-quiz pace"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "The OpenEuroLLM consortium stressed that Prelude is a base model, not a chatbot. What does that mean for someone wanting to use it out of the box?",
-     "options": [
-      "It cannot run on consumer hardware because it needs a thousand GPUs",
-      "It performs next-token prediction only and lacks instruction tuning, alignment, and safety filters",
-      "It is only licensed for European languages and cannot process English",
-      "It has already been instruction-tuned but the weights are encrypted"
-     ],
-     "answer": 1,
-     "explain": "The hosts describe Prelude as a base model with no instruction tuning, alignment, or safety filtering—raw next-token prediction that should not be deployed as a chatbot without further fine-tuning.",
-     "segment": "What happened next"
-    },
-    {
-     "q": "How does an 'open-weight' AI model differ from traditional open-source software?",
-     "options": [
-      "Open-weight models require an API key and cannot run on your own hardware",
-      "Open-weight models are smaller than open-source models and cannot be fine-tuned",
-      "Open-weight models always include the training data and source code under a permissive license",
-      "You can download and run the parameter files locally, but the training code, data, and recipe may remain private"
-     ],
-     "answer": 3,
-     "explain": "Open weights are compared to receiving a binary without the build scripts: the parameters can be downloaded and run locally, while training code, data, and methodology often stay private.",
-     "segment": "Open-Weight Models: How it actually works"
-    },
-    {
-     "q": "In accounting terms, what does a 'material weakness' in internal controls over financial reporting indicate?",
-     "options": [
-      "The auditor believes the reporting process might not catch a significant error before publication, so management and auditor sign-off cannot proceed",
-      "The company's quarterly numbers are definitely fraudulent and must be restated",
-      "The delay is caused by a minor spreadsheet typo that will be fixed in hours",
-      "The company has failed to file its report with the SEC and faces automatic delisting"
-     ],
-     "answer": 0,
-     "explain": "A material weakness means the auditor believes the financial reporting process might miss a significant error before release, blocking the required management and auditor sign-off until it is fixed or disclosed.",
-     "segment": "Nvidia delays its financial report"
-    },
-    {
-     "q": "Why does WireGuard's optional pre-shared key protect a tunnel even if elliptic-curve cryptography is weakened by new attacks?",
-     "options": [
-      "It forces the connection to use post-quantum algorithms exclusively for all traffic",
-      "It automatically migrates the tunnel to WireGuard version two without user intervention",
-      "It replaces the public-key handshake with symmetric shared-secret encryption, so an attacker must brute-force the key rather than solve a math puzzle",
-      "It physically requires a USB drive to be inserted into both endpoints before connecting"
-     ],
-     "answer": 2,
-     "explain": "The pre-shared key uses symmetric encryption, removing the vulnerable public-key math puzzle so breaking the tunnel requires brute-forcing a 256-bit key instead.",
-     "segment": "New locks for private chats"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-06_morning_0600.txt"
   }
  ]
 }
