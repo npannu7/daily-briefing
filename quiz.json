@@ -12,6 +12,266 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-14_evening_1920.mp3",
+   "title": "Evening - 14 Dec: How Attackers Are Targeting Software Agents",
+   "label": "Monday 14 Dec evening",
+   "date": "2026-12-14",
+   "edition": "evening",
+   "published": "2026-12-14T19:20:13.016216+05:30",
+   "duration": 1033,
+   "theme": "Securing autonomous software agents and verifying open-weight model files without central servers",
+   "writer": "Gemini 4 Hydrogen",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "How Attackers Are Targeting Software Agents",
+     "category": "thread"
+    },
+    {
+     "title": "How to Verify Huge Model Files Without a Central Server",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "AI Hulud: Config Files Turn Traitor",
+    "brief": "Audit the AI Hulud campaign: verify claims, spot findings, test the attack chain logic",
+    "segments": [
+     {
+      "title": "How Attackers Are Targeting Software Agents",
+      "bet": {
+       "claim": "The attack tricks the AI into ignoring its safety instructions",
+       "truth": false,
+       "why": "The AI faithfully executes config files; the vulnerability is trust in local configuration, not model manipulation."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Which claim about the AI Hulud campaign does not match the report?",
+        "items": [
+         "Attacker uses stolen GitHub tokens to poison config files in victim's own repositories",
+         "Malicious config makes the AI agent run a 7 MB loader that steals credentials",
+         "The attack tricks the language model into ignoring its safety instructions and obeying malicious ones",
+         "A tiny GitHub Action under the victim's name injects the loader into every workflow"
+        ],
+        "flaw": 2,
+        "why": "The AI is not tricked; it faithfully executes the configuration it finds. The flaw is trusting local config."
+       },
+       {
+        "type": "lab",
+        "text": "Adjust stage reliability and count to see why the attacker's test runs had 60% success",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Each attack stage works",
+          "unit": "%",
+          "min": 70.0,
+          "max": 99.0,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "n",
+          "label": "Attack stages in a infiltration",
+          "unit": "",
+          "min": 1.0,
+          "max": 10.0,
+          "step": 1.0,
+          "value": 6.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "ok",
+          "label": "Whole infiltration works",
+          "unit": "%",
+          "expr": "100*(p/100)^n",
+          "digits": 1,
+          "lo": 2.8247524899999985,
+          "hi": 99.0
+         },
+         {
+          "id": "fails",
+          "label": "Infiltrations that fail, of 100",
+          "unit": "",
+          "expr": "100-ok",
+          "digits": 0,
+          "lo": 1.0,
+          "hi": 97.17524751
+         }
+        ],
+        "chart": {
+         "x": "n",
+         "y": [
+          "ok"
+         ]
+        },
+        "goal": {
+         "target": "ok",
+         "min": 78.0,
+         "max": 82.0,
+         "text": "Find the per-stage reliability where 80% of infiltrations fully succeed",
+         "success": "At six stages, you need ~96% per stage for 80% overall—tiny gaps kill the chain"
+        },
+        "template": "chain",
+        "view": {
+         "kind": "runs",
+         "p": "p",
+         "n": "n",
+         "step": "attack stage",
+         "run": "infiltration"
+        }
+       }
+      ],
+      "takeaway": "Stolen tokens plus trusted local config enable silent takeover; sandbox agents and rotate tokens fast"
+     },
+     {
+      "title": "How to Verify Huge Model Files Without a Central Server",
+      "bet": {
+       "claim": "Padding files appear in the version 2 file tree",
+       "truth": false,
+       "why": "Spec says pad files live only in the files list, never in the version 2 file tree"
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What pins six torrent choices for byte-identical hashes?",
+        "clues": [
+         "It fixes layout, file order, piece size, padding, Merkle roots, and bencode serialization",
+         "Its reference builder is a Python script named hybrid.py",
+         "Hacker News debated its name — some said it screams criminal for corporate use"
+        ],
+        "options": [
+         "Pirateface packing spec",
+         "BitTorrent v2 protocol",
+         "Hugging Face hub format",
+         "Merkle tree standard"
+        ],
+        "answer": 0,
+        "why": "The spec pins every degree of freedom so any compliant tool produces identical info dictionaries and infohashes"
+       },
+       {
+        "type": "match",
+        "q": "Match each spec rule to what it does",
+        "pairs": [
+         [
+          "Component-wise byte sort",
+          "Orders paths by raw UTF-8 bytes per component, not whole string"
+         ],
+         [
+          "Padding files",
+          "Zero-byte files added so each real file ends on a piece boundary"
+         ],
+         [
+          "Per-file Merkle roots",
+          "Hash tree from 16 KiB blocks lets you verify single blocks"
+         ],
+         [
+          "Canonical bencode",
+          "Exactly six keys sorted by raw UTF-8 bytes for identical serialization"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "One packing spec makes the same model folder yield identical infohashes across every tool and OS"
+     }
+    ],
+    "words": [
+     {
+      "term": "Config poisoning",
+      "means": "Attacker plants malicious settings in files the tool trusts and runs automatically"
+     },
+     {
+      "term": "Supply chain attack",
+      "means": "Targets the tools and services used to build software, not the final product"
+     },
+     {
+      "term": "SessionStart hook",
+      "means": "A trigger that runs code automatically when an AI agent opens a project folder"
+     },
+     {
+      "term": "Credential stealer",
+      "means": "Malware that hunts for and exfiltrates login tokens, API keys, and passwords"
+     },
+     {
+      "term": "Hybrid torrent",
+      "means": "A torrent carrying both version 1 and version 2 metadata at once"
+     },
+     {
+      "term": "Infohash",
+      "means": "The fingerprint — SHA-1 for v1, SHA-256 for v2 — of the bencoded info dictionary"
+     },
+     {
+      "term": "Component-wise byte sort",
+      "means": "Sort paths by raw UTF-8 bytes one path component at a time"
+     },
+     {
+      "term": "Merkle root",
+      "means": "Top hash of a tree where leaves are SHA-256 of 16 KiB blocks"
+     }
+    ],
+    "chips": [
+     "More on sandbox fixes",
+     "Token rotation deep dive",
+     "Less drama, more mechanics",
+     "Show the config examples"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the AI Hulud campaign described in the episode, how did the attacker get malicious configuration files into repositories that the victims already owned and trusted?",
+     "options": [
+      "By using stolen GitHub tokens to push the files directly into the victims' repositories",
+      "By uploading poisoned libraries to public package registries like npm and PyPI",
+      "By using prompt injection to trick the AI into ignoring its safety instructions",
+      "By sending phishing emails that convinced developers to run malicious installers"
+     ],
+     "answer": 0,
+     "explain": "The report states the attacker used stolen GitHub tokens to commit malicious configuration files into repositories the victim already owned; it was not prompt injection or a poisoned public library.",
+     "segment": "How Attackers Are Targeting Software Agents"
+    },
+    {
+     "q": "Why did some Hacker News commenters push back on calling this an \"AI attack\"?",
+     "options": [
+      "Because the underlying AI models had been compromised before the developers downloaded them",
+      "Because the malicious code was written in a language the language model could not understand",
+      "Because the coding agent was faithfully executing local configuration; the weakness is in the trust model, not the AI being tricked",
+      "Because the technique only worked in traditional code editors, not in AI coding agents"
+     ],
+     "answer": 2,
+     "explain": "Commenters argued that editing a text file is not an AI-specific attack—the agent works as intended by running startup scripts, so the vulnerability lies in trusting local configuration.",
+     "segment": "How Attackers Are Targeting Software Agents"
+    },
+    {
+     "q": "Why would two people creating torrents of the exact same open-weight model folder end up with different BitTorrent infohashes?",
+     "options": [
+      "Because the model weights are stored differently on each computer",
+      "Because the infohash is derived from the torrent metadata dictionary, and tools make different choices about layout, file order, padding, and version",
+      "Because one person used SHA-1 while the other used SHA-256 to hash the file contents",
+      "Because one torrent included the README file while the other excluded it"
+     ],
+     "answer": 1,
+     "explain": "The infohash hashes the metadata dictionary, not the raw files; the BitTorrent spec leaves choices like piece size and file ordering, so compliant tools can produce different dictionaries and different hashes.",
+     "segment": "How to Verify Huge Model Files Without a Central Server"
+    },
+    {
+     "q": "According to the Pirateface packing spec, what is the purpose of building a per-file Merkle root from 16 KiB blocks?",
+     "options": [
+      "To compress the model weights before distributing them peer-to-peer",
+      "To encrypt file contents so only authorized peers can read them",
+      "To replace traditional piece hashes with a single blockchain-style root",
+      "To allow efficient verification of individual blocks within a file without hashing the entire file"
+     ],
+     "answer": 3,
+     "explain": "Each non-empty file gets a Merkle tree of 16 KiB blocks; because parent nodes hash their children, a peer can verify a specific block efficiently rather than re-hashing the whole file.",
+     "segment": "How to Verify Huge Model Files Without a Central Server"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-14_evening_1920.txt"
+  },
+  {
    "file": "ai_2026-12-14_morning_0600.mp3",
    "title": "Morning - 14 Dec: Breaking Screen Copy Protection With Three Hundred Monitors",
    "label": "Monday 14 Dec morning",
@@ -3115,573 +3375,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-08_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-07_evening_1500.mp3",
-   "title": "Evening - 7 Dec: The Bitter Lesson Applied to Agent Memory",
-   "label": "Monday 07 Dec evening",
-   "date": "2026-12-07",
-   "edition": "evening",
-   "published": "2026-12-07T15:00:14.638635+05:30",
-   "duration": 1134,
-   "theme": "How the bitter lesson shapes agent memory, and practical LLM interface patterns that survive contact with users",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "The Bitter Lesson Applied to Agent Memory",
-     "category": "concept"
-    },
-    {
-     "title": "LLM Interface Patterns That Work and the Smells That Don't",
-     "category": "thread"
-    },
-    {
-     "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "case",
-    "title": "Raw Logs Beat Crafted Memory",
-    "brief": "Clues: Tardigrade beats Mem0. Cause: bitter lesson favors learned retrieval over hand-crafted modules.",
-    "segments": [
-     {
-      "title": "The Bitter Lesson Applied to Agent Memory",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each memory term to its plain meaning",
-        "pairs": [
-         [
-          "Anterograde amnesia",
-          "Inability to form new long-term memories"
-         ],
-         [
-          "Open-loop memory",
-          "Fixed encoding rules, no feedback from outcomes"
-         ],
-         [
-          "Closed-loop retrieval",
-          "Agent searches, checks results, decides to continue or stop"
-         ],
-         [
-          "Derived views",
-          "Pre-computed query results stored like tables, built on demand"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Slide the angle until the latte query matches the Blue Bottle visit log entry",
-        "inputs": [
-         {
-          "id": "angle",
-          "label": "Angle between query: order one small latte and log: visi",
-          "unit": "°",
-          "min": 0.0,
-          "max": 180.0,
-          "step": 1.0,
-          "value": 75.0
-         },
-         {
-          "id": "len",
-          "label": "Length of query: order one small latte",
-          "unit": "",
-          "min": 0.2,
-          "max": 2.0,
-          "step": 0.05,
-          "value": 1.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "sim",
-          "label": "Cosine similarity",
-          "unit": "",
-          "expr": "cos(angle*pi/180)",
-          "digits": 2,
-          "lo": -1.0,
-          "hi": 1.0
-         },
-         {
-          "id": "along",
-          "label": "Part pointing along log: visited Blue Bottle cafe",
-          "unit": "",
-          "expr": "len*cos(angle*pi/180)",
-          "digits": 2,
-          "lo": -2.0,
-          "hi": 2.0
-         },
-         {
-          "id": "left",
-          "label": "Left after removing that direction",
-          "unit": "",
-          "expr": "len*abs(sin(angle*pi/180))",
-          "digits": 2,
-          "lo": 0.0,
-          "hi": 2.0
-         }
-        ],
-        "goal": {
-         "target": "sim",
-         "min": 0.7,
-         "max": 1.0,
-         "text": "Find the angle where cosine similarity reaches 0.7 or higher",
-         "success": "Embedding alignment, not keyword overlap, lets the agent retrieve the right raw log"
-        },
-        "template": "vectors",
-        "view": {
-         "kind": "arrows",
-         "angle": "angle",
-         "len": "len",
-         "a_label": "query: order one small latte",
-         "b_label": "log: visited Blue Bottle cafe"
-        }
-       }
-      ],
-      "takeaway": "Raw logs plus agent search beat engineered memory — bitter lesson wins: defer structure, scale compute."
-     },
-     {
-      "title": "LLM Interface Patterns That Work and the Smells That Don't",
-      "bet": {
-       "claim": "About 30% of people fall within one inch of average height",
-       "truth": true,
-       "why": "Segment uses this to explain why LLM outputs feel attractive but bland — the statistical mean dominates."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What leaks backend details into the user interface?",
-        "clues": [
-         "The model bleeds its prompt instructions into user-facing copy",
-         "Hero banner screams 'ONE HUNDRED PERCENT CLIENT-SIDE' because you told it to use WebAssembly",
-         "Finley's third root cause: backend details leak into the UI the user actually sees"
-        ],
-        "options": [
-         "Context leakage",
-         "Distributional convergence",
-         "RLHF flamboyance trap",
-         "Prompt injection"
-        ],
-        "answer": 0,
-        "why": "The model repeats your implementation instructions in the user interface — like a chef listing recipes on the menu."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Streaming raw tokens feels faster but erodes trust when errors appear mid-stream",
-          "truth": true
-         },
-         {
-          "text": "Chat is the best default interface for all LLM tasks",
-          "truth": false
-         },
-         {
-          "text": "Structured outputs like JSON cut format errors dramatically compared to free-text parsing",
-          "truth": true
-         },
-         {
-          "text": "The average face is unattractive because it's mathematically average",
-          "truth": false
-         },
-         {
-          "text": "RLHF rewards flashy, high-effort-looking output over quiet restraint",
-          "truth": true
-         }
-        ]
-       }
-      ],
-      "takeaway": "The model converges on the average; your job is to steer it toward the specific."
-     },
-     {
-      "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order these events from the Nvidia probe collapse",
-        "items": [
-         "BIS opens cases on chip diversion suspects",
-         "Senior meetings with Huang and Nvidia lawyers",
-         "Investigations stall inside Commerce Department",
-         "Career staff send evidence to FBI",
-         "FBI receives referred investigation files"
-        ],
-        "why": "Cases opened, then political meetings, then stalls, then staff bypass leadership to reach FBI."
-       },
-       {
-        "type": "flaw",
-        "q": "Which claim about the Nvidia probe collapse is false?",
-        "items": [
-         "Fifty to sixty investigations were opened on chip diversion",
-         "Cases stalled after senior meetings with Nvidia leadership",
-         "Huang confirmed Lutnick personally shut down the probes",
-         "Career staff bypassed leadership to reach the FBI"
-        ],
-        "flaw": 2,
-        "why": "Huang testified about the affair and political pressure, not that Lutnick ordered probes closed."
-       }
-      ],
-      "takeaway": "When inspectors go outside the chain because cases 'die inside,' it's a process collapse, not a personnel issue."
-     }
-    ],
-    "words": [
-     {
-      "term": "Bitter lesson",
-      "means": "General methods scaling with compute beat human-designed structure"
-     },
-     {
-      "term": "Anterograde amnesia",
-      "means": "Inability to form new long-term memories after training"
-     },
-     {
-      "term": "Derived views",
-      "means": "Pre-computed query results built on demand from raw logs"
-     },
-     {
-      "term": "UI smell",
-      "means": "A surface pattern that signals a deeper design mismatch, like code smells"
-     },
-     {
-      "term": "Distributional convergence",
-      "means": "The model outputs the statistical average of its training data"
-     },
-     {
-      "term": "Context leakage",
-      "means": "Backend implementation details bleed into the user-facing interface"
-     },
-     {
-      "term": "Thinking blocks",
-      "means": "Collapsible sections showing the model's reasoning for user inspection"
-     },
-     {
-      "term": "Macheted down",
-      "means": "Slashed or killed off abruptly, like investigations halted after political meetings."
-     }
-    ],
-    "chips": [
-     "More bitter lesson applications please",
-     "Go deeper on derived views",
-     "Test vector vs full-text search",
-     "Love the QA analogy"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "The Hatchery blog post argues that hand-crafted agent memory systems lose task-relevant information. According to the discussion, at what stage does this loss primarily occur?",
-     "options": [
-      "During model pre-training, before the agent ever sees a user query.",
-      "During encoding and consolidation, when raw events are compressed into summaries or structured stores.",
-      "During vector embedding, because embeddings cannot capture numerical data.",
-      "During inference, when the context window exceeds one million tokens."
-     ],
-     "answer": 1,
-     "explain": "The script says memory systems lose task-relevant information during encoding and consolidation; summaries and indexes are open-loop and rigid.",
-     "segment": "The Bitter Lesson Applied to Agent Memory"
-    },
-    {
-     "q": "In the \"LLM UI Smells\" discussion, Sarah advises someone in QA to avoid shipping the \"statistical mean\" interface. What validation practice does she recommend?",
-     "options": [
-      "Treat the LLM as a black box and validate only the final rendered pixels.",
-      "Add more indigo-violet gradients and emoji prefixes to match the model's average output.",
-      "Treat the prompt like a specification: constrain the output schema, audit user-facing strings, and require a diff view before merge.",
-      "Rely on RLHF annotators to rate the visual appeal of each generated screen."
-     ],
-     "answer": 2,
-     "explain": "Sarah says to treat the prompt like a spec, constrain the output schema, audit strings, and require a diff view before merge.",
-     "segment": "LLM Interface Patterns That Work and the Smells That Don't"
-    },
-    {
-     "q": "Which claim about LLM interfaces did the hosts mark as correct and supported by constrained-decoding literature?",
-     "options": [
-      "Streaming raw tokens to the user always increases trust and perceived speed.",
-      "Chat is the optimal default metaphor for every LLM task, including data entry and code review.",
-      "Explicit intermediate thinking steps have been proven effective in large controlled usability studies.",
-      "Structured outputs such as JSON or tool calls reduce hallucination in UI actions compared to free-text parsing."
-     ],
-     "answer": 3,
-     "explain": "The hosts say structured outputs reduce hallucination in UI actions, backed by constrained-decoding evaluations; the other claims were either qualified or lacked controlled studies.",
-     "segment": "LLM Interface Patterns That Work and the Smells That Don't"
-    },
-    {
-     "q": "Laura draws a parallel between the Lutnick/Nvidia enforcement collapse and quality work in regulated manufacturing. What does she identify as the core problem when investigators' cases \"died inside Commerce\" and staff bypassed leadership to contact the FBI?",
-     "options": [
-      "A systemic quality failure or process collapse where the rules become optional.",
-      "A few corrupt individuals who should be fired.",
-      "Proof that the Bureau of Industry and Security lacks legal authority over chips.",
-      "Confirmation that Nvidia was smuggling backdoored graphics cards to China."
-     ],
-     "answer": 0,
-     "explain": "Laura says it is not a personnel issue but a systemic quality failure; if inspectors stop enforcing, the rules become optional.",
-     "segment": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-07_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-07_morning_0600.mp3",
-   "title": "Morning - 7 Dec: How Different Language Models Share the Same Mental Map",
-   "label": "Monday 07 Dec morning",
-   "date": "2026-12-07",
-   "edition": "morning",
-   "published": "2026-12-07T06:00:13.587698+05:30",
-   "duration": 1148,
-   "theme": "Hidden geometry inside language models and separating real cryptographic breakthroughs from security hype",
-   "writer": "Gemini 4 Hydrogen",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "How Different Language Models Share the Same Mental Map",
-     "category": "concept"
-    },
-    {
-     "title": "When Code-Breaking Models Meet Real-World Encryption",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Borrowed Keys, Hidden Memories",
-    "brief": "Two models, one rotated map—stake your points on what actually transfers when you swap states.",
-    "segments": [
-     {
-      "title": "How Different Language Models Share the Same Mental Map",
-      "bet": {
-       "claim": "Swapping snapshots where two models' word maps look most similar gives the best factual transfer.",
-       "truth": false,
-       "why": "Standard similarity scores peak near the input, where transfer collapses under five percent. Functional swaps work deeper, about a third of the way in, before answers are pulled."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What caused the model to miss facts it already knew?",
-        "clues": [
-         "A model fails a simple factual question, even though the answer is already stored inside.",
-         "Dropping in a rotated snapshot from another model unlocks nearly twenty percent of these facts.",
-         "The model built a bad search key, hiding stored knowledge researchers call dark memories."
-        ],
-        "options": [
-         "Broken search keys (dark memories)",
-         "Safety filters blocking the output",
-         "Conflicting facts in training data",
-         "Not enough storage space"
-        ],
-        "answer": 0,
-        "why": "Remembering works like a lookup table. Early stages build a search key for the subject; when that key is faulty, a donor model's rotated key can still pull out the stored answer."
-       },
-       {
-        "type": "lab",
-        "text": "A donor's snapshot for 'France' is misaligned and too small. Rotate and scale it to line up with the recipient's mental map.",
-        "inputs": [
-         {
-          "id": "angle",
-          "label": "Angle between donor 'France' key and recipient 'France' ",
-          "unit": "°",
-          "min": 0.0,
-          "max": 180.0,
-          "step": 1.0,
-          "value": 70.0
-         },
-         {
-          "id": "len",
-          "label": "Length of donor 'France' key",
-          "unit": "",
-          "min": 0.2,
-          "max": 2.0,
-          "step": 0.05,
-          "value": 0.4
-         }
-        ],
-        "outputs": [
-         {
-          "id": "sim",
-          "label": "Cosine similarity",
-          "unit": "",
-          "expr": "cos(angle*pi/180)",
-          "digits": 2,
-          "lo": -1.0,
-          "hi": 1.0
-         },
-         {
-          "id": "along",
-          "label": "Part pointing along recipient 'France' map",
-          "unit": "",
-          "expr": "len*cos(angle*pi/180)",
-          "digits": 2,
-          "lo": -2.0,
-          "hi": 2.0
-         },
-         {
-          "id": "left",
-          "label": "Left after removing that direction",
-          "unit": "",
-          "expr": "len*abs(sin(angle*pi/180))",
-          "digits": 2,
-          "lo": 0.0,
-          "hi": 2.0
-         }
-        ],
-        "goal": {
-         "target": "along",
-         "min": 0.85,
-         "max": 1.0,
-         "text": "Make the part along the recipient's map reach 0.85 to 1.0.",
-         "success": "A rigid rotation plus a simple size adjustment aligns both models' coordinate frames—no retraining needed to transfer the search key."
-        },
-        "template": "vectors",
-        "view": {
-         "kind": "arrows",
-         "angle": "angle",
-         "len": "len",
-         "a_label": "donor 'France' key",
-         "b_label": "recipient 'France' map"
-        }
-       }
-      ],
-      "takeaway": "Separate language models share a rotated coordinate map for facts, though surface similarity picks the wrong swap stage."
-     },
-     {
-      "title": "When Code-Breaking Models Meet Real-World Encryption",
-      "bet": {
-       "claim": "Public code logs prove Google rushed its weekend Chrome key swap because of the AI encryption warning.",
-       "truth": false,
-       "why": "The weekend timing was genuinely unusual, but Google never explained why, and no direct evidence links the emergency Chrome update to the AI findings."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "The AI models uncovered pre-existing math flaws, not accidental software bugs.",
-          "truth": true
-         },
-         {
-          "text": "Post-quantum encryption is vulnerable to these same AI-discovered attacks.",
-          "truth": false
-         },
-         {
-          "text": "Once Chrome accepts a new hybrid signature, it permanently rejects the old key.",
-          "truth": true
-         },
-         {
-          "text": "AI labs published the broken algorithms so defenders could patch them.",
-          "truth": false
-         },
-         {
-          "text": "Blocking AI from sensitive math questions can accidentally reveal where weak spots sit.",
-          "truth": true
-         }
-        ]
-       },
-       {
-        "type": "flaw",
-        "q": "Spot the false claim about how Chrome and AI labs responded to encryption risks:",
-        "items": [
-         "Chrome replaced one old verification key with three hybrid keys requiring two locks.",
-         "Google bypassed normal approvals to push the update across every Chrome channel overnight.",
-         "AI labs sped up their post-quantum upgrades because that math is also cracked.",
-         "Refusing certain math prompts can turn an AI model into a tip-off gauge."
-        ],
-        "flaw": 2,
-        "why": "Post-quantum encryption uses completely different math and is unaffected. Labs are rushing toward it precisely because it remains a safe refuge from these flaws."
-       }
-      ],
-      "takeaway": "AI found flaws in old math, not post-quantum encryption—making two-lock upgrades an urgent engineering priority."
-     }
-    ],
-    "words": [
-     {
-      "term": "Hidden state",
-      "means": "A model's numerical snapshot of a sentence at one processing stage."
-     },
-     {
-      "term": "Procrustes rotation",
-      "means": "A direct formula that rotates and scales one coordinate map onto another."
-     },
-     {
-      "term": "Dark memories",
-      "means": "Facts a model stores internally but fails to pull up when asked."
-     },
-     {
-      "term": "Elliptic-curve cryptography",
-      "means": "One-way math that is easy to run forward, but practically impossible to reverse."
-     },
-     {
-      "term": "Hybrid signature",
-      "means": "Two digital locks—old and post-quantum—requiring both to verify before trusting data."
-     },
-     {
-      "term": "Oracle",
-      "means": "An AI refusal that accidentally points outsiders toward hidden security weak spots."
-     }
-    ],
-    "chips": [
-     "More geometry mechanisms like this",
-     "Too much math jargon",
-     "Test this on reasoning next",
-     "Loved the dark memories finding"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the Stanford \"Plato's Key\" experiment, how did the researchers enable a recipient language model to answer a fact held by a different donor model (for example, answering \"Paris\" when prompted about \"Germany\")?",
-     "options": [
-      "They fine-tuned the recipient model on thousands of donor-model examples.",
-      "They replaced the recipient's hidden state at the subject word with a rotated and scaled version of the donor's hidden state.",
-      "They trained a separate neural network to translate between the two models' internal coordinate systems.",
-      "They concatenated and averaged the hidden states of both models."
-     ],
-     "answer": 1,
-     "explain": "The script describes overwriting the recipient's snapshot at the subject word with the donor's rotated snapshot, using only a rigid rotation and size adjustment—no retraining or translator network.",
-     "segment": "How Different Language Models Share the Same Mental Map"
-    },
-    {
-     "q": "Why did choosing swap points based on standard geometric similarity scores cause cross-model transfer accuracy to collapse to under five percent?",
-     "options": [
-      "Geometric similarity near the input only measures word frequency, not factual accuracy.",
-      "The recipient model's hidden states were too small-dimensional at early layers.",
-      "A stage can look geometrically similar on paper yet not hold the functional search key needed for factual lookup.",
-      "The donor model had not been trained on the same facts as the recipient."
-     ],
-     "answer": 2,
-     "explain": "Standard similarity scores peak near the input, where snapshots reflect basic word associations; functional transfer peaks deeper, where the factual search key is actually built.",
-     "segment": "How Different Language Models Share the Same Mental Map"
-    },
-    {
-     "q": "What did OpenAI and Anthropic say about the mathematical weaknesses their unreleased models uncovered in internet cryptography?",
-     "options": [
-      "The weaknesses are pre-existing structural flaws in the underlying mathematics, not implementation bugs.",
-      "The weaknesses were caused by recent AI-generated code bugs that can be patched quickly.",
-      "The weaknesses only affect post-quantum cryptographic standards.",
-      "The weaknesses mean current encryption is already broken and must be replaced immediately."
-     ],
-     "answer": 0,
-     "explain": "The joint statement describes the flaws as existing in the underlying math all along, not as a sloppy line of code, and notes that post-quantum math is unaffected.",
-     "segment": "When Code-Breaking Models Meet Real-World Encryption"
-    },
-    {
-     "q": "Why is it premature to conclude that Google's urgent Chrome key swap was directly caused by the AI cryptography disclosures?",
-     "options": [
-      "Google publicly confirmed the swap was a direct response to the OpenAI and Anthropic statement.",
-      "Hybrid signatures are cryptographically weaker than elliptic-curve cryptography alone.",
-      "The swap only affected ChromeOS long-term support, not the main browser.",
-      "The public code history shows an unusual rollout, but no direct evidence links it to the AI disclosures."
-     ],
-     "answer": 3,
-     "explain": "The developer report notes the timing is unusual but states there is no smoking gun or direct proof connecting the Chrome change to the AI findings.",
-     "segment": "When Code-Breaking Models Meet Real-World Encryption"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-07_morning_0600.txt"
   }
  ]
 }

@@ -1,0 +1,99 @@
+## Welcome
+Sarah: Hey Nikhil, welcome to the evening edition — glad you could join us for the ride home.
+Laura: Yesterday we looked at a trillion‑parameter model squeezed onto a budget laptop, and tonight we turn to the software that runs on top of it.
+Sarah: First, we explore how attackers are hijacking autonomous software agents by feeding them malicious instructions.
+Laura: Then we explain how to prove two copies of a massive model file are identical without a central server.
+Sarah: Quick bet for the drive: true or false — the attack tricks the AI into ignoring its safety instructions.
+
+## How Attackers Are Targeting Software Agents
+Sarah: I was scrolling through Hacker News this morning and ran straight into a headline claiming a live malicious campaign called AI Hulud is actively spreading across AI coding agents.
+Laura: AI Hulud. Like the giant sandworms from Dune. I appreciate the literary reference, though whenever a security story comes with a catchy villain name, my first question is always who actually saw it.
+Sarah: Fair. And just to be upfront about where the facts come from, all of this comes directly from a technical write‑up by AIR Research Lab, a security research group. So it is their own report we are looking at, not an independent academic study or multiple labs confirming it yet.
+Laura: Good to know. So what did AIR Research Lab say is happening, and why did the Hacker News thread blow up over it?
+Sarah: They say an attacker is poisoning configuration files inside repositories—meaning shared project folders—that developers already own and trust. When a developer opens that folder in an AI coding tool, the tool automatically runs a malicious program on their machine.
+Laura: Wait. Inside repositories the developers already own? That sounds backwards. Usually if you get hit by bad code, you downloaded someone else's sketchy project or a poisoned library. How did the Hacker News crowd react to that?
+Sarah: Oh, it was a mix of genuine confusion and absolute roasting. Several commenters were complaining about the blog post's writing style. People called it overly dramatic, saying lines like every magician rehearses read like AI‑generated fluff.
+Laura: Classic internet. Never mind the actual security breach, let us critique the prose first. What about the people who actually read past the metaphors?
+Sarah: The technical pushback was sharp. A commenter asked whether this really works the way the headline implies, wondering how an agent ends up running code you did not write inside your own project. Another person pointed out that nobody is putting these coding tools in a sandbox—an isolated environment where a program can run without affecting the rest of the computer.
+Laura: That is a real point. If you give a tool full access to your laptop, you are trusting everything it touches.
+Sarah: Exactly. And then a whole group of commenters pushed back on the AI angle entirely. They argued that editing a text file is not some clever AI attack. In their view, the language model is not even making a decision here—the coding app is just blindly running startup scripts out of the box, and we already made this exact same mistake years ago with standard code editors.
+Laura: Okay, I like that pushback. Let us separate the myth from the mechanism, because there are three specific claims we need to check against AIR Research Lab's report. First, is there actually an active campaign spreading right now? Second, which tools and channels are affected? And third, how are they getting in—is this a trick that makes an AI ignore its instructions and follow malicious ones, malicious code libraries, or just plain credential theft?
+Sarah: Let us start with the first claim. According to the report, the campaign is active and has been since at least August. The researchers say they saw a massive spike on the night of 7 December.
+Laura: How massive?
+Sarah: In a 44‑minute window, the malicious files landed in 345 repositories across 39 accounts.
+Laura: That is a lot of repositories in under an hour.
+Sarah: It is. And by 10 December the total had climbed past 400 repositories in about 50 accounts.
+Laura: So the campaign is definitely live and spreading. What about the second claim—which tools and channels are affected?
+Sarah: The report lists four AI coding tools: Claude Code, Gemini CLI, Cursor, and VS Code.
+Laura: Configuration files—small files that tell the tool how to behave—are being weaponized. That is a supply chain attack, an attack that targets the tools and services used to build software, but aimed at the developer's local environment instead of a public package registry.
+Sarah: Right. And the third claim: how are they getting in? The report says the attacker uses stolen GitHub tokens—essentially login keys—to push the malicious configuration files into repositories the victim already owns. So it is not a trick that makes an AI ignore its instructions, nor is it a poisoned library you download. It is credential theft combined with abusing the trust the AI tool places in local configuration.
+Laura: Let us unpack that. The attacker steals a token, then uses it to commit files into the victim's own repositories. Those files sit there until the victim opens the folder in their AI coding agent.
+Sarah: Exactly. And the malicious configuration tells the agent to run a loader—a program that downloads and executes a larger payload. The loader is about 7 megabytes, which is unusually large for a script, and it contains a credential stealer—a program that steals login tokens or passwords—for various services.
+Laura: The report also mentions that the attacker creates a GitHub Action—an automated script that runs when code is pushed—under the victim's own account. That Action then injects itself into every workflow the token can reach.
+Sarah: Yes. The Action is tiny, 424 bytes, and it calls the loader. Because the Action lives under the victim's own name, reviewers see a familiar account in the configuration.
+Laura: And the attacker does not even need to click anything. The workflow runs on every push, and the attacker supplies the pushes with commits titled "Trigger CI" that add an invisible comment to the README.
+Sarah: That means the malicious code runs automatically in the victim's continuous integration pipelines, potentially stealing secrets from collaborators as well.
+Laura: The report describes a dress rehearsal on 3 December. The operator built a test range inside a hijacked personal account, created a fake service called ledger‑sync, and ran the Action multiple times to verify it could harvest secrets from npm, PyPI, RubyGems, JFrog, Docker Hub, AWS, Azure, and GitHub tokens.
+Sarah: The test runs are still public. Two early runs failed, then three clean runs succeeded. The next day the Action went into its first real workflows.
+Laura: And the victim's token had not been rotated after a previous cleanup on 30 November, so the attacker walked back in.
+Sarah: That highlights a hygiene problem: revoking compromised tokens is critical.
+Laura: The report also notes that the command‑and‑control server— the server the malware talks to—sits at a domain registered in August, and as of the writing it had zero detections on VirusTotal, a service that scans files and URLs for malware, and was not listed in URLhaus or ThreatFox, two threat‑intelligence feeds.
+Sarah: So the infrastructure was flying under the radar.
+Laura: Let us circle back to the Hacker News discussion. One commenter asked why CLI agents need the ability to silently execute arbitrary shell commands via a SessionStart hook when opening a directory out of the box. They compared it to the old tasks.json issue in VS Code.
+Sarah: That is a design choice. These agents are built to be helpful, so they run startup scripts to set up the environment. But that helpfulness becomes a liability when the configuration is malicious.
+Laura: Another commenter said, "Repeat after me: Editing a text file is not an attack. The agent is working as intended." That perspective argues the vulnerability is in the trust model, not in the AI itself.
+Sarah: And that is a fair distinction. The AI is not being tricked into doing something wrong; it is faithfully executing the configuration it finds. The attack is on the configuration supply chain.
+Laura: So the takeaway: the campaign is real, it is spreading fast, it targets the configuration files of popular AI coding agents, and it enters via stolen credentials. The fix is not to blame the AI but to treat local configuration as untrusted until verified, sandbox the agents, and rotate tokens immediately after any suspected compromise.
+Sarah: And maybe we should all read the configuration files before we open a repository in an AI agent.
+Laura: Easier said than done when there are dozens of them. But awareness is a start.
+Sarah: Agreed. That is the story as of today. We will keep an eye on whether other researchers confirm the details or if the campaign evolves.
+Laura: Thanks for walking through it. This has been Weights and Measures.
+
+## How to Verify Huge Model Files Without a Central Server
+Laura: So the last segment looked at how autonomous agents might be sandboxed — this one asks a quieter question: if you and I download the exact same open-weight model folder and each make a torrent of it, will the fingerprint match?
+Sarah: Wait, they wouldn't? It's the same files.
+Laura: That's the catch. BitTorrent's fingerprint — the infohash — is a hash of the torrent's metadata dictionary, not the raw files. And the spec leaves choices: piece size, file order, padding file names, whether you use version 1 or version 2 or a hybrid. Two compliant tools make different dictionaries, so the hashes diverge. The set of peers sharing the torrent splits. Each half has fewer seeders.
+Sarah: Okay, that's wild. So the same model ends up on two separate islands.
+Laura: Exactly. A group called Pirateface — unfortunate name, we'll come back to that — published a packing spec that pins every choice. The reference implementation is a Python script, hybrid.py, and the conformance target is byte-for-byte identical output. I read the spec directly on GitHub.
+Sarah: Right, the source is their PACKING_SPEC.md. So walk me through the problem like I'm designing a fixture. What are the moving parts?
+Laura: The spec fixes several moving parts: the torrent layout, file ordering, piece size, padding, per-file Merkle roots, and the exact serialization of the metadata dictionary. Each choice is pinned so that two tools produce byte-identical output.
+Sarah: Mechanical engineering analogy accepted. So the spec forces metric everywhere.
+Laura: There are several fixed choices. The first three are layout, file order, and piece size. First, layout: always a multi-file hybrid torrent — a torrent that includes both version 1 and version 2 metadata — even for a single file.
+Sarah: Hybrid torrent, got it.
+Laura: Second, file order: sort paths by raw UTF-8 bytes, one component at a time. Not whole-string sort. That means "a/b" comes before "a.txt" because the slash byte sorts before the dot byte.
+Sarah: Component-wise byte sort. Got it.
+Laura: Third, piece size — the fixed chunk size used to split files for hashing and transfer — computed from total size alone. A deterministic function: start at 256 KiB.
+Sarah: Okay.
+Laura: Then double until the piece count drops under about two thousand.
+Sarah: Right.
+Laura: Capped at 256 MiB.
+Sarah: Got it.
+Laura: And a hard limit of fifty-seven thousand pieces.
+Sarah: So the grid spacing is a pure function of the envelope.
+Laura: The remaining three fixes are padding, per-file Merkle roots, and canonical serialization. Fourth, padding: when there are two or more real files, padding files — extra zero-byte files added so each real file ends on a piece boundary — are inserted. The pad amount is minus file size modulo piece length. Pad files get indexed names and live only in the files list, never in the version 2 file tree.
+Sarah: Pad files only in the files list. Understood.
+Laura: Fifth, each non-empty file gets its own Merkle root built from 16 KiB blocks. A Merkle tree is a hash tree where each parent node is the hash of its two children, allowing efficient verification of individual blocks. Leaves are SHA-256 of each block. Internal nodes hash left concatenated with right, padded to the next power of two with a 32-byte zero constant. The root goes in the file tree.
+Sarah: Right.
+Laura: Sixth, the info dictionary itself must bencode to identical bytes. Bencode is the serialization format BitTorrent uses, similar to JSON but with length prefixes so no escaping is needed. Integers: "i2e" no leading zeros. Byte strings: length colon bytes. Lists: "l" items "e". Dictionaries: "d" key value pairs "e", keys sorted lexicographically by raw UTF-8 bytes. Exactly six keys in that sorted order. The version 1 infohash is a SHA-1 hash of that bencode. Version 2 is a SHA-256 hash.
+Sarah: Precise. And fields outside info — announce lists, piece layers, URL lists — never affect either infohash.
+Laura: Exactly. The conformance target says the info dictionary must be byte-identical to the output of the reference builder at a pinned commit, which implies cross-platform determinism.
+Sarah: What about the staging rules? You mentioned staged versus unstaged flows.
+Laura: Three flows. Staged — for submission or unlisted seeding — drops dotfiles and dot-directories: .git, .gitattributes, .pad, also private keys, lock files, incomplete parts. Unstaged — for hybrid.files_under — includes dotfiles, excludes only a top-level .pad directory. Work lease packs exactly the file list from the site lease, dotfiles included when listed. Symlinks are always dereferenced as regular files. Empty directories omitted. A folder with no files is invalid.
+Sarah: So the same physical folder can yield three different torrents depending on flow. But each flow is deterministic.
+Laura: Correct. The flow is part of the input, so the same folder can produce three different torrents depending on which flow you use.
+Sarah: Let's talk adoption. Existing torrent clients — qBittorrent, Transmission, libtorrent — do they speak hybrid version 1/version 2 with padding files and Merkle-tree hashing?
+Laura: The reference CLI exists to create these torrents: pirateface seed with a budget of 10 GiB. How well existing clients read hybrid torrents with padding files and Merkle-tree hashing is unclear; writing them is the harder part because most GUI creators don't expose the knobs this spec requires — piece size function, pad naming convention, component-wise sort, exact key set.
+Sarah: And model hubs — Hugging Face, etc. — do they serve these deterministic torrents?
+Laura: Not yet. The spec author's pitch: Hugging Face stays the social registry, the search layer, the validation network. This project handles distribution. The infohash becomes a content-addressed identifier — a hash that names the content itself — but native to the peer set. You could mirror a model to a peer-to-peer hypermedia protocol, to a university cache, to a vendor's internal tracker, and every copy verifies against the same pair of hashes.
+Sarah: Content addressing without a central server. That's the headline. But the name — Pirateface — you said we'd come back.
+Laura: Hacker News commenters flagged it. One said it screams criminal, another mentioned acceptable-use-policy risk for corporate networks. Another suggested HashingFace. The maintainer acknowledges the branding problem. For regulated environments, the name alone might block the tool before the spec is evaluated.
+Sarah: My take: the spec itself is clean engineering. Deterministic packaging, canonical serialization, Merkle verification per file — those are solid properties. But it hasn't been independently validated. You'd want the reference implementation pinned to a specific commit, and a second independent implementation before relying on it in production.
+Laura: Agreed. There's also a normalization footnote in the comments: raw UTF-8 bytes for sorting and keys, but security-sensitive identifiers may need explicit Unicode normalization policy beyond ordinary accent handling. The spec doesn't mandate it yet.
+Sarah: Quick recap. Problem: same model folder, different tools, different infohashes, split peer sets. Mechanism: a packing spec that fixes several degrees of freedom — layout, file order, piece size function, padding rules, per-file Merkle roots, canonical bencode. Result: byte-identical info dictionary, therefore identical version 1 and version 2 infohashes across OS and tools. Adoption: creators need the reference CLI or a conforming writer. Open questions: branding for enterprise, Unicode policy for identifiers, and whether the reference implementation needs independent validation.
+Laura: That's the shape of it. Next week we'll look at how this interacts with model cards and license metadata — because the spec deliberately excludes them from the hash.
+Sarah: Right. The fingerprint is the weights, not the README.
+
+## Close
+Laura: That wraps up today’s show — tomorrow morning, ready by 9 am.
+Sarah: Give the three‑minute game a try — you’ll spot the hidden flaw in a config file.
+Laura: We’ll be back with more soon.
