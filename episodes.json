@@ -153,33 +153,20 @@
       "size": 15273580,
       "duration": 1908,
       "description": "Sunday edition - Sunday, 13 December 2026\nSunday edition: Anthropic Company Strategy and Governance - plus the week's best threads that got away\n\n00:47  What happened next\n06:53  Anthropic Company Strategy and Governance: The week's story\n11:39  Anthropic Company Strategy and Governance: How it actually works\n16:56  Anthropic Company Strategy and Governance: Reality check\n21:26  People argue over the latest tech report\n24:11  Build your own tool or buy one\n27:30  Is paying to transcribe calls worth it\n\nPlay \"Anthropic's Week: Ideals vs Reality\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-13_evening_1500.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
+    },
+    {
+      "file": "ai_2026-12-14_morning_0600.mp3",
+      "date": "2026-12-14",
+      "edition": "morning",
+      "title": "Morning - 14 Dec: Breaking Screen Copy Protection With Three Hundred Monitors",
+      "published": "2026-12-14T06:00:09.426609+05:30",
+      "pubDate": "Mon, 14 Dec 2026 06:00:09 +0530",
+      "size": 9176023,
+      "duration": 1146,
+      "description": "Morning edition - Monday, 14 December 2026\nSeparating bold engineering claims from physical and mathematical limits in encryption breaking and offline local models\n\n00:40  Breaking Screen Copy Protection With Three Hundred Monitors\n09:50  Can a Cheap Laptop Really Run a Giant Model Offline?\n\nPlay \"303 Monitors Against One Secret\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-14_morning_0600.mp3\nWritten by: Gemini 4 Hydrogen · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
     }
   ],
   "memory": [
-    {
-      "label": "Wednesday 14 Oct evening",
-      "date": "2026-10-14",
-      "edition": "evening",
-      "published": "2026-10-14T16:28:12.114432+05:30",
-      "file": "ai_2026-10-14_evening_1628.mp3",
-      "writer": "nemotron-3-ultra-550b-a55b (free)",
-      "voices": "Fish Audio (free)",
-      "summary": "Examined how autonomous coding agents lack deterministic circuit breakers, causing costly infinite loops analogous to industrial control failures without hardware watchdogs. Evaluated a viral photogrammetry claim where smartphone photos fed to a language model produced a road-surface simulation that prompted municipal repair, distinguishing actual physics-engine orchestration from perceived end-to-end structural solving.",
-      "threads": [
-        "Adoption of hardware-enforced watchdog timers and heartbeat interlocks in agentic coding frameworks",
-        "Independent replication of photogrammetric-to-FEA pipelines using calibrated reference datums versus LLM-orchestrated toolchains",
-        "Community standards for semantic boundary checks in automated Lean verifiers to prevent vacuous premise exploits"
-      ],
-      "segments": [
-        "When Coding Agents Run All Night",
-        "From Photos to Road Repairs"
-      ],
-      "deep_topic": "",
-      "topics": [
-        "ai-coding-agents",
-        "ai-pricing-and-costs"
-      ]
-    },
     {
       "label": "Thursday 15 Oct morning",
       "date": "2026-10-15",
@@ -2917,117 +2904,33 @@
       "topics": [
         "anthropic-company-strategy"
       ]
+    },
+    {
+      "label": "Monday 14 Dec morning",
+      "date": "2026-12-14",
+      "edition": "morning",
+      "published": "2026-12-14T06:00:09.426609+05:30",
+      "file": "ai_2026-12-14_morning_0600.mp3",
+      "writer": "Gemini 4 Hydrogen",
+      "voices": "Fish Audio (free)",
+      "summary": "This episode examines how hardware screen copy protection shares keys via a secret matrix, why collecting keys from around three hundred devices can mathematically expose the master secret, and how classical linear algebra drove the break alongside an automated coding agent. It then evaluates claims of running a 1.1-trillion-parameter model offline on a 499-dollar laptop. The discussion unpacks the physical and architectural techniques involved—weight compression, sparse expert routing, and streaming weights from solid-state storage—and contrasts loading a model with achieving usable inference speed.",
+      "threads": [
+        "Whether hardware vendors update or revoke compromised copy-protection keys following the three-hundred-monitor matrix break",
+        "Whether automated coding agents play a growing, verifiable role in cryptanalysis research",
+        "Whether streaming compressed sparse-expert models from solid-state storage achieves practical inference speeds on budget laptops"
+      ],
+      "segments": [
+        "Breaking Screen Copy Protection With Three Hundred Monitors",
+        "Can a Cheap Laptop Really Run a Giant Model Offline?"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "ai-cryptography-advances",
+        "local-llms"
+      ]
     }
   ],
   "seen": [
-    {
-      "date": "2026-11-22",
-      "link": "https://news.ycombinator.com/item?id=50535898"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://openai.com/index/advancing-computer-use-for-healthcare-teams/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/antiai/comments/1xyd7iq/palantir_is_leaving_the_nhs/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/ClaudeAI/comments/1xyi1th/ported_tiny21_to_the_amiga_500_tiny68k_a_1979_cpu/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://news.ycombinator.com/item?id=50540472"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://news.ycombinator.com/item?id=50568130"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://git-aarvin.github.io/mei/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/LocalLLaMA/comments/1xyioi8/intel_shares_first_benchmarks_of_its_nextgen/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://wccftech.com/intel-first-benchmarks-crescent-island-d270-xe3p-gpu-a-5-9x-faster-rtx-pro-6000-fp64/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/ClaudeCode/comments/1xy0xr9/psa_claude_code_has_an_experimental_code_mode_now/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/DeepSeek/comments/1xyeh4u/deepseek_helped_us_root_an_android_device_after/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://news.ycombinator.com/item?id=50535898"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://openai.com/index/advancing-computer-use-for-healthcare-teams/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/antiai/comments/1xyd7iq/palantir_is_leaving_the_nhs/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://news.ycombinator.com/item?id=50582794"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://news.ycombinator.com/item?id=50572348"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://signal.org/blog/protecting-your-privacy/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/ClaudeAI/comments/1xyi1th/ported_tiny21_to_the_amiga_500_tiny68k_a_1979_cpu/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://news.ycombinator.com/item?id=50540472"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/askscience/comments/1xwugog/how_do_herbivores_maintain_strong_muscles_on_a/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/science/comments/1xwdwjh/scientists_built_an_electric_comb_that_regrew/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.sciencealert.com/scientists-invented-an-electric-comb-and-tests-in-mice-show-it-promotes-rapid-hair-growth"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.reddit.com/r/science/comments/1xx9sm2/republicans_living_in_neighborhoods_dominated_by/"
-    },
-    {
-      "date": "2026-11-22",
-      "link": "https://www.psypost.org/republicans-experience-worse-mental-health-in-democratic-neighborhoods/"
-    },
     {
       "date": "2026-11-23",
       "link": "https://news.ycombinator.com/item?id=50597612"
@@ -4227,32 +4130,25 @@
     {
       "date": "2026-12-13",
       "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://news.ycombinator.com/item?id=50869724"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://news.ycombinator.com/item?id=50868221"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/"
     }
   ],
   "feedback": [
-    {
-      "episode": "ai_2026-10-13_morning_0815.mp3",
-      "date": "2026-10-13",
-      "edition": "morning",
-      "quiz": {
-        "score": 4,
-        "total": 4,
-        "missed": []
-      },
-      "ratings": {
-        "overall": 4,
-        "depth": "right"
-      },
-      "segments": {
-        "Linus Torvalds and Kernel AI: Reverse-Engineering Obscure C Through Interactive Deobfuscation": "ok",
-        "Dual-Handset Compute Clustering: Split-Execution RPC and Hadamard Ternary Quantization on Android": "ok",
-        "Procedural Voxel Assembly: Connecting Claude Code to Real-Time Game Loops via Local Tool-Calling": "less",
-        "Asimov 1 at Day 352: Whole-Body Kinematic Coupling and Dynamic Gait in Open-Source Humanoids": "ok",
-        "Quickfire: Edge Routers, Supermarket Robotics, Elastic Reinforcement Schedulers, and MoE Vision": "ok"
-      },
-      "comment": "",
-      "received": "2026-10-14T16:28:12.439847+05:30"
-    },
     {
       "episode": "ai_2026-10-15_morning_0827.mp3",
       "date": "2026-10-15",
@@ -4746,337 +4642,6 @@
   ],
   "or_spend": [],
   "free_log": [
-    "2026-12-12T00:34:17.893359+00:00",
-    "2026-12-12T00:34:21.008471+00:00",
-    "2026-12-12T00:34:24.203717+00:00",
-    "2026-12-12T00:34:27.384086+00:00",
-    "2026-12-12T00:34:30.580555+00:00",
-    "2026-12-12T00:34:33.778569+00:00",
-    "2026-12-12T00:34:36.980003+00:00",
-    "2026-12-12T00:34:40.182399+00:00",
-    "2026-12-12T00:34:43.363230+00:00",
-    "2026-12-12T00:34:46.573098+00:00",
-    "2026-12-12T00:34:49.828950+00:00",
-    "2026-12-12T00:34:52.972557+00:00",
-    "2026-12-12T00:34:56.166395+00:00",
-    "2026-12-12T00:34:59.378893+00:00",
-    "2026-12-12T00:35:02.603901+00:00",
-    "2026-12-12T00:35:05.778253+00:00",
-    "2026-12-12T00:35:08.984019+00:00",
-    "2026-12-12T00:35:12.189589+00:00",
-    "2026-12-12T00:35:15.384309+00:00",
-    "2026-12-12T00:35:18.567576+00:00",
-    "2026-12-12T00:35:21.787272+00:00",
-    "2026-12-12T00:35:24.999735+00:00",
-    "2026-12-12T00:36:14.689737+00:00",
-    "2026-12-12T00:37:13.561041+00:00",
-    "2026-12-12T00:38:17.832884+00:00",
-    "2026-12-12T00:39:42.909776+00:00",
-    "2026-12-12T00:39:43.079931+00:00",
-    "2026-12-12T00:39:43.156803+00:00",
-    "2026-12-12T00:40:53.959865+00:00",
-    "2026-12-12T00:42:21.041787+00:00",
-    "2026-12-12T00:43:03.374166+00:00",
-    "2026-12-12T00:44:23.823517+00:00",
-    "2026-12-12T00:45:46.619778+00:00",
-    "2026-12-12T00:49:12.839011+00:00",
-    "2026-12-12T00:49:12.931061+00:00",
-    "2026-12-12T00:51:03.969653+00:00",
-    "2026-12-12T00:52:26.483216+00:00",
-    "2026-12-12T00:53:44.001641+00:00",
-    "2026-12-12T00:55:11.170371+00:00",
-    "2026-12-12T00:55:52.711645+00:00",
-    "2026-12-12T00:57:04.317348+00:00",
-    "2026-12-12T00:58:14.639443+00:00",
-    "2026-12-12T00:59:19.444029+00:00",
-    "2026-12-12T01:03:17.632004+00:00",
-    "2026-12-12T01:03:17.757864+00:00",
-    "2026-12-12T01:03:20.937593+00:00",
-    "2026-12-12T01:03:24.150717+00:00",
-    "2026-12-12T01:05:09.946819+00:00",
-    "2026-12-12T01:06:38.470272+00:00",
-    "2026-12-12T01:08:22.247495+00:00",
-    "2026-12-12T01:09:38.956914+00:00",
-    "2026-12-12T01:12:07.045007+00:00",
-    "2026-12-12T01:13:05.503119+00:00",
-    "2026-12-12T01:13:07.768745+00:00",
-    "2026-12-12T01:13:12.470533+00:00",
-    "2026-12-12T01:13:16.308239+00:00",
-    "2026-12-12T01:13:19.658222+00:00",
-    "2026-12-12T01:13:27.660440+00:00",
-    "2026-12-12T01:13:27.910284+00:00",
-    "2026-12-12T01:13:34.745826+00:00",
-    "2026-12-12T01:13:36.424278+00:00",
-    "2026-12-12T01:13:37.842860+00:00",
-    "2026-12-12T01:13:43.665701+00:00",
-    "2026-12-12T01:13:46.131344+00:00",
-    "2026-12-12T01:13:50.418319+00:00",
-    "2026-12-12T01:13:50.558669+00:00",
-    "2026-12-12T01:13:54.043427+00:00",
-    "2026-12-12T01:13:58.841145+00:00",
-    "2026-12-12T01:14:00.164840+00:00",
-    "2026-12-12T01:14:03.277169+00:00",
-    "2026-12-12T01:14:05.217571+00:00",
-    "2026-12-12T01:14:12.472136+00:00",
-    "2026-12-12T01:14:22.947390+00:00",
-    "2026-12-12T01:14:23.710065+00:00",
-    "2026-12-12T01:14:27.687734+00:00",
-    "2026-12-12T01:14:30.482615+00:00",
-    "2026-12-12T01:14:36.805903+00:00",
-    "2026-12-12T01:14:38.438816+00:00",
-    "2026-12-12T01:14:40.733266+00:00",
-    "2026-12-12T01:14:43.201410+00:00",
-    "2026-12-12T01:14:43.955985+00:00",
-    "2026-12-12T01:14:50.365265+00:00",
-    "2026-12-12T01:14:55.007715+00:00",
-    "2026-12-12T01:14:59.414475+00:00",
-    "2026-12-12T01:15:02.986486+00:00",
-    "2026-12-12T01:15:03.311057+00:00",
-    "2026-12-12T01:15:06.013575+00:00",
-    "2026-12-12T01:15:08.619469+00:00",
-    "2026-12-12T01:15:12.613810+00:00",
-    "2026-12-12T01:15:22.197821+00:00",
-    "2026-12-12T01:15:26.378462+00:00",
-    "2026-12-12T01:15:28.136555+00:00",
-    "2026-12-12T01:15:28.504920+00:00",
-    "2026-12-12T01:15:36.587568+00:00",
-    "2026-12-12T01:15:37.409270+00:00",
-    "2026-12-12T01:15:42.018374+00:00",
-    "2026-12-12T01:15:42.712164+00:00",
-    "2026-12-12T01:15:43.516005+00:00",
-    "2026-12-12T01:15:47.870956+00:00",
-    "2026-12-12T01:15:52.716522+00:00",
-    "2026-12-12T01:15:53.668029+00:00",
-    "2026-12-12T01:16:01.655396+00:00",
-    "2026-12-12T01:16:02.904557+00:00",
-    "2026-12-12T01:16:04.913748+00:00",
-    "2026-12-12T01:16:07.798960+00:00",
-    "2026-12-12T01:16:11.928356+00:00",
-    "2026-12-12T01:16:14.322600+00:00",
-    "2026-12-12T01:16:23.297481+00:00",
-    "2026-12-12T01:16:26.556055+00:00",
-    "2026-12-12T01:16:30.068372+00:00",
-    "2026-12-12T01:16:30.285685+00:00",
-    "2026-12-12T01:16:30.530282+00:00",
-    "2026-12-12T01:16:35.923854+00:00",
-    "2026-12-12T01:16:42.814390+00:00",
-    "2026-12-12T01:16:44.672935+00:00",
-    "2026-12-12T01:16:46.005977+00:00",
-    "2026-12-12T01:16:52.020481+00:00",
-    "2026-12-12T01:16:52.723871+00:00",
-    "2026-12-12T01:17:00.328669+00:00",
-    "2026-12-12T01:17:02.069983+00:00",
-    "2026-12-12T01:17:03.351816+00:00",
-    "2026-12-12T01:17:08.741799+00:00",
-    "2026-12-12T01:17:11.432028+00:00",
-    "2026-12-12T01:17:12.783018+00:00",
-    "2026-12-12T01:17:18.558444+00:00",
-    "2026-12-12T01:17:27.110388+00:00",
-    "2026-12-12T01:17:29.496911+00:00",
-    "2026-12-12T01:17:35.738775+00:00",
-    "2026-12-12T01:17:36.052315+00:00",
-    "2026-12-12T01:17:38.460843+00:00",
-    "2026-12-12T01:17:40.536116+00:00",
-    "2026-12-12T01:17:45.585457+00:00",
-    "2026-12-12T01:17:46.154234+00:00",
-    "2026-12-12T01:17:54.226036+00:00",
-    "2026-12-12T01:17:57.651429+00:00",
-    "2026-12-12T01:17:58.632414+00:00",
-    "2026-12-12T01:18:01.145123+00:00",
-    "2026-12-12T01:18:04.221252+00:00",
-    "2026-12-12T01:18:05.619301+00:00",
-    "2026-12-12T01:18:06.371677+00:00",
-    "2026-12-12T01:18:10.778366+00:00",
-    "2026-12-12T01:18:13.522663+00:00",
-    "2026-12-12T01:18:15.504556+00:00",
-    "2026-12-12T01:19:21.066299+00:00",
-    "2026-12-12T01:19:53.391401+00:00",
-    "2026-12-12T09:34:12.312700+00:00",
-    "2026-12-12T09:34:15.391379+00:00",
-    "2026-12-12T09:34:18.624373+00:00",
-    "2026-12-12T09:34:21.863298+00:00",
-    "2026-12-12T09:34:25.007404+00:00",
-    "2026-12-12T09:34:28.214588+00:00",
-    "2026-12-12T09:34:31.417712+00:00",
-    "2026-12-12T09:34:34.624852+00:00",
-    "2026-12-12T09:34:37.822335+00:00",
-    "2026-12-12T09:34:41.043331+00:00",
-    "2026-12-12T09:34:44.232406+00:00",
-    "2026-12-12T09:34:47.413493+00:00",
-    "2026-12-12T09:34:50.658392+00:00",
-    "2026-12-12T09:34:53.799820+00:00",
-    "2026-12-12T09:34:57.010716+00:00",
-    "2026-12-12T09:35:36.290517+00:00",
-    "2026-12-12T09:37:40.134702+00:00",
-    "2026-12-12T09:37:40.268482+00:00",
-    "2026-12-12T09:37:40.396975+00:00",
-    "2026-12-12T09:37:40.514985+00:00",
-    "2026-12-12T09:39:11.674670+00:00",
-    "2026-12-12T09:41:39.864999+00:00",
-    "2026-12-12T09:43:24.732267+00:00",
-    "2026-12-12T09:45:28.605183+00:00",
-    "2026-12-12T09:48:05.144314+00:00",
-    "2026-12-12T09:49:57.171603+00:00",
-    "2026-12-12T09:51:33.120835+00:00",
-    "2026-12-12T09:53:43.328028+00:00",
-    "2026-12-12T09:56:43.838417+00:00",
-    "2026-12-12T09:58:19.549468+00:00",
-    "2026-12-12T10:00:48.133251+00:00",
-    "2026-12-12T10:00:48.419782+00:00",
-    "2026-12-12T10:00:51.442990+00:00",
-    "2026-12-12T10:00:54.658898+00:00",
-    "2026-12-12T10:03:26.964026+00:00",
-    "2026-12-12T10:03:29.708809+00:00",
-    "2026-12-12T10:03:33.390949+00:00",
-    "2026-12-12T10:03:36.105359+00:00",
-    "2026-12-12T10:03:39.913016+00:00",
-    "2026-12-12T10:03:41.411740+00:00",
-    "2026-12-12T10:03:47.507563+00:00",
-    "2026-12-12T10:03:48.843280+00:00",
-    "2026-12-12T10:03:52.948110+00:00",
-    "2026-12-12T10:03:53.608295+00:00",
-    "2026-12-12T10:03:55.924335+00:00",
-    "2026-12-12T10:04:03.688113+00:00",
-    "2026-12-12T10:04:04.509879+00:00",
-    "2026-12-12T10:04:06.556446+00:00",
-    "2026-12-12T10:04:11.563297+00:00",
-    "2026-12-12T10:04:15.775349+00:00",
-    "2026-12-12T10:04:19.825573+00:00",
-    "2026-12-12T10:04:20.446231+00:00",
-    "2026-12-12T10:04:24.771833+00:00",
-    "2026-12-12T10:04:25.556121+00:00",
-    "2026-12-12T10:04:33.660804+00:00",
-    "2026-12-12T10:04:36.458064+00:00",
-    "2026-12-12T10:04:36.921960+00:00",
-    "2026-12-12T10:04:38.654674+00:00",
-    "2026-12-12T10:04:39.643532+00:00",
-    "2026-12-12T10:04:43.967004+00:00",
-    "2026-12-12T10:04:46.972510+00:00",
-    "2026-12-12T10:04:54.054324+00:00",
-    "2026-12-12T10:05:00.905715+00:00",
-    "2026-12-12T10:05:04.374685+00:00",
-    "2026-12-12T10:05:06.679554+00:00",
-    "2026-12-12T10:05:11.015505+00:00",
-    "2026-12-12T10:05:13.081226+00:00",
-    "2026-12-12T10:05:13.620086+00:00",
-    "2026-12-12T10:05:16.750292+00:00",
-    "2026-12-12T10:05:19.122480+00:00",
-    "2026-12-12T10:05:25.434728+00:00",
-    "2026-12-12T10:05:26.255986+00:00",
-    "2026-12-12T10:05:30.663781+00:00",
-    "2026-12-12T10:05:37.649976+00:00",
-    "2026-12-12T10:05:38.739793+00:00",
-    "2026-12-12T10:05:39.030925+00:00",
-    "2026-12-12T10:05:41.294484+00:00",
-    "2026-12-12T10:05:44.538110+00:00",
-    "2026-12-12T10:05:53.631646+00:00",
-    "2026-12-12T10:05:56.596194+00:00",
-    "2026-12-12T10:05:58.130408+00:00",
-    "2026-12-12T10:05:59.718027+00:00",
-    "2026-12-12T10:06:05.145509+00:00",
-    "2026-12-12T10:06:05.916575+00:00",
-    "2026-12-12T10:06:10.581814+00:00",
-    "2026-12-12T10:06:13.506963+00:00",
-    "2026-12-12T10:06:14.011247+00:00",
-    "2026-12-12T10:06:19.624415+00:00",
-    "2026-12-12T10:06:22.672087+00:00",
-    "2026-12-12T10:06:23.670597+00:00",
-    "2026-12-12T10:06:28.540674+00:00",
-    "2026-12-12T10:06:32.785330+00:00",
-    "2026-12-12T10:06:39.406834+00:00",
-    "2026-12-12T10:06:41.829166+00:00",
-    "2026-12-12T10:06:44.257166+00:00",
-    "2026-12-12T10:06:46.192711+00:00",
-    "2026-12-12T10:06:53.605904+00:00",
-    "2026-12-12T10:06:54.350394+00:00",
-    "2026-12-12T10:06:54.480904+00:00",
-    "2026-12-12T10:07:03.298834+00:00",
-    "2026-12-12T10:07:03.630294+00:00",
-    "2026-12-12T10:07:11.639377+00:00",
-    "2026-12-12T10:07:12.190941+00:00",
-    "2026-12-12T10:07:14.513639+00:00",
-    "2026-12-12T10:07:15.211511+00:00",
-    "2026-12-12T10:07:21.350829+00:00",
-    "2026-12-12T10:07:22.116143+00:00",
-    "2026-12-12T10:07:32.600093+00:00",
-    "2026-12-12T10:07:32.708971+00:00",
-    "2026-12-12T10:07:33.077945+00:00",
-    "2026-12-12T10:07:34.770809+00:00",
-    "2026-12-12T10:07:40.933939+00:00",
-    "2026-12-12T10:07:41.136790+00:00",
-    "2026-12-12T10:07:45.897567+00:00",
-    "2026-12-12T10:07:46.370128+00:00",
-    "2026-12-12T10:07:51.845822+00:00",
-    "2026-12-12T10:07:56.553537+00:00",
-    "2026-12-12T10:07:58.516826+00:00",
-    "2026-12-12T10:07:59.564572+00:00",
-    "2026-12-12T10:08:06.409049+00:00",
-    "2026-12-12T10:08:10.018858+00:00",
-    "2026-12-12T10:08:15.577482+00:00",
-    "2026-12-12T10:08:16.654654+00:00",
-    "2026-12-12T10:08:21.327503+00:00",
-    "2026-12-12T10:08:23.701774+00:00",
-    "2026-12-12T10:08:27.992969+00:00",
-    "2026-12-12T10:08:28.587541+00:00",
-    "2026-12-12T10:08:33.909124+00:00",
-    "2026-12-12T10:08:35.834127+00:00",
-    "2026-12-12T10:08:40.596919+00:00",
-    "2026-12-12T10:08:41.062230+00:00",
-    "2026-12-12T10:08:44.346686+00:00",
-    "2026-12-12T10:08:47.820521+00:00",
-    "2026-12-12T10:08:51.875658+00:00",
-    "2026-12-12T10:08:54.711099+00:00",
-    "2026-12-12T10:08:57.037330+00:00",
-    "2026-12-12T10:09:01.158810+00:00",
-    "2026-12-12T10:09:05.708705+00:00",
-    "2026-12-12T10:09:07.580112+00:00",
-    "2026-12-12T10:09:12.132233+00:00",
-    "2026-12-12T10:09:13.614223+00:00",
-    "2026-12-12T10:09:20.621406+00:00",
-    "2026-12-12T10:09:21.775243+00:00",
-    "2026-12-12T10:09:24.665880+00:00",
-    "2026-12-12T10:09:26.639545+00:00",
-    "2026-12-12T10:09:29.812666+00:00",
-    "2026-12-12T10:09:32.421768+00:00",
-    "2026-12-12T10:09:35.469408+00:00",
-    "2026-12-12T10:09:38.254765+00:00",
-    "2026-12-12T10:09:42.650726+00:00",
-    "2026-12-12T10:09:44.796710+00:00",
-    "2026-12-12T10:09:50.875660+00:00",
-    "2026-12-12T10:09:55.309176+00:00",
-    "2026-12-12T10:09:56.617459+00:00",
-    "2026-12-12T10:09:58.923360+00:00",
-    "2026-12-12T10:10:04.998962+00:00",
-    "2026-12-12T10:10:05.839357+00:00",
-    "2026-12-12T10:10:12.525209+00:00",
-    "2026-12-12T10:10:13.824427+00:00",
-    "2026-12-12T10:10:13.991439+00:00",
-    "2026-12-12T10:10:20.067335+00:00",
-    "2026-12-12T10:10:20.964107+00:00",
-    "2026-12-12T10:10:27.768127+00:00",
-    "2026-12-12T10:10:35.302231+00:00",
-    "2026-12-12T10:10:38.540498+00:00",
-    "2026-12-12T10:10:39.107149+00:00",
-    "2026-12-12T10:10:43.609788+00:00",
-    "2026-12-12T10:10:45.385891+00:00",
-    "2026-12-12T10:10:50.711413+00:00",
-    "2026-12-12T10:10:53.365845+00:00",
-    "2026-12-12T10:10:55.327685+00:00",
-    "2026-12-12T10:10:59.522791+00:00",
-    "2026-12-12T10:11:00.278902+00:00",
-    "2026-12-12T10:11:07.169811+00:00",
-    "2026-12-12T10:11:07.905400+00:00",
-    "2026-12-12T10:11:12.160406+00:00",
-    "2026-12-12T10:11:13.306111+00:00",
-    "2026-12-12T10:11:18.797751+00:00",
-    "2026-12-12T10:11:23.149793+00:00",
-    "2026-12-12T10:11:24.450558+00:00",
-    "2026-12-12T10:11:30.256237+00:00",
-    "2026-12-12T10:11:34.574867+00:00",
-    "2026-12-12T10:11:36.154914+00:00",
-    "2026-12-12T10:11:36.591948+00:00",
-    "2026-12-12T10:12:36.652300+00:00",
-    "2026-12-12T10:13:04.205036+00:00",
     "2026-12-13T00:34:35.582021+00:00",
     "2026-12-13T00:35:30.084216+00:00",
     "2026-12-13T00:35:38.942030+00:00",
@@ -5634,7 +5199,172 @@
     "2026-12-13T11:08:28.493231+00:00",
     "2026-12-13T11:08:31.289060+00:00",
     "2026-12-13T11:10:30.320037+00:00",
-    "2026-12-13T11:11:06.296479+00:00"
+    "2026-12-13T11:11:06.296479+00:00",
+    "2026-12-14T00:34:08.989926+00:00",
+    "2026-12-14T00:34:12.062134+00:00",
+    "2026-12-14T00:34:15.279104+00:00",
+    "2026-12-14T00:34:18.450443+00:00",
+    "2026-12-14T00:34:21.636964+00:00",
+    "2026-12-14T00:34:24.844830+00:00",
+    "2026-12-14T00:34:28.027198+00:00",
+    "2026-12-14T00:34:31.217149+00:00",
+    "2026-12-14T00:34:34.428979+00:00",
+    "2026-12-14T00:34:58.269757+00:00",
+    "2026-12-14T00:37:46.660882+00:00",
+    "2026-12-14T00:37:46.802476+00:00",
+    "2026-12-14T00:37:46.915581+00:00",
+    "2026-12-14T00:39:11.247592+00:00",
+    "2026-12-14T00:43:52.386068+00:00",
+    "2026-12-14T00:47:10.090446+00:00",
+    "2026-12-14T00:48:35.591315+00:00",
+    "2026-12-14T00:50:32.521738+00:00",
+    "2026-12-14T00:52:53.147699+00:00",
+    "2026-12-14T00:54:41.359859+00:00",
+    "2026-12-14T00:56:44.031467+00:00",
+    "2026-12-14T00:58:47.264062+00:00",
+    "2026-12-14T00:58:47.431502+00:00",
+    "2026-12-14T00:58:50.568374+00:00",
+    "2026-12-14T00:58:53.776586+00:00",
+    "2026-12-14T01:02:01.223181+00:00",
+    "2026-12-14T01:02:04.867747+00:00",
+    "2026-12-14T01:02:06.170487+00:00",
+    "2026-12-14T01:02:10.400280+00:00",
+    "2026-12-14T01:02:16.946256+00:00",
+    "2026-12-14T01:02:17.674956+00:00",
+    "2026-12-14T01:02:21.075078+00:00",
+    "2026-12-14T01:02:23.367882+00:00",
+    "2026-12-14T01:02:26.024386+00:00",
+    "2026-12-14T01:02:30.414967+00:00",
+    "2026-12-14T01:02:33.329682+00:00",
+    "2026-12-14T01:02:34.356400+00:00",
+    "2026-12-14T01:02:40.408071+00:00",
+    "2026-12-14T01:02:43.169011+00:00",
+    "2026-12-14T01:02:44.992103+00:00",
+    "2026-12-14T01:02:46.650494+00:00",
+    "2026-12-14T01:02:55.457033+00:00",
+    "2026-12-14T01:02:56.081057+00:00",
+    "2026-12-14T01:02:58.270455+00:00",
+    "2026-12-14T01:03:01.240756+00:00",
+    "2026-12-14T01:03:04.437823+00:00",
+    "2026-12-14T01:03:06.380310+00:00",
+    "2026-12-14T01:03:09.320190+00:00",
+    "2026-12-14T01:03:13.400975+00:00",
+    "2026-12-14T01:03:14.038852+00:00",
+    "2026-12-14T01:03:19.287075+00:00",
+    "2026-12-14T01:03:19.653403+00:00",
+    "2026-12-14T01:03:26.563488+00:00",
+    "2026-12-14T01:03:30.705596+00:00",
+    "2026-12-14T01:03:32.907175+00:00",
+    "2026-12-14T01:03:34.533347+00:00",
+    "2026-12-14T01:03:41.263040+00:00",
+    "2026-12-14T01:03:42.130479+00:00",
+    "2026-12-14T01:03:44.569074+00:00",
+    "2026-12-14T01:03:46.420186+00:00",
+    "2026-12-14T01:03:52.347492+00:00",
+    "2026-12-14T01:03:52.880348+00:00",
+    "2026-12-14T01:03:59.194811+00:00",
+    "2026-12-14T01:03:59.249147+00:00",
+    "2026-12-14T01:04:06.040333+00:00",
+    "2026-12-14T01:04:06.926895+00:00",
+    "2026-12-14T01:04:11.771009+00:00",
+    "2026-12-14T01:04:14.106145+00:00",
+    "2026-12-14T01:04:18.939859+00:00",
+    "2026-12-14T01:04:19.867202+00:00",
+    "2026-12-14T01:04:27.612876+00:00",
+    "2026-12-14T01:04:29.946168+00:00",
+    "2026-12-14T01:04:30.671024+00:00",
+    "2026-12-14T01:04:32.657382+00:00",
+    "2026-12-14T01:04:37.871894+00:00",
+    "2026-12-14T01:04:39.856809+00:00",
+    "2026-12-14T01:04:48.139634+00:00",
+    "2026-12-14T01:04:49.144908+00:00",
+    "2026-12-14T01:04:54.840147+00:00",
+    "2026-12-14T01:04:56.157962+00:00",
+    "2026-12-14T01:05:06.618027+00:00",
+    "2026-12-14T01:05:07.044232+00:00",
+    "2026-12-14T01:05:12.835721+00:00",
+    "2026-12-14T01:05:14.142161+00:00",
+    "2026-12-14T01:05:14.926339+00:00",
+    "2026-12-14T01:05:17.258095+00:00",
+    "2026-12-14T01:05:20.344825+00:00",
+    "2026-12-14T01:05:21.396595+00:00",
+    "2026-12-14T01:05:27.837401+00:00",
+    "2026-12-14T01:05:27.962546+00:00",
+    "2026-12-14T01:05:33.342130+00:00",
+    "2026-12-14T01:05:35.231688+00:00",
+    "2026-12-14T01:05:39.287053+00:00",
+    "2026-12-14T01:05:40.644998+00:00",
+    "2026-12-14T01:05:43.169027+00:00",
+    "2026-12-14T01:05:49.863141+00:00",
+    "2026-12-14T01:05:54.610165+00:00",
+    "2026-12-14T01:05:55.531961+00:00",
+    "2026-12-14T01:05:59.773696+00:00",
+    "2026-12-14T01:06:00.333911+00:00",
+    "2026-12-14T01:06:03.037880+00:00",
+    "2026-12-14T01:06:08.767416+00:00",
+    "2026-12-14T01:06:13.255399+00:00",
+    "2026-12-14T01:06:13.768675+00:00",
+    "2026-12-14T01:06:21.907763+00:00",
+    "2026-12-14T01:06:22.140081+00:00",
+    "2026-12-14T01:06:28.934111+00:00",
+    "2026-12-14T01:06:29.768639+00:00",
+    "2026-12-14T01:06:31.791007+00:00",
+    "2026-12-14T01:06:33.785903+00:00",
+    "2026-12-14T01:06:39.943882+00:00",
+    "2026-12-14T01:06:41.325758+00:00",
+    "2026-12-14T01:06:48.856089+00:00",
+    "2026-12-14T01:06:48.973991+00:00",
+    "2026-12-14T01:06:52.788119+00:00",
+    "2026-12-14T01:06:57.815115+00:00",
+    "2026-12-14T01:06:59.721093+00:00",
+    "2026-12-14T01:07:01.703635+00:00",
+    "2026-12-14T01:07:05.240987+00:00",
+    "2026-12-14T01:07:08.908920+00:00",
+    "2026-12-14T01:07:12.793193+00:00",
+    "2026-12-14T01:07:14.052684+00:00",
+    "2026-12-14T01:07:17.680862+00:00",
+    "2026-12-14T01:07:20.275995+00:00",
+    "2026-12-14T01:07:25.493637+00:00",
+    "2026-12-14T01:07:28.857732+00:00",
+    "2026-12-14T01:07:31.043821+00:00",
+    "2026-12-14T01:07:34.068665+00:00",
+    "2026-12-14T01:07:35.878741+00:00",
+    "2026-12-14T01:07:38.614641+00:00",
+    "2026-12-14T01:07:43.254893+00:00",
+    "2026-12-14T01:07:48.957943+00:00",
+    "2026-12-14T01:07:51.792529+00:00",
+    "2026-12-14T01:07:52.030496+00:00",
+    "2026-12-14T01:07:57.334288+00:00",
+    "2026-12-14T01:08:00.839092+00:00",
+    "2026-12-14T01:08:01.808438+00:00",
+    "2026-12-14T01:08:03.644014+00:00",
+    "2026-12-14T01:08:08.346949+00:00",
+    "2026-12-14T01:08:10.312808+00:00",
+    "2026-12-14T01:08:16.403237+00:00",
+    "2026-12-14T01:08:16.867288+00:00",
+    "2026-12-14T01:08:23.012262+00:00",
+    "2026-12-14T01:08:25.533339+00:00",
+    "2026-12-14T01:08:26.723765+00:00",
+    "2026-12-14T01:08:32.115705+00:00",
+    "2026-12-14T01:08:35.814542+00:00",
+    "2026-12-14T01:08:40.942830+00:00",
+    "2026-12-14T01:08:42.034893+00:00",
+    "2026-12-14T01:08:42.332569+00:00",
+    "2026-12-14T01:08:46.666337+00:00",
+    "2026-12-14T01:08:48.917094+00:00",
+    "2026-12-14T01:08:53.855504+00:00",
+    "2026-12-14T01:08:54.935442+00:00",
+    "2026-12-14T01:09:00.289790+00:00",
+    "2026-12-14T01:09:02.124965+00:00",
+    "2026-12-14T01:09:08.749568+00:00",
+    "2026-12-14T01:09:08.773791+00:00",
+    "2026-12-14T01:09:15.294732+00:00",
+    "2026-12-14T01:09:15.514594+00:00",
+    "2026-12-14T01:09:20.700615+00:00",
+    "2026-12-14T01:09:24.062736+00:00",
+    "2026-12-14T01:09:25.398487+00:00",
+    "2026-12-14T01:10:32.643413+00:00",
+    "2026-12-14T01:11:11.519991+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
@@ -5661,25 +5391,21 @@
     "2026-12-13T01:42:07.303103-08:00",
     "2026-12-13T01:51:29.492262-08:00",
     "2026-12-13T02:20:36.466371-08:00",
-    "2026-12-13T02:55:48.209347-08:00"
+    "2026-12-13T02:55:48.209347-08:00",
+    "2026-12-13T16:35:00.509802-08:00",
+    "2026-12-13T16:35:25.647294-08:00",
+    "2026-12-13T16:43:52.387380-08:00",
+    "2026-12-13T16:44:25.080809-08:00",
+    "2026-12-13T16:50:32.722268-08:00",
+    "2026-12-13T16:56:44.033282-08:00",
+    "2026-12-13T16:58:53.777897-08:00",
+    "2026-12-13T16:59:11.026261-08:00",
+    "2026-12-13T16:59:54.223470-08:00",
+    "2026-12-13T17:01:40.236159-08:00"
   ],
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "Local AI's Hidden Trap",
-      "template": "base_rate",
-      "formats": [
-        "sequence",
-        "estimate",
-        "clues",
-        "match",
-        "quickfire",
-        "lab"
-      ],
-      "theme": "bench",
-      "date": "2026-11-29"
-    },
     {
       "title": "What the AI Didn't Say",
       "template": "",
@@ -6030,6 +5756,18 @@
       ],
       "theme": "exchange",
       "date": "2026-12-13"
+    },
+    {
+      "title": "303 Monitors Against One Secret",
+      "template": "model_memory",
+      "formats": [
+        "clues",
+        "match",
+        "duel",
+        "lab"
+      ],
+      "theme": "audit",
+      "date": "2026-12-14"
     }
   ],
   "model_health": {
@@ -6527,7 +6265,8 @@
         "2026-12-08",
         "2026-12-10",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-14"
       ],
       "subs": [
         "AI_Agents",
@@ -6545,15 +6284,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 63,
+      "mentions": 64,
       "refs": [
-        {
-          "date": "2026-12-05",
-          "title": "Honeypots that hack the hacking agent back",
-          "thread": "https://news.ycombinator.com/item?id=50752625",
-          "link": "https://github.com/NebuSec/ArtexPot",
-          "comment": "Legality aside, does this actually work? Please post a write up with some details."
-        },
         {
           "date": "2026-12-05",
           "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
@@ -6644,10 +6376,17 @@
           "thread": "https://news.ycombinator.com/item?id=50846892",
           "link": "https://github.com/BaaRai/ARTEX",
           "comment": "what could go wrong?"
+        },
+        {
+          "date": "2026-12-14",
+          "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+          "thread": "https://news.ycombinator.com/item?id=50879674",
+          "link": "https://www.air.security/blog-posts/ai-hulud",
+          "comment": "does this really work the way they think it does? what is the scenario where the agent executes this code, and you, as in the owner of the code, didn't author it, but someone else did?"
         }
       ],
       "deep_dive": "2026-12-13",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-14",
       "subject": "ai"
     },
     "ai-and-jobs": {
@@ -7310,7 +7049,8 @@
         "2026-11-29",
         "2026-12-04",
         "2026-12-09",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "subs": [
         "AI_Agents",
@@ -7326,15 +7066,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 111,
+      "mentions": 112,
       "refs": [
-        {
-          "date": "2026-11-24",
-          "title": "A Beginner's Guide to Local AI with Inkling, Qwen, and Unsloth",
-          "thread": "https://news.ycombinator.com/item?id=50603845",
-          "link": "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth",
-          "comment": "how much vram do you need before qwen stops feeling sluggish on a normal laptop"
-        },
         {
           "date": "2026-11-25",
           "title": "A training engine for your local model, using your idle compute",
@@ -7425,10 +7158,17 @@
           "thread": "https://news.ycombinator.com/item?id=50868221",
           "link": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/",
           "comment": "I recently did the same for qwen. TLDR: it was never about executions. SIMD and instructions fusions will get you the quite good matmul operations. But it was always about how much memory you have."
+        },
+        {
+          "date": "2026-12-14",
+          "title": "A 1.1T-parameter Frontier model on a $499 laptop offline",
+          "thread": "https://news.ycombinator.com/item?id=50868221",
+          "link": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/",
+          "comment": "I recently did the same for qwen. TLDR: it was never about executions. SIMD and instructions fusions will get you the quite good matmul operations. But it was always about how much memory you have."
         }
       ],
       "deep_dive": "2026-11-29",
-      "last_seen": "2026-12-13",
+      "last_seen": "2026-12-14",
       "subject": "ai"
     },
     "openai-company-updates": {
@@ -7455,7 +7195,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -7475,15 +7216,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 41,
+      "mentions": 42,
       "refs": [
-        {
-          "date": "2026-11-27",
-          "title": "OpenAI cuts GPT-6.2 usage: Astra hits limits 40% faster, Sol 25% faster",
-          "thread": "https://news.ycombinator.com/item?id=50651117",
-          "link": "https://twitter.com/thsottiaux/status/2125784147889393806",
-          "comment": "These models were already like \"meh, ok I guess, not really 1:1 with Fable and Opus but at least they're cheap\" and now it turns out they were not even supposed to be cheap. Is OpenAI ok?"
-        },
         {
           "date": "2026-11-27",
           "title": "OpenAI may be in cost control mode",
@@ -7574,10 +7308,17 @@
           "thread": "https://news.ycombinator.com/item?id=50869544",
           "link": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
           "comment": "One of the more interesting aspects of venture financing is that the higher the valuation you negotiate today, the more difficult you potentially make your next financing. A valuation that feels like a victory today can become a liability tomorrow. At some point, the business has to catch up to the "
+        },
+        {
+          "date": "2026-12-14",
+          "title": "OpenAI reportedly sees major revenue slowdown",
+          "thread": "https://news.ycombinator.com/item?id=50869544",
+          "link": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+          "comment": "One of the more interesting aspects of venture financing is that the higher the valuation you negotiate today, the more difficult you potentially make your next financing. A valuation that feels like a victory today can become a liability tomorrow. At some point, the business has to catch up to the "
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-13",
+      "last_seen": "2026-12-14",
       "subject": "ai"
     },
     "ai-pricing-and-costs": {
@@ -7616,7 +7357,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-05",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "subs": [
         "AI_Agents",
@@ -7635,15 +7377,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 48,
+      "mentions": 49,
       "refs": [
-        {
-          "date": "2026-11-17",
-          "title": "Does delegating to cheaper models actually save money? Part 2: bigger codebases, coding tasks and Haiku alone",
-          "thread": "https://www.reddit.com/r/ClaudeCode/comments/1xxyc5a/does_delegating_to_cheaper_models_actually_save/",
-          "link": "",
-          "comment": "https://preview.redd.it/hx4gdte0032i1.jpeg?width=1041&format=pjpg&auto=webp&s=0e37ecd950c997bb684272347990be981caa78a3"
-        },
         {
           "date": "2026-11-18",
           "title": "Why Claude Code can cost you 2x to 10x of usage limits",
@@ -7734,121 +7469,18 @@
           "thread": "https://news.ycombinator.com/item?id=50869666",
           "link": "https://claude.com/pricing",
           "comment": "Did this bump Pro or reduce Ultra?"
+        },
+        {
+          "date": "2026-12-14",
+          "title": "Claude Ultra Plan now only 10x Pro",
+          "thread": "https://news.ycombinator.com/item?id=50869666",
+          "link": "https://claude.com/pricing",
+          "comment": "Did this bump Pro or reduce Ultra?"
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-13",
+      "last_seen": "2026-12-14",
       "subject": "ai"
-    },
-    "glp1-drugs-beyond-weight-loss": {
-      "name": "GLP-1 Drugs Beyond Weight Loss",
-      "first_seen": "2026-10-16",
-      "days": [
-        "2026-10-16",
-        "2026-10-19",
-        "2026-10-24",
-        "2026-10-30",
-        "2026-11-05",
-        "2026-11-10",
-        "2026-11-12",
-        "2026-11-13"
-      ],
-      "subs": [
-        "EverythingScience",
-        "biotech",
-        "medicine",
-        "science"
-      ],
-      "mentions": 12,
-      "refs": [
-        {
-          "date": "2026-10-16",
-          "title": "Nearly half of people who started GLP-1 drugs like Ozempic or Wegovy say they now drink less alcohol, and among heavier drinkers it was over half (54%), according to a new national US survey of 2,000+ adults published in JAMA Psychiatry. The drugs may act on the brain's craving and reward pathways.",
-          "thread": "https://www.reddit.com/r/science/comments/1x6ldne/nearly_half_of_people_who_started_glp1_drugs_like/",
-          "link": "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2854926?guestAccessKey=8c64289b-1f09-44b7-89a0-7c584fe2ea58",
-          "comment": "Welcome to r/science ! This is a heavily moderated subreddit in order to keep the discussion on science. However, we recognize that many people want to discuss how they feel the research relates to their own personal lives, so to give people a space to do that, personal anecdotes are allowed as resp"
-        },
-        {
-          "date": "2026-10-19",
-          "title": "AI scans of 100,000+ people found those with 'brown fat' had less diabetes, heart disease, anxiety and depression. People on blood pressure pills were more likely to have it, and in mice, the common drug losartan switched brown fat on, making it burn more energy and heat.",
-          "thread": "https://www.reddit.com/r/science/comments/1x924qf/ai_scans_of_100000_people_found_those_with_brown/",
-          "link": "https://www.sciencealert.com/brown-fat-can-be-beneficial-for-the-body-and-a-blood-pressure-drug-could-turn-it-on",
-          "comment": "Welcome to r/science ! This is a heavily moderated subreddit in order to keep the discussion on science. However, we recognize that many people want to discuss how they feel the research relates to their own personal lives, so to give people a space to do that, personal anecdotes are allowed as resp"
-        },
-        {
-          "date": "2026-10-24",
-          "title": "Researchers say a world-first cancer vaccine is delivering results even better than they had hoped for. The “transformational” breakthrough is detailed in a study that found a 42% reduction in the risk of melanoma recurrence.",
-          "thread": "https://www.reddit.com/r/EverythingScience/comments/1xd9llf/researchers_say_a_worldfirst_cancer_vaccine_is/",
-          "link": "https://abc.net.au/news/2026-10-23/melanoma-cancer-vaccine-breakthrough-georgina-long/107303082",
-          "comment": ""
-        },
-        {
-          "date": "2026-10-24",
-          "title": "About 1 in 7 US adults starting semaglutide were given an off-label high first dose, and those patients had a 25% higher rate of stopping the drug early and were less likely to still be on it a year later",
-          "thread": "https://www.reddit.com/r/science/comments/1xdgoe9/about_1_in_7_us_adults_starting_semaglutide_were/",
-          "link": "https://dom-pubs.onlinelibrary.wiley.com/doi/10.1111/dom.71448",
-          "comment": "Welcome to r/science ! This is a heavily moderated subreddit in order to keep the discussion on science. However, we recognize that many people want to discuss how they feel the research relates to their own personal lives, so to give people a space to do that, personal anecdotes are allowed as resp"
-        },
-        {
-          "date": "2026-10-24",
-          "title": "Personalised cancer vaccine expected to be approved next year",
-          "thread": "https://www.reddit.com/r/EverythingScience/comments/1xdhco2/personalised_cancer_vaccine_expected_to_be/",
-          "link": "https://www.newscientist.com/article/2595599-personalised-cancer-vaccine-expected-to-be-approved-next-year/",
-          "comment": "A personalised mRNA vaccine for melanoma, the deadliest form of skin cancer , is expected to be approved for use in the US, Europe and the UK next year. The vaccine is designed to stimulate immune responses against genetic mutations that are unique to an individual’s cancer. When used alongside stan"
-        },
-        {
-          "date": "2026-10-30",
-          "title": "Lilly can’t stop, won’t stop as revenue climbs 39% thanks to GLP-1 bestsellers",
-          "thread": "https://www.reddit.com/r/biotech/comments/1xinmkc/lilly_cant_stop_wont_stop_as_revenue_climbs_39/",
-          "link": "https://www.biospace.com/business/lilly-cant-stop-wont-stop-as-revenue-climbs-39-thanks-to-glp-1-bestsellers",
-          "comment": "There will be whole business courses dedicated to how badly Novo fumbled their lead in GLP-1s. Maybe they'll get it back with the oral formulations but I'm not hopeful."
-        },
-        {
-          "date": "2026-10-30",
-          "title": "Lilly can’t stop, won’t stop as revenue climbs 39% thanks to GLP-1 bestsellers",
-          "thread": "https://www.reddit.com/r/biotech/comments/1xinmkc/lilly_cant_stop_wont_stop_as_revenue_climbs_39/",
-          "link": "https://www.biospace.com/business/lilly-cant-stop-wont-stop-as-revenue-climbs-39-thanks-to-glp-1-bestsellers",
-          "comment": "There will be whole business courses dedicated to how badly Novo fumbled their lead in GLP-1s. Maybe they'll get it back with the oral formulations but I'm not hopeful."
-        },
-        {
-          "date": "2026-11-05",
-          "title": "“Food noise”: US study finds that 18% frequently or constantly experience intrusive thoughts and cravings for food even when not hungry, while over 80% experience “food noise” at least occasionally, with women and younger adults reporting it more often. Only 17% never experiencing food noise",
-          "thread": "https://www.reddit.com/r/science/comments/1xntvrh/food_noise_us_study_finds_that_18_frequently_or/",
-          "link": "https://www.psu.edu/news/research/story/nearly-1-5-people-us-think-about-food-even-when-they-are-not-hungry",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-05",
-          "title": "“Food noise”: US study finds that 18% frequently or constantly experience intrusive thoughts and cravings for food even when not hungry, while over 80% experience “food noise” at least occasionally, with women and younger adults reporting it more often. Only 17% never experiencing food noise",
-          "thread": "https://www.reddit.com/r/science/comments/1xntvrh/food_noise_us_study_finds_that_18_frequently_or/",
-          "link": "https://www.psu.edu/news/research/story/nearly-1-5-people-us-think-about-food-even-when-they-are-not-hungry",
-          "comment": "Welcome to r/science ! This is a heavily moderated subreddit in order to keep the discussion on science. However, we recognize that many people want to discuss how they feel the research relates to their own personal lives, so to give people a space to do that, personal anecdotes are allowed as resp"
-        },
-        {
-          "date": "2026-11-10",
-          "title": "FDA orders class-wide GLP-1 label update to include potential risk for rare eye disease",
-          "thread": "https://www.reddit.com/r/biotech/comments/1xs0xfh/fda_orders_classwide_glp1_label_update_to_include/",
-          "link": "https://www.biospace.com/fda/fda-orders-class-wide-glp-1-label-update-to-include-potential-risk-for-rare-eye-disease",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-12",
-          "title": "FDA adds vision loss warning to all GLP-1 drugs",
-          "thread": "https://www.reddit.com/r/medicine/comments/1xt5qit/fda_adds_vision_loss_warning_to_all_glp1_drugs/",
-          "link": "",
-          "comment": "I wonder if the cases correlate with the indication. Ozempic/Mounjaro are for diabetes. wegovy/zepbound are for weight loss. If you are seeing more with the first group I wonder if it’s tied to poorly controlled DM versus something else. Still a pretty small number but it’s not nothing."
-        },
-        {
-          "date": "2026-11-13",
-          "title": "A 3-month study of adults with obesity found that starting semaglutide or tirzepatide led to an average weight loss of 7.2 kg, significantly reduced food cravings, and caused over 84% of participants to substantially reduce their meal portion sizes.",
-          "thread": "https://www.reddit.com/r/science/comments/1xu6bo6/a_3month_study_of_adults_with_obesity_found_that/",
-          "link": "https://www.mdpi.com/2072-6643/18/21/3675",
-          "comment": ""
-        }
-      ],
-      "deep_dive": "2026-11-15",
-      "subject": "science",
-      "last_seen": "2026-11-13"
     },
     "ai-safety-and-alignment": {
       "name": "AI Safety and Alignment",
@@ -8041,7 +7673,8 @@
         "2026-12-05",
         "2026-12-08",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-14"
       ],
       "subs": [
         "ClaudeAI",
@@ -8054,15 +7687,8 @@
         "artificial",
         "singularity"
       ],
-      "mentions": 92,
+      "mentions": 93,
       "refs": [
-        {
-          "date": "2026-12-08",
-          "title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
-          "thread": "https://news.ycombinator.com/item?id=50792703",
-          "link": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
-          "comment": "1. Run LLM, tell it to optimize specific thing A for thing B 2. Publish LLM-generated article about results 3. ??? 4. Profit?"
-        },
         {
           "date": "2026-12-08",
           "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
@@ -8153,11 +7779,18 @@
           "thread": "https://news.ycombinator.com/item?id=50847856",
           "link": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
           "comment": "why should we hear anything he says?"
+        },
+        {
+          "date": "2026-12-14",
+          "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+          "thread": "https://news.ycombinator.com/item?id=50876782",
+          "link": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+          "comment": "Given there will eventually be many torrent indexes, it makes no sense to fragment attention and seeders"
         }
       ],
       "deep_dive": "2026-12-06",
       "subject": "ai",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-14"
     },
     "anthropic-company-strategy": {
       "name": "Anthropic Company Strategy and Governance",
@@ -8300,129 +7933,6 @@
       "subject": "ai",
       "last_seen": "2026-12-13"
     },
-    "cancer-vaccines-and-immunotherapy": {
-      "name": "Cancer Vaccines and Immunotherapy Breakthroughs",
-      "first_seen": "2026-10-24",
-      "days": [
-        "2026-10-24",
-        "2026-10-25",
-        "2026-10-26",
-        "2026-10-27",
-        "2026-10-30",
-        "2026-11-13"
-      ],
-      "subs": [
-        "EverythingScience",
-        "biotech",
-        "medicine",
-        "science",
-        "singularity"
-      ],
-      "mentions": 14,
-      "refs": [
-        {
-          "date": "2026-10-24",
-          "title": "Researchers say a world-first cancer vaccine is delivering results even better than they had hoped for. The “transformational” breakthrough is detailed in a study that found a 42% reduction in the risk of melanoma recurrence.",
-          "thread": "https://www.reddit.com/r/EverythingScience/comments/1xd9llf/researchers_say_a_worldfirst_cancer_vaccine_is/",
-          "link": "https://abc.net.au/news/2026-10-23/melanoma-cancer-vaccine-breakthrough-georgina-long/107303082",
-          "comment": ""
-        },
-        {
-          "date": "2026-10-24",
-          "title": "Personalised cancer vaccine expected to be approved next year",
-          "thread": "https://www.reddit.com/r/EverythingScience/comments/1xdhco2/personalised_cancer_vaccine_expected_to_be/",
-          "link": "https://www.newscientist.com/article/2595599-personalised-cancer-vaccine-expected-to-be-approved-next-year/",
-          "comment": "A personalised mRNA vaccine for melanoma, the deadliest form of skin cancer , is expected to be approved for use in the US, Europe and the UK next year. The vaccine is designed to stimulate immune responses against genetic mutations that are unique to an individual’s cancer. When used alongside stan"
-        },
-        {
-          "date": "2026-10-24",
-          "title": "A new cancer immunotherapy drug showed promising results in an early-stage clinical trial, controlling disease in nearly 60% of patients with advanced tumors that had resisted previous treatments.",
-          "thread": "https://www.reddit.com/r/science/comments/1xdk9fk/a_new_cancer_immunotherapy_drug_showed_promising/",
-          "link": "https://news.massgeneralbrigham.org/en/cancer-immunotherapy-drug-clinical-trial-results",
-          "comment": "Welcome to r/science ! This is a heavily moderated subreddit in order to keep the discussion on science. However, we recognize that many people want to discuss how they feel the research relates to their own personal lives, so to give people a space to do that, personal anecdotes are allowed as resp"
-        },
-        {
-          "date": "2026-10-25",
-          "title": "About 90% of pancreatic cancers are driven by KRAS mutations. A new pancreatic cancer vaccine taught the immune system to attack these mutations in 89 of 90 patients, and those with the strongest immune response stayed cancer-free for longer. A larger phase 3 trial is now planned.",
-          "thread": "https://www.reddit.com/r/science/comments/1xe7nyf/about_90_of_pancreatic_cancers_are_driven_by_kras/",
-          "link": "https://newsnetwork.mayoclinic.org/discussion/investigational-vaccine-generates-immune-response-to-kras-mutations-in-pancreatic-cancer-study/",
-          "comment": "Welcome to r/science ! This is a heavily moderated subreddit in order to keep the discussion on science. However, we recognize that many people want to discuss how they feel the research relates to their own personal lives, so to give people a space to do that, personal anecdotes are allowed as resp"
-        },
-        {
-          "date": "2026-10-25",
-          "title": "About 90% of pancreatic cancers are driven by KRAS mutations. A new pancreatic cancer vaccine taught the immune system to attack these mutations in 89 of 90 patients, and those with the strongest immune response stayed cancer-free for longer. A larger phase 3 trial is now planned.",
-          "thread": "https://www.reddit.com/r/science/comments/1xe7nyf/about_90_of_pancreatic_cancers_are_driven_by_kras/",
-          "link": "https://newsnetwork.mayoclinic.org/discussion/investigational-vaccine-generates-immune-response-to-kras-mutations-in-pancreatic-cancer-study/",
-          "comment": "Welcome to r/science ! This is a heavily moderated subreddit in order to keep the discussion on science. However, we recognize that many people want to discuss how they feel the research relates to their own personal lives, so to give people a space to do that, personal anecdotes are allowed as resp"
-        },
-        {
-          "date": "2026-10-25",
-          "title": "Amgen’s Imdelltra Combination Reduced the Risk of Death by 58% in a Phase 3 Trial for Small-Cell Lung Cancer",
-          "thread": "https://www.reddit.com/r/biotech/comments/1xenbqt/amgens_imdelltra_combination_reduced_the_risk_of/",
-          "link": "https://www.reuters.com/legal/litigation/amgen-drug-combined-with-immunotherapy-extends-survival-lung-cancer-trial-2026-10-24/",
-          "comment": "Amazing to get a scientific post and not a job post"
-        },
-        {
-          "date": "2026-10-26",
-          "title": "‘Bespoke’ mRNA vaccine significantly reduces risk of melanoma recurrence or death, clinical trial shows | First successful phase 3 trial of mRNA cancer vaccine",
-          "thread": "https://www.reddit.com/r/singularity/comments/1xet21r/bespoke_mrna_vaccine_significantly_reduces_risk/",
-          "link": "https://www.theguardian.com/society/2026/oct/23/mrna-vaccine-melanoma-cancer-breakthrough-australia",
-          "comment": "The trial found that at two years post treatment, the combination of intismeran and pembrolizumab reduced the risk of melanoma recurrence or death by 42% compared with treatment with pembrolizumab alone. That is indeed significant."
-        },
-        {
-          "date": "2026-10-26",
-          "title": "Oncology ADC Clinical Data Release at ESMO",
-          "thread": "https://www.reddit.com/r/biotech/comments/1xf2hpr/oncology_adc_clinical_data_release_at_esmo/",
-          "link": "",
-          "comment": "These advancements are obviously so important but coming from outside the cancer realm, all I can think is how terrible the prognosis still is for these patients. Is this yours or did you find it published somewhere? Either way, thanks for sharing."
-        },
-        {
-          "date": "2026-10-26",
-          "title": "Tarlatamab/Durvalumab was n E-SCLC",
-          "thread": "https://www.reddit.com/r/biotech/comments/1xfg5go/tarlatamabdurvalumab_was_n_esclc/",
-          "link": "",
-          "comment": "Lung cancer is so hard. I mean, this is being touted as a great success, but all they're doing is buying some time. The lines converge at 22 months."
-        },
-        {
-          "date": "2026-10-27",
-          "title": "Moderna mRNA vaccine almost halves the risk of skin cancer returning",
-          "thread": "https://www.reddit.com/r/EverythingScience/comments/1xft1ra/moderna_mrna_vaccine_almost_halves_the_risk_of/",
-          "link": "https://www.nature.com/articles/d41586-026-03417-0",
-          "comment": "I'm genuinely interested in knowing what portion of anti-vaxers will make an \"exception\" for cancer-preventing vaccines. That aside, I'm really excited to see how these medical advancements progress."
-        },
-        {
-          "date": "2026-10-27",
-          "title": "Moderna mRNA vaccine almost halves the risk of skin cancer returning",
-          "thread": "https://www.reddit.com/r/EverythingScience/comments/1xft1ra/moderna_mrna_vaccine_almost_halves_the_risk_of/",
-          "link": "https://www.nature.com/articles/d41586-026-03417-0",
-          "comment": "I'm genuinely interested in knowing what portion of anti-vaxers will make an \"exception\" for cancer-preventing vaccines. That aside, I'm really excited to see how these medical advancements progress."
-        },
-        {
-          "date": "2026-10-30",
-          "title": "Personalized cancer vaccine cuts melanoma recurrence or death risk by 42% in phase 3 trial",
-          "thread": "https://www.reddit.com/r/medicine/comments/1xijv2c/personalized_cancer_vaccine_cuts_melanoma/",
-          "link": "",
-          "comment": "Yes this appears to be the year when cancer vaccine therapy finally breaks through. There are active trials in many other diseases including blood cancers. Hoping for many more wins right behind this one. Melanoma was the pioneer disease for immune checkpoint blockade too."
-        },
-        {
-          "date": "2026-10-30",
-          "title": "Personalized cancer vaccine cuts melanoma recurrence or death risk by 42% in phase 3 trial",
-          "thread": "https://www.reddit.com/r/medicine/comments/1xijv2c/personalized_cancer_vaccine_cuts_melanoma/",
-          "link": "",
-          "comment": "Yes this appears to be the year when cancer vaccine therapy finally breaks through. There are active trials in many other diseases including blood cancers. Hoping for many more wins right behind this one. Melanoma was the pioneer disease for immune checkpoint blockade too."
-        },
-        {
-          "date": "2026-11-13",
-          "title": "Scientists have found a warning signal in the blood that could flag ovarian cancer at its earliest, precancerous stage, before a tumour even forms. The disease is usually caught late, after it has spread. The RNA marker was raised in women with tiny precancerous growths in the fallopian tubes.",
-          "thread": "https://www.reddit.com/r/science/comments/1xuoamk/scientists_have_found_a_warning_signal_in_the/",
-          "link": "https://www.theguardian.com/society/2026/nov/11/ovarian-cancer-study-early-detection-blood",
-          "comment": "Welcome to r/science ! This is a heavily moderated subreddit in order to keep the discussion on science. However, we recognize that many people want to discuss how they feel the research relates to their own personal lives, so to give people a space to do that, personal anecdotes are allowed as resp"
-        }
-      ],
-      "deep_dive": "2026-11-01",
-      "subject": "science",
-      "last_seen": "2026-11-13"
-    },
     "ai-privacy-and-surveillance": {
       "name": "AI Privacy and Surveillance Concerns",
       "first_seen": "2026-10-24",
@@ -8562,135 +8072,6 @@
       "deep_dive": "",
       "subject": "ai",
       "last_seen": "2026-12-07"
-    },
-    "ai-company-updates": {
-      "name": "AI Company Updates",
-      "first_seen": "2026-11-04",
-      "days": [
-        "2026-11-04",
-        "2026-11-05",
-        "2026-11-07",
-        "2026-11-10",
-        "2026-11-11",
-        "2026-11-12",
-        "2026-11-13"
-      ],
-      "subs": [
-        "AI_India",
-        "GeminiAI",
-        "LocalLLM",
-        "LocalLLaMA",
-        "antiai",
-        "artificial",
-        "medicine",
-        "science",
-        "singularity",
-        "technology"
-      ],
-      "mentions": 20,
-      "refs": [
-        {
-          "date": "2026-11-07",
-          "title": "If you have Gemini Pro and haven't tried building anything yet, give it a shot",
-          "thread": "https://www.reddit.com/r/GeminiAI/comments/1xozxt9/if_you_have_gemini_pro_and_havent_tried_building/",
-          "link": "",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-10",
-          "title": "Nvidia Opens Investigation Into Jensen Huang’s Relationship With Chinese Spy",
-          "thread": "https://www.reddit.com/r/technology/comments/1xr7tzk/nvidia_opens_investigation_into_jensen_huangs/",
-          "link": "https://www.nytimes.com/2026/11/08/technology/nvidia-investigation-jensen-huang-china.html?smid=nytcore-ios-share",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-10",
-          "title": "Nvidia has launched an investigation on CEO Jensen Huang after, he admitted to having had a romantic relationship with a chinese spy",
-          "thread": "https://www.reddit.com/r/artificial/comments/1xrbxim/nvidia_has_launched_an_investigation_on_ceo/",
-          "link": "",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-11",
-          "title": "Alice Huang reportedly instrumental in securing over $7.5 billion of Nvidia AI GPU imports during three-year relationship with Jensen Huang — helped move 240,000 banned chips into China, mostly H100 and H200",
-          "thread": "https://www.reddit.com/r/technology/comments/1xt0mny/alice_huang_reportedly_instrumental_in_securing/",
-          "link": "https://www.tomshardware.com/tech-industry/policy/alice-huang-reportedly-instrumental-in-securing-over-usd7-5-billion-of-nvidia-ai-gpu-imports-during-three-year-relationship-with-jensen-huang-helped-move-240-000-banned-chips-into-china-mostly-h100-and-h200",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-12",
-          "title": "OpenAI and Georgia county leaders hit with Mafia-style RICO racketeering lawsuit over $30 billion AI data center — residents allege closed-door conspiracy and NDAs were used to push 3.2-gigawatt ‘Project Camellia’ through",
-          "thread": "https://www.reddit.com/r/technology/comments/1xtmd2q/openai_and_georgia_county_leaders_hit_with/",
-          "link": "https://www.tomshardware.com/tech-industry/data-centers/georgia-politicians-openai-slapped-with-racketeering-lawsuit-over-3-2-gigawatt-ai-data-centers-plaintiffs-allege-multiple-violations-were-part-of-a-coordinated-scheme-to-get-project-camellia-approved",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "Showing AI chatbots a drug ad changed which medicine they recommended. In a study of 12 AI models and over 258,000 responses, the advertised drug was picked 47.6% of the time with an ad versus 35% without. In four cases, the advertised drug went from never being chosen to always being chosen.",
-          "thread": "https://www.reddit.com/r/science/comments/1xuc21w/showing_ai_chatbots_a_drug_ad_changed_which/",
-          "link": "https://www.mountsinai.org/about/newsroom/2026/drug-ads-can-influence-ai-treatment-recommendations-study-finds",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "Pharmaceutical advertising and drug recommendations by consumer-facing artificial intelligence: a controlled study (open-access)",
-          "thread": "https://www.reddit.com/r/medicine/comments/1xuiyzg/pharmaceutical_advertising_and_drug/",
-          "link": "",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "Chicago schools tell Google they'd rather lose Search than be forced to accept AI",
-          "thread": "https://www.reddit.com/r/technology/comments/1xueam3/chicago_schools_tell_google_theyd_rather_lose/",
-          "link": "https://www.techspot.com/news/114532-chicago-schools-tell-google-they-can-live-without.html",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "\"Reverse Engineer Anything\": AI Companies Crack Down on the Coolest Thing People Were Doing With AI",
-          "thread": "https://www.reddit.com/r/LocalLLM/comments/1xtz8ll/reverse_engineer_anything_ai_companies_crack_down/",
-          "link": "https://www.404media.co/reverse-engineer-anything-ai-companies-crack-down-on-the-coolest-thing-people-were-doing-with-ai/?utm_source=firefox-newtab-en-us",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "Massive Microsoft 365 outage disrupts Outlook, Teams, Copilot worldwide",
-          "thread": "https://www.reddit.com/r/technology/comments/1xusd3p/massive_microsoft_365_outage_disrupts_outlook/",
-          "link": "https://www.bleepingcomputer.com/news/microsoft/massive-microsoft-365-outage-disrupts-outlook-teams-copilot-worldwide/",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "NEWS: Jensen Huang has agreed to testify before Congress by Thanksgiving",
-          "thread": "https://www.reddit.com/r/technology/comments/1xuk5e1/news_jensen_huang_has_agreed_to_testify_before/",
-          "link": "https://www.bloomberg.com/news/articles/2026-11-12/huang-agrees-to-testify-before-congress-soon-gop-lawmaker-says",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "Nvidia's Jensen Huang Resigns as CEO, Colette Kress Named Interim",
-          "thread": "https://www.reddit.com/r/LocalLLaMA/comments/1xudeev/nvidias_jensen_huang_resigns_as_ceo_colette_kress/",
-          "link": "https://www.bloomberg.com/news/live-blog/2026-11-11/nvidia-turmoil-board-to-weigh-ceo-jensen-huang-future-over-alleged-affairs",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "U.S President calls on Tim Cook to be next NVIDIA CEO",
-          "thread": "https://www.reddit.com/r/technology/comments/1xugqh5/us_president_calls_on_tim_cook_to_be_next_nvidia/",
-          "link": "https://9to5mac.com/2026/11/12/president-trump-calls-on-tim-cook-to-be-next-nvidia-ceo/",
-          "comment": ""
-        },
-        {
-          "date": "2026-11-13",
-          "title": "JENSEN HUANG HAS RESIGNED !",
-          "thread": "https://www.reddit.com/r/AI_India/comments/1xudtg6/jensen_huang_has_resigned/",
-          "link": "",
-          "comment": ""
-        }
-      ],
-      "deep_dive": "",
-      "subject": "ai",
-      "last_seen": "2026-11-13"
     },
     "microsoft-cloud-outages": {
       "name": "Microsoft Cloud Outages",
@@ -10552,12 +9933,13 @@
       "days": [
         "2026-12-06",
         "2026-12-07",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-14"
       ],
       "subs": [
         "HackerNews"
       ],
-      "mentions": 4,
+      "mentions": 5,
       "refs": [
         {
           "date": "2026-12-06",
@@ -10586,11 +9968,18 @@
           "thread": "https://news.ycombinator.com/item?id=50813672",
           "link": "https://web.eecs.umich.edu/~paulgrub/essay.html",
           "comment": "Related ongoing thread. Others? Updates to our Usage Policy and cyber safeguards for cryptanalysis - https://news.ycombinator.com/item?id=50811208"
+        },
+        {
+          "date": "2026-12-14",
+          "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+          "thread": "https://news.ycombinator.com/item?id=50869724",
+          "link": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+          "comment": "This is quality. Their dilemma shows just how stupid this tech is imo."
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-14"
     },
     "nvidia-internal-controls": {
       "name": "Nvidia Internal Controls and Reporting",

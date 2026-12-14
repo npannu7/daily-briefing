@@ -12,6 +12,264 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-14_morning_0600.mp3",
+   "title": "Morning - 14 Dec: Breaking Screen Copy Protection With Three Hundred Monitors",
+   "label": "Monday 14 Dec morning",
+   "date": "2026-12-14",
+   "edition": "morning",
+   "published": "2026-12-14T06:00:09.426609+05:30",
+   "duration": 1146,
+   "theme": "Separating bold engineering claims from physical and mathematical limits in encryption breaking and offline local models",
+   "writer": "Gemini 4 Hydrogen",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Breaking Screen Copy Protection With Three Hundred Monitors",
+     "category": "thread"
+    },
+    {
+     "title": "Can a Cheap Laptop Really Run a Giant Model Offline?",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "303 Monitors Against One Secret",
+    "brief": "Audit this unconfirmed AI hack claim: probe each record below and flag wrong statements as findings.",
+    "segments": [
+     {
+      "title": "Breaking Screen Copy Protection With Three Hundred Monitors",
+      "bet": {
+       "claim": "Buying 303 different monitor models guarantees enough independent equations to solve the master copy-protection grid.",
+       "truth": false,
+       "why": "Monitors from different brands often share the same controller board and key set, giving redundant equations instead of new ones."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What tedious job actually suited the AI agent?",
+        "clues": [
+         "A human strategist usually directs it, while a tireless digital intern does the messy digging.",
+         "It targets built-in chip code across hundreds of models where secrets hide in different memory spots.",
+         "An AI agent automates this tedious reverse-engineering before textbook algebra solves the master table."
+        ],
+        "options": [
+         "Inventing new encryption math",
+         "Digging keys from monitor software",
+         "Scraping leaked keys from forums",
+         "Guessing random 100-digit passwords"
+        ],
+        "answer": 1,
+        "why": "Solving the equations takes a fraction of a second; the real grind is pulling hidden key tables out of compiled software across different monitor chips."
+       },
+       {
+        "type": "match",
+        "q": "Match each copy-protection piece to its real-world role or limit.",
+        "pairs": [
+         [
+          "Shared secret slices",
+          "Lets offline devices verify each other using one hidden grid"
+         ],
+         [
+          "Key blacklist",
+          "Blocks known leaked devices until the master grid breaks"
+         ],
+         [
+          "Public-key check",
+          "Added in newer cables to stop master-table collapse"
+         ],
+         [
+          "Computing on locked data",
+          "Too slow and power-hungry for a cheap monitor chip"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "Shared-secret copy protection fails when enough hardware leaks to solve the equations—not because AI invents magic math."
+     },
+     {
+      "title": "Can a Cheap Laptop Really Run a Giant Model Offline?",
+      "bet": {
+       "claim": "To run a 600 GB AI model on a 16 GB laptop, he had to shrink the model file.",
+       "truth": false,
+       "why": "He left the 600 GB model untouched. Instead, his engine streams only the needed 3% slices off three storage drives at once."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which is bigger: the laptop's memory, or the 3% slice of the 600 GB model?",
+        "unit": "GB",
+        "a": {
+         "label": "Laptop's total memory",
+         "value": 16.0
+        },
+        "b": {
+         "label": "3% slice used per word-piece",
+         "value": 18.0
+        },
+        "why": "Even at 3% active per word-piece, a 600 GB model needs 18 GB—more than the laptop's 16 GB of memory, forcing constant drive streaming."
+       },
+       {
+        "type": "lab",
+        "text": "A 32B model at 16-bit won't fit in 16 GB of laptop memory. Shrink parameters and bits per weight to hit everyday typing speed.",
+        "inputs": [
+         {
+          "id": "P",
+          "label": "Parameters",
+          "unit": "billion",
+          "min": 4.0,
+          "max": 64.0,
+          "step": 1.0,
+          "value": 32.0
+         },
+         {
+          "id": "bits",
+          "label": "Bits per weight (quantization)",
+          "unit": "bits",
+          "min": 2.0,
+          "max": 16.0,
+          "step": 0.5,
+          "value": 16.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "size",
+          "label": "Memory needed (incl. ~10% extra)",
+          "unit": "GB",
+          "expr": "P*bits/8*1.1",
+          "digits": 1,
+          "lo": 1.1,
+          "hi": 140.8
+         },
+         {
+          "id": "free",
+          "label": "Left over on a 16 GB budget laptop",
+          "unit": "GB",
+          "expr": "16-size",
+          "digits": 1,
+          "lo": -124.80000000000001,
+          "hi": 14.9
+         },
+         {
+          "id": "speed",
+          "label": "Tokens per second, at best",
+          "unit": "",
+          "expr": "80/(P*1*bits/8)",
+          "digits": 0,
+          "lo": 0.625,
+          "hi": 80.0
+         }
+        ],
+        "goal": {
+         "target": "speed",
+         "min": 15.0,
+         "max": 40.0,
+         "text": "Get typing speed to at least 15 tokens/s",
+         "success": "Smaller models in 4-bit fit cleanly inside 16 GB, jumping from a crawl to 20+ tokens a second."
+        },
+        "template": "model_memory",
+        "view": {
+         "kind": "memory",
+         "size": "size",
+         "speed": "speed",
+         "vram": 16.0,
+         "device": "a 16 GB budget laptop",
+         "model": "a 32B local model"
+        }
+       }
+      ],
+      "takeaway": "Clever tricks fit giant models on cheap laptops, but memory bandwidth decides if you get answers before lunch."
+     }
+    ],
+    "words": [
+     {
+      "term": "Key predistribution",
+      "means": "Loading each device with slices of one hidden master table for offline checks."
+     },
+     {
+      "term": "Reverse-engineering",
+      "means": "Digging through compiled device software to locate hidden data or instructions."
+     },
+     {
+      "term": "Public-key cryptography",
+      "means": "Pairing a public key with a private one so one leak stays contained."
+     },
+     {
+      "term": "Memory bandwidth",
+      "means": "How fast data can travel between storage or memory and the processor."
+     },
+     {
+      "term": "Mixture of experts",
+      "means": "An AI design that wakes up only a tiny specialist slice per word."
+     },
+     {
+      "term": "Token",
+      "means": "A word or word-piece that an AI reads or writes one at a time."
+     }
+    ],
+    "chips": [
+     "More like this hardware deep-dive",
+     "Too early without primary source",
+     "Loved the algebra explanation",
+     "Skip the Reddit thread drama"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Why does collecting private keys from hundreds of different monitor models threaten HDCP's key-predistribution system?",
+     "options": [
+      "It lets the AI invent new encryption math that replaces the master grid.",
+      "Each key provides independent equations from the same hidden master table; enough keys let you solve for the grid and forge keys.",
+      "It physically damages the monitor chips so they stop enforcing copy protection.",
+      "It forces the licensing authority to issue a software update over the internet."
+     ],
+     "answer": 1,
+     "explain": "Each monitor holds a weighted slice of the same hidden master table. With enough independent devices, an attacker can set up and solve simultaneous equations to reconstruct the grid.",
+     "segment": "Breaking Screen Copy Protection With Three Hundred Monitors"
+    },
+    {
+     "q": "According to the hosts, what is the most plausible role of an AI agent in the claimed HDCP crack, and what is unverified about the newer HDCP claim?",
+     "options": [
+      "The AI invented a new public-key algorithm, and the newer HDCP version is proven vulnerable to it.",
+      "The AI physically probed monitor chips with lasers, and the newer version uses the same shared table as the older one.",
+      "The AI likely automated tedious firmware reverse-engineering and key extraction, while whether it broke the newer public-key version remains unverified without the primary write-up.",
+      "The AI connected to the internet to download leaked keys, and the newer version has no private keys at all."
+     ],
+     "answer": 2,
+     "explain": "Solving simultaneous equations from extracted keys is textbook math; AI's value is in automating messy reverse-engineering across many firmware files. The newer HDCP added public-key cryptography specifically to prevent this, so the claim is unverified.",
+     "segment": "Breaking Screen Copy Protection With Three Hundred Monitors"
+    },
+    {
+     "q": "How does a mixture-of-experts architecture allow a 1.1-trillion-parameter model to run on a laptop with only 16 GB of memory?",
+     "options": [
+      "It activates only about 3% of the model's data for each token, keeping the rest on storage until needed.",
+      "It deletes 97% of the parameters permanently before loading.",
+      "It compresses the model into a four-bit format that fits entirely in RAM.",
+      "It runs the model on a remote server and streams only the video output to the laptop."
+     ],
+     "answer": 0,
+     "explain": "For each token, only a handful of expert sub-networks are woken up, so the system streams just the needed weights from drives instead of loading the whole model into memory.",
+     "segment": "Can a Cheap Laptop Really Run a Giant Model Offline?"
+    },
+    {
+     "q": "What was the hosts' verdict on running the trillion-parameter model offline on a budget laptop?",
+     "options": [
+      "Total hype, because it cannot run at all without an internet connection.",
+      "Right: it is faster than cloud models and ready for everyday coding assistants.",
+      "Wrong: the blog post was proven fabricated by independent benchmarks.",
+      "Half-right: it technically bypasses memory capacity via streaming and MoE, but hits a memory-bandwidth wall making it impractically slow."
+     ],
+     "answer": 3,
+     "explain": "The hosts confirmed the offline streaming works but noted speeds around one token every 5–10 seconds, far too slow for interactive use, making it a 'can' vs 'should' engineering demo.",
+     "segment": "Can a Cheap Laptop Really Run a Giant Model Offline?"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-14_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-13_evening_1500.mp3",
    "title": "Sunday - 13 Dec: Anthropic Company Strategy and Governance",
    "label": "Sunday 13 Dec evening deep dive",
