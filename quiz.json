@@ -12,6 +12,216 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-15_evening_1500.mp3",
+   "title": "Evening - 15 Dec: Verifying mathematical proofs with AI in the Lean theorem prover",
+   "label": "Tuesday 15 Dec evening",
+   "date": "2026-12-15",
+   "edition": "evening",
+   "published": "2026-12-15T15:00:12.845340+05:30",
+   "duration": 1032,
+   "theme": "How AI-assisted formal verification works in Lean, and what an LLM memory calculator actually tells you about running models locally",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Verifying mathematical proofs with AI in the Lean theorem prover",
+     "category": "concept"
+    },
+    {
+     "title": "What an LLM memory calculator really measures for local inference",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "bench",
+    "title": "Verifying AI Math With A Tiny Kernel",
+    "brief": "You stress-test the verification pipeline where AI writes proofs and a tiny kernel judges them.",
+    "segments": [
+     {
+      "title": "Verifying mathematical proofs with AI in the Lean theorem prover",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "lab",
+        "text": "Each project faces 6 verification checks. Raise reliability until 85% clear all.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Each check works",
+          "unit": "%",
+          "min": 80.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 92.0
+         },
+         {
+          "id": "n",
+          "label": "Checks in a project",
+          "unit": "",
+          "min": 1.0,
+          "max": 8.0,
+          "step": 1.0,
+          "value": 6.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "ok",
+          "label": "Whole project works",
+          "unit": "%",
+          "expr": "100*(p/100)^n",
+          "digits": 1,
+          "lo": 16.77721600000001,
+          "hi": 99.9
+         },
+         {
+          "id": "fails",
+          "label": "Projects that fail, of 100",
+          "unit": "",
+          "expr": "100-ok",
+          "digits": 0,
+          "lo": 0.09999999999999432,
+          "hi": 83.22278399999999
+         }
+        ],
+        "chart": {
+         "x": "n",
+         "y": [
+          "ok"
+         ]
+        },
+        "goal": {
+         "target": "ok",
+         "min": 85.0,
+         "max": 100.0,
+         "text": "Get 85 of 100 projects through every check",
+         "success": "Small check failures multiply; 92% per step yields only 60% perfect projects. Need 97%+ reliability."
+        },
+        "template": "chain",
+        "view": {
+         "kind": "runs",
+         "p": "p",
+         "n": "n",
+         "step": "check",
+         "run": "project"
+        }
+       }
+      ],
+      "takeaway": "Kernel verifies proof object; humans must validate the statement matches the intended mathematics."
+     },
+     {
+      "title": "What an LLM memory calculator really measures for local inference",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What stores key and value vectors per layer per token?",
+        "clues": [
+         "Grows with context and batch, storing two vectors per attention layer per token.",
+         "It's the model's working memory, letting each new token attend to all previous ones.",
+         "Qwen3 8B needs 144 KiB per token at BF16; 32K context takes 4.5 GiB."
+        ],
+        "options": [
+         "Key-value cache",
+         "Model weights",
+         "Intermediate tensors",
+         "Allocator reserve"
+        ],
+        "answer": 0,
+        "why": "Sarah defines it as the attention memory storing key and value vectors per layer per token, growing with context."
+       }
+      ],
+      "takeaway": "Calculator checks if model fits in VRAM; doesn't predict speed or account for offloading tricks."
+     }
+    ],
+    "words": [
+     {
+      "term": "Lean kernel",
+      "means": "Tiny trusted core that checks every logical inference step"
+     },
+     {
+      "term": "Mathlib",
+      "means": "Massive community library of pre-verified mathematical building blocks"
+     },
+     {
+      "term": "Formalization",
+      "means": "Translating human mathematics into machine-checkable Lean code"
+     },
+     {
+      "term": "KV cache",
+      "means": "The model's working memory storing key/value vectors for each prior token."
+     },
+     {
+      "term": "Mixture of experts",
+      "means": "Architecture where only a small subset of parameters activates per token."
+     },
+     {
+      "term": "Quantization",
+      "means": "Compressing model weights to fewer bits (e.g., 4-bit) to save memory."
+     }
+    ],
+    "chips": [
+     "More on the obfuscation problem",
+     "Go deeper on Mathlib",
+     "Less jargon, more mechanics",
+     "Love the CNC analogy"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the Lean workflow described, what does the kernel's acceptance of a proof actually guarantee?",
+     "options": [
+      "The Lean statements correctly capture the intended mathematical meaning of theorems like the ABC conjecture",
+      "Every inference step type-checks against the loaded axioms and definitions",
+      "The proof is readable enough for other mathematicians to build on it",
+      "The LLM generated the entire proof autonomously without human input"
+     ],
+     "answer": 1,
+     "explain": "The script states the kernel only checks the proof object relative to the axioms and definitions loaded; whether the statements match the intended mathematics is a separate human validation question.",
+     "segment": "Verifying mathematical proofs with AI in the Lean theorem prover"
+    },
+    {
+     "q": "Despite the Lean kernel accepting all forty-one proofs, why does the script compare the obfuscated code to a CNC program with no comments or subroutine names?",
+     "options": [
+      "The kernel rejects code that lacks meaningful theorem names",
+      "Obfuscated proofs violate Lean's three standard axioms",
+      "The part cuts correctly, but the design intent cannot be audited or modified without a readable narrative",
+      "Independent checkers at MIT could not reproduce the build timestamps"
+     ],
+     "answer": 2,
+     "explain": "The script says you can run the CNC program but cannot modify it or audit design intent; similarly, valid but unreadable proofs are a maintenance nightmare and cannot be built upon socially.",
+     "segment": "Verifying mathematical proofs with AI in the Lean theorem prover"
+    },
+    {
+     "q": "What does the LLM memory calculator's \"fits on X GB\" verdict primarily tell you?",
+     "options": [
+      "The model's static memory footprint should load without an out-of-memory error",
+      "The model will produce usable tokens per second on that GPU",
+      "The model has passed production validation for local inference",
+      "The model's quantized weights exactly match the calculator's bit assumptions"
+     ],
+     "answer": 0,
+     "explain": "The script describes the calculator as a static footprint estimate for weights, KV cache, and reserve; it explicitly says \"fits\" means no OOM, not usable throughput.",
+     "segment": "What an LLM memory calculator really measures for local inference"
+    },
+    {
+     "q": "Why could some commenters run models larger than the calculator recommends?",
+     "options": [
+      "The calculator uses decimal gigabytes instead of binary gibibytes",
+      "Real inference engines can only run models smaller than the calculator's recommendation",
+      "The calculator underestimates the ten-percent reserve for intermediate tensors",
+      "Real engines can offload inactive experts and n-gram tables to CPU/SSD and use sliding-window attention, which the calculator does not fully model"
+     ],
+     "answer": 3,
+     "explain": "The script says the calculator omits architecture-specific optimizations like expert offloading and sliding windows, explaining why some users run bigger models than recommended at a bandwidth cost.",
+     "segment": "What an LLM memory calculator really measures for local inference"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-15_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-15_morning_0600.mp3",
    "title": "Morning - 15 Dec: Testing a Fast New Open Model Against the Hype",
    "label": "Tuesday 15 Dec morning",
@@ -3201,196 +3411,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-09_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-08_evening_1500.mp3",
-   "title": "Evening - 8 Dec: Can an Open Speech Model Match Paid Services?",
-   "label": "Tuesday 08 Dec evening",
-   "date": "2026-12-08",
-   "edition": "evening",
-   "published": "2026-12-08T15:00:12.302424+05:30",
-   "duration": 1164,
-   "theme": "Open-weight speech recognition benchmarks and learned iterative solvers for physical simulation.",
-   "writer": "Gemini 4 Hydrogen",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Can an Open Speech Model Match Paid Services?",
-     "category": "thread"
-    },
-    {
-     "title": "When Neural Networks Learn to Simulate Cloth",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Benchmark Scores vs Your Audio",
-    "brief": "You audit Cohere's claims: each card is a record to probe, wrong statements are findings.",
-    "segments": [
-     {
-      "title": "Can an Open Speech Model Match Paid Services?",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each term to its plain meaning.",
-        "pairs": [
-         [
-          "Word error rate",
-          "Percent of words wrong"
-         ],
-         [
-          "Apache 2.0 license",
-          "Free commercial use, no per-minute fee"
-         ],
-         [
-          "Hallucination",
-          "Model invents words not spoken"
-         ],
-         [
-          "Code-switching",
-          "Speaker mixes languages mid-sentence"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "Public benchmarks hide how models fail on your jargon—test on your own audio first."
-     },
-     {
-      "title": "When Neural Networks Learn to Simulate Cloth",
-      "bet": {
-       "claim": "The cloth solver learns zero-penetration guarantees without ever seeing a penetration example.",
-       "truth": true,
-       "why": "It interleaves a classic truncation step between learned updates; the network learns to work with it, not fight it."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the chain from cloth stiffness to NeDO's breakthrough",
-        "items": [
-         "Warp/weft threads stiff, shear/bend soft → huge condition number",
-         "Implicit Euler minimizes incremental potential each frame",
-         "Classic solvers need thousands of iterations to converge",
-         "Tiny GNN learns update direction from residual alone"
-        ],
-        "why": "Stiffness ratios make the linear system ill-conditioned; implicit Euler frames it as energy minimization; traditional solvers stall; NeDO's GNN learns to navigate the energy landscape directly."
-       },
-       {
-        "type": "clues",
-        "q": "What is the network's training loss function?",
-        "clues": [
-         "It's not a dataset of correct cloth shapes.",
-         "The loss is the very energy the solver minimizes each frame.",
-         "Implicit Euler's incremental potential — no labels, just physics."
-        ],
-        "options": [
-         "A curated trajectory dataset",
-         "The incremental potential energy",
-         "Penetration penalty terms only",
-         "Ground-truth vertex positions"
-        ],
-        "answer": 1,
-        "why": "NeDO trains on the incremental potential itself — the scalar energy implicit Euler minimizes. No teacher solver, no ground-truth trajectories. Pure optimization without labeled data."
-       }
-      ],
-      "takeaway": "A tiny graph network learns cloth physics by minimizing energy directly — no labeled data, zero penetrations, broad generalization."
-     }
-    ],
-    "words": [
-     {
-      "term": "Word error rate",
-      "means": "Share of transcribed words that are incorrect, lower is better."
-     },
-     {
-      "term": "Hallucination",
-      "means": "Model confidently writes words that were never in the audio."
-     },
-     {
-      "term": "Apache 2.0",
-      "means": "Permissive open license allowing free commercial use and modification."
-     },
-     {
-      "term": "Code-switching",
-      "means": "Switching between languages within one conversation or sentence."
-     },
-     {
-      "term": "Incremental potential",
-      "means": "The energy implicit Euler minimizes each frame to find the next state."
-     },
-     {
-      "term": "Condition number",
-      "means": "Ratio of largest to smallest eigenvalue; high means the system is hard to solve."
-     },
-     {
-      "term": "Preconditioner",
-      "means": "A matrix that reshapes a problem so standard iterations converge faster."
-     },
-     {
-      "term": "Message passing",
-      "means": "How graph networks share information: each vertex updates from its neighbors."
-     }
-    ],
-    "chips": [
-     "Test on your audio first",
-     "Leaderboards miss domain jargon",
-     "No hardware specs given",
-     "Hallucination example nailed it"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the discussion, why might a new open-weight speech model top public leaderboards yet underperform an older model like Whisper on a developer's internal benchmark?",
-     "options": [
-      "The new model uses a permissive Apache 2.0 license, which legally restricts commercial use in regulated industries.",
-      "The new model is heavily tuned to public test sets and can hallucinate plausible-sounding words on niche jargon or noisy audio, whereas older models fail more predictably.",
-      "Public leaderboards measure only text-to-speech, not speech-to-text accuracy.",
-      "The older Whisper model was trained on more European languages, giving it an unfair accuracy advantage."
-     ],
-     "answer": 1,
-     "explain": "The hosts note that models optimized for public benchmarks can hallucinate plausible-sounding words on niche jargon or noisy audio, while older models like Whisper tend to fail more visibly, making private internal benchmarks more revealing for production use.",
-     "segment": "Can an Open Speech Model Match Paid Services?"
-    },
-    {
-     "q": "Cohere claims its full model achieves about 4.4% word error rate on public English test sets. What is the main reason the hosts say this does not yet prove it beats all paid services?",
-     "options": [
-      "Word error rate only measures punctuation accuracy, not word accuracy.",
-      "4.4% WER is worse than human transcription, so it cannot be commercialized.",
-      "The numbers come from Cohere’s own blog and partner quotes, not an independent audit, and a newer Microsoft update is missing from the comparison.",
-      "The metric was calculated on synthetic audio rather than real recordings."
-     ],
-     "answer": 2,
-     "explain": "Cohere’s accuracy figures come from its own announcement and partner quotes rather than an independent audit, and the comparison omits Microsoft’s newer model update, so the leaderboard win is not yet a proven commercial advantage.",
-     "segment": "Can an Open Speech Model Match Paid Services?"
-    },
-    {
-     "q": "In NeDO, why does simulating cloth require solving a difficult linear system each frame under implicit Euler?",
-     "options": [
-      "Cloth has uniform stiffness in all directions, making the energy function flat and impossible to minimize.",
-      "Warp and weft threads are stiff while shear and bend are soft, creating a system matrix with a very high condition number.",
-      "Implicit Euler requires explicit time steps that are too small for GPUs to handle in real time.",
-      "The neural network must first classify the fabric type before any physics can be computed."
-     ],
-     "answer": 1,
-     "explain": "Cloth combines stiff warp/weft threads with soft shear and bend modes, spreading eigenvalues over orders of magnitude and making the implicit-Euler linear system ill-conditioned and slow to converge.",
-     "segment": "When Neural Networks Learn to Simulate Cloth"
-    },
-    {
-     "q": "How does NeDO maintain physically valid, penetration-free iterations without using labeled ground-truth trajectories?",
-     "options": [
-      "It interleaves a classic penetration-truncation step that clamps the energy gradient where triangles would cross, so every iterate stays valid.",
-      "It trains on thousands of simulated “correct” cloth animations and replays the closest match at runtime.",
-      "It rejects any update that increases the residual and restarts from the previous frame.",
-      "It relies on the graph neural network to predict intersections before they happen and avoid them entirely."
-     ],
-     "answer": 0,
-     "explain": "NeDO interleaves a classic penetration-truncation step between learned updates, clamping the energy gradient where triangles would cross so every iterate remains physically valid without needing labeled trajectories.",
-     "segment": "When Neural Networks Learn to Simulate Cloth"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-08_evening_1500.txt"
   }
  ]
 }
