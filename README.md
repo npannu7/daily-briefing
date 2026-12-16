@@ -1,6 +1,7 @@
 # Weights & Measures
 
-A personal two-host podcast built from AI and science discussions on Reddit, checked against the evidence.
+A personal two-host podcast built from AI and science discussions on Reddit, Hacker News and Lemmy, checked
+against the evidence.
 At zero cost by default:
 
 - **Monday–Saturday:** two 20-minute episodes for the commute, ready by **09:00 and 18:00 IST** (normally about
@@ -42,8 +43,15 @@ the first three turns, not at the end. If the web search could not be run that d
 | **Weights and Measures** (`daily_briefing.yml`) | checks every 30 minutes | Makes the edition that is due: scores the pool, checks stories against trusted sources, writes the script, voices it and publishes. A check with nothing to do ends in a few seconds. |
 | **Check models** (`check_models.yml`) | button, and on every push of model code to a `claude/` branch | One small test of every model, without making an episode (about 25 free requests). The run page shows a table of what works, and the artifact `voice-samples` has one sentence per host from each Fish model. |
 
-**Reddit blocks GitHub's servers** (every hourly request since late November 2026), so the episodes have been
-built from Hacker News. A home computer can collect Reddit instead and upload it: `collector/HOME_PC.md`, about
+**Discussions come from three places.** Reddit (the pool above), plus, in every episode since 16 Dec 2026,
+**Hacker News** (up to 25 AI and 12 science threads from the last 36 hours, with their top comments) and
+**Lemmy** (an open, Reddit-like forum with a free API; by default the science communities on lemmy.world and
+lemmy.ml and technology on lemmy.world, `LEMMY_COMMUNITIES`). Neither needs a key or blocks GitHub. Threads on
+the same link are merged into one story, and all of them are scored together.
+
+**Reddit blocks GitHub's servers** (every hourly request since late November 2026). From then until 16 Dec the
+episodes were built from Hacker News alone, and only from its AI threads, so the science half of the show had
+nothing to choose from. A home computer can collect Reddit instead and upload it: `collector/HOME_PC.md`, about
 ten minutes, once. The hourly collector keeps trying and, since 16 Dec 2026, tries again the next hour after a
 refusal instead of waiting three hours.
 
@@ -151,8 +159,10 @@ At the top of the play page, one line says whether the show's machinery is worki
 - 🔴 **Needs you**: nothing did a job, Reddit has given no data for a day, a key was refused, or no episode run
   has finished for 18 hours. The row says what to do.
 
-Tap it for one row per job (writing, fact check, card repair, thread scoring, voices, Reddit, free limits) with
-each model it tried, whether a model had to check its own writing, and a link to the run's log. Each episode run
+Tap it for one row per job (writing, fact check, card repair, thread scoring, voices, Reddit, sources, free
+limits) with each model it tried, whether a model had to check its own writing, and a link to the run's log.
+The **Sources** row gives the threads from Reddit, Hacker News and Lemmy, and how many stories were about
+science; it turns yellow when there were none, so the episode is AI only. Each episode run
 writes it into `quiz.json`.
 
 ### One-tap feedback
@@ -202,7 +212,8 @@ shown only when a card was dropped, so a story does not end up with a single car
 ## Files you edit
 
 - `due.py`: when each edition starts and should be ready (or set `MORNING_START` / `EVENING_START` below).
-- `subreddits.txt`: which subreddits, with weights and subject (`ai` or `science`).
+- `subreddits.txt`: which subreddits, with weights and subject (`ai` or `science`). Hacker News and Lemmy titles
+  are sorted into AI or science by their words (a new climate model is science, not AI).
 - `interests.txt`: what you personally want more of. Matching threads rank higher.
 - `feeds.txt`: trusted outlets used to confirm stories (Hugging Face Daily Papers and Hacker News are built in).
 
@@ -286,4 +297,5 @@ Optional variables:
 | `CODER_MODELS` | `openrouter:free,…` | Models that repair game cards (the free coding models first) |
 | `WEB_CHECK_MODEL` | `gemini:gemini-4-hydrogen` | Web check for claims found only on Reddit (Gemini with Google Search). An OpenRouter decision model can be named instead. `off` disables it |
 | `SCORING` | `auto` | `batch` or `decisions` |
+| `LEMMY_COMMUNITIES` | `lemmy.world/science\|2\|science,lemmy.ml/science\|2\|science,lemmy.world/technology\|1\|auto` | Lemmy communities read each episode: `server/community\|weight\|subject`, comma-separated. `auto` sorts each title into AI or science. Empty value = the default |
 | `FISH_VOICE_A`, `FISH_VOICE_B` | set | Fish Audio voice ids for Sarah and Laura |
