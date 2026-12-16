@@ -6,7 +6,7 @@ checked against the evidence. One run = one episode.
 Pipeline
   1. COLLECT  - Reddit threads from the subreddits in subreddits.txt, gathered hourly through the day by
                 the Collect Reddit workflow (about one request a minute; comments re-read once a thread
-                has matured). Also: reddit/latest.json from the office-PC collector if present.
+                has matured). Also: reddit/latest.json from the home-PC collector if present.
                 Fallbacks: direct Reddit RSS, then Hacker News discussions.
   2. SCORE    - free decision models rate every thread (relevant? substantial? level? needs fact-checking?
                 hype?); the rest in one batched call. Duplicates across subreddits are merged.
@@ -152,38 +152,51 @@ GEMINI_HELPER_RESERVE = 3   # helpers and the coder may use Gemini only while th
 # How long the model reasons before it writes: low | medium | high | xhigh (the model's own default is high).
 # Medium keeps an episode inside its 40 minutes; Gemini 4 requires the setting to be sent.
 GEMINI_THINKING = (os.getenv("GEMINI_THINKING") or "medium").strip().lower()
-# OpenRouter free models (each model's page read on 13 Nov 2026). "openrouter:free" in a chain expands to these,
+# OpenRouter free models (the free list read on 15 Dec 2026). "openrouter:free" in a chain expands to these,
 # then to any other free model OpenRouter lists. OPENROUTER_FREE_MODELS replaces these lists.
-# Nemotron 3 Super lost its free version on 2 Nov 2026 (HTTP 404 "unavailable for free"); Nemotron 3.5 Super VL
-# (same family, 120B / 12B active) takes its place. ERNIE 5.5 Flash Preview (free since 10 Nov, 1M context, JSON
-# schema, about 200 tokens a second) is the newest fallback. Not used: Inkling 2 Small (its free endpoint is for
-# agent harnesses only), LiquidAI's small models (LFM2.5 left on 13 Nov), Dots3-Note (leaves 31 Dec 2026).
-FREE_WRITERS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3.5-super-vl:free",
-                "baidu/ernie-5.5-flash-preview:free", "google/gemma-4-31b-it:free"]
-FREE_HELPERS = ["nvidia/nemotron-3.5-super-vl:free", "baidu/ernie-5.5-flash-preview:free",
-                "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"]
-# Checking facts and puzzles. Apodex 1.1 Mini was first here for one day: OpenRouter answered HTTP 404 "no longer
-# available: no provider serves this model" in both runs of 14 Nov 2026.
-FREE_CHECKERS = ["nvidia/nemotron-3.5-super-vl:free", "baidu/ernie-5.5-flash-preview:free",
+# Gone from the free list by 15 Dec 2026: ERNIE 5.5 Flash Preview (failed five runs in a row first), Particle-1,
+# North Mini Code and Flint 1.0 - the last three were every free card-repair model, so only Gemini was left.
+# New: GLM 5.3 (Z.ai, large reasoning model), Muse Ember 1.1 (Meta, fast, JSON schema), Flint 1.1 (coding).
+# Not used: LiquidAI LFM (may train on prompts), ScaleDown Toolcall (never writes text), Nano Omni (built for
+# image, audio and video input).
+FREE_WRITERS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "z-ai/glm-5.3:free", "nvidia/nemotron-3.5-super-vl:free",
+                "google/gemma-4-31b-it:free"]
+FREE_HELPERS = ["nvidia/nemotron-3.5-super-vl:free", "z-ai/glm-5.3:free", "meta/muse-ember-1.1:free",
+                "google/gemma-4-31b-it:free"]
+# Checking facts and puzzles: a different family from the main writer (Nemotron 3 Ultra) first.
+FREE_CHECKERS = ["z-ai/glm-5.3:free", "nvidia/nemotron-3.5-super-vl:free", "meta/muse-ember-1.1:free",
                  "google/gemma-4-31b-it:free"]
-# Coding models: Particle-1 enforces a JSON schema; North Mini Code and Flint are trained for exact edits.
-FREE_CODERS = ["particle-ai/particle-1:free", "cohere/north-mini-code:free", "recursive/flint-v1.0:free",
-               "baidu/ernie-5.5-flash-preview:free"]
-# Free models without a JSON mode: asked for JSON in the prompt only.
-NO_JSON_MODE = ("nemotron-3-ultra", "nemotron-3.5-lightning", "nano-omni", "inkling", "laguna", "north-mini", "ling-")
+# Repairing game cards: models that follow a JSON schema strictly.
+FREE_CODERS = ["recursive/flint-v1.1:free", "meta/muse-ember-1.1:free", "z-ai/glm-5.3:free"]
+# Free models without a JSON mode (no "response_format" on their OpenRouter page): asked for JSON in the prompt only.
+NO_JSON_MODE = ("nemotron-3-ultra", "nemotron-3.5-lightning", "nano-omni")
+# How long a free model may reason before it answers. OpenRouter counts reasoning inside max_tokens, so a model
+# that reasons by default can spend the whole allowance thinking and answer with nothing: Nemotron 3.5 Super VL
+# and Lightning returned 0 words on every script check of 15 Dec 2026 (8 calls, 12-16 minutes an episode).
+# GLM 5.3 always reasons and defaults to its longest effort, so it is asked for the shortest. Nemotron 3 Ultra,
+# which writes most scripts and answers, keeps its own setting.
+FREE_REASONING = {"z-ai/glm": {"effort": "low"}, "nemotron-3.5": {"max_tokens": 4000},
+                  "muse-ember": {"effort": "low"}}
 # Never picked automatically from OpenRouter's free list: coding-only, guardrail, tiny, audio, decision-only or
-# retiring models.
-NOT_FOR_WRITING = r"safety|lyria|code|flint|particle|inkling|liquid|lfm|omni|span-|decider|decisions|heygen|fish-audio|dots-3"
+# tool-call-only models, models that may train on prompts, and "~" aliases (they repeat a listed model).
+NOT_FOR_WRITING = (r"safety|lyria|code|flint|particle|inkling|liquid|lfm|omni|span-|decider|decision|heygen|"
+                   r"fish-audio|dots-3|toolcall|^~")
 # Decisions: typed questions about one item (a yes/no probability, a choice, a level on a scale). Used to score
 # each thread and to choose the play page's templates. Perplexity's Decider models (free since 12 Nov 2026) are
 # made for exactly this - they return calibrated probabilities instead of text - and come first. The Nemotron
 # chat models answer the same questions as JSON when the Deciders are unavailable (Lightning took about 50 s a
 # thread and often returned no answers). Threads nobody scored are scored in one batched call.
+# LingDT Decision Fast (Ant Digital, free) is the third decision model since 16 Dec 2026; Lightning was dropped
+# (it answered nothing to the script checks of 15 Dec).
 DECISION_MODELS = [m.strip() for m in (os.getenv("DECISION_MODELS") or
                    "perplexity/pplx-decider-flash-v1.3:free,perplexity/pplx-decider-v1.3:free,"
-                   "nvidia/nemotron-3.5-lightning:free,nvidia/nemotron-3.5-super-vl:free").split(",") if m.strip()]
+                   "antdigital/lingdt-decision-fast-1.0:free,nvidia/nemotron-3.5-super-vl:free").split(",") if m.strip()]
 # Models that only answer through OpenRouter's Decisions API (they do not generate text), even when free.
-DECISIONS_ONLY = ("respan/", "perplexity/pplx-decider", "parallel/decisions")
+DECISIONS_ONLY = ("respan/", "perplexity/pplx-decider", "~perplexity/pplx-decider", "parallel/decisions",
+                  "antdigital/lingdt-decision")
+# The Decisions API moved from /api/alpha to /api/v1 (OpenRouter's model pages, Dec 2026). The old address is
+# tried when the new one answers 404 or 405.
+DECISIONS_URLS = ["https://openrouter.ai/api/v1/decisions", "https://openrouter.ai/api/alpha/decisions"]
 # The web check: is a claim found only on Reddit reported anywhere else, and on which pages? "gemini:<model>"
 # asks Gemini with its Google Search tool; any other name is an OpenRouter decision model; "off" disables it.
 # Parallel Decisions Fast did this until 14 Nov 2026, when OpenRouter stopped offering it free (HTTP 404
@@ -206,7 +219,11 @@ TTS_ENGINE = (os.getenv("TTS_ENGINE") or "auto").lower()   # auto | gemini | fis
 GEMINI_TTS_DAILY = int(os.getenv("GEMINI_TTS_DAILY") or 10)
 TTS_CHUNK_WORDS = int(os.getenv("TTS_CHUNK_WORDS") or 700)
 TTS_MAX_CHUNK_WORDS = int(os.getenv("TTS_MAX_CHUNK_WORDS") or 1100)
-FISH_MODEL = os.getenv("FISH_MODEL") or "fish-audio/s2.1-pro-free:free"
+# Fish Audio S3 Pro (free on OpenRouter since Dec 2026, better naturalness and accuracy than S2.1) first; S2.1 Pro
+# Free, the voice of every episode until 16 Dec 2026, takes over when S3 refuses a request (same voices).
+# FISH_MODEL names one model or a comma-separated list, to go back without a code change.
+FISH_MODELS = [m.strip() for m in (os.getenv("FISH_MODEL") or
+               "fish-audio/s3-pro:free,fish-audio/s2.1-pro-free:free").split(",") if m.strip()]
 # Playback speed per host after Fish renders it (pitch unchanged): Sarah a touch brisker so she sounds awake.
 # Pace feedback ("too fast" / "too slow") moves both a few percent from here (see apply_pace).
 FISH_TEMPO_BASE = [float(os.getenv("FISH_TEMPO_A") or 1.08), float(os.getenv("FISH_TEMPO_B") or 1.0)]
@@ -305,6 +322,10 @@ HEALTH = {}
 COOLING = set()
 COOL_HOURS = 16
 QUOTA = set()   # stopped by a rate or spending limit (HTTP 429/402): out for this run, but not unhealthy
+# For the health bar on the play page (see health_report).
+LAST_WHY = {}       # model -> why its last failed call failed
+TRIED = {}          # role -> models asked this run, in order
+HEALTH_NOTES = []   # (job, text): things worth showing that are not a model's own failure
 
 
 def load_health(state):
@@ -341,6 +362,7 @@ def model_failed(model, why, limit):
     """Count a failed call. After `limit` in a row the model is skipped for the rest of this run, so an
     overloaded or rate-limited model costs a few minutes once instead of on every later call."""
     with _FAIL_LOCK:
+        LAST_WHY[model] = why
         FAIL_STREAK[model] += 1
         n = FAIL_STREAK[model]
         drop = n >= limit and model not in DEAD
@@ -394,7 +416,8 @@ def spent_today():
 
 def nice_model(model):
     names = {"gemini-4-hydrogen": "Gemini 4 Hydrogen", "google/gemini-4-hydrogen": "Gemini 4 Hydrogen",
-             "anthropic/claude-haiku-5.5": "Claude Haiku 5.5"}
+             "anthropic/claude-haiku-5.5": "Claude Haiku 5.5", "fish-audio/s3-pro:free": "Fish Audio S3 Pro (free)",
+             "fish-audio/s2.1-pro-free:free": "Fish Audio S2.1 Pro (free)"}
     return names.get(model, model.split("/")[-1].replace(":free", " (free)"))
 
 
@@ -563,7 +586,7 @@ def listed_free():
         free = [m for m in data if m.get("id", "").endswith(":free") and (m.get("context_length") or 0) >= 64000
                 and not re.search(NOT_FOR_WRITING, m["id"])
                 and "text" in ((m.get("architecture") or {}).get("output_modalities") or ["text"])]
-        pref = ["nemotron", "ernie", "gemma", "apodex", "deepseek", "qwen", "kimi", "glm", "llama", "mistral"]
+        pref = ["nemotron", "glm", "muse", "gemma", "deepseek", "qwen", "kimi", "llama", "mistral"]
 
         def rank(m):
             mid = m["id"].lower()
@@ -581,7 +604,8 @@ def free_models(role="writer"):
     if role not in _FREE:
         override = [m.strip() for m in os.getenv("OPENROUTER_FREE_MODELS", "").split(",") if m.strip()]
         chosen = override or {"writer": FREE_WRITERS, "checker": FREE_CHECKERS, "coder": FREE_CODERS}.get(role, FREE_HELPERS)
-        extra = [] if override or role == "coder" else [m for m in listed_free() if m not in chosen][:2]
+        # The coder gets one listed model too: on 15 Dec 2026 all four of its own models had left the free list.
+        extra = [] if override else [m for m in listed_free() if m not in chosen][:1 if role == "coder" else 2]
         _FREE[role] = chosen + extra
         log(f"  OpenRouter free models ({role}): {', '.join(_FREE[role]) or 'none'}")
     return _FREE[role]
@@ -597,6 +621,11 @@ def _openrouter(model, prompt, json_mode, role="writer"):
             "temperature": 0.6, "max_tokens": 12000, "usage": {"include": True}}
     if paid:
         body["reasoning"] = {"effort": "low"}
+    else:
+        budget = next((v for k, v in FREE_REASONING.items() if k in model), None)
+        if budget:
+            body["reasoning"] = dict(budget)
+            body["max_tokens"] = 12000 + budget.get("max_tokens", 0)   # the answer keeps its 12000
     if json_mode and not any(k in model for k in NO_JSON_MODE):
         body["response_format"] = {"type": "json_object"}
     r = requests.post("https://openrouter.ai/api/v1/chat/completions", json=body, timeout=(20, 400 if paid else 150),
@@ -615,8 +644,15 @@ def _openrouter(model, prompt, json_mode, role="writer"):
     cost = float((data.get("usage") or {}).get("cost") or 0)
     if cost:
         SPEND.append([dt.datetime.now(TZ).isoformat(), cost])
-    msg = (data.get("choices") or [{}])[0].get("message", {}) or {}
+    choice = (data.get("choices") or [{}])[0] or {}
+    msg = choice.get("message", {}) or {}
     text = re.sub(r"<think>.*?</think>", "", msg.get("content") or "", flags=re.S).strip()
+    if not text:   # say why, so the log shows whether the model spent its allowance reasoning
+        u = data.get("usage") or {}
+        why = (f"empty reply: finish_reason={choice.get('finish_reason') or choice.get('native_finish_reason')}, "
+               f"output tokens={u.get('completion_tokens')}, reasoning tokens="
+               f"{(u.get('completion_tokens_details') or {}).get('reasoning_tokens')}")
+        return 200, "", why
     return 200, text, ""
 
 
@@ -645,13 +681,16 @@ def expand_chain(chain, role="writer"):
     return out
 
 
-def llm(prompt, json_mode=False, min_words=0, label="", role="writer"):
+def llm(prompt, json_mode=False, min_words=0, label="", role="writer", avoid=()):
     """Returns (text, model). role 'writer' = quality chain, 'helper' = free-first chain, 'checker' = the
-    stricter chain that checks puzzles, 'coder' = free coding models that build exact JSON."""
+    stricter chain that checks puzzles, 'coder' = free coding models that build exact JSON. Models in `avoid`
+    (the one that wrote the text being checked) are asked only after every other model has failed."""
     chain = expand_chain({"writer": WRITER_CHAIN, "checker": CHECK_CHAIN, "coder": CODER_CHAIN}.get(role, HELPER_CHAIN), role)
     if not chain:
         raise RuntimeError("No LLM provider configured")
     chain = [c for c in chain if c[1] not in COOLING] + [c for c in chain if c[1] in COOLING]
+    if avoid:
+        chain = [c for c in chain if c[1] not in avoid] + [c for c in chain if c[1] in avoid]
     if role == "writer" and WRITER_PICK and WRITER_PICK[0] in chain:
         chain.remove(WRITER_PICK[0])
         chain.insert(0, WRITER_PICK[0])
@@ -664,6 +703,7 @@ def llm(prompt, json_mode=False, min_words=0, label="", role="writer"):
             try:
                 status, text, err = PROVIDERS[prov](model, prompt, json_mode, role)
             except (requests.RequestException, ValueError, KeyError) as e:
+                note_tried(role, model)
                 if isinstance(e, requests.Timeout) or "timed out" in str(e).lower():
                     # An overloaded model that went silent for minutes (a streamed reply reports this as a
                     # connection error): try the next model instead of waiting another three minutes - and do
@@ -678,6 +718,15 @@ def llm(prompt, json_mode=False, min_words=0, label="", role="writer"):
                     model_failed(model, "connection", 2)
                 time.sleep(8)
                 continue
+            if status != 409:   # 409: skipped to keep free requests for writing - the model was not asked
+                note_tried(role, model)
+            if status == 200 and not (text or "").strip():
+                # An empty answer is a failure: before 16 Dec 2026 it counted as success, so two models that
+                # answered every script check with nothing were never rested and cost 12-16 minutes an episode.
+                log(f"    {label} {prov}:{model}: {err or 'empty reply'} after {time.time() - t0:.0f}s -> next")
+                errors.append(f"{model}: empty")
+                model_failed(model, err or "empty reply", 2)
+                break
             if status == 200:
                 model_ok(model)
                 text = fix_text(text)
@@ -702,6 +751,7 @@ def llm(prompt, json_mode=False, min_words=0, label="", role="writer"):
             if status in (429, 402, 401, 403, 404):
                 log(f"    {model}: HTTP {status} -> skipping for this run | {err[:140]}")
                 DEAD.add(model)
+                LAST_WHY[model] = f"HTTP {status} {err[:80]}"
                 if status in (429, 402):
                     QUOTA.add(model)   # a limit, not a fault: it does not send the model to rest
                 errors.append(f"{model}: {status}")
@@ -804,6 +854,7 @@ Example: {example}"""
             if model not in DEAD:
                 log(f"    decision model {model}: HTTP {status} -> skipping | {err[:160]}")
             DEAD.add(model)
+            LAST_WHY[model] = f"HTTP {status} {err[:80]}"
             return None
         if status in (429, 503) and FREE_DAY_OUT[0] != utc_day() and attempt == 1 and FAIL_STREAK[model] < 3:
             time.sleep(20)   # per-minute limit; wait and try once more
@@ -850,18 +901,25 @@ def norm_answers(answers, questions):
 def decide_api(model, state_obj, questions):
     """OpenRouter's Decisions API: typed answers with calibrated probabilities (no text generation)."""
     free = model.endswith(":free")
-    if free:
-        free_pace()
-    try:
-        r = requests.post("https://openrouter.ai/api/alpha/decisions", timeout=(15, 90),
-                          json={"model": model, "state": state_obj, "questions": questions},
-                          headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}",
-                                   "HTTP-Referer": PAGES_URL, "X-Title": SHOW_TITLE})
-    except requests.RequestException as e:
-        model_failed(model, f"connection: {e}", 6)
-        return None
-    if free:
-        note_free()
+    for url in list(DECISIONS_URLS):
+        if free:
+            free_pace()
+        try:
+            r = requests.post(url, timeout=(15, 90), json={"model": model, "state": state_obj, "questions": questions},
+                              headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}",
+                                       "HTTP-Referer": PAGES_URL, "X-Title": SHOW_TITLE})
+        except requests.RequestException as e:
+            model_failed(model, f"connection: {e}", 6)
+            return None
+        if free:
+            note_free()
+        if r.status_code in (404, 405) and len(DECISIONS_URLS) > 1 and "model" not in r.text[:300].lower():
+            log(f"    Decisions API: {url} answered HTTP {r.status_code} -> using the other address")
+            with _FAIL_LOCK:
+                if DECISIONS_URLS and DECISIONS_URLS[0] == url:
+                    DECISIONS_URLS.append(DECISIONS_URLS.pop(0))   # remember for the rest of the run
+            continue
+        break
     if r.status_code == 200:
         data = r.json()
         cost = float((data.get("usage") or {}).get("cost") or 0)
@@ -885,6 +943,7 @@ def decide_api(model, state_obj, questions):
         if model not in DEAD:
             log(f"    decision model {model}: HTTP {r.status_code} -> skipping | {r.text[:160]}")
         DEAD.add(model)
+        LAST_WHY[model] = f"HTTP {r.status_code} {r.text[:80]}"
         return None
     model_failed(model, f"HTTP {r.status_code} {r.text[:120]}", 6)
     return None
@@ -918,6 +977,7 @@ def decide(state_obj, questions, subject="AI discussion thread"):
         free = model.endswith(":free")
         if free and not free_allowed(1, "helper"):
             return None
+        note_tried("decisions", model)
         if free and not model.startswith(DECISIONS_ONLY):
             ans = decide_chat(model, state_obj, questions, subject)
         elif not free and OPENROUTER_DAILY_USD > 0 and spent_today() >= OPENROUTER_DAILY_USD:
@@ -927,6 +987,114 @@ def decide(state_obj, questions, subject="AI discussion thread"):
         if ans:
             return ans
     return None
+
+
+# =============================== HEALTH ===============================
+# The health bar on the play page: one line (green / amber / red) that opens to one row per job. Green: every
+# model asked did its job. Amber: a model failed and a backup did the job - nothing to do. Red: nothing did the
+# job, or something only the listener can fix. The page turns it red by itself when no run has updated it for
+# 18 hours (a failed run writes nothing).
+HEALTH_RANK = {"idle": 0, "ok": 1, "warn": 2, "act": 3}
+_TRIED_LOCK = threading.Lock()
+
+
+def note_tried(role, model):
+    with _TRIED_LOCK:
+        lst = TRIED.setdefault(role, [])
+        if model not in lst:
+            lst.append(model)
+
+
+def _short(m):
+    return nice_model(m).replace(" (free)", "")
+
+
+def _why(m):
+    why = str(LAST_WHY.get(m) or "failed")
+    if "401" in why:
+        return "key refused (HTTP 401)"
+    if re.search(r"\b404\b", why):
+        return "gone from the free list"
+    if why.startswith("empty reply"):
+        return "empty reply"
+    if why.startswith("HTTP 503") or "high demand" in why:
+        return "overloaded"
+    return why[:50]
+
+
+def job_row(job, roles):
+    models = list(dict.fromkeys(m for r in roles for m in TRIED.get(r, [])))
+    if not models:
+        return {"job": job, "level": "idle", "text": "Not needed this run"}
+    parts, ok, bad = [], 0, []
+    for m in models:
+        if m in QUOTA:
+            parts.append(f"⏸ {_short(m)} (rate limit)")   # a limit resets by itself: not a fault
+        elif m in WORKED and FAIL_STREAK[m] == 0 and m not in DEAD:
+            parts.append(f"✓ {_short(m)}")
+            ok += 1
+        else:
+            parts.append(f"✗ {_short(m)} ({_why(m)})")
+            bad.append(m)
+    row = {"job": job, "level": "act" if not ok else "warn" if bad else "ok", "text": " · ".join(parts)}
+    if row["level"] == "act":
+        row["do"] = ("A key was refused: check the secrets in GitHub (Settings → Secrets and variables → Actions)."
+                     if any("401" in str(LAST_WHY.get(m, "")) for m in bad) else
+                     "No model did this job. If it is still red after the next episode, the free model list needs "
+                     "updating.")
+    return row
+
+
+def health_report(state, engine, reddit_n, source_note):
+    rows = [job_row("Writing", ("writer",)), job_row("Fact check & helpers", ("helper", "checker")),
+            job_row("Card repair", ("coder",)), job_row("Thread scoring", ("decisions",))]
+    own = [c for c in CHECKS if c["own"]]
+    if own:   # a model checking its own writing is not an independent check
+        rows[1]["text"] += f" · a model checked its own writing in {len(own)} of {len(CHECKS)} checks"
+        rows[1]["level"] = max(rows[1]["level"], "warn", key=HEALTH_RANK.get)
+    elif CHECKS:
+        rows[1]["text"] += f" · every check by a different model ({len(CHECKS)})"
+
+    first = FISH_MODELS[0] if FISH_MODELS else ""
+    voice = nice_model(FISH_USED[0]) if engine == "fish" else ENGINE_NAMES.get(engine, engine)
+    notes = [t for j, t in HEALTH_NOTES if j == "voices"]
+    rows.append({"job": "Voices", "text": "✓ " + voice + "".join(f" · ✗ {t}" for t in notes),
+                 "level": "ok" if TTS_ENGINE != "auto" or (engine == "fish" and FISH_USED[0] == first) else "warn"})
+
+    now = dt.datetime.now(dt.timezone.utc)
+    if reddit_n >= 15:
+        rows.append({"job": "Reddit", "level": "ok", "text": f"{reddit_n} threads ({source_note})"})
+    else:
+        try:
+            err = (json.loads(POOL_FILE.read_text(encoding="utf-8")).get("status") or {}).get("error", "")
+        except (OSError, ValueError, AttributeError):
+            err = ""
+        since = state.get("reddit_ok_at", "")
+        try:
+            gap = (now - dt.datetime.fromisoformat(since)).total_seconds() / 3600 if since else 1e9
+        except ValueError:
+            gap = 1e9
+        text = (f"Only {reddit_n} threads - Hacker News added" if reddit_n else "No Reddit data - built from Hacker News")
+        text += f" · last Reddit episode {since[:10]}" if since else ""
+        text += f" · GitHub's requests refused ({err})" if err else ""
+        row = {"job": "Reddit", "level": "act" if not reddit_n and gap >= 24 else "warn", "text": text}
+        if row["level"] == "act":
+            row["do"] = "Reddit blocks GitHub's servers. Set up the home-PC collector (about ten minutes, once)."
+            row["link"] = f"https://github.com/{REPO_FULL}/blob/main/collector/HOME_PC.md"
+        rows.append(row)
+
+    out_today = FREE_DAY_OUT[0] == utc_day()
+    rows.append({"job": "Free limits", "level": "warn" if out_today else "ok",
+                 "text": (f"OpenRouter {free_used()}/{OPENROUTER_FREE_DAILY} today"
+                          + (" - used up, resets 05:30 IST" if out_today else "")
+                          + f" · Gemini {gemini_used()}/{GEMINI_DAILY} today")})
+
+    level = max((r["level"] for r in rows), key=HEALTH_RANK.get)
+    level = "ok" if level == "idle" else level
+    run = os.getenv("GITHUB_RUN_ID")
+    return {"at": now.isoformat(timespec="seconds"), "level": level,
+            "summary": {"ok": "All working", "warn": "Working, on backups", "act": "Needs you"}[level],
+            "rows": rows, **({"log": f"https://github.com/{REPO_FULL}/actions/runs/{run}"} if run else {})}
 
 
 # =============================== STATE ===============================
@@ -1110,14 +1278,14 @@ def memory_text(state, n=8):
 # =============================== 1. COLLECT ===============================
 def load_snapshot():
     if not SNAPSHOT_FILE.exists():
-        return None, "no snapshot from the office PC yet"
+        return None, "no snapshot from the home PC yet"
     snap = json.loads(SNAPSHOT_FILE.read_text(encoding="utf-8"))
     when = dt.datetime.fromisoformat(snap["collected_at"].replace("Z", "+00:00"))
     age = (dt.datetime.now(dt.timezone.utc) - when).total_seconds() / 3600
     if age > SNAPSHOT_MAX_AGE_H:
-        return None, f"office-PC snapshot is {age:.0f} h old"
-    log(f"  office-PC snapshot: {len(snap['posts'])} posts, {age:.1f} h old")
-    return snap, f"office-PC snapshot ({age:.0f} h old)"
+        return None, f"home-PC snapshot is {age:.0f} h old"
+    log(f"  home-PC snapshot: {len(snap['posts'])} posts, {age:.1f} h old")
+    return snap, f"home-PC snapshot ({age:.0f} h old)"
 
 
 def load_pool():
@@ -2289,7 +2457,7 @@ code name). Leaving a detail out is better than naming one more term."""
     USED_BY[nice_model(model)] += 1
     turns = parse_dialogue(text)
     if FACT_CHECK and turns:
-        turns = check_and_revise(seg, turns, sources, target, position, cap)
+        turns = check_and_revise(seg, turns, sources, target, position, cap, writer=model)
     return turns
 
 
@@ -2303,6 +2471,8 @@ EVERYDAY = set(("AI ML GPU CPU RAM API PDF USB SSD LED TV OK US USA UK EU UN FDA
                 "AMD CEO CTO QA QC GMP CAPA ISO MDR CNC CAD FMEA SOP KPI DNA RNA MRI HIV COVID GPS ISS LLM IT "
                 "RSV IIT PC TB GB MB KB").split())
 DID = {}   # what this run really did about the listener's feedback, for the page's "You said -> we did"
+CHECKS = []   # [{"label", "writer", "checker", "own"}] for the health bar
+CARD_WRITERS = set()   # models that wrote this run's game cards: kept out of the card check
 
 
 def depth_votes(state, n=6):
@@ -2345,9 +2515,20 @@ def count_terms(turns, listed=()):
     return out
 
 
-def check_and_revise(seg, turns, sources, target, position, cap=TERM_CAP):
+def note_check(label, writers, checker):
+    """Who checked whose writing: the health bar shows when a model had to check its own work."""
+    writers = {writers} if isinstance(writers, str) else set(writers)
+    own = checker in writers
+    CHECKS.append({"label": label, "writer": ", ".join(sorted(nice_model(w) for w in writers if w)),
+                   "checker": nice_model(checker or ""), "own": own})
+    if own:
+        log(f"    {label}: no other model answered - checked by the model that wrote it")
+
+
+def check_and_revise(seg, turns, sources, target, position, cap=TERM_CAP, writer=""):
     """A second model checks the draft against the sources and counts its specialist terms; the writer fixes
-    what was found; the checker then looks again and corrects what the rewrite left open."""
+    what was found; the checker then looks again and corrects what the rewrite left open. Until 16 Dec 2026 the
+    writer was not kept out: when the free checkers answered nothing, Nemotron 3 Ultra checked its own scripts."""
     script = "\n".join(f"{s}: {t}" for s, t in turns)
     n = turns_words(turns)
     prompt = f"""You are the fact-checker and script editor of a podcast for an engineer listening in the car.
@@ -2379,7 +2560,8 @@ Return JSON only:
   "terms": ["<term>", "..."]}}
 Return an empty "problems" list if the segment is accurate and clear."""
     try:
-        text, _ = llm(prompt, json_mode=True, label=f"check {position}", role="helper")
+        text, checker = llm(prompt, json_mode=True, label=f"check {position}", role="helper", avoid=(writer,))
+        note_check(f"check {position}", writer, checker)
         found = as_obj(parse_json(text), "problems")
         problems = [p for p in found.get("problems") or [] if isinstance(p, dict)]
         listed = [t for t in found.get("terms") or [] if isinstance(t, str)]
@@ -2430,11 +2612,11 @@ Return only the revised dialogue."""
         log(f"    revision too short ({turns_words(revised)} words) - keeping the draft")
         return turns
     if problems or over:
-        revised = recheck(seg, revised, problems, sources, cap, position, note)
+        revised = recheck(seg, revised, problems, sources, cap, position, note, writer=model)
     return revised
 
 
-def recheck(seg, turns, problems, sources, cap, position, note):
+def recheck(seg, turns, problems, sources, cap, position, note, writer=""):
     """Did the rewrite fix what the check found? Until 14 Nov 2026 nobody looked: that evening's checks found
     five and eight problems, the scripts were rewritten and went straight to the voices. Each problem still open
     is corrected in its own turn by the checking model (a second full rewrite would cost a writing request)."""
@@ -2467,7 +2649,8 @@ Return JSON only:
   "terms": ["<term>", "..."]}}
 Return an empty "open" list if everything is fixed."""
     try:
-        text, _ = llm(prompt, json_mode=True, label=f"re-check {position}", role="helper")
+        text, checker = llm(prompt, json_mode=True, label=f"re-check {position}", role="helper", avoid=(writer,))
+        note_check(f"re-check {position}", writer, checker)
         found = as_obj(parse_json(text), "open")
     except Exception as e:
         note["after"] = len(count_terms(turns))
@@ -2714,6 +2897,7 @@ def gemini_tts_chunk(turns):
 
 
 _FISH = None
+FISH_USED = [FISH_MODELS[0] if FISH_MODELS else "fish-audio/s3-pro:free"]   # the Fish model voicing this episode
 
 
 def fish_voices():
@@ -2726,7 +2910,7 @@ def fish_voices():
         try:
             data = requests.get("https://openrouter.ai/api/v1/models?output_modalities=speech", timeout=30,
                                 headers={**UA, "Authorization": f"Bearer {OPENROUTER_API_KEY}"}).json().get("data", [])
-            m = next((x for x in data if x.get("id", "").startswith(FISH_MODEL.split(":")[0])), None)
+            m = next((x for x in data if x.get("id", "").startswith(FISH_USED[0].split(":")[0])), None)
             voices = (m or {}).get("supported_voices") or []
             norm = []
             for v in voices:
@@ -2769,7 +2953,7 @@ def fish_reference(spk):
 
 def fish_turn(spk, text, voices):
     """One spoken turn from Fish Audio (OpenRouter free) as PCM."""
-    body = {"model": FISH_MODEL, "input": text, "response_format": "mp3"}
+    body = {"model": FISH_USED[0], "input": text, "response_format": "mp3"}
     if len(voices) == 2:
         body["voice"] = {A: voices[0], B: voices[1]}[spk]
     else:
@@ -2795,7 +2979,9 @@ def fish_turn(spk, text, voices):
         if r.status_code in (429, 500, 502, 503, 504) and attempt < 3:
             time.sleep(30 if r.status_code == 429 else 10 * attempt)
             continue
-        raise RuntimeError(f"Fish Audio HTTP {r.status_code}: {r.text[:160]}")
+        gen = r.headers.get("X-Generation-Id")   # OpenRouter's id for this request, for troubleshooting
+        raise RuntimeError(f"Fish Audio ({FISH_USED[0]}) HTTP {r.status_code}: {r.text[:160]}"
+                           + (f" | generation {gen}" if gen else ""))
     raise RuntimeError("Fish Audio failed")
 
 
@@ -2906,9 +3092,13 @@ def voice_episode(sections, state, edition):
         chunks = split_chunks(flat, size)
     log(f"  {len(chunks)} voice chunks of up to {size} words")
 
-    # Fish is the standard voice; Gemini (free key) and Edge are fallbacks.
+    # Fish is the standard voice; Gemini (free key) and Edge are fallbacks. Each Fish model is tried for the whole
+    # episode in turn, so a fallback never leaves the hosts sounding different halfway through.
     engines = ["fish", "gemini", "edge"] if TTS_ENGINE == "auto" else [TTS_ENGINE]
-    for engine in engines:
+    steps = [(e, m) for e in engines for m in (FISH_MODELS if e == "fish" else [None])]
+    for engine, fish_model in steps:
+        if fish_model:
+            FISH_USED[:] = [fish_model]
         if engine == "gemini":
             if not GEMINI_API_KEY:
                 continue
@@ -2964,9 +3154,12 @@ def voice_episode(sections, state, edition):
             state["tts_log"] = state.get("tts_log", []) + [dt.datetime.now(TZ).isoformat()] * GEMINI_TTS_DAILY
             log(f"  Gemini TTS quota reached -> next voice | {str(e)[:160]}")
         except Exception as e:
-            if engine == engines[-1]:
+            if (engine, fish_model) == steps[-1]:
                 raise
-            log(f"  {engine} TTS failed ({str(e)[:200]}) -> next voice")
+            log(f"  {fish_model or engine} TTS failed ({str(e)[:200]}) -> next voice")
+            code = re.search(r"HTTP \d{3}", str(e))   # the full error and its generation id are in the log
+            HEALTH_NOTES.append(("voices", f"{nice_model(fish_model) if fish_model else ENGINE_NAMES[engine]} "
+                                           f"({code.group(0) if code else str(e)[:40]})"))
             gh_note("warning", f"{ENGINE_NAMES[engine]} failed", f"{str(e)[:300]} - using the next voice option.")
     raise RuntimeError("No TTS engine succeeded")
 
@@ -4168,7 +4361,8 @@ def write_cards(seg, turns, spec, theme_key, theme, recent, first):
               .replace("{lab}", lab).replace("{session}", session).replace("{session_json}", session_json)
               + f"\n\nRECENT GAMES (vary the angle):\n{seen}\n\nListener: {LISTENER_PROFILE}\nToday's theme: {theme}"
                 f"\n\nSEGMENT: {seg['title']}\n{script}")
-    text, _ = llm(prompt, json_mode=True, min_words=60, label=f"cards for \"{seg['title'][:30]}\"", role="writer")
+    text, model = llm(prompt, json_mode=True, min_words=60, label=f"cards for \"{seg['title'][:30]}\"", role="writer")
+    CARD_WRITERS.add(model)
     data = parse_json(text)
     return data if isinstance(data, dict) else {}
 
@@ -4233,7 +4427,8 @@ CARDS:
 
 Return JSON only: {{"problems": [{{"segment": <n>, "card": <n or "bet">, "issue": "<what is wrong>"}}]}} (empty if all correct)"""
     try:
-        text, _ = llm(prompt, json_mode=True, label="card check", role="checker")
+        text, checker = llm(prompt, json_mode=True, label="card check", role="checker", avoid=tuple(CARD_WRITERS))
+        note_check("card check", CARD_WRITERS, checker)
         problems = [x for x in as_obj(parse_json(text), "problems").get("problems", []) if isinstance(x, dict)]
     except Exception as e:
         log(f"  card check skipped: {str(e)[:120]}")
@@ -4457,7 +4652,7 @@ Return JSON only: {{"items": [{{"id": <n>, "line": "...", "verdict": "..."}}]}}
              "also_in": [t["source"] for t in s.get("also_in", [])], "in_episode": s["id"] in used} for s in top]
 
 
-def write_quiz_files(keep, entry, transcript_text, heard=None):
+def write_quiz_files(keep, entry, transcript_text, heard=None, health=None):
     TRANSCRIPT_DIR.mkdir(exist_ok=True)
     (TRANSCRIPT_DIR / (Path(entry["file"]).stem + ".txt")).write_text(transcript_text, encoding="utf-8")
     old = json.loads(QUIZ_FILE.read_text(encoding="utf-8")).get("episodes", []) if QUIZ_FILE.exists() else []
@@ -4466,7 +4661,7 @@ def write_quiz_files(keep, entry, transcript_text, heard=None):
     eps.sort(key=lambda e: e["published"], reverse=True)
     ready = {name: due.hhmm(w[2]) for name, w in due.WINDOWS.items()}
     QUIZ_FILE.write_text(json.dumps({"show": SHOW_TITLE, "listener": LISTENER, "repo": REPO_FULL, "ready": ready,
-                                     "heard": heard or {}, "episodes": eps},
+                                     "heard": heard or {}, **({"health": health} if health else {}), "episodes": eps},
                                     indent=1, ensure_ascii=False), encoding="utf-8")
     for t in TRANSCRIPT_DIR.glob("*.txt"):
         if t.stem + ".mp3" not in files:
@@ -4567,7 +4762,7 @@ def main():
     posts, pool_note = load_pool()
     snap, snap_note = load_snapshot()
     notes = [pool_note] if posts else []
-    if snap:   # office-PC snapshot, if that collector is still running
+    if snap:   # home-PC snapshot, if that collector is running
         have = {p["id"] for p in posts}
         posts += [p for p in snap["posts"] if p["id"] not in have]
         notes.append(snap_note)
@@ -4577,6 +4772,9 @@ def main():
         direct = direct_reddit()
         if direct and direct["posts"]:
             posts, source_note = direct["posts"], "Reddit (collected directly)"
+    reddit_n = len(posts)   # threads from Reddit, before Hacker News is added (for the health bar)
+    if reddit_n >= 15:
+        state["reddit_ok_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     if len(posts) < 15:
         source_note = (source_note + " + Hacker News") if posts else f"Hacker News (no Reddit data: {source_note})"
         posts += hn_threads()
@@ -4743,7 +4941,10 @@ def main():
                 "free_log": [t for t in FREE_LOG if t >= utc_yesterday], "free_day_out": FREE_DAY_OUT[0],
                 "gemini_log": [t for t in GEMINI_LOG if t[:10] >= pt_yesterday], "gemini_day_out": GEMINI_DAY_OUT[0],
                 "pace_adjust": state.get("pace_adjust", 0.0), "lesson_log": state.get("lesson_log", []),
-                "model_health": save_health(), "topics": state["topics"]})
+                "model_health": save_health(), "topics": state["topics"],
+                "reddit_ok_at": state.get("reddit_ok_at", "")})
+    health = health_report(state, engine, reddit_n, source_note)
+    log(f"  health: {health['summary']} | " + " | ".join(f"{r['job']}: {r['level']}" for r in health["rows"]))
 
     transcript = "\n\n".join(f"## {lbl}\n" + "\n".join(f"{spk}: {t}" for spk, t in turns) for lbl, turns in sections)
     write_quiz_files(keep, {
@@ -4752,7 +4953,8 @@ def main():
         "voices": ENGINE_NAMES[engine], "deep_dive": bool(deep),
         "segments": [{"title": s["title"], "category": s.get("format", "")} for s, _ in written],
         **({"play": play} if play else {}), "quiz": quiz,
-        "transcript": f"transcripts/{Path(filename).stem}.txt"}, transcript, heard_lines(state, fresh, pace_change))
+        "transcript": f"transcripts/{Path(filename).stem}.txt"}, transcript, heard_lines(state, fresh, pace_change),
+        health)
     build_rss(keep)
     for n in close_issues:
         gh("issue", "close", str(n), check=False)  # no comment: it only triggered an empty notification email

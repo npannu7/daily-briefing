@@ -1,0 +1,51 @@
+name: Check models
+
+# One small test of every model the podcast uses, without making an episode: a short and a real-size request to
+# each free text model, one question to each decision model, and one sentence per host from each Fish Audio model
+# (saved as "voice-samples" on the run page, to compare by ear). About 25 free OpenRouter requests, no Gemini.
+# Runs from the button on the Actions tab, and by itself when a claude/ branch changes the model code, so a change
+# is checked before it reaches main.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['generate_briefing.py', 'check_models.py', '.github/workflows/check_models.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -q -r requirements.txt
+
+      - name: Check every model
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DECISION_MODELS: ${{ vars.DECISION_MODELS }}
+          OPENROUTER_FREE_MODELS: ${{ vars.OPENROUTER_FREE_MODELS }}
+          FISH_MODEL: ${{ vars.FISH_MODEL }}
+          FISH_VOICE_A: ${{ vars.FISH_VOICE_A }}
+          FISH_VOICE_B: ${{ vars.FISH_VOICE_B }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python check_models.py
+
+      - name: Keep the voice samples
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples
+          path: check/
+          retention-days: 7

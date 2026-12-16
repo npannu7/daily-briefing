@@ -6,8 +6,9 @@ Reads the day's top posts (and the top comments of the best ones) from the subre
 listed in subreddits.txt, using Reddit's public RSS feeds, and uploads the result to
 the GitHub repository as reddit/latest.json. The podcast generator reads that file.
 
-Why this runs on the office PC: Reddit blocks most requests that come from cloud
-servers (like GitHub Actions), but normal office/home connections still work.
+Why this runs on a home PC: Reddit blocks requests that come from cloud servers (like
+GitHub Actions - every hourly run has been refused since late November 2026), but a normal
+home connection still works. Setup: collector/HOME_PC.md (about ten minutes, once).
 
 Standard library only - no pip installs needed.
 
@@ -53,6 +54,9 @@ class Blocked(Exception):
     pass
 
 
+LAST_ERROR = [""]   # why the last failed request failed, for the log and the podcast page's health bar
+
+
 def log(msg):
     line = f"{dt.datetime.now():%Y-%m-%d %H:%M:%S}  {msg}"
     print(line, flush=True)
@@ -88,14 +92,19 @@ def http_get(url, tries=4):
                 except ValueError:
                     wait = 60
                 log(f"  rate limited, waiting {wait:.0f}s")
+                LAST_ERROR[0] = "HTTP 429 (rate limited)"
                 time.sleep(wait)
                 continue
             if e.code in (403, 401):
+                LAST_ERROR[0] = f"HTTP {e.code} (blocked)"
                 raise Blocked(f"HTTP {e.code} from Reddit")
             if e.code in (404, 410):
                 return None
+            LAST_ERROR[0] = f"HTTP {e.code}"
+            log(f"  HTTP {e.code} from Reddit (attempt {attempt}/{tries})")
             time.sleep(10 * attempt)
         except (urllib.error.URLError, TimeoutError) as e:
+            LAST_ERROR[0] = f"network error: {str(e)[:80]}"
             log(f"  network error: {e}")
             time.sleep(10 * attempt)
     return None
@@ -246,6 +255,7 @@ def pool_step(pool, subs, max_requests=10, pause=60.0, log=log, budget_s=900):
     def can_request():
         return used < max_requests and time.time() - t0 < budget_s
 
+    listed_ok = 0
     if _hours_since(pool.get("listing_at"), now) >= LISTING_EVERY_H:
         tiers = {}
         for name, w in subs:
@@ -263,6 +273,7 @@ def pool_step(pool, subs, max_requests=10, pause=60.0, log=log, budget_s=900):
                 log(f"  weight {weight:g} group ({len(group)} subreddits): no data")
                 continue
             entries = [e for e in parse_entries(body) if "/comments/" in e["url"]]
+            listed_ok += 1
             log(f"  weight {weight:g} group ({len(group)} subreddits): {len(entries)} posts")
             for rank, e in enumerate(entries):
                 pid = e["id"].replace("t3_", "")
@@ -276,7 +287,12 @@ def pool_step(pool, subs, max_requests=10, pause=60.0, log=log, budget_s=900):
                               "link": external_link(e["content"]), "text": strip_html(e["content"], 2500),
                               "comments": [], "first_seen": now.isoformat(), "last_listed": now.isoformat(),
                               "comments_at": "", "comment_reads": 0}
-        pool["listing_at"] = now.isoformat()
+        # Marked done only when some listing came back. Until 16 Dec 2026 it was marked done even when Reddit
+        # refused every request, so the next hourly runs read nothing at all (0 requests) for three hours.
+        if listed_ok:
+            pool["listing_at"] = now.isoformat()
+        else:
+            log(f"  no listing came back ({LAST_ERROR[0] or 'no reason given'}) - trying again next hour")
 
     def due(p):
         if p["comment_reads"] == 0:
@@ -311,6 +327,12 @@ def pool_step(pool, subs, max_requests=10, pause=60.0, log=log, budget_s=900):
         del posts[pid]
     pool["updated_at"] = now.isoformat()
     pool["source"] = "reddit-pool"
+    # For the health bar on the podcast page: when Reddit last answered, and why it last failed.
+    status = pool.setdefault("status", {})
+    if listed_ok or read:
+        status["ok_at"] = now.isoformat()
+    if used and not (listed_ok or read):
+        status.update(error=LAST_ERROR[0] or "no data", error_at=now.isoformat())
     log(f"  {used} requests: {read} comment threads read; pool holds {len(posts)} threads, "
         f"{sum(1 for p in posts.values() if p['comments'])} with comments")
     return pool
@@ -364,6 +386,7 @@ def main_pool():
         pool = pool_step(pool, subs, max_requests=requests, pause=float(arg("--pause", 60)), budget_s=budget)
     except Blocked as e:
         log(f"STOPPED: Reddit refused this connection ({e}); pool kept as it was.")
+        pool.setdefault("status", {}).update(error=str(e), error_at=dt.datetime.now(dt.timezone.utc).isoformat())
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(pool, ensure_ascii=False), encoding="utf-8")
 
@@ -393,7 +416,7 @@ def main():
         return
     token = cfg.get("github_token", "").strip()
     if not token:
-        log("No github_token in collector_config.json - run setup_collector.bat first.")
+        log("No github_token in collector_config.json - see collector/HOME_PC.md.")
         sys.exit(3)
     status = upload(snap, repo, token)
     log(f"Uploaded to {repo}/reddit/latest.json (HTTP {status})")

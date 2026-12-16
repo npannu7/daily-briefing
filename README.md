@@ -40,6 +40,12 @@ the first three turns, not at the end. If the web search could not be run that d
 |---|---|---|
 | **Collect Reddit** (`collect_reddit.yml`) | every hour | About 10 Reddit requests, one a minute (up to 30 after a gap). Threads and their comments build up in a pool (the `reddit-pool` release asset). Comments are read again once a thread is a few hours old. Each run also starts the episode workflow when an edition is due. |
 | **Weights and Measures** (`daily_briefing.yml`) | checks every 30 minutes | Makes the edition that is due: scores the pool, checks stories against trusted sources, writes the script, voices it and publishes. A check with nothing to do ends in a few seconds. |
+| **Check models** (`check_models.yml`) | button, and on every push of model code to a `claude/` branch | One small test of every model, without making an episode (about 25 free requests). The run page shows a table of what works, and the artifact `voice-samples` has one sentence per host from each Fish model. |
+
+**Reddit blocks GitHub's servers** (every hourly request since late November 2026), so the episodes have been
+built from Hacker News. A home computer can collect Reddit instead and upload it: `collector/HOME_PC.md`, about
+ten minutes, once. The hourly collector keeps trying and, since 16 Dec 2026, tries again the next hour after a
+refusal instead of waiting three hours.
 
 ### When episodes are made
 
@@ -129,11 +135,25 @@ are out, and **"You said → we did"**: what your last feedback changed.
 | Choosing the session theme (Audit day, The evidence exchange, On the bench, Case file), the picture, and which card formats suit each story | the **decision model** (Perplexity Decider, free): one choice and a probability per format, then ranked here with a penalty for formats used recently |
 | Writing the bet and the cards for each story | the **writing model**, to hard word limits ("a pub-quiz host, not an examiner") |
 | Checking every card: limits, answers, slider ranges, reachable missions | `check_round` in `generate_briefing.py` |
-| Repairing cards that fail the checks | a **coding model** (Particle-1, North Mini Code, Flint: free), given the format's schema and the exact error |
-| Checking the facts | the strongest model available (Gemini 4 Hydrogen; Nemotron 3.5 Super VL once Gemini's share of the day is used) |
+| Repairing cards that fail the checks | a **coding model** (Flint 1.1, Muse Ember 1.1, GLM 5.3: free), given the format's schema and the exact error |
+| Checking the facts | the strongest model available (Gemini 4 Hydrogen; GLM 5.3 once Gemini's share of the day is used), never the model that wrote the cards |
 
 No model writes HTML or JavaScript, so a bad reply can lose a card but cannot break the page. When no decision
 model answers, the formats rotate by day.
+
+### The health bar
+
+At the top of the play page, one line says whether the show's machinery is working:
+
+- 🟢 **All working**: every model asked did its job.
+- 🟡 **Working, on backups**: a model failed (overloaded, empty answer, gone from the free list) and another
+  did the job. Nothing to do.
+- 🔴 **Needs you**: nothing did a job, Reddit has given no data for a day, a key was refused, or no episode run
+  has finished for 18 hours. The row says what to do.
+
+Tap it for one row per job (writing, fact check, card repair, thread scoring, voices, Reddit, free limits) with
+each model it tried, whether a model had to check its own writing, and a link to the run's log. Each episode run
+writes it into `quiz.json`.
 
 ### One-tap feedback
 
@@ -190,12 +210,12 @@ shown only when a card was dropped, so a story does not end up with a single car
 
 | Job | Used, in order |
 |---|---|
-| Writing | **Gemini 4 Hydrogen** (free key), then OpenRouter free models (Nemotron 3 Ultra, Nemotron 3.5 Super VL, ERNIE 5.5 Flash Preview, Gemma 4 31B). Once a model works, it keeps writing the rest of the episode. |
-| Scoring threads, choosing game templates | Perplexity Decider Flash V1.3 and Decider V1.3 (free, through OpenRouter's Decisions API), then Nemotron 3.5 Lightning and Super VL answering the same questions as JSON. Eight at a time for up to 4 minutes (`SCORING_BUDGET_S`); threads not scored by then are scored in one batched call. |
+| Writing | **Gemini 4 Hydrogen** (free key), then OpenRouter free models (Nemotron 3 Ultra, GLM 5.3, Nemotron 3.5 Super VL, Gemma 4 31B). Once a model works, it keeps writing the rest of the episode. |
+| Scoring threads, choosing game templates | Perplexity Decider Flash V1.3, Decider V1.3 and LingDT Decision Fast (free, through OpenRouter's Decisions API), then Nemotron 3.5 Super VL answering the same questions as JSON. Eight at a time for up to 4 minutes (`SCORING_BUDGET_S`); threads not scored by then are scored in one batched call. |
 | Checking a claim found only on Reddit | Gemini 4 Hydrogen with Google Search, at most twice a run. The pages it cites are fetched and read; only a page that could be read counts as a source. |
-| Game cards | Written by the writing chain, repaired by free coding models (Particle-1, North Mini Code, Flint), fact-checked by `CHECK_MODELS` (Gemini 4 Hydrogen, then Nemotron 3.5 Super VL). |
-| Fact check and re-check of each script, topics, quiz, dossier notes | OpenRouter free models (Nemotron 3.5 Super VL, ERNIE 5.5 Flash Preview, Gemma 4): a different model from the writer. Gemini only as a last resort. |
-| Voices | Fish Audio S2.1 Pro Free (OpenRouter, three requests in flight), then Gemini TTS (free key), then Edge. |
+| Game cards | Written by the writing chain, repaired by free coding models (Flint 1.1, Muse Ember 1.1, GLM 5.3), fact-checked by `CHECK_MODELS` (Gemini 4 Hydrogen, then GLM 5.3, Super VL, Muse Ember, Gemma 4). |
+| Fact check and re-check of each script, topics, quiz, dossier notes | OpenRouter free models (Nemotron 3.5 Super VL, GLM 5.3, Muse Ember 1.1, Gemma 4). The model that wrote a script checks it only when no other model answers, and the health bar says so. Gemini only as a last resort. |
+| Voices | Fish Audio S3 Pro (OpenRouter, free, three requests in flight); if S3 refuses, the whole episode is voiced again with S2.1 Pro Free, so the hosts never change voice halfway. Then Gemini TTS (free key), then Edge. |
 
 **Gemini 4 Hydrogen's free allowance is 5 requests a minute and 20 a day** (AI Studio → Rate Limit, November
 2026). The day resets at midnight Pacific time, so one day covers an evening edition and the next morning's.
@@ -206,17 +226,22 @@ line of the log shows the count. A paid Gemini tier only needs `GEMINI_DAILY` ra
 models are no longer used: 3.8 Flash and 3.7 Flash timed out on every script from 6 to 14 November, and 3.5
 Flash-Lite returned broken JSON. (Gemini TTS is still the second choice for the voices.)
 
+An empty answer counts as a failure (until 16 Dec 2026 it counted as a success, so Nemotron 3.5 Super VL and
+Lightning answered every script check of 15 Dec with nothing and were never rested: 12-16 minutes an episode).
+Free models that reason by default get a reasoning budget, so they cannot spend the whole answer thinking.
 A model that times out is skipped for the rest of the run, and a model whose last call of a run failed then
 **rests for 16 hours** (doubling each time, at most 48): it goes to the back of every chain until then. A limit
 that was reached (HTTP 429) is not a failure and causes no rest. The first version of this rule rested a model
 for 6 hours, less than the gap between editions, and only if it had never answered - so it did not catch a
 model that answers short requests and times out on long ones.
 
-The free model list was read from each model's OpenRouter page on 13 November 2026. Two of its models were gone
-a day later and are removed: Apodex 1.1 Mini (no provider) and Parallel Decisions Fast (now paid only). Not used, on purpose:
-Inkling 2 Small (its free endpoint is for agent harnesses only), LiquidAI LFM (may train on prompts; LFM2.5 left
-on 13 Nov), Dots3-Note Preview (leaves 31 Dec), HeyGen Voice Turbo (leaves 30 Nov). The Decisions API is in
-alpha: if its replies change shape, the answers are ignored and the Nemotron models take over.
+The free model list was read from OpenRouter on 15 December 2026. Gone by then and removed: ERNIE 5.5 Flash
+Preview, Particle-1, North Mini Code and Flint 1.0 (the last three were all the free card-repair models). Added:
+GLM 5.3, Muse Ember 1.1, Flint 1.1, LingDT Decision Fast and Fish Audio S3 Pro. Not used, on purpose: LiquidAI
+LFM (may train on prompts), ScaleDown Toolcall (never writes text), Nemotron Nano Omni (built for image, audio and
+video input), HeyGen Voice Turbo (other voices than Sarah and Laura, 5,000 characters a request). The Decisions
+API moved from `/api/alpha/decisions` to `/api/v1/decisions`; the old address is tried when the new one is missing.
+If its replies change shape, the answers are ignored and Super VL takes over.
 
 GitHub Models is no longer a fallback. GitHub retired the service on 30 July 2026 (playground, catalogue and
 inference API, for every customer), and its addresses now answer `OK` as plain text instead of a model list. The
@@ -255,7 +280,8 @@ Optional variables:
 | `OPENROUTER_DAILY_USD` | `0` | Spend cap for paid models. Leave at 0 to stay free |
 | `WRITER_MODELS`, `HELPER_MODELS`, `CHECK_MODELS` | free chains | e.g. `gemini:gemini-4-hydrogen,openrouter:free` |
 | `OPENROUTER_FREE_MODELS` | Nemotron / Gemma | Replace the free model lists, comma-separated |
-| `DECISION_MODELS` | Perplexity Decider Flash V1.3, Decider V1.3, Nemotron 3.5 Lightning, Nemotron 3.5 Super VL (all free) | Models that score each thread and choose the game's templates. A paid one that charges money is dropped while the cap is 0 |
+| `DECISION_MODELS` | Perplexity Decider Flash V1.3, Decider V1.3, LingDT Decision Fast, Nemotron 3.5 Super VL (all free) | Models that score each thread and choose the game's templates. A paid one that charges money is dropped while the cap is 0 |
+| `FISH_MODEL` | `fish-audio/s3-pro:free,fish-audio/s2.1-pro-free:free` | Fish models for the voices, in order. `fish-audio/s2.1-pro-free:free` alone goes back to the old voice without a code change |
 | `CODER_MODELS` | `openrouter:free,…` | Models that repair game cards (the free coding models first) |
 | `WEB_CHECK_MODEL` | `gemini:gemini-4-hydrogen` | Web check for claims found only on Reddit (Gemini with Google Search). An OpenRouter decision model can be named instead. `off` disables it |
 | `SCORING` | `auto` | `batch` or `decisions` |
