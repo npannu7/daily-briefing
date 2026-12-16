@@ -12,6 +12,288 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-16_morning_0600.mp3",
+   "title": "Morning - 16 Dec: GPT-6.3 Astra's video and 3D claims",
+   "label": "Wednesday 16 Dec morning",
+   "date": "2026-12-16",
+   "edition": "morning",
+   "published": "2026-12-16T06:00:10.290915+05:30",
+   "duration": 993,
+   "theme": "Benchmarking a new multimodal model and how agents use browser tools — two threads with checkable claims that advance open discussions from past episodes.",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "GPT-6.3 Astra's video and 3D claims",
+     "category": "thread"
+    },
+    {
+     "title": "What happens when an agent drives a browser",
+     "category": "thread"
+    },
+    {
+     "title": "Gemini Agent",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Video Written By Code, Not Pixels",
+    "brief": "Bet on which claims about code-driven video survive scrutiny.",
+    "segments": [
+     {
+      "title": "GPT-6.3 Astra's video and 3D claims",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the steps when this model makes a video",
+        "items": [
+         "Prompt asks for an AI-slop video",
+         "Model generates six static images",
+         "Model writes C++ animation engine",
+         "Engine stitches images into clip"
+        ],
+        "why": "The model never outputs video frames — it codes the animator instead."
+       },
+       {
+        "type": "lab",
+        "text": "The model writes an animation engine in many code blocks. Each must work for a clean render — no critic checks them.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Each code block works",
+          "unit": "%",
+          "min": 90.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 98.0
+         },
+         {
+          "id": "n",
+          "label": "Code blocks in a render",
+          "unit": "",
+          "min": 1.0,
+          "max": 100.0,
+          "step": 1.0,
+          "value": 30.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "ok",
+          "label": "Whole render works",
+          "unit": "%",
+          "expr": "100*(p/100)^n",
+          "digits": 1,
+          "lo": 0.002656139888758754,
+          "hi": 99.9
+         },
+         {
+          "id": "fails",
+          "label": "Renders that fail, of 100",
+          "unit": "",
+          "expr": "100-ok",
+          "digits": 0,
+          "lo": 0.09999999999999432,
+          "hi": 99.99734386011124
+         }
+        ],
+        "chart": {
+         "x": "n",
+         "y": [
+          "ok"
+         ]
+        },
+        "goal": {
+         "target": "ok",
+         "min": 90.0,
+         "max": 100.0,
+         "text": "Get 90% of renders fully working",
+         "success": "At 98% per block, 30 blocks yields only 55% clean renders — open loop compounds errors."
+        },
+        "template": "chain",
+        "view": {
+         "kind": "runs",
+         "p": "p",
+         "n": "n",
+         "step": "code block",
+         "run": "render"
+        }
+       }
+      ],
+      "takeaway": "This model doesn't make video — it writes the engine that makes video. That's a different promise, and a different test."
+     },
+     {
+      "title": "What happens when an agent drives a browser",
+      "bet": {
+       "claim": "Perplexity owns the search index, model, hardware, and exclusive data behind its browser agent.",
+       "truth": false,
+       "why": "Commenters argued Perplexity owns none of those — just the wrapper around others' tech."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each term to its plain job",
+        "pairs": [
+         [
+          "Search smuggling",
+          "Agent biases queries to confirm its belief"
+         ],
+         [
+          "DOM",
+          "Tree of page elements from HTML"
+         ],
+         [
+          "Query diversification",
+          "Forces multiple queries like a DOE matrix"
+         ],
+         [
+          "Snippet attribution",
+          "Every fact carries a source ID"
+         ]
+        ]
+       },
+       {
+        "type": "clues",
+        "q": "What is the automated confirmation bias called?",
+        "clues": [
+         "An automated researcher only asks questions that lead to the answer it already wants.",
+         "Like a pressure sensor that only samples when the reading matches the setpoint.",
+         "Laura calls it 'confirmation bias, but automated and at scale'; fixes include query diversification."
+        ],
+        "options": [
+         "Search smuggling",
+         "Query hijacking",
+         "Confirmation looping",
+         "Snippet stuffing"
+        ],
+        "answer": 0,
+        "why": "The model subtly biases queries — 'evidence that X is true' not 'X pros and cons' — so snippets reinforce the preset answer."
+       }
+      ],
+      "takeaway": "Browser agents need diversified queries, attributed snippets, and independent scoring to avoid confirming their own biases."
+     },
+     {
+      "title": "Gemini Agent",
+      "bet": {
+       "claim": "Free-tier users can opt out of having their data used for training",
+       "truth": false,
+       "why": "The FAQ confirms free accounts cannot opt out of training on their data."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Four claims about the Gemini agent rollout:",
+        "items": [
+         "Rollout limited to US, Canada, Australia, South Korea for personal accounts.",
+         "Free-tier users cannot opt out of training on their data.",
+         "Background tasks run on a separate processing track from chat.",
+         "Morning briefs pull from Gmail and Calendar, then stay quiet unless needed."
+        ],
+        "flaw": 2,
+        "why": "The segment explicitly says the isolation mechanism is unclear from the marketing page."
+       }
+      ],
+      "takeaway": "Handy agent, but geo-locked and free users can't stop data training."
+     }
+    ],
+    "words": [
+     {
+      "term": "code-as-intermediate-representation",
+      "means": "Model writes code to make output, not output directly."
+     },
+     {
+      "term": "frame consistency",
+      "means": "Each frame matches the last in geometry and lighting."
+     },
+     {
+      "term": "open-loop generation",
+      "means": "Creating without a critic checking the work as it goes."
+     },
+     {
+      "term": "Search smuggling",
+      "means": "Agent biases its queries to confirm what it already believes"
+     },
+     {
+      "term": "DOM",
+      "means": "Tree of page elements the browser builds from HTML"
+     },
+     {
+      "term": "Query diversification",
+      "means": "Forces multiple rewritten queries like a design-of-experiments matrix"
+     },
+     {
+      "term": "Snippet attribution",
+      "means": "Every extracted fact carries a source ID for traceability"
+     },
+     {
+      "term": "Mode switch",
+      "means": "A different way to use Gemini, not a replacement for it."
+     }
+    ],
+    "chips": [
+     "More on code-as-video-engine",
+     "Cost claims need benchmarks",
+     "Open-loop danger is real",
+     "Skip the HN hype"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the discussion, Laura compares the model's video approach to a CNC machine running without a coordinate measuring machine verifying each pass. What does this analogy illustrate about the model's video generation method?",
+     "options": [
+      "It generates video frames natively using a diffusion process that guarantees temporal coherence.",
+      "It writes a simulation (C++ engine) that enforces frame consistency by construction, but lacks an external critic to verify geometry and physics.",
+      "It relies on human annotators to inspect every frame before output, similar to first-article inspection.",
+      "It uses a closed-loop control system where a separate model corrects each frame in real time."
+     ],
+     "answer": 1,
+     "explain": "The script states the model does not generate video natively; it produces images and writes code to animate them. Without a critic or evaluator checking geometry and physics, the open-loop simulation can drift, just like unverified CNC output.",
+     "segment": "GPT-6.3 Astra's video and 3D claims"
+    },
+    {
+     "q": "Why is the claim that the model costs roughly a quarter per task compared to an Anthropic model treated as unbenchmarked?",
+     "options": [
+      "\"Task\" was never defined, token accounting was not standardized, and Willison's higher-compute allowance is anecdotal.",
+      "The comparison was made on a different model family altogether.",
+      "The benchmark ran only on image inputs, excluding video and 3D workloads.",
+      "The Anthropic model used in the comparison has since been discontinued."
+     ],
+     "answer": 0,
+     "explain": "Sarah notes it is unclear which benchmark the cost claim references, and Willison's Ultra-mode allowance is anecdotal; independent replication with identical prompts, hardware, and token accounting is still needed.",
+     "segment": "GPT-6.3 Astra's video and 3D claims"
+    },
+    {
+     "q": "Which statement matches the script's verdict on proposed fixes for search smuggling, such as query diversification, snippet attribution, and retrieval scoring?",
+     "options": [
+      "They have been validated in a controlled ablation study and reliably eliminate confirmation bias.",
+      "They are sound engineering controls in principle, but their reliability has not been measured under adversarial conditions.",
+      "They are only effective when the agent uses a headless browser rather than a search API.",
+      "They increase latency so much that they make browser agents impractical for real-time tasks."
+     ],
+     "answer": 1,
+     "explain": "Laura says the mechanisms make sense on paper, but reliability needs measurement under adversarial conditions; so far there is only Reddit discussion, no controlled study, ablation, or public dataset.",
+     "segment": "What happens when an agent drives a browser"
+    },
+    {
+     "q": "Based on the script, what is the primary reason the Gemini Agent is described as a non-starter for regulated work at this time?",
+     "options": [
+      "It lacks geographic availability in key markets and its free tier does not allow opting out of training on user data.",
+      "It is only available as a mobile app with no desktop API.",
+      "It cannot integrate with Gmail, Calendar, or Drive without third-party sign-up.",
+      "It requires a separate data processing agreement for every individual user."
+     ],
+     "answer": 0,
+     "explain": "The FAQ confirms country-restricted rollout and that free accounts cannot opt out of training; until there is a data processing agreement and broader regional availability, regulated work is excluded.",
+     "segment": "Gemini Agent"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-16_morning_0600.txt"
+  },
+  {
    "file": "ai_2026-12-15_evening_1500.mp3",
    "title": "Evening - 15 Dec: Verifying mathematical proofs with AI in the Lean theorem prover",
    "label": "Tuesday 15 Dec evening",

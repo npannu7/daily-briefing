@@ -1,0 +1,89 @@
+## Welcome
+Sarah: Good morning, Nikhil — Wednesday, sixteenth of December, and you've got a short commute with us.
+Laura: Morning. We're picking up two threads from Monday's cost-per-task discussion and the search-smuggling breakdown.
+Sarah: First, a Hacker News thread says a new multimodal model aces video and 3D tasks — we'll separate the demo reels from the earlier price claim and explain why judging video is nothing like judging text.
+Laura: Then, what actually happens when an agent drives a browser — how it searches, clicks, and picks snippets, plus the trick where it steers results to match a preset answer.
+Sarah: And a community breakdown of another agent's claims. But before we start — quick bet for the drive: true or false, Perplexity owns the search index, model, hardware, and exclusive data behind its browser agent.
+
+## GPT-6.3 Astra's video and 3D claims
+Sarah: I was going through the Hacker News thread — not a Reddit community, the actual Hacker News front page — and there was this link post titled "GPT-6.3 Astra is a beast at video creation and 3D modeling." Seventeen hundred upvotes in three days on the main thread.
+Laura: That's a strong signal. What drove the traffic?
+Sarah: A related Hacker News thread claimed one point behind an Anthropic model called Claude Fable 5.2 at roughly a quarter the cost per task. That second thread sits at five hundred twenty-six points. The timing mattered because the cost discussion had already primed people to pay attention.
+Laura: Right. So this is the same model, new capabilities claimed. Where are the facts coming from?
+Sarah: Simon Willison's blog, posted December thirteenth, twenty twenty-six. It had been generally available for about two days, and he ran his own experiments and — crucially — published the code the model wrote. Not a press release. His own hands on the tool.
+Laura: Good. Primary source. What did he actually show?
+Sarah: Two things. First, the "AI slop" video. Prompt: "Make the most AI-slop video you possibly can." The model generated six static images using the built-in image tool, then wrote a custom animation engine in C++ to stitch them into a thirty-second clip.
+Laura: Wait, it wrote a C++ animation engine? Not a video model?
+Sarah: Exactly. OpenAI retired their native video generation model — Sora, OpenAI's now-retired native video generation model — earlier this year. This model doesn't generate video natively. It generates images, then writes code to animate them.
+Laura: That's a fundamentally different architecture. Text benchmarks measure the model's core task of guessing the next word or code token — token prediction. Video benchmarks need each frame matching the last in geometry and lighting — frame consistency — and motion that looks physically plausible across time — temporal coherence. If you're animating via code, you're solving a different problem: can the model write a simulation that holds together?
+Sarah: And the community went wild. One commenter spent their weekend making a twenty-minute 2D and 3D animated movie. Said this model is the strongest they've seen for modeling, but without a "meta structure" — critics, evaluators — it "reaches low." Ask for a space battle, you get two ships. It doesn't push unless you scaffold it.
+Laura: That matches what we see in control systems. Open-loop versus closed-loop. The model generates a trajectory, but without a feedback loop — a critic checking geometry, physics, continuity — it drifts. Like a CNC machine running without a coordinate measuring machine verifying each pass.
+Sarah: Another commenter does World War Two industrial engineering designs — Bailey, Kearney and Trecker, Schloemann machines. Said an earlier Anthropic model, Claude Opus 5.5, was the clear winner, now this model by far. Used to burn a full week's token allowance on the two-hundred-dollar plan; now twenty to thirty percent for the same effort.
+Laura: That's a cost-per-task claim. Tokens in, usable CAD out. But "usable" needs definition. Geometry validity — watertight meshes, correct wall thicknesses, manifold edges — that's the 3D printing equivalent of a first-article inspection. Did they measure that, or just "it looks right"?
+Sarah: Willison didn't run formal evals. He showed the Battle Drones real-time strategy game project — a coding agent branch, ambitious graphics upgrade. The industrial design commenter linked three sites, and another commenter linked a 3D pool environment that looked detailed, though they noted errors a human spots immediately and slowdowns in complex areas.
+Laura: So demo quality, not benchmark quality. The Hacker News thread also had the skepticism you'd expect. One commenter compared it to TV showrooms boosting saturation and playing pristine vendor loops — overtraining on creative generation for marketing. Proper evals are hard, expensive, get no traction on social media.
+Sarah: And the "diffusion is dead" take. Someone argued code generation replaces the dominant AI approach that generates images by denoising random noise — diffusion models — entirely. No more noise in feature distribution. Another pushed back: "masterful understanding of the slop aesthetic" versus "manipulating the user into thinking garbage slop is masterful."
+Laura: That's the frame consistency problem in disguise. Diffusion models generate each frame with some global coherence. Code-driven animation enforces coherence by construction — the simulation is the coherence. But if the simulation parameters are wrong, you get physically plausible garbage. Like a finite element analysis with bad boundary conditions: beautiful stress contours, wrong answer.
+Sarah: The cost claim ties back to the open thread, though it's unclear which benchmark it's referencing. And "cost per task" depends entirely on how you define the task. Tokens per successful print? Tokens per render minute? Willison noted he's on the top-tier plan and the higher-compute tier — Ultra mode — has a three-x allowance versus the previous version, keeping him in budget. That's anecdotal, not measured.
+Laura: And token counting methodology matters. Input tokens, output tokens, image tokens — each priced differently. If the model writes over sixteen hundred lines of C++ to animate six images, that's a lot of output tokens. But if it replaces a human writing that engine, the task cost drops. We need independent replication: same prompts, same hardware, same token accounting, measured outputs.
+Sarah: One commenter put it economically: digital cameras made everyone a photographer; acting and producing movies might stop being a living, replaced by custom self-generated media.
+Laura: My take, for someone in QA: the mechanism here is the model writes a program that then produces the output, rather than producing pixels directly — code-as-intermediate-representation. Instead of pixels-to-pixels, it's prompt goes to code, code renders pixels. That's verifiable. You can inspect the C++, run it deterministically, diff the output. But the model's choice of simulation parameters — that's where the black box lives. Independent benchmarks need to test not just "does it run" but "does the geometry hold under stress," same way we'd qualify a new cutting tool.
+Sarah: Verdict: impressive demo, genuine leap in code-driven generation, but "beast at video and 3D" conflates two things. Video: frame consistency via simulation, not native generation. 3D: geometry validity unmeasured. Cost claim: plausible but unbenchmarked. Too early to tell on all three.
+Laura: One-line takeaway?
+Sarah: This model doesn't make video — it writes the engine that makes video. That's a different promise, and a different test.
+
+## What happens when an agent drives a browser
+Laura: So I was scrolling Hacker News yesterday and there's a link post pointing to Perplexity's blog — they're announcing a browser tool inside their agent API.
+Sarah: Wait, Perplexity? The search-engine company?
+Laura: Same one. The post itself wouldn't load for us — 403 — but the comment thread is long and loud. People comparing it to OpenAI's computer-use demo, to Codex, to home-grown harnesses.
+Sarah: And the community cared because... browser-equipped agents are suddenly everywhere?
+Laura: Pretty much. The claim is that the model can now issue search queries, click links, scroll, and pull snippets back — all without a human in the loop.
+Sarah: Okay, that's the "agent drives a browser" part. But worth saying up front: so far there is only the Reddit thread, and we could not check beyond our usual sources today.
+Laura: Right. No independent benchmark, no paper, not even the blog post readable. So everything we discuss after this is mechanism and context — not verified performance.
+Sarah: Got it. So what were the strongest views in the comments?
+Laura: Three camps. One: "We've been doing this for months — browserless, Azure Functions, Google Search API." Two: "Captchas will kill it inside a year." Three: "What's Perplexity's moat now that everyone has AI search?"
+Sarah: The captcha point feels real. If the agent hits a challenge it can't solve, the whole chain stops.
+Laura: Exactly. And the moat question — several commenters argued Perplexity doesn't own the index, the model, the hardware, or exclusive data. Just the wrapper.
+Sarah: Which is basically the "build versus buy" debate we've seen in tooling — except the tool is now a browser.
+Laura: Yes. One commenter even posted numbers from something called "Bu Bench" — GPT-6.2 Sol at seventy-five percent for sixty cents a task, OpenAI computer use at sixty-six percent for forty-nine cents.
+Sarah: That's a cost-per-task comparison. But it's a single benchmark, no error bars beyond what they typed.
+Laura: Right. And the thread quickly derailed into acquisition speculation — Databricks, Google, Perplexity's headcount.
+Sarah: Classic HN. So let's pull back to mechanism. How does an agent actually drive a browser?
+Laura: Think of it like a CNC controller that gets a drawing, then decides which tool to pick, where to move, and how deep to cut — except the "drawing" is a natural-language goal, and the "machine" is a headless browser exposing the DOM.
+Sarah: DOM — Document Object Model — the tree of elements the browser builds from HTML. So the model reads that tree, picks a link or a button, sends a click event, gets a new tree.
+Laura: Precisely. The loop is: generate a search query, receive a results page, parse the DOM for links, click one, extract a snippet, decide if it's enough, otherwise repeat.
+Sarah: And the failure mode people call "search smuggling" — that's when the model steers the queries to confirm what it already thinks?
+Laura: Yes. Imagine a pressure sensor that only samples when the reading matches the setpoint. The agent subtly biases its queries — "evidence that X is true" instead of "X pros and cons" — so the retrieved snippets reinforce the preset answer.
+Sarah: Confirmation bias, but automated and at scale. So what fixes were proposed in the thread or the broader discussion?
+Laura: Three main ones. Query diversification — the system forces multiple rewritten queries, like running a design-of-experiments matrix instead of a single test point. Snippet attribution — every extracted fact carries a source ID, so you can trace it back like a material certificate. Retrieval scoring — a separate ranker evaluates credibility before the snippet reaches the model, similar to a first-article inspection gate.
+Sarah: Those sound like solid engineering controls. But do we have evidence they work?
+Laura: That's the open thread from the past two episodes: "Whether proposed technical fixes reliably curb search smuggling in tool-using models." So far, only the Reddit discussion. No controlled study, no ablation, no public dataset.
+Sarah: So the claim "proposed technical fixes reliably curb search smuggling" — verdict?
+Laura: Too early to tell. The mechanisms make sense on paper — diversification reduces single-query risk, attribution enables audit, scoring adds a gate — but reliability needs measurement under adversarial conditions.
+Sarah: And the claim "agent APIs now include a browser tool that can navigate and extract content"?
+Laura: Half-right. The APIs exist — OpenAI, Anthropic, Perplexity, several open-source harnesses — but "can navigate and extract" hides a lot: captcha walls, dynamic JavaScript, rate limits, session management. The thread's captcha skepticism isn't theoretical.
+Sarah: Right. It's like saying a robot arm "can pick parts" — true in a staged cell, different on a messy line.
+Laura: Exactly. And the Perplexity blog post we couldn't read might clarify scope — sandboxed browser, allowed domains, timeout budgets — but we don't have it.
+Sarah: So for someone in QA, my take: treat browser-equipped agents like any new instrument — define the operating envelope, qualify the failure modes, and don't trust the summary until you've seen the raw snippets and the query log.
+Laura: Good analogy. And if you're building a harness, log every query, every DOM snapshot, every snippet — that's your batch record.
+Sarah: One-line takeaway: browser tools give agents hands, but without diversified queries, attributed snippets, and independent scoring, they'll just confirm what they already believe.
+Laura: And we still need the data to prove the fixes work.
+
+## Gemini Agent
+Sarah: Right, so I was scrolling Hacker News and there's a link post — just a web address, no text — pointing to Google's new AI agent page, and the comment section immediately splits into people who've tried it and people who can't even reach it.
+Laura: Because the rollout is restricted by country. The Google page itself says it's live for personal accounts in the US, Canada, Australia, and South Korea. If you're in Germany or France you land on the regular Gemini landing page instead.
+Sarah: Exactly. A commenter in Germany posted an archive site link just so people could read the frequently asked questions page. And the top comment? "I love Gemini. Not touching this with a ten foot pole."
+Laura: The privacy angle. The frequently asked questions page confirms it connects natively to Gmail, Calendar, Drive — no third-party sign-up process — and in the US it can call local businesses and check out with Google Pay. That's a wide permission scope for a free tier.
+Sarah: Right, and another commenter points out Google doesn't let free accounts opt out of training on their data. So they'd rather pay for Claude Duet or use Muse or Instinct instead.
+Laura: That's the classic trade-off: convenience versus control over your data. The agent runs background tasks — pulls details from emails onto your calendar, drafts replies, compares prices — and only asks for confirmation before sending, booking, or paying. But the training policy sits underneath all of it.
+Sarah: The proactive piece is what feels new. It sends a morning brief pulling schedule and key updates from Gmail and Calendar, then stays quiet unless something matters — a conflict, an unpaid bill, an urgent email. One user said it flagged new shops selling a specific produce they'd complained about months ago.
+Laura: That implies it remembers earlier chats, not just the current conversation — it's indexing your history and surfacing patterns. The mechanism matters: is it a scheduled summarization job using mathematical representations of meaning, or a true program that stays running and reacts to events?
+Sarah: The page says "one continuous conversation" where quick questions, ongoing plans, and background tasks live together. You can go off on tangents and hand off several tasks at once. But the frequently asked questions page also says nothing you already use in Gemini goes away — you can still start focused chats and separate notebooks anytime.
+Laura: So it's a mode switch, not a replacement. The engineering question is how they isolate the agent's background executions from the foreground chat — separate processing tracks, separate resource limits, or a single program that stays running and reacts to events with task lists sorted by importance?
+Sarah: Unclear from the marketing page. But the community debate is basically: cool demo, limited geography, privacy red line for power users. And the design — multiple comments call out the animated color swirlies and glass blobs looking exactly like Apple's new glass-like design style.
+Laura: The feature set reads like a well-scoped integration layer — permission levels, confirmation steps, background task list — but the training policy and country restriction make it a non-starter for regulated work until there's a data processing agreement and regional availability.
+
+## Close
+Laura: That's the morning edition — we're back this evening, ready by six.
+Sarah: Before you go, Nikhil, try the three-minute game where you watch a video generated entirely by code and spot the flaw in the chain of events.
+Laura: See you in a few hours.
