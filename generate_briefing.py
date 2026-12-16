@@ -156,27 +156,26 @@ GEMINI_THINKING = (os.getenv("GEMINI_THINKING") or "medium").strip().lower()
 # then to any other free model OpenRouter lists. OPENROUTER_FREE_MODELS replaces these lists.
 # Gone from the free list by 15 Dec 2026: ERNIE 5.5 Flash Preview (failed five runs in a row first), Particle-1,
 # North Mini Code and Flint 1.0 - the last three were every free card-repair model, so only Gemini was left.
-# New: GLM 5.3 (Z.ai, large reasoning model), Muse Ember 1.1 (Meta, fast, JSON schema), Flint 1.1 (coding).
-# Not used: LiquidAI LFM (may train on prompts), ScaleDown Toolcall (never writes text), Nano Omni (built for
-# image, audio and video input).
+# New: GLM 5.3 (Z.ai, large reasoning model) and Flint 1.1 (coding). Not used: Muse Ember 1.1 (listed as free, but
+# its free endpoint answered HTTP 404 "unavailable for free" in the Check models run of 16 Dec 2026), LiquidAI LFM
+# (may train on prompts), ScaleDown Toolcall (never writes text), Nano Omni (built for image, audio, video input).
 FREE_WRITERS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "z-ai/glm-5.3:free", "nvidia/nemotron-3.5-super-vl:free",
                 "google/gemma-4-31b-it:free"]
-FREE_HELPERS = ["nvidia/nemotron-3.5-super-vl:free", "z-ai/glm-5.3:free", "meta/muse-ember-1.1:free",
-                "google/gemma-4-31b-it:free"]
+FREE_HELPERS = ["nvidia/nemotron-3.5-super-vl:free", "z-ai/glm-5.3:free", "google/gemma-4-31b-it:free",
+                "google/gemma-4-26b-a4b-it:free"]
 # Checking facts and puzzles: a different family from the main writer (Nemotron 3 Ultra) first.
-FREE_CHECKERS = ["z-ai/glm-5.3:free", "nvidia/nemotron-3.5-super-vl:free", "meta/muse-ember-1.1:free",
-                 "google/gemma-4-31b-it:free"]
+FREE_CHECKERS = ["z-ai/glm-5.3:free", "nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free"]
 # Repairing game cards: models that follow a JSON schema strictly.
-FREE_CODERS = ["recursive/flint-v1.1:free", "meta/muse-ember-1.1:free", "z-ai/glm-5.3:free"]
+FREE_CODERS = ["recursive/flint-v1.1:free", "z-ai/glm-5.3:free", "google/gemma-4-31b-it:free"]
 # Free models without a JSON mode (no "response_format" on their OpenRouter page): asked for JSON in the prompt only.
 NO_JSON_MODE = ("nemotron-3-ultra", "nemotron-3.5-lightning", "nano-omni")
 # How long a free model may reason before it answers. OpenRouter counts reasoning inside max_tokens, so a model
 # that reasons by default can spend the whole allowance thinking and answer with nothing: Nemotron 3.5 Super VL
-# and Lightning returned 0 words on every script check of 15 Dec 2026 (8 calls, 12-16 minutes an episode).
+# and Lightning returned 0 words on every script check of 15 Dec 2026 (8 calls, 12-16 minutes an episode). With a
+# 4000-token budget Super VL answered the same check with 478 words in 53 s (Check models run, 16 Dec 2026).
 # GLM 5.3 always reasons and defaults to its longest effort, so it is asked for the shortest. Nemotron 3 Ultra,
 # which writes most scripts and answers, keeps its own setting.
-FREE_REASONING = {"z-ai/glm": {"effort": "low"}, "nemotron-3.5": {"max_tokens": 4000},
-                  "muse-ember": {"effort": "low"}}
+FREE_REASONING = {"z-ai/glm": {"effort": "low"}, "nemotron-3.5": {"max_tokens": 4000}}
 # Never picked automatically from OpenRouter's free list: coding-only, guardrail, tiny, audio, decision-only or
 # tool-call-only models, models that may train on prompts, and "~" aliases (they repeat a listed model).
 NOT_FOR_WRITING = (r"safety|lyria|code|flint|particle|inkling|liquid|lfm|omni|span-|decider|decision|heygen|"
@@ -586,7 +585,7 @@ def listed_free():
         free = [m for m in data if m.get("id", "").endswith(":free") and (m.get("context_length") or 0) >= 64000
                 and not re.search(NOT_FOR_WRITING, m["id"])
                 and "text" in ((m.get("architecture") or {}).get("output_modalities") or ["text"])]
-        pref = ["nemotron", "glm", "muse", "gemma", "deepseek", "qwen", "kimi", "llama", "mistral"]
+        pref = ["nemotron", "glm", "gemma", "deepseek", "qwen", "kimi", "llama", "mistral"]
 
         def rank(m):
             mid = m["id"].lower()

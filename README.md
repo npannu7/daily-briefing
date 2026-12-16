@@ -135,7 +135,7 @@ are out, and **"You said → we did"**: what your last feedback changed.
 | Choosing the session theme (Audit day, The evidence exchange, On the bench, Case file), the picture, and which card formats suit each story | the **decision model** (Perplexity Decider, free): one choice and a probability per format, then ranked here with a penalty for formats used recently |
 | Writing the bet and the cards for each story | the **writing model**, to hard word limits ("a pub-quiz host, not an examiner") |
 | Checking every card: limits, answers, slider ranges, reachable missions | `check_round` in `generate_briefing.py` |
-| Repairing cards that fail the checks | a **coding model** (Flint 1.1, Muse Ember 1.1, GLM 5.3: free), given the format's schema and the exact error |
+| Repairing cards that fail the checks | a **coding model** (Flint 1.1, GLM 5.3, Gemma 4 31B: free), given the format's schema and the exact error |
 | Checking the facts | the strongest model available (Gemini 4 Hydrogen; GLM 5.3 once Gemini's share of the day is used), never the model that wrote the cards |
 
 No model writes HTML or JavaScript, so a bad reply can lose a card but cannot break the page. When no decision
@@ -213,8 +213,8 @@ shown only when a card was dropped, so a story does not end up with a single car
 | Writing | **Gemini 4 Hydrogen** (free key), then OpenRouter free models (Nemotron 3 Ultra, GLM 5.3, Nemotron 3.5 Super VL, Gemma 4 31B). Once a model works, it keeps writing the rest of the episode. |
 | Scoring threads, choosing game templates | Perplexity Decider Flash V1.3, Decider V1.3 and LingDT Decision Fast (free, through OpenRouter's Decisions API), then Nemotron 3.5 Super VL answering the same questions as JSON. Eight at a time for up to 4 minutes (`SCORING_BUDGET_S`); threads not scored by then are scored in one batched call. |
 | Checking a claim found only on Reddit | Gemini 4 Hydrogen with Google Search, at most twice a run. The pages it cites are fetched and read; only a page that could be read counts as a source. |
-| Game cards | Written by the writing chain, repaired by free coding models (Flint 1.1, Muse Ember 1.1, GLM 5.3), fact-checked by `CHECK_MODELS` (Gemini 4 Hydrogen, then GLM 5.3, Super VL, Muse Ember, Gemma 4). |
-| Fact check and re-check of each script, topics, quiz, dossier notes | OpenRouter free models (Nemotron 3.5 Super VL, GLM 5.3, Muse Ember 1.1, Gemma 4). The model that wrote a script checks it only when no other model answers, and the health bar says so. Gemini only as a last resort. |
+| Game cards | Written by the writing chain, repaired by free coding models (Flint 1.1, GLM 5.3, Gemma 4 31B), fact-checked by `CHECK_MODELS` (Gemini 4 Hydrogen, then GLM 5.3, Super VL, Gemma 4). |
+| Fact check and re-check of each script, topics, quiz, dossier notes | OpenRouter free models (Nemotron 3.5 Super VL, GLM 5.3, Gemma 4). The model that wrote a script checks it only when no other model answers, and the health bar says so. Gemini only as a last resort. |
 | Voices | Fish Audio S3 Pro (OpenRouter, free, three requests in flight); if S3 refuses, the whole episode is voiced again with S2.1 Pro Free, so the hosts never change voice halfway. Then Gemini TTS (free key), then Edge. |
 
 **Gemini 4 Hydrogen's free allowance is 5 requests a minute and 20 a day** (AI Studio → Rate Limit, November
@@ -237,7 +237,8 @@ model that answers short requests and times out on long ones.
 
 The free model list was read from OpenRouter on 15 December 2026. Gone by then and removed: ERNIE 5.5 Flash
 Preview, Particle-1, North Mini Code and Flint 1.0 (the last three were all the free card-repair models). Added:
-GLM 5.3, Muse Ember 1.1, Flint 1.1, LingDT Decision Fast and Fish Audio S3 Pro. Not used, on purpose: LiquidAI
+GLM 5.3, Flint 1.1, LingDT Decision Fast and Fish Audio S3 Pro. Not used, on purpose: Muse Ember 1.1 (listed as
+free, but its free endpoint answered "unavailable for free" on 16 Dec), LiquidAI
 LFM (may train on prompts), ScaleDown Toolcall (never writes text), Nemotron Nano Omni (built for image, audio and
 video input), HeyGen Voice Turbo (other voices than Sarah and Laura, 5,000 characters a request). The Decisions
 API moved from `/api/alpha/decisions` to `/api/v1/decisions`; the old address is tried when the new one is missing.
