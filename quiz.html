@@ -58,6 +58,22 @@ a{color:var(--accent)}
 .status span{font-size:13px;border-radius:999px;padding:4px 10px;background:var(--chip);color:var(--muted)}
 .status .ok{background:var(--good-soft);color:var(--good);font-weight:600}
 .status .late{background:var(--bad-soft);color:var(--bad);font-weight:600}
+/* The health bar: one line that opens to one row per job (written by each episode run). */
+.health{margin:-6px 0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:13px}
+.health summary{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;list-style:none;font-weight:600}
+.health summary::-webkit-details-marker{display:none}
+.health .when{margin-left:auto;color:var(--muted);font-weight:400}
+.health .dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;background:var(--muted)}
+.health .ok>.dot,.health.ok summary .dot{background:var(--good)}
+.health .warn>.dot,.health.warn summary .dot{background:#D99A1E}
+.health .act>.dot,.health.act summary .dot{background:var(--bad)}
+.health.act{border-color:var(--bad);background:var(--bad-soft)}
+.health ul{list-style:none;margin:0;padding:0 12px 6px}
+.health li{padding:7px 0;border-top:1px solid var(--line);line-height:1.45;color:var(--muted)}
+.health li b{display:flex;align-items:center;gap:7px;color:var(--ink)}
+.health .do{color:var(--bad);font-weight:600;margin-top:3px}
+.health .do a,.health .foot a{color:inherit}
+.health .foot{padding:0 12px 10px;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
 .hero{position:relative;overflow:hidden;border:0;box-shadow:var(--shadow);padding:18px}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--accent)}
@@ -1676,6 +1692,38 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px;margin:2px 0
     });
     return row;
   }
+  /* The health bar. DATA.health is written by every episode run; a failed run writes nothing, so an old report
+     means a run is failing and the bar turns red by itself after 18 hours. */
+  function healthBar(){
+    var h = DATA.health, box = el('details', {class: 'health'});
+    if (!h) {
+      box.appendChild(el('summary', {}, [el('span', {class: 'dot'}), 'System check: appears after the next episode']));
+      return box;
+    }
+    var hours = (Date.now() - new Date(h.at).getTime()) / 3600000, rows = (h.rows || []).slice(), level = h.level, summary = h.summary;
+    if (hours > 18) {
+      level = 'act'; summary = 'Needs you';
+      rows.unshift({job: 'Episode runs', level: 'act', text: 'No run has finished since ' + new Date(h.at).toLocaleString(),
+                    do: 'An episode run is failing. Open the runs on GitHub to see why.', link: 'https://github.com/' + DATA.repo + '/actions'});
+    }
+    box.className = 'health ' + level;
+    var when = hours < 1 ? 'just now' : hours < 48 ? Math.round(hours) + ' h ago' : Math.round(hours / 24) + ' days ago';
+    box.appendChild(el('summary', {}, [el('span', {class: 'dot'}), 'System: ' + summary, el('span', {class: 'when', text: 'checked ' + when + ' ▾'})]));
+    var ul = el('ul');
+    rows.forEach(function(r){
+      var li = el('li', {class: r.level}, [el('b', {class: r.level}, [el('span', {class: 'dot'}), r.job]), r.text]);
+      if (r.do) {
+        var d = el('div', {class: 'do', text: r.do + ' '});
+        if (r.link) d.appendChild(el('a', {href: r.link, target: '_blank', rel: 'noopener', text: 'How →'}));
+        li.appendChild(d);
+      }
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    box.appendChild(el('div', {class: 'foot'}, ['✓ working · ✗ failed, a backup took over · ⏸ rate limit. ',
+      h.log ? el('a', {href: h.log, target: '_blank', rel: 'noopener', text: 'Run log →'}) : null]));
+    return box;
+  }
   function hero(ep){
     var d = deckFor(ep), s = st(ep.file), play = d ? d.play : null, th = THEMES[(play || {}).theme] || THEMES.classic;
     var card = el('section', {class: 'card hero', 'data-theme': (play || {}).theme || 'classic'});
@@ -1782,6 +1830,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px;margin:2px 0
     pills.appendChild(el('span', {class: 'pill' + (played ? '' : ' cold'), title: played ? 'Played today' : 'Play today to keep the streak', text: '🔥 ' + sk}));
     pills.appendChild(el('span', {class: 'pill', title: 'All-time points', text: '★ ' + fmt(PROFILE.xp, 0)}));
     list.appendChild(statusRow());
+    list.appendChild(healthBar());
     if (!DATA.episodes.length) { list.appendChild(el('p', {class: 'empty', text: 'No episodes yet.'})); return; }
     var h = heardCard(); if (h) list.appendChild(h);
     var today = DATA.episodes.slice(0, 2), rest = DATA.episodes.slice(2);
