@@ -12,6 +12,293 @@
  },
  "episodes": [
   {
+   "file": "ai_2026-12-16_evening_1500.mp3",
+   "title": "Evening - 16 Dec: How Predicting the Next Word Shrinks Files",
+   "label": "Wednesday 16 Dec evening",
+   "date": "2026-12-16",
+   "edition": "evening",
+   "published": "2026-12-16T15:00:15.228189+05:30",
+   "duration": 1022,
+   "theme": "What prediction actually buys you: turning next-token probabilities into faster lossless file compression, and testing whether models can reason when placed inside unfamiliar universes.",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "How Predicting the Next Word Shrinks Files",
+     "category": "concept"
+    },
+    {
+     "title": "Can Machines Reason in Fake Universes?",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "bench",
+    "title": "Compressing Agent Logs With Next-Word Guessing",
+    "brief": "He tunes a neural compressor: pruning, batching, speculative decoding—measuring speed versus ratio.",
+    "segments": [
+     {
+      "title": "How Predicting the Next Word Shrinks Files",
+      "bet": {
+       "claim": "Voyage's neural compressor is faster than gzip",
+       "truth": false,
+       "why": "Segment says it's still much slower than gzip; speed matters for agent logs where ratio justifies compute cost."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "How many times faster than the previous best neural compressor at 10:1 ratio?",
+        "answer": 138.0,
+        "unit": "times",
+        "lo": 5.0,
+        "hi": 500,
+        "log": true,
+        "why": "Voyage hits 138x speedup over prior neural methods at 10:1 compression; classical paq8px gets 26x speedup instead."
+       },
+       {
+        "type": "lab",
+        "text": "Slide depth to squeeze redundant bits out of a log file—gas is waste, liquid is signal.",
+        "inputs": [
+         {
+          "id": "depth",
+          "label": "Depth",
+          "unit": "m",
+          "min": 0.0,
+          "max": 1000.0,
+          "step": 5.0,
+          "value": 0.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "P",
+          "label": "Pressure",
+          "unit": "kPa",
+          "expr": "101.3+1000*9.81*depth/1000",
+          "digits": 0,
+          "lo": 101.3,
+          "hi": 9911.3
+         },
+         {
+          "id": "gas",
+          "label": "Redundant bits in a log file: volume",
+          "unit": "MB",
+          "expr": "100*101.3/P",
+          "digits": 2,
+          "lo": 1.022065722962679,
+          "hi": 100.0
+         },
+         {
+          "id": "liq",
+          "label": "Actual information content shrinks by",
+          "unit": "%",
+          "expr": "100*(P-101.3)/(1000*1000000)",
+          "digits": 2,
+          "lo": 0.0,
+          "hi": 0.000981
+         }
+        ],
+        "goal": {
+         "target": "gas",
+         "min": 0.0,
+         "max": 10.0,
+         "text": "Find depth where redundant bits drop below 10 MB",
+         "success": "At ~93 meters, pressure shrinks redundancy 10x—like arithmetic coding turning high prediction confidence into tiny bit cost."
+        },
+        "template": "compression",
+        "view": {
+         "kind": "squeeze",
+         "P": "P",
+         "gas": "gas",
+         "liq": "liq",
+         "v0": 100.0,
+         "depth": "depth",
+         "dmax": 1000.0,
+         "gas_label": "redundant bits in a log file",
+         "liquid_label": "actual information content",
+         "unit": "MB"
+        }
+       }
+      ],
+      "takeaway": "Neural compression hits 10:1 ratio 138x faster, but gzip still wins on raw speed."
+     },
+     {
+      "title": "Can Machines Reason in Fake Universes?",
+      "bet": {
+       "claim": "Models that predict trajectories well also explain the physics correctly.",
+       "truth": false,
+       "why": "Segment says models decouple prediction from understanding — low MSE but wrong equations."
+      },
+      "rounds": [
+       {
+        "type": "call",
+        "q": "An AI predicts particle paths perfectly in a dark-matter universe but writes the wrong force law. Your move?",
+        "options": [
+         "Trust the predictions",
+         "Make it design falsifying experiments",
+         "Retrain on more trajectories"
+        ],
+        "answer": 1,
+        "hint": "Confirmation bias hides in good predictions.",
+        "why": "Segment shows better models falsify hypotheses; low MSE doesn't mean correct physics."
+       },
+       {
+        "type": "lab",
+        "text": "Each world needs several experiment cycles. Raise cycle success or cut cycles to hit the 26% first-try mark.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Each experiment cycle works",
+          "unit": "%",
+          "min": 50.0,
+          "max": 95.0,
+          "step": 0.1,
+          "value": 70.0
+         },
+         {
+          "id": "n",
+          "label": "Experiment cycles in a world",
+          "unit": "",
+          "min": 1.0,
+          "max": 10.0,
+          "step": 1.0,
+          "value": 4.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "ok",
+          "label": "Whole world works",
+          "unit": "%",
+          "expr": "100*(p/100)^n",
+          "digits": 1,
+          "lo": 0.09765625,
+          "hi": 95.0
+         },
+         {
+          "id": "fails",
+          "label": "Worlds that fail, of 100",
+          "unit": "",
+          "expr": "100-ok",
+          "digits": 0,
+          "lo": 5.0,
+          "hi": 99.90234375
+         }
+        ],
+        "chart": {
+         "x": "n",
+         "y": [
+          "ok"
+         ]
+        },
+        "goal": {
+         "target": "ok",
+         "min": 26.0,
+         "max": 100.0,
+         "text": "Get ok% to at least 26% — the first-try pass rate.",
+         "success": "You saw how small gains per cycle compound to reach the 26% first-try benchmark."
+        },
+        "template": "chain",
+        "view": {
+         "kind": "runs",
+         "p": "p",
+         "n": "n",
+         "step": "experiment cycle",
+         "run": "world"
+        }
+       }
+      ],
+      "takeaway": "Synthetic universes test if models can do science, not just predict — hidden variables still trip them."
+     }
+    ],
+    "words": [
+     {
+      "term": "arithmetic coding",
+      "means": "turns prediction odds into bit savings without fixed codebooks"
+     },
+     {
+      "term": "speculative unzipping",
+      "means": "guesses next tokens cheap, verifies in bulk, rolls back if wrong"
+     },
+     {
+      "term": "Pareto frontier",
+      "means": "the curve where gaining speed loses compression ratio or vice versa"
+     },
+     {
+      "term": "Latent structure",
+      "means": "Hidden causes you infer from visible effects, like dark matter tugging visible particles."
+     },
+     {
+      "term": "Inverse problem",
+      "means": "Working backward from observations to unobserved causes — ill-posed, needs good priors."
+     },
+     {
+      "term": "Confirmation bias",
+      "means": "Only testing ideas that support your hypothesis, ignoring evidence that could falsify it."
+     }
+    ],
+    "chips": [
+     "More on speculative decoding",
+     "Compare fairly: GPU vs GPU",
+     "Test on my logs",
+     "Integer math is clever"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Why does a next-token prediction model enable smaller file sizes in lossless compression?",
+     "options": [
+      "It replaces fixed-length bit patterns with variable-length codes based on symbol frequency (Huffman-style)",
+      "It assigns probabilities to symbols, letting arithmetic coding encode high-probability bytes with fewer bits because they carry less surprise",
+      "It deletes redundant tokens during compression and restores them using a lookup table during decompression",
+      "It converts text into numerical vectors that take less storage than characters"
+     ],
+     "answer": 1,
+     "explain": "Arithmetic coding narrows the encode interval in proportion to each symbol's probability, so high-probability bytes consume fewer bits because they carry less surprise.",
+     "segment": "How Predicting the Next Word Shrinks Files"
+    },
+    {
+     "q": "What is the core reason Voyage's speculative unzipping speeds up decompression?",
+     "options": [
+      "It compresses data in parallel on the GPU before writing to disk",
+      "It replaces arithmetic coding with fixed-width integer encoding to avoid floating-point errors",
+      "It lets a small model draft several tokens that the large model verifies in a single forward pass, decoding multiple tokens per expensive call",
+      "It prunes the model to fit entirely in CPU cache, eliminating memory latency"
+     ],
+     "answer": 2,
+     "explain": "A cheap guesser proposes several upcoming tokens, and the large model checks them all in one forward pass, so correct guesses yield multiple decoded tokens per expensive call.",
+     "segment": "How Predicting the Next Word Shrinks Files"
+    },
+    {
+     "q": "In the synthetic-universes benchmark, why did researchers track both trajectory MSE and an explanation score?",
+     "options": [
+      "Because low prediction error alone does not prove the model discovered the correct underlying physics",
+      "To compare GPU training costs against CPU inference costs across models",
+      "To verify that the model's output matched the training data distribution exactly",
+      "To ensure the models used integer arithmetic rather than floating-point operations"
+     ],
+     "answer": 0,
+     "explain": "A model can reproduce observed particle paths (low MSE) while still articulating the wrong governing equations, so the explanation score isolates genuine physical understanding.",
+     "segment": "Can Machines Reason in Fake Universes?"
+    },
+    {
+     "q": "What behavior distinguished stronger models from weaker ones in the fake-universes experiments?",
+     "options": [
+      "Stronger models relied more on memorized physics equations from their training data",
+      "Stronger models designed experiments to falsify their own hypotheses, while weaker ones showed confirmation bias",
+      "Stronger models used floating-point arithmetic for higher precision",
+      "Stronger models required fewer training examples because they were larger"
+     ],
+     "answer": 1,
+     "explain": "The better agents actively designed tests that could contradict their current hypothesis, whereas weaker models fell into confirmation bias and only ran supporting experiments.",
+     "segment": "Can Machines Reason in Fake Universes?"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-16_evening_1500.txt"
+  },
+  {
    "file": "ai_2026-12-16_morning_0600.mp3",
    "title": "Morning - 16 Dec: GPT-6.3 Astra's video and 3D claims",
    "label": "Wednesday 16 Dec morning",
@@ -3248,451 +3535,6 @@
    },
    "quiz": [],
    "transcript": "transcripts/ai_2026-12-10_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-09_evening_1500.mp3",
-   "title": "Evening - 9 Dec: Is local LLM development actually practical now?",
-   "label": "Wednesday 09 Dec evening",
-   "date": "2026-12-09",
-   "edition": "evening",
-   "published": "2026-12-09T15:00:10.850487+05:30",
-   "duration": 1147,
-   "theme": "Local LLM development reality check and a frozen vision-language architecture",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Is local LLM development actually practical now?",
-     "category": "thread"
-    },
-    {
-     "title": "Jeveration: a vision-language model that treats a 512-pixel image as one decision",
-     "category": "concept"
-    },
-    {
-     "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Local LLM Reality Check",
-    "brief": "Audit the claims about local LLM practicality: hardware, quantization, and hidden costs.",
-    "segments": [
-     {
-      "title": "Is local LLM development actually practical now?",
-      "bet": {
-       "claim": "Using GPT for planning plus local model for coding cuts total development cost by 80%.",
-       "truth": false,
-       "why": "Blog claims 80% token spend reduction, but Laura notes cost shifts to requirement writing and correction loops."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many GB of VRAM for 35B model weights at 4-bit quantization?",
-        "answer": 18.0,
-        "unit": "GB",
-        "lo": 0.5,
-        "hi": 24,
-        "log": false,
-        "why": "35B params × 4 bits ÷ 8 = 17.5 GB; segment says roughly 18 GB."
-       },
-       {
-        "type": "lab",
-        "text": "Slide quantization down until the 35B MoE fits on a 24 GB GPU with 2 GB spare.",
-        "inputs": [
-         {
-          "id": "P",
-          "label": "Parameters",
-          "unit": "billion",
-          "min": 1.0,
-          "max": 120.0,
-          "step": 2.0,
-          "value": 35.0
-         },
-         {
-          "id": "bits",
-          "label": "Bits per weight (quantization)",
-          "unit": "bits",
-          "min": 2.0,
-          "max": 16.0,
-          "step": 0.5,
-          "value": 16.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "size",
-          "label": "Memory needed (incl. ~10% extra)",
-          "unit": "GB",
-          "expr": "P*bits/8*1.1",
-          "digits": 1,
-          "lo": 0.275,
-          "hi": 264.0
-         },
-         {
-          "id": "free",
-          "label": "Left over on 24 GB GPU (RTX 3090/4090)",
-          "unit": "GB",
-          "expr": "24-size",
-          "digits": 1,
-          "lo": -240.0,
-          "hi": 23.725
-         },
-         {
-          "id": "speed",
-          "label": "Tokens per second, at best",
-          "unit": "",
-          "expr": "1000/(P*0.086*bits/8)",
-          "digits": 0,
-          "lo": 48.44961240310078,
-          "hi": 46511.62790697675
-         }
-        ],
-        "goal": {
-         "target": "free",
-         "min": 2.0,
-         "max": 10.0,
-         "text": "Find a quantization level where the model fits with 2 GB VRAM headroom.",
-         "success": "At 4-bit, the model fits with ~6 GB free, but real-world KV cache leaves little margin."
-        },
-        "template": "model_memory",
-        "view": {
-         "kind": "memory",
-         "size": "size",
-         "speed": "speed",
-         "vram": 24.0,
-         "device": "24 GB GPU (RTX 3090/4090)",
-         "model": "Qwen4 35B A3B MoE"
-        }
-       }
-      ],
-      "takeaway": "Local LLMs work for coding if you bring the process discipline that used to be optional."
-     },
-     {
-      "title": "Jeveration: a vision-language model that treats a 512-pixel image as one decision",
-      "bet": {
-       "claim": "The frozen backbone prevents the model from doing segmentation or depth estimation.",
-       "truth": false,
-       "why": "Same checkpoint does segmentation, depth, normals in 78ms; mIoU 67.7 on NYUv2 matches dense-only models."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each component to its role in Jeveration.",
-        "pairs": [
-         [
-          "LoRA adapter",
-          "Small matrices inside frozen layers"
-         ],
-         [
-          "Shared noise vector",
-          "One number coordinating all codes"
-         ],
-         [
-          "Phase-one judge",
-          "Scores draft images, then discarded"
-         ],
-         [
-          "Frozen codebook",
-          "Fixed palette of visual primitives"
-         ]
-        ]
-       },
-       {
-        "type": "clues",
-        "q": "What scores draft images but gets discarded?",
-        "clues": [
-         "Acts as teacher in a distillation loop during training",
-         "Evaluates whether 128 visual codes form a coherent picture",
-         "It is the phase-one model that fills masked codes"
-        ],
-        "options": [
-         "The judge model",
-         "The LoRA adapter",
-         "The codebook tokenizer",
-         "The noise vector"
-        ],
-        "answer": 0,
-        "why": "Phase-one model scores phase-two attempts until codes cohere; thrown away at inference so generation stays one pass."
-       }
-      ],
-      "takeaway": "One frozen model generates images and does dense prediction in 78ms via 128 parallel codes."
-     },
-     {
-      "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
-      "bet": {
-       "claim": "Over 90% of the $1.2M came from individual Anthropic employees, not the company",
-       "truth": true,
-       "why": "Kevin Bass found $1.1M from employees, $30K from PAC, $75K from lobbyists — individual donations dominated"
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which is bigger: fraudulent exchanges per account in Anthropic's report or Senator Kim's claim?",
-        "unit": "exchanges per accoun",
-        "a": {
-         "label": "Anthropic report",
-         "value": 667.0
-        },
-        "b": {
-         "label": "Kim's claim",
-         "value": 6667.0
-        },
-        "why": "Same ~24K accounts, but Kim's 160M total is ten times Anthropic's 16M figure"
-       },
-       {
-        "type": "estimate",
-        "q": "How many times larger was Senator Kim's fraudulent exchange count than Anthropic's own report?",
-        "answer": 10.0,
-        "unit": "times",
-        "lo": 2.0,
-        "hi": 50,
-        "log": false,
-        "why": "Anthropic reported 16M exchanges; Kim cited 160M — same ~24K accounts, tenfold gap"
-       }
-      ],
-      "takeaway": "Headline implies corporate money; reality: 92% individual employee donations, no proven link to senators' questions"
-     }
-    ],
-    "words": [
-     {
-      "term": "Mixture of Experts (MoE)",
-      "means": "Model architecture where only a subset of parameters activate per input."
-     },
-     {
-      "term": "Quantization",
-      "means": "Reducing weight precision to shrink model size and speed up inference."
-     },
-     {
-      "term": "Context window",
-      "means": "How much text the model can consider at once, measured in tokens."
-     },
-     {
-      "term": "Open-weight",
-      "means": "Model weights are public, but training data and code may not be."
-     },
-     {
-      "term": "LoRA",
-      "means": "Low-rank adaptation; tiny trainable matrices inserted into frozen model layers"
-     },
-     {
-      "term": "Codebook",
-      "means": "Fixed vocabulary of pre-learned visual patterns; each code is one primitive"
-     },
-     {
-      "term": "Shared noise vector",
-      "means": "Single random seed coordinating all 128 code choices for coherence"
-     },
-     {
-      "term": "PAC",
-      "means": "A fund employees voluntarily pay into, legally separate from company money"
-     }
-    ],
-    "chips": [
-     "More like the first story",
-     "Go deeper on quantization",
-     "Surprising MoE memory math",
-     "Laura's QA analogy works"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the episode's discussion of Mikael's blog post, why did the local Qwen4 model require more corrections than GPT during implementation?",
-     "options": [
-      "It ran on a sixty-five hundred dollar laptop with limited thermal headroom",
-      "It produced code to a weaker plan because it struggled to infer missing context from vague requirements",
-      "It was not fine-tuned on secure coding standards for medical devices",
-      "It lacked access to the internet to look up API documentation"
-     ],
-     "answer": 1,
-     "explain": "Sarah and Laura conclude Qwen4 wrote code to a weaker spec; GPT was better at \"filling in the blanks\" of vague requirements, and fewer active parameters meant less capacity to infer missing context.",
-     "segment": "Is local LLM development actually practical now?"
-    },
-    {
-     "q": "What validation approach did Laura recommend for adopting a local LLM in a QA-regulated environment?",
-     "options": [
-      "Qualify it solely on a single first-article inspection, then deploy",
-      "Use it only for non-critical documentation, never code generation",
-      "Run parallel builds, compare outputs against a frontier model reference standard, and define acceptance criteria for planning versus implementation",
-      "Replace all external API calls immediately to eliminate token spend"
-     ],
-     "answer": 2,
-     "explain": "Laura said to treat the local model like a new supplier: run parallel builds, compare outputs, set acceptance criteria, and keep the frontier model as the reference standard.",
-     "segment": "Is local LLM development actually practical now?"
-    },
-    {
-     "q": "In Jeveration, what does it mean that the vision-language backbone is \"frozen\"?",
-     "options": [
-      "The vision encoder and language model weights are fixed; only the LoRA adapter and output head are trained",
-      "The model is stored at cryogenic temperatures to reduce inference latency",
-      "The entire model, including the adapter, is retrained from scratch for each new image",
-      "The image codebook is regenerated randomly for every forward pass"
-     ],
-     "answer": 0,
-     "explain": "Laura explains that frozen means the pre-trained vision encoder and language model keep their original weights, while only the adapter and head learn.",
-     "segment": "Jeveration: a vision-language model that treats a 512-pixel image as one decision"
-    },
-    {
-     "q": "Why is the headline claim of \"$1.2M in Anthropic-related donations\" to the senators misleading?",
-     "options": [
-      "Anthropic is prohibited by law from making any political contributions",
-      "The total was actually $12 million, not $1.2 million",
-      "The senators were not present at the hearing",
-      "Nearly all funds were individual employee contributions or from a legally separate PAC/lobbyists, not corporate treasury money directed to senators, and filings do not prove personal receipt or influence"
-     ],
-     "answer": 3,
-     "explain": "The breakdown shows about $1.1M from employees personally, $30K from a PAC, and $75K from lobbyists; the records list employers but do not show the senators personally received the money or acted on Anthropic's behalf.",
-     "segment": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-09_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-09_morning_0600.mp3",
-   "title": "Morning - 9 Dec: What Donald Knuth thinks of AI coding assistants",
-   "label": "Wednesday 09 Dec morning",
-   "date": "2026-12-09",
-   "edition": "morning",
-   "published": "2026-12-09T06:00:12.631722+05:30",
-   "duration": 1076,
-   "theme": "A computing pioneer's verdict on AI coding assistants, and the debate over restricting LLMs in cryptography research",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "What Donald Knuth thinks of AI coding assistants",
-     "category": "concept"
-    },
-    {
-     "title": "Should AI be restricted from cryptography research?",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Knuth's AI Verdict: Grad Student or Ghost",
-    "brief": "Knuth live-tests Claude Code; it matches his best grad student but hallucinates. He refuses to use it.",
-    "segments": [
-     {
-      "title": "Should AI be restricted from cryptography research?",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the key events in the essay's hypothetical December 2026 timeline",
-        "items": [
-         "NSA calls for immediate post-quantum migration citing AI discoveries",
-         "White House, NSA, CISA issue joint statement endorsing accelerated migration",
-         "OpenAI and Anthropic acknowledge undisclosed weaknesses, announce restrictions",
-         "New York Times reports elliptic-curve cryptography is an area of concern"
-        ],
-        "why": "The scenario cascades from NSA alarm (Dec 2) to joint statement (Dec 2) to lab restrictions to public revelation of elliptic-curve concerns (Dec 7)."
-       },
-       {
-        "type": "call",
-        "q": "You're a university cryptographer needing to stress-test a new post-quantum scheme. Frontier lab models restrict crypto use. Open-weight models lag by months. Abliterated (filter-removed) models appear weeks after release. GPU rental is trivial. Your fastest path to unrestricted analysis?",
-        "options": [
-         "Wait for frontier lab academic access approval",
-         "Use current open-weight model despite lag",
-         "Rent GPUs and run abliterated model when available"
-        ],
-        "answer": 2,
-        "hint": "Abliterated models close the gap fast; GPU rental is cheap.",
-        "why": "The thread notes open models lag by months but abliterated versions appear in weeks, and anyone can rent GPUs — making local unrestricted analysis fastest."
-       }
-      ],
-      "takeaway": "Cryptography loses its best AI analysis tools before the public knows what they found."
-     }
-    ],
-    "words": [
-     {
-      "term": "Literate programming",
-      "means": "Code written as a readable document for humans, logic and explanation woven together"
-     },
-     {
-      "term": "Hallucinate",
-      "means": "Invent plausible but non-existent code, like a library method that sounds right but isn't real"
-     },
-     {
-      "term": "Sea change",
-      "means": "A sudden, major shift — Knuth says AI capability jumped after September 1st"
-     },
-     {
-      "term": "Abliterated model",
-      "means": "Community slang for an open-weight model with safety filters removed."
-     },
-     {
-      "term": "Cryptanalysis",
-      "means": "The art and science of breaking encryption to find weaknesses."
-     },
-     {
-      "term": "Crypto Wars",
-      "means": "1990s policy battles over encryption export controls and government key escrow."
-     }
-    ],
-    "chips": [
-     "More Knuth, less AI hype",
-     "Surprising: Knuth rejects his own tool",
-     "Go deeper on error flood",
-     "Love the GTA moratorium joke"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the script, why does Donald Knuth refuse to use AI coding assistants for his own problem-solving?",
-     "options": [
-      "He believes LLMs cannot implement non-trivial combinatorial algorithms correctly.",
-      "He considers writing the program himself essential to understanding the mechanism.",
-      "He thinks AI-generated code is inherently slower and less efficient than hand-written code.",
-      "His publisher imposed a moratorium on AI-assisted writing for TAOCP."
-     ],
-     "answer": 1,
-     "explain": "Knuth says he does not want his brain to rot and that the best way he has ever understood something is to write a program for it—construction is his verification.",
-     "segment": "What Donald Knuth thinks of AI coding assistants"
-    },
-    {
-     "q": "The script compares reviewing AI-generated code to a design review with a junior engineer. What does this imply for a QA or validation mindset?",
-     "options": [
-      "AI-generated code can be released as final once it passes structural and formatting checks.",
-      "Only the person who prompted the model is qualified to catch hallucinated API calls.",
-      "AI output should be treated as a draft that looks complete; final verification remains with the human expert.",
-      "Hallucinated library methods are acceptable if the overall algorithm structure is correct."
-     ],
-     "answer": 2,
-     "explain": "Laura and Sarah stress that generated code looks solid but can invent plausible APIs, so every external call must be verified and final sign-off stays with the domain expert.",
-     "segment": "What Donald Knuth thinks of AI coding assistants"
-    },
-    {
-     "q": "What is Paul Grubbs's primary concern about restricting LLMs in cryptography research?",
-     "options": [
-      "Restricting LLMs would hand the NSA a monopoly on certifying new cryptographic schemes as AI-safe and potentially enable state-only backdoors.",
-      "It would make open-weight models illegal in the United States.",
-      "It would stop medical device manufacturers from validating encryption under GMP.",
-      "It would prevent the NSA from hiring cleared researchers."
-     ],
-     "answer": 0,
-     "explain": "Grubbs argues that cryptography depends on public scrutiny, and if only frontier labs and cleared researchers can use the best tools, the public research ecosystem withers and the state could control what is deemed AI-safe.",
-     "segment": "Should AI be restricted from cryptography research?"
-    },
-    {
-     "q": "Why does the script say the claim that LLMs independently rediscovered classified cryptanalytic results is not established fact?",
-     "options": [
-      "The NSA has published the underlying cryptanalytic research in open-access journals.",
-      "Paul Grubbs is not a practicing cryptographer, so his claims carry no weight.",
-      "Open-weight models have already publicly demonstrated the same breaks.",
-      "The public reporting relies on unnamed sources and no primary source has been released; the actual discoveries remain undisclosed."
-     ],
-     "answer": 3,
-     "explain": "Grubbs cites public reporting based on anonymous sources, and the script notes the NSA's statement denies slowing progress while the discoveries themselves have not been publicly released.",
-     "segment": "Should AI be restricted from cryptography research?"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-09_morning_0600.txt"
   }
  ]
 }
