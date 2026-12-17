@@ -4,15 +4,13 @@ Weights & Measures - a two-host podcast about what the AI community is discussin
 checked against the evidence. One run = one episode.
 
 Pipeline
-  1. COLLECT  - Reddit threads from the subreddits in subreddits.txt, gathered hourly through the day by
-                the Collect Reddit workflow (about one request a minute; comments re-read once a thread
-                has matured). Also: reddit/latest.json from the home-PC collector if present.
-                Fallback: direct Reddit RSS. Always added: Hacker News (AI and science) and Lemmy
-                (LEMMY_COMMUNITIES) discussions.
+  1. COLLECT  - AI and science discussions with their top comments from Hacker News, Slashdot, Lemmy
+                (LEMMY_COMMUNITIES) and Lobsters: open sources that need no key and answer GitHub's
+                servers. (Reddit was the main source until it refused GitHub, and was removed 17 Dec 2026.)
   2. SCORE    - free decision models rate every thread (relevant? substantial? level? needs fact-checking?
-                hype?); the rest in one batched call. Duplicates across subreddits are merged.
+                hype?); the rest in one batched call. Threads on the same link are merged.
                 CHECK: each thread is matched against feeds.txt, Hugging Face Daily Papers, the
-                primary source it links to, and Hacker News; a claim found only on Reddit is web-checked.
+                primary source it links to, and Hacker News; a claim found only in a discussion is web-checked.
   3. TRACK    - threads are grouped into topics that build up over days. When a topic has
                 come up on several days in several communities, the evening becomes a deep dive.
   4. PLAN     - morning: "the thread vs the evidence"; evening: follow-ups + a concept from
@@ -75,14 +73,14 @@ LISTENER = "Nikhil"
 LISTENER_PROFILE = ("Nikhil has an M.Tech in mechanical engineering and is Head of Quality Assurance at a "
                     "medical-device and pharmaceutical manufacturer, so quality systems, validation, GMP, audits, "
                     "regulation and manufacturing are his daily work. He codes and follows AI as a hobby, reads "
-                    "research papers comfortably (not in computer science), follows AI discussions on Reddit, and "
+                    "research papers comfortably (not in computer science), follows AI discussions online, and "
                     "is curious about science, physics, space and technology beyond AI.")
 # Terms the listener knows better than the hosts: never explained on air (explaining them sounds patronising).
 EXPERT_AREAS = ("quality assurance, validation and verification, CAPA, audits, GMP, FDA / EU MDR / ISO 13485 / "
                 "21 CFR Part 11 and other regulation, sterilisation, manufacturing, CNC machining, control "
                 "systems and mechanical engineering")
 SHOW_TITLE = "Weights & Measures"
-SHOW_DESC = ("AI and science, as they actually work. Two hosts take what Reddit's AI and science communities "
+SHOW_DESC = ("AI and science, as they actually work. Two hosts take what online AI and science communities "
              "are discussing, check it against the evidence, and explain it for curious engineers - two "
              "short episodes on weekdays, two long deep dives on Sundays.")
 
@@ -113,7 +111,6 @@ RETENTION_DAYS = 7
 MEMORY_DAYS = 60
 SEEN_DAYS = 21
 TOPIC_DAYS = 30
-SNAPSHOT_MAX_AGE_H = 30
 
 TZ = ZoneInfo("Asia/Kolkata")
 OWNER = os.getenv("GITHUB_REPOSITORY_OWNER", "your-username")
@@ -133,7 +130,7 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 # 3.8 Flash and 3.7 Flash had timed out on every script since 6 Nov, and Flash-Lite returned broken JSON.
 # Hydrogen's free tier is small - 5 requests a minute and 20 a day (AI Studio, Rate Limit, Nov 2026) - so it
 # is spent where the listener hears it: choosing the stories, writing and revising the script, the game's
-# cards and their check, and the web search for claims found only on Reddit. The many small jobs (topics, fact
+# cards and their check, and the web search for claims found only in a discussion. The many small jobs (topics, fact
 # check, quiz, digest, card repair) go to OpenRouter's free models first and reach Gemini only as a last resort.
 GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "gemini-4-hydrogen").strip()
 WRITER_CHAIN = os.getenv("WRITER_MODELS") or f"gemini:{GEMINI_MODEL},openrouter:free"
@@ -199,7 +196,7 @@ DECISIONS_ONLY = ("respan/", "perplexity/pplx-decider", "~perplexity/pplx-decide
 # The Decisions API moved from /api/alpha to /api/v1 (OpenRouter's model pages, Dec 2026). The old address is
 # tried when the new one answers 404 or 405.
 DECISIONS_URLS = ["https://openrouter.ai/api/v1/decisions", "https://openrouter.ai/api/alpha/decisions"]
-# The web check: is a claim found only on Reddit reported anywhere else, and on which pages? "gemini:<model>"
+# The web check: is a claim found only in a discussion reported anywhere else, and on which pages? "gemini:<model>"
 # asks Gemini with its Google Search tool; any other name is an OpenRouter decision model; "off" disables it.
 # Parallel Decisions Fast did this until 14 Nov 2026, when OpenRouter stopped offering it free (HTTP 404
 # "unavailable for free"). At most WEB_CHECK_MAX searches a run, because each one is a Gemini request.
@@ -246,13 +243,11 @@ EPISODES_FILE = ROOT / "episodes.json"
 PODCAST_FILE = ROOT / "podcast.xml"
 QUIZ_FILE = ROOT / "quiz.json"
 TRANSCRIPT_DIR = ROOT / "transcripts"
-SNAPSHOT_FILE = ROOT / "reddit" / "latest.json"
 INTERESTS_FILE = ROOT / "interests.txt"
-POOL_FILE = ROOT / "reddit" / "pool.json"
-DOSSIER_FILE = ROOT / "reddit" / "dossier.json"   # the week's research, kept as a release asset like the pool
+DOSSIER_FILE = ROOT / "data" / "dossier.json"   # the week's research, kept as a release asset
+DATA_RELEASE = "show-data"   # until 17 Dec 2026 "reddit-pool", which also held the Reddit threads
 DOSSIER_DAYS = 9
 FEEDS_FILE = ROOT / "feeds.txt"
-SUBREDDITS_FILE = ROOT / "subreddits.txt"
 BUILD_DIR = ROOT / "build"
 
 RATE = 24000
@@ -269,7 +264,7 @@ AI_WORDS = re.compile(
     r"\b(AI|LLMs?|GPT|Claude|Gemini|Llama|Mistral|Qwen|DeepSeek|OpenAI|Anthropic|DeepMind|"
     r"transformer|neural|machine learning|open[- ]weights?|inference|fine-?tun|diffusion|agents?|"
     r"reasoning|benchmark|tokens?|GPU|Nvidia|interpretability|RLHF|model)\b", re.I)
-# Telling a Hacker News or Lemmy title's subject (Reddit threads get theirs from subreddits.txt). Words like
+# Telling a discussion title's subject (a source may also label its own, like Lemmy's science community). Words like
 # "model" or "reasoning" alone do not make a story AI: "a new climate model" is science. "Researcher" is left
 # out: on Hacker News it is mostly a security researcher.
 AI_STRONG = re.compile(r"\b(AI|A\.I\.|LLMs?|GPT[-\w.]*|Claude|Gemini|Llama|Mistral|Qwen|DeepSeek|OpenAI|Anthropic|"
@@ -1102,7 +1097,7 @@ def job_row(job, roles):
     return row
 
 
-def health_report(state, engine, reddit_n, source_note):
+def health_report(state, engine, source_note):
     rows = [job_row("Writing", ("writer",)), job_row("Fact check & helpers", ("helper", "checker")),
             job_row("Card repair", ("coder",)), job_row("Thread scoring", ("decisions",))]
     notes = [t for j, t in HEALTH_NOTES if j == "writing"]
@@ -1123,33 +1118,13 @@ def health_report(state, engine, reddit_n, source_note):
                  "level": "ok" if TTS_ENGINE != "auto" or (engine == "fish" and FISH_USED[0] == first) else "warn"})
 
     now = dt.datetime.now(dt.timezone.utc)
-    if reddit_n >= 15:
-        rows.append({"job": "Reddit", "level": "ok", "text": f"{reddit_n} threads ({source_note})"})
-    else:
-        try:
-            err = (json.loads(POOL_FILE.read_text(encoding="utf-8")).get("status") or {}).get("error", "")
-        except (OSError, ValueError, AttributeError):
-            err = ""
-        since = state.get("reddit_ok_at", "")
-        try:
-            gap = (now - dt.datetime.fromisoformat(since)).total_seconds() / 3600 if since else 1e9
-        except ValueError:
-            gap = 1e9
-        text = (f"Only {reddit_n} threads" if reddit_n else "No Reddit data - built from Hacker News and Lemmy")
-        text += f" · last Reddit episode {since[:10]}" if since else ""
-        text += f" · GitHub's requests refused ({err})" if err else ""
-        row = {"job": "Reddit", "level": "act" if not reddit_n and gap >= 24 else "warn", "text": text}
-        if row["level"] == "act":
-            row["do"] = "Reddit blocks GitHub's servers. Set up the home-PC collector (about ten minutes, once)."
-            row["link"] = f"https://github.com/{REPO_FULL}/blob/main/collector/HOME_PC.md"
-        rows.append(row)
-
     if SOURCES:   # every discussion source, and whether the science half of the show had anything to choose from
-        sci = SOURCES.get("science", 0)
-        rows.append({"job": "Sources", "level": "ok" if sci else "warn",
-                     "text": " · ".join(f"{k} {SOURCES.get(k, 0)}" for k in ("Reddit", "Hacker News", "Lemmy"))
+        sci, quiet = SOURCES.get("science", 0), [k for k in SOURCE_NAMES if not SOURCES.get(k)]
+        rows.append({"job": "Sources", "level": "ok" if sci and not quiet else "warn",
+                     "text": " · ".join(f"{'✓' if SOURCES.get(k) else '✗'} {k} {SOURCES.get(k, 0)}" for k in SOURCE_NAMES)
                      + f" threads · {sci} of {SOURCES.get('stories', 0)} stories about science"
-                     + ("" if sci else " - this episode is AI only")})
+                     + ("" if sci else " - this episode is AI only")
+                     + (f" · {', '.join(quiet)} gave nothing this run" if quiet else "")})
 
     out_today = FREE_DAY_OUT[0] == utc_day()
     rows.append({"job": "Free limits", "level": "warn" if out_today else "ok",
@@ -1344,78 +1319,50 @@ def memory_text(state, n=8):
 
 
 # =============================== 1. COLLECT ===============================
-def load_snapshot():
-    if not SNAPSHOT_FILE.exists():
-        return None, "no snapshot from the home PC yet"
-    snap = json.loads(SNAPSHOT_FILE.read_text(encoding="utf-8"))
-    when = dt.datetime.fromisoformat(snap["collected_at"].replace("Z", "+00:00"))
-    age = (dt.datetime.now(dt.timezone.utc) - when).total_seconds() / 3600
-    if age > SNAPSHOT_MAX_AGE_H:
-        return None, f"home-PC snapshot is {age:.0f} h old"
-    log(f"  home-PC snapshot: {len(snap['posts'])} posts, {age:.1f} h old")
-    return snap, f"home-PC snapshot ({age:.0f} h old)"
+# Where the discussions come from. Reddit was the main source until it refused GitHub's servers (every request
+# from late November 2026); it was removed on 17 Dec 2026, with its hourly collector and the home-PC collector.
+# Four open sources take its place, none of them needing a key: Hacker News, Slashdot, Lemmy and Lobsters. Each
+# returns threads in one shape ({"sub", "weight", "rank", "id", "title", "url", "date", "link", "text",
+# "comments", "subject"}), and threads on the same link are merged into one story whatever their source.
+FRESH_H = 36           # older than this is not news for a show that comes out twice a day
+SCIENCE_FRESH_H = 48   # science has far fewer threads and moves more slowly
+SOURCE_NAMES = ("Hacker News", "Slashdot", "Lemmy", "Lobsters")
 
 
-def load_pool():
-    """Threads gathered by the hourly collect_reddit workflow (comments re-read once a thread has matured)."""
-    if not POOL_FILE.exists():
-        return [], "no hourly Reddit pool yet"
+def age_hours(iso):
     try:
-        pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        return [], f"hourly Reddit pool unreadable ({e})"
-    now = dt.datetime.now(dt.timezone.utc)
-
-    def age_h(iso):
-        try:
-            return (now - dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))).total_seconds() / 3600
-        except ValueError:
-            return 1e9
-    age = age_h(pool.get("updated_at", ""))
-    if age > 12:
-        return [], f"hourly Reddit pool is {age:.0f} h old"
-    posts = [p for p in (pool.get("posts") or {}).values()
-             if age_h(p.get("date") or p.get("first_seen", "")) <= SNAPSHOT_MAX_AGE_H]
-    with_c = sum(1 for p in posts if p.get("comments"))
-    log(f"  hourly pool: {len(posts)} threads ({with_c} with comments), updated {age:.1f} h ago")
-    return posts, f"Reddit, collected hourly ({len(posts)} threads)"
+        when = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return 1e9
+    when = when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)
+    return (dt.datetime.now(dt.timezone.utc) - when).total_seconds() / 3600
 
 
-def direct_reddit():
-    """Try Reddit RSS from this server (usually blocked for cloud IPs)."""
-    sys.path.insert(0, str(ROOT / "collector"))
-    try:
-        import reddit_collector as rc
-        subs = rc.read_subreddits(REPO_FULL)
-        snap = rc.collect(subs, pause=2, log=log, budget_s=600, comment_limit=10)   # max ~10 minutes
-        if not snap["posts"]:
-            raise RuntimeError("no posts returned")
-        log(f"  direct Reddit: {len(snap['posts'])} posts")
-        return snap
-    except Exception as e:
-        log(f"  direct Reddit not available here: {str(e)[:120]}")
-        return None
+def fresh(iso, subject):
+    return age_hours(iso) <= (FRESH_H if subject == "ai" else SCIENCE_FRESH_H)
 
 
-def hn_threads(hours=36, keep=25, keep_science=12):
-    """Hacker News stories about AI (50+ points) and about science, medicine and technology (30+ points: there are
-    fewer). Until 16 Dec 2026 only AI titles were kept, so while Reddit was missing (late November to 16 Dec)
-    every episode was AI only and the science half of the show disappeared."""
-    since = int(time.time() - hours * 3600)
+def hn_threads(keep=25, keep_science=12):
+    """Hacker News stories about AI (50+ points, last 36 hours) and about science, medicine and technology (15+
+    points, last 48 hours). Science titles are rare there (4 of the 91 stories with 30+ points in the 36 hours to
+    17 Dec 2026), so they get a lower bar and a longer window. Until 16 Dec 2026 only AI titles were kept, and the
+    science half of the show disappeared while Reddit was missing."""
+    since = int(time.time() - SCIENCE_FRESH_H * 3600)
     try:
         data = requests.get("https://hn.algolia.com/api/v1/search_by_date", headers=UA, timeout=30,
-                            params={"tags": "story", "hitsPerPage": 400,
-                                    "numericFilters": f"created_at_i>{since},points>30"}).json()
+                            params={"tags": "story", "hitsPerPage": 1000,
+                                    "numericFilters": f"created_at_i>{since},points>15"}).json()
     except Exception as e:
         log(f"  Hacker News failed: {e}")
         return []
     by_points = sorted(data.get("hits", []), key=lambda h: -(h.get("points") or 0))
     for h in by_points:
         h["_subject"] = title_subject(h.get("title"))
-    ai = [h for h in by_points if h["_subject"] == "ai" and (h.get("points") or 0) > 50][:keep]
+    ai = [h for h in by_points if h["_subject"] == "ai" and (h.get("points") or 0) > 50
+          and fresh(h.get("created_at"), "ai")][:keep]
     sci = [h for h in by_points if h["_subject"] == "science"][:keep_science]
     posts = []
-    for rank, h in [*enumerate(ai), *enumerate(sci)]:   # ranked within its subject, like a subreddit's own list
+    for rank, h in [*enumerate(ai), *enumerate(sci)]:   # ranked within its subject
         comments = []
         try:
             item = requests.get(f"https://hn.algolia.com/api/v1/items/{h['objectID']}", headers=UA, timeout=30).json()
@@ -1433,13 +1380,82 @@ def hn_threads(hours=36, keep=25, keep_science=12):
     return posts
 
 
-# Lemmy: an open network of Reddit-like communities (since 16 Dec 2026). Its API needs no key and, unlike Reddit,
-# answers GitHub's servers. It is much smaller: on 16 Dec lemmy.world's science community had 13 threads that day
-# (4 with three or more comments), lemmy.ml's science 4 (2), and lemmy.world's technology 20 (19).
+# Slashdot (since 17 Dec 2026): a news site whose readers have argued in the comments since 1997. Its science
+# section posts three or four stories a day, each with 20-100 comments, and every summary links its source. There
+# is no API: the RSS feed lists the stories (its summaries carry no links), and a story's page has the summary with
+# its links and the first comments with their moderation score (-1 to 5); the best-rated substantial ones are
+# kept. The front page adds its AI and science stories.
+SLASHDOT_FEEDS = (("slashdotScience", "science"), ("slashdotMain", None))
+SLASHDOT_SKIP = ("slashdot.org", "slashdot.com", "x.com", "twitter.com", "facebook.com", "feedburner")
+
+
+def slashdot_page(url, keep=10):
+    """(the first outside link in the story's summary, the best-rated comments) from a story's page."""
+    try:
+        page = requests.get(url, headers=UA, timeout=30).text
+    except Exception:
+        return "", []
+    body = re.search(r'<div id="text-\d+"[^>]*>(.*?)</div>', page, flags=re.S)
+    link = next((u for u in re.findall(r'href="(https?://[^"]+)"', body.group(1) if body else "")
+                 if not any(d in urlparse(u).netloc for d in SLASHDOT_SKIP)), "")
+    out = []
+    for cid, body in re.findall(r'<div id="comment_body_(\d+)"[^>]*>(.*?)</div>\s*</div>\s*<div class="commentSub"',
+                                page, flags=re.S):
+        i = page.find(f'id="comment_score_{cid}"')
+        m = re.search(r"Score:</span>\s*(-?\d)", page[i:i + 400]) if i >= 0 else None
+        text = strip_html(re.sub(r'<div class="quote">.*?</div>', " ", body, flags=re.S), 700)
+        if m and int(m.group(1)) >= 2 and words(text) >= 12:
+            out.append((-int(m.group(1)), len(out), text))
+    return link, [t for _, _, t in sorted(out)[:keep]]
+
+
+def slashdot_threads(per_feed=10, min_comments=5):
+    if feedparser is None:
+        return []
+    posts, seen = [], set()
+    for feed, subject in SLASHDOT_FEEDS:
+        try:
+            parsed = feedparser.parse(requests.get(f"https://rss.slashdot.org/Slashdot/{feed}", headers=UA,
+                                                   timeout=30).content)
+        except Exception as e:
+            log(f"  Slashdot {feed}: failed ({str(e)[:100]})")
+            continue
+        rows = []
+        for e in parsed.entries:
+            link = (e.get("link") or "").split("?")[0]
+            # The science section: a title about AI counts as AI (as on Hacker News). The front page: AI and
+            # science stories only.
+            subj = title_subject(e.get("title")) or subject
+            if not link or not subj or link in seen or not fresh(e.get("updated"), subj):
+                continue
+            if int(e.get("slash_comments") or 0) < min_comments:
+                continue
+            seen.add(link)
+            rows.append((e, link, subj))
+        for rank, (e, link, subj) in enumerate(rows[:per_feed]):
+            summary = e.get("summary") or ""
+            src, comments = slashdot_page(link)
+            sid = re.search(r"/story/([\d/]+)", link)
+            posts.append({"sub": "Slashdot", "weight": 2, "rank": rank,
+                          "id": "slashdot-" + (sid.group(1).strip("/") if sid else link),
+                          "title": e.get("title", ""), "url": link, "date": e.get("updated", ""), "link": src,
+                          "text": strip_html(re.sub(r"Read more of this story.*", "", summary, flags=re.S), 2500),
+                          "comments": comments, "subject": subj})
+            time.sleep(0.5)
+        log(f"  Slashdot {feed.removeprefix('slashdot').lower()}: {len(rows[:per_feed])} discussions")
+    return posts
+
+
+# Lemmy: an open network of forum communities (since 16 Dec 2026). Its API needs no key and answers GitHub's
+# servers. It is much smaller than Reddit was, so since 17 Dec 2026 more communities are read (health, space,
+# futurology, and the local-model community that mirrors r/LocalLLaMA), over the last 36-48 hours instead of
+# "top today": on the morning of 17 Dec, "top today" found 0 threads in lemmy.ml's science community.
 # LEMMY_COMMUNITIES replaces the list: "server/community|weight|subject", comma-separated; subject is "science",
 # "ai", or "auto" (decided by the title, technology counting as science).
 LEMMY_COMMUNITIES = (os.getenv("LEMMY_COMMUNITIES") or
-                     "lemmy.world/science|2|science,lemmy.ml/science|2|science,lemmy.world/technology|1|auto")
+                     "lemmy.world/science|2|science,lemmy.ml/science|2|science,lemmy.world/health|2|science,"
+                     "lemmy.ml/space|1|science,lemmy.world/technology|1|auto,futurology.today/futurology|1|auto,"
+                     "sh.itjust.works/localllama|2|ai,lemmy.ml/artificial_intel|1|ai")
 
 
 def lemmy_threads(per_community=12, min_comments=2):
@@ -1454,14 +1470,19 @@ def lemmy_threads(per_community=12, min_comments=2):
             weight = 1.0
         try:
             data = requests.get(f"https://{server}/api/v3/post/list", headers=UA, timeout=30,
-                                params={"community_name": name, "sort": "TopDay", "limit": 30}).json()
+                                params={"community_name": name, "sort": "New", "limit": 50}).json()
         except Exception as e:
             log(f"  Lemmy {where}: failed ({str(e)[:100]})")
             continue
-        rows = [x for x in data.get("posts") or [] if (x.get("counts") or {}).get("comments", 0) >= min_comments
-                and not (x.get("post") or {}).get("nsfw")][:per_community]
-        for rank, x in enumerate(rows):
-            post, comments = x["post"], []
+        rows = []
+        for x in data.get("posts") or []:
+            post, counts = x.get("post") or {}, x.get("counts") or {}
+            subj = subject.strip() if subject.strip() in ("ai", "science") else (title_subject(post.get("name")) or "science")
+            if counts.get("comments", 0) >= min_comments and not post.get("nsfw") and fresh(post.get("published"), subj):
+                rows.append((counts.get("score", 0), post, subj))
+        rows = sorted(rows, key=lambda r: -r[0])[:per_community]
+        for rank, (_, post, subj) in enumerate(rows):
+            comments = []
             try:
                 cl = requests.get(f"https://{server}/api/v3/comment/list", headers=UA, timeout=30,
                                   params={"post_id": post["id"], "sort": "Top", "limit": 12, "max_depth": 1,
@@ -1470,7 +1491,6 @@ def lemmy_threads(per_community=12, min_comments=2):
                             if not c["comment"].get("deleted") and not c["comment"].get("removed")]
             except Exception:
                 pass
-            subj = subject.strip() if subject.strip() in ("ai", "science") else (title_subject(post["name"]) or "science")
             posts.append({"sub": f"Lemmy {name}", "weight": weight, "rank": rank,
                           "id": f"lemmy-{server}-{post['id']}", "title": post["name"],
                           "url": post.get("ap_id") or f"https://{server}/post/{post['id']}",
@@ -1480,6 +1500,60 @@ def lemmy_threads(per_community=12, min_comments=2):
             time.sleep(0.3)   # polite: these are volunteer-run servers
         log(f"  Lemmy {where}: {len(rows)} discussions")
     return posts
+
+
+# Lobsters (since 17 Dec 2026): a small link site for programmers whose comment threads are among the most careful
+# on the web. Few stories (on 17 Dec 2026, three AI stories in two days and almost no science), so it adds
+# arguments more than volume. Its tag pages and story pages are JSON.
+LOBSTERS_TAGS = (("ai", "ai"), ("ml", "ai"), ("science", None), ("cogsci", None), ("math", None))
+
+
+def lobsters_threads(per_tag=6, min_comments=2):
+    posts, seen = [], set()
+    for tag, subject in LOBSTERS_TAGS:
+        try:
+            stories = requests.get(f"https://lobste.rs/t/{tag}.json", headers=UA, timeout=30).json()
+        except Exception as e:
+            log(f"  Lobsters {tag}: failed ({str(e)[:100]})")
+            continue
+        rows = []
+        for s in stories if isinstance(stories, list) else []:
+            subj = subject or title_subject(s.get("title")) or "science"
+            if s.get("short_id") in seen or (s.get("comment_count") or 0) < min_comments \
+                    or not fresh(s.get("created_at"), subj):
+                continue
+            seen.add(s.get("short_id"))
+            rows.append((s, subj))
+        for rank, (s, subj) in enumerate(rows[:per_tag]):
+            comments = []
+            try:
+                d = requests.get(s["short_id_url"] + ".json", headers=UA, timeout=30).json()
+                top = sorted((c for c in d.get("comments") or [] if c.get("depth", 0) == 0
+                              and not c.get("is_deleted") and not c.get("is_moderated")),
+                             key=lambda c: -(c.get("score") or 0))
+                comments = [strip_html(c.get("comment") or "", 700) for c in top[:12]]
+            except Exception:
+                pass
+            posts.append({"sub": "Lobsters", "weight": 2, "rank": rank, "id": f"lobsters-{s['short_id']}",
+                          "title": s.get("title", ""), "url": s.get("short_id_url") or s.get("comments_url", ""),
+                          "date": s.get("created_at", ""), "link": s.get("url") or "",
+                          "text": strip_html(s.get("description") or "", 2500),
+                          "comments": [c for c in comments if c], "subject": subj})
+            time.sleep(0.5)
+        log(f"  Lobsters {tag}: {len(rows[:per_tag])} discussions")
+    return posts
+
+
+def collect_discussions():
+    """Every source, each on its own: one that fails or is down leaves the others to make the episode."""
+    found = {}
+    for name, fn in zip(SOURCE_NAMES, (hn_threads, slashdot_threads, lemmy_threads, lobsters_threads)):
+        try:
+            found[name] = fn()
+        except Exception as e:   # noqa: BLE001 - an unexpected reply from one site must not stop the episode
+            log(f"  {name} failed: {str(e)[:160]}")
+            found[name] = []
+    return found
 
 
 def norm_link(u):
@@ -1493,28 +1567,14 @@ def title_words(t):
     return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 2}
 
 
-def load_subjects():
-    """subreddits.txt third column: ai (default) or science."""
-    out = {}
-    if SUBREDDITS_FILE.exists():
-        for line in SUBREDDITS_FILE.read_text(encoding="utf-8").splitlines():
-            parts = [x.strip() for x in line.split("#", 1)[0].split("|")]
-            if parts[0]:
-                out[parts[0].removeprefix("r/").lower()] = (parts[2].lower() if len(parts) > 2 and parts[2] else "ai")
-    return out
-
-
-SUBJECTS = load_subjects()
-
-
 def thread_subject(p):
-    """A thread's subject: its own label (Hacker News, Lemmy), else its subreddit's line in subreddits.txt."""
-    return p.get("subject") or SUBJECTS.get(p["sub"].lower(), "ai")
+    """A thread's subject, "ai" or "science": every source labels its own threads."""
+    return p.get("subject") or title_subject(p.get("title")) or "ai"
 
 
 def story_subject(s):
-    subs = s.get("subjects") or [SUBJECTS.get(x.lower(), "ai") for x in s["subs"]]
-    return "ai" if "ai" in subs else (subs[0] if subs else "ai")
+    subs = s.get("subjects") or ["ai"]
+    return "ai" if "ai" in subs else subs[0]
 
 
 BOT_COMMENT = re.compile(r"I am a bot|performed automatically|AutoModerator|contact the moderators|"
@@ -1650,7 +1710,7 @@ def primary_link(s):
 
 
 def outside_link(s):
-    """True when the thread points at something other than Reddit or social media."""
+    """True when the thread points at something other than a forum or social media."""
     u = primary_link(s)
     return bool(u) and not any(d in urlparse(u).netloc for d in SKIP_DOMAINS)
 
@@ -1677,7 +1737,7 @@ def hn_lookup(s):
 
 
 def unconfirmed(s):
-    """Nothing outside Reddit backs this thread: no readable source, no trusted outlet, no Hacker News."""
+    """Nothing outside the discussion backs this thread: no readable source, no trusted outlet, no Hacker News."""
     return not ((s.get("evidence") and not s["evidence"].startswith("(could not")) or s.get("also_in") or s.get("hn"))
 
 
@@ -1766,13 +1826,15 @@ def web_check(s):
 
 
 def forum(subs):
-    """Where a story was discussed, as the hosts should say it: "Reddit", "Hacker News", "Lemmy" or a mix."""
+    """Where a story was discussed, as the hosts should say it: "Hacker News", "Slashdot", "Lemmy", "Lobsters" or
+    a mix."""
     out = []
     for x in subs:
-        k = "Hacker News" if x == "HackerNews" else "Lemmy" if x.startswith("Lemmy ") else "Reddit"
+        k = ("Hacker News" if x == "HackerNews" else "Lemmy" if x.startswith("Lemmy ") else x if x in SOURCE_NAMES
+             else "an online forum")
         if k not in out:
             out.append(k)
-    return " and ".join(out) or "Reddit"
+    return " and ".join(out) or "an online forum"
 
 
 def searched(items):
@@ -1997,8 +2059,9 @@ Return JSON only: {{"assign": [{{"id": <thread id>, "topic": "<key>", "name": "<
 
 
 # =============================== WEEKLY DOSSIER ===============================
-# Reddit threads leave the pool after 36 hours. Each weekday run keeps what it learned about every tracked topic
-# (best comments, the source it read, Hacker News) and its best unused threads, so Sunday has a week of material.
+# Threads drop out of the sources after a day or two. Each weekday run keeps what it learned about every tracked
+# topic (best comments, the source it read, Hacker News) and its best unused threads, so Sunday has a week of
+# material.
 DOSSIER = {}
 
 
@@ -2072,10 +2135,10 @@ def save_dossier(dry):
     DOSSIER_FILE.write_text(json.dumps(DOSSIER, ensure_ascii=False), encoding="utf-8")
     if dry:
         return
-    if gh("release", "view", "reddit-pool", check=False).returncode != 0:
-        gh("release", "create", "reddit-pool", "--title", "Reddit pool", "--latest=false",
-           "--notes", "Reddit threads and the weekly dossier for the podcast. Managed automatically.", check=False)
-    res = gh("release", "upload", "reddit-pool", str(DOSSIER_FILE), "--clobber", check=False)
+    if gh("release", "view", DATA_RELEASE, check=False).returncode != 0:
+        gh("release", "create", DATA_RELEASE, "--title", "Show data", "--latest=false",
+           "--notes", "The weekly dossier for the podcast. Managed automatically.", check=False)
+    res = gh("release", "upload", DATA_RELEASE, str(DOSSIER_FILE), "--clobber", check=False)
     if res.returncode != 0:
         log(f"  could not save the dossier: {res.stderr.strip()[:200]}")
 
@@ -2101,7 +2164,7 @@ def dossier_block(key, limit=24000):
 
 def dossier_story(e, sid):
     """A dossier entry in the shape write_segment expects."""
-    st = {"id": sid, "title": e["title"], "subs": e.get("subs") or ["Reddit"], "threads": [e["thread"]],
+    st = {"id": sid, "title": e["title"], "subs": e.get("subs") or ["online"], "threads": [e["thread"]],
           "link": e.get("link", ""), "nlink": norm_link(e.get("link", "")), "text": e.get("text", ""),
           "comments": e.get("comments", []), "also_in": [], "subject": e.get("subject", "ai"),
           "topic": e.get("topic", ""), "score": e.get("score", 0)}
@@ -2305,12 +2368,12 @@ EDITORIAL = f"""EDITORIAL STANDARD:
 - Do not avoid real concepts to keep it easy: he enjoys meeting new ideas even when he does not follow every
   detail at first - that is how new words stick. Name each concept by its proper name ("Dalton's law",
   "partial pressure", "learning rate") so he can remember it and look it up; the page's puzzles let him try it.
-- Reddit is the starting point, not the authority. Posts and comments are often wrong, exaggerated or
+- The discussion is the starting point, not the authority. Posts and comments are often wrong, exaggerated or
   missing context. Separate: what the post claims / what the community argues / what the evidence shows.
 - Paraphrase commenters; never use usernames ("one commenter who runs models at home argued...").
 - No hype words ("revolutionary", "game-changer", "unlocks"); no predictions presented as facts.
 - Every thread comes with an INDEPENDENT CHECK. Say plainly on air whether a claim is backed by the primary
-  source or a trusted outlet (name it), or is so far only in the discussion (Reddit, Hacker News or Lemmy).
+  source or a trusted outlet (name it), or is so far only in the discussion (Hacker News, Slashdot, Lemmy or Lobsters).
 - Tell each story on its own terms. Do not bend it towards {LISTENER}'s job: at most ONE remark in a segment
   may connect it to quality or regulated work, near the end, said as the host's own opinion ("my take, for
   someone in QA: ..."), and only where the link is real. Never say that a tool, model or method is validated,
@@ -2373,11 +2436,11 @@ the listener's commute). Fewer stories, told properly: depth over breadth. No qu
 - Format "thread" (the thread vs the evidence) for a news discussion with claims to check, or "concept" when the
   thread is really about an idea worth teaching from first principles{' - the evening suits one concept' if edition == 'evening' else ''}.
 - Prefer threads with real disagreement or checkable claims that an engineer outside the field can follow.
-- A news claim flagged "no outside source" exists only on Reddit so far: choose it only when nothing better is
+- A news claim flagged "no outside source" exists only in the discussion so far: choose it only when nothing better is
   on the list, or when the discussion itself (not the claim) is the story.
 - Titles are spoken: plain words a listener understands at once - no jargon, model numbers or acronyms.{depth_note(state)}"""
     prompt = f"""You are the editor of "{SHOW_TITLE}", a two-host podcast built from AI and science discussions
-on Reddit.
+online.
 
 {EDITORIAL}
 
@@ -2501,7 +2564,7 @@ LINE_RE = re.compile(rf"^\s*\**\s*({A}|{B})\s*\**\s*:\s*(.+)$", re.I)
 FORMATS = {
     "thread": f"""Flow (keep it conversational, not a checklist):
 1. The find: the presenter brings the thread as something she came across ("I was going through the
-   LocalLLaMA subreddit and there was this post...") - what was posted and why people cared.
+   Hacker News comments on this one...") - what was posted and why people cared.
 2. The argument: the strongest views in the comments, paraphrased, including the confident ones.
 3. Myth vs mechanism: what people believed, then how the technology actually works, using the linked
    source; check the claims listed above against it.
@@ -2549,7 +2612,7 @@ def write_segment(seg, items, state, position, total, theme):
         sources += "\n\n-----\n\nTHE WEEK'S DOSSIER (what each day's threads, comments and sources said):\n" \
                    + dossier_block(seg.get("topic", ""))
     prompt = f"""You are writing one segment of "{SHOW_TITLE}", a two-host audio podcast built from AI and
-science discussions on Reddit, for {LISTENER} to hear while driving.
+science discussions online, for {LISTENER} to hear while driving.
 Hosts (two women with different ages and temperaments):
 - {A}: {HOST_A['persona']}.
 - {B}: {HOST_B['persona']}.
@@ -2684,7 +2747,7 @@ SCRIPT ({n} words; target {target}):
 
 Find:
 1. Numbers, names, dates, quotes or factual claims NOT supported by the sources (well-known background facts
-   are fine). Also claims stated as fact that the sources only report as a Reddit opinion.
+   are fine). Also claims stated as fact that the sources only report as a commenter's opinion.
 2. Turns with more than one number.
 3. Specialist terms from computer science, AI, genetics, cell biology, clinical medicine or physics used
    without a short plain-words explanation the first time ("latent space", "chromatin accessibility"). Do NOT
@@ -2728,7 +2791,7 @@ Return an empty "problems" list if the segment is accurate and clear."""
                   "its abbreviation). Dropping a detail is better than naming one more term.")
     prompt = f"""Revise this segment of the podcast "{SHOW_TITLE}". Keep the hosts, their voices and energy, the flow
 and the format (every line "{A}: ..." or "{B}: ..."). Fix every problem listed. Remove or soften any claim the
-sources do not support (say it is unclear or only claimed on Reddit). At most ONE number per turn. Explain each
+sources do not support (say it is unclear or only claimed in the discussion). At most ONE number per turn. Explain each
 specialist term (computer science, AI, biology, medicine, physics) once in plain words, or replace it with
 plain words; never explain {LISTENER}'s own field ({EXPERT_AREAS}). At most {cap} specialist terms or
 abbreviations in the whole segment.
@@ -2944,13 +3007,18 @@ def screen_script(sections, planned):
     """The last look before the voices, over every section (greeting and close too): no turn may carry a
     model's notes or be longer than a person speaks in one go. What was removed during the run is logged and
     shown on the play page's health bar, and a script far over its planned length is reported."""
-    out = []
+    out, repeats = [], 0
     for title, turns in sections:
         kept = []
         for spk, t in turns:
             s = spoken_turn(t)
             if s != t:
                 CUT_TURNS[0] += 1
+            # A turn said again nearly word for word is a second copy of the script (no such repeat in the
+            # 1,700 turns of 10-16 Dec 2026; short replies such as "Exactly." may repeat).
+            if s and words(s) >= 8 and any(_same_line(s, k) for _, k in kept):
+                repeats += 1
+                continue
             if s:
                 kept.append((spk, s))
         out.append((title, kept))
@@ -2958,8 +3026,11 @@ def screen_script(sections, planned):
         HEALTH_NOTES.append(("writing", f"a model's own notes were cut from {CUT_TURNS[0]} turn(s)"))
         gh_note("warning", "Notes cut from the script", f"{CUT_TURNS[0]} turn(s) carried a model's working notes; "
                                                         "they were cut before the voices.")
+    if repeats:
+        HEALTH_NOTES.append(("writing", f"{repeats} repeated turn(s) removed (a script written twice)"))
+        gh_note("warning", "Repeated turns removed", f"{repeats} turn(s) repeated earlier ones nearly word for word")
     total = sum(turns_words(t) for _, t in out)
-    if planned and total > 1.6 * planned:
+    if planned and total > 1.4 * planned:
         HEALTH_NOTES.append(("writing", f"the script is {total} words for about {planned} planned"))
         gh_note("warning", "Long script", f"{total} words for about {planned} planned")
     return out
@@ -4884,7 +4955,7 @@ Plausible distractors; vary the position of the correct answer."""
 
 
 def make_digest(stories, used, n=12):
-    """Ten-second read of the day's top threads, so there is no need to open Reddit to know nothing was missed."""
+    """Ten-second read of the day's top threads, so there is no need to open the forums to know nothing was missed."""
     top = stories[:n]
     if not top:
         return []
@@ -4894,7 +4965,7 @@ def make_digest(stories, used, n=12):
         + (f" || also reported by: {', '.join(t['source'] for t in s['also_in'])}" if s.get("also_in") else "")
         for s in top)
     prompt = f"""For each discussion thread below, write ONE plain sentence (at most 30 words) saying what it is
-about and where the discussion landed, for {LISTENER}, who will not open Reddit. Then a verdict, one of:
+about and where the discussion landed, for {LISTENER}, who will not open the forums. Then a verdict, one of:
 "confirmed" (a primary source or trusted outlet backs it), "plausible", "unclear", "hype", "opinion" (a debate,
 not a factual claim). Use only what is given; no usernames.
 Return JSON only: {{"items": [{{"id": <n>, "line": "...", "verdict": "..."}}]}}
@@ -5023,34 +5094,16 @@ def main():
         log(f"  pace: {state['pace_adjust']:+.0%} from the original speed (change today {pace_change:+.0%})")
 
     log("1/8 Collecting discussions")
-    posts, pool_note = load_pool()
-    snap, snap_note = load_snapshot()
-    notes = [pool_note] if posts else []
-    if snap:   # home-PC snapshot, if that collector is running
-        have = {p["id"] for p in posts}
-        posts += [p for p in snap["posts"] if p["id"] not in have]
-        notes.append(snap_note)
-    source_note = " + ".join(notes) or f"{pool_note}; {snap_note}"
-    if len(posts) < 15:
-        log(f"  {source_note}")
-        direct = direct_reddit()
-        if direct and direct["posts"]:
-            posts, source_note = direct["posts"], "Reddit (collected directly)"
-    reddit_n = len(posts)   # threads from Reddit, before the other sources are added (for the health bar)
-    if reddit_n >= 15:
-        state["reddit_ok_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    # Hacker News and Lemmy are always added (since 16 Dec 2026), so one source going quiet no longer leaves the
-    # show without discussions - or, as from late November to 16 Dec, without its science half.
-    hn, lem = hn_threads(), lemmy_threads()
-    others = " + ".join(x for x in (f"Hacker News ({len(hn)})" if hn else "", f"Lemmy ({len(lem)})" if lem else "") if x)
-    source_note = (f"{source_note} + {others}" if reddit_n else f"{others or 'nothing'} (no Reddit data: {source_note})")
-    if reddit_n < 15:
-        gh_note("warning", "Little Reddit data", f"{reddit_n} Reddit threads; using Hacker News and Lemmy. "
-                                                 "See the health bar on the play page.")
-    posts += hn + lem
+    found = collect_discussions()
+    posts = [p for v in found.values() for p in v]
+    source_note = " + ".join(f"{k} ({len(v)})" for k, v in found.items() if v) or "nothing"
     stories = build_stories(posts, state)
-    SOURCES.update({"Reddit": reddit_n, "Hacker News": len(hn), "Lemmy": len(lem),
+    SOURCES.update({**{k: len(v) for k, v in found.items()},
                     "science": sum(1 for x in stories if x["subject"] != "ai"), "stories": len(stories)})
+    quiet = [k for k, v in found.items() if not v]
+    if quiet:
+        gh_note("warning", "A source gave nothing", f"No threads from {', '.join(quiet)} this run. "
+                                                    "See the health bar on the play page.")
     if len(stories) < 5:
         raise RuntimeError(f"Only {len(stories)} new discussions found.")
     log(f"  {len(stories)} distinct stories from {len(posts)} threads ({source_note})")
@@ -5155,7 +5208,7 @@ def main():
     pretty = f"{now:%A}, {now.day} {now:%B %Y}"
     notes = [f"{'Sunday edition' if is_sunday else 'Deep dive' if deep else edition.title() + ' edition'} - {pretty}",
              theme, ""]
-    for (label, start), (seg, _) in zip(marks[1:], written):   # chapters only: Reddit links are of no use to him
+    for (label, start), (seg, _) in zip(marks[1:], written):   # chapters only: forum links are of no use to him
         notes.append(f"{fmt_ts(start)}  {label}")
     notes += ["", (f"Play \"{play['title']}\", a three-minute game on this episode" if play else "Quiz and feedback")
               + f": {PAGES_URL}/quiz.html#play={filename}",   # opens this episode's game directly
@@ -5213,9 +5266,8 @@ def main():
                 "free_log": [t for t in FREE_LOG if t >= utc_yesterday], "free_day_out": FREE_DAY_OUT[0],
                 "gemini_log": [t for t in GEMINI_LOG if t[:10] >= pt_yesterday], "gemini_day_out": GEMINI_DAY_OUT[0],
                 "pace_adjust": state.get("pace_adjust", 0.0), "lesson_log": state.get("lesson_log", []),
-                "model_health": save_health(), "topics": state["topics"],
-                "reddit_ok_at": state.get("reddit_ok_at", "")})
-    health = health_report(state, engine, reddit_n, source_note)
+                "model_health": save_health(), "topics": state["topics"]})
+    health = health_report(state, engine, source_note)
     log(f"  health: {health['summary']} | " + " | ".join(f"{r['job']}: {r['level']}" for r in health["rows"]))
 
     transcript = "\n\n".join(f"## {lbl}\n" + "\n".join(f"{spk}: {t}" for spk, t in turns) for lbl, turns in sections)

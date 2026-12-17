@@ -12,11 +12,11 @@ on:
     #     evening edition: made from 15:00 IST, ready by 18:00
     #
     # A check that finds nothing due ends in a few seconds. One that arrives up to 2.5 hours before a start
-    # time waits for it (and reads Reddit meanwhile) rather than trusting the next check to come in time.
+    # time waits for it rather than trusting the next check to come in time.
     # Each check is its own line on purpose. While GitHub ran late, the four once-a-day lines this file used
-    # to have each still ran every day, but the Reddit collector's single "every hour" line ran only 3-4
-    # times a day: it looks as if checks that pile up behind one line are dropped. Minutes off :00 and :30,
-    # when GitHub's scheduler is busiest.
+    # to have each still ran every day, but a single "every hour" line (the old Reddit collector's) ran only
+    # 3-4 times a day: it looks as if checks that pile up behind one line are dropped. Minutes off :00 and
+    # :30, when GitHub's scheduler is busiest.
     - cron: '7 0 * * *'    # 05:37 IST
     - cron: '37 0 * * *'    # 06:07 IST
     - cron: '7 1 * * *'    # 06:37 IST
@@ -142,23 +142,21 @@ jobs:
           # must see the episode it made, or it makes a second one and deletes the first's audio.
           ref: main
 
-      - name: Download Reddit pool and weekly dossier
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download reddit-pool -p pool.json -D reddit --clobber || echo "No Reddit pool yet."
-          gh release download reddit-pool -p dossier.json -D reddit --clobber || echo "No weekly dossier yet."
-
-      - name: Wait for the start time (reading Reddit meanwhile)
+      - name: Wait for the start time
         id: due
         env:
           GH_TOKEN: ${{ github.token }}
+        run: python3 due.py --wait --github-output
+
+      - name: Download the weekly dossier
+        if: steps.due.outputs.edition != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Kept in the reddit-pool release until 17 Dec 2026; read from there once, until show-data has a copy.
         run: |
-          before=$(cksum reddit/pool.json 2>/dev/null || true)
-          python3 due.py --wait --pool reddit/pool.json --github-output
-          if [ -f reddit/pool.json ] && [ "$before" != "$(cksum reddit/pool.json)" ]; then
-            gh release upload reddit-pool reddit/pool.json --clobber || echo "Pool not uploaded (kept for this episode)."
-          fi
+          gh release download show-data -p dossier.json -D data --clobber \
+            || gh release download reddit-pool -p dossier.json -D data --clobber \
+            || echo "No weekly dossier yet."
 
       - name: Set up Python
         if: steps.due.outputs.edition != 'none'

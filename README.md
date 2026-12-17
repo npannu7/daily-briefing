@@ -1,7 +1,7 @@
 # Weights & Measures
 
-A personal two-host podcast built from AI and science discussions on Reddit, Hacker News and Lemmy, checked
-against the evidence.
+A personal two-host podcast built from AI and science discussions on Hacker News, Slashdot, Lemmy and Lobsters,
+checked against the evidence.
 At zero cost by default:
 
 - **Monday–Saturday:** two 20-minute episodes for the commute, ready by **09:00 and 18:00 IST** (normally about
@@ -13,9 +13,10 @@ At zero cost by default:
     and a reality check.
   - **The ones that got away:** three of the week's best threads that didn't make a weekday episode.
 
-  The material is gathered all week: each weekday run saves a **dossier** (`dossier.json` in the `reddit-pool`
-  release) with the best comments, sources and Hacker News discussion for every tracked topic, plus its best
-  unused threads. Reddit threads only stay in the pool for 36 hours, so without it Sunday would have only headlines.
+  The material is gathered all week: each weekday run saves a **dossier** (`dossier.json` in the `show-data`
+  release; `reddit-pool` until 17 Dec 2026) with the best comments, sources and Hacker News discussion for every
+  tracked topic, plus its best unused threads. The sources only show a day or two of threads, so without it Sunday
+  would have only headlines.
 
 Each topic is drafted, fact-checked against its sources by a second model, rewritten, and then **checked again**:
 whatever the rewrite left open is corrected turn by turn. The rules: at most one number per sentence; each
@@ -24,11 +25,19 @@ quality, regulation, manufacturing, engineering); and a **limit on specialist te
 "too technical" votes, 9 after "too basic" (`TERM_CAP`). The terms are counted, not just asked for: abbreviations
 and code names are found by pattern, the rest by the checking model, and a script over the limit is rewritten.
 
+**Only the dialogue is voiced.** Some models check their own work out loud. On 17 Dec 2026 a rewrite came back as
+the script, about 2,800 words of the model counting words and ticking off rules, then the script again, and all
+of it was read aloud: a 52-minute episode. Since then a reply is cut into stretches of dialogue; notes, lists and
+labels between them are dropped, only the last version of a script written twice is kept, and a turn is cut where
+notes begin. A rewrite more than 1.5 times its target is not used, and a last check before the voices removes any
+turn that carries notes, is longer than a person speaks in one go, or repeats an earlier one word for word. The
+health bar's Writing row says when any of this happened.
+
 Each story is told on its own terms. At most one remark per story may connect it to quality or regulated work,
 as a host's opinion, and nothing is called validated, deterministic or fit for regulated use unless the source
 says so.
 
-A story that nothing outside Reddit confirms is web-checked, and if it stays unconfirmed the hosts say so in
+A story that nothing outside the discussion confirms is web-checked, and if it stays unconfirmed the hosts say so in
 the first three turns, not at the end. If the web search could not be run that day, they say that instead
 ("we could not check beyond our usual sources") and do not claim to have looked.
 
@@ -39,21 +48,27 @@ the first three turns, not at the end. If the web search could not be run that d
 
 | Workflow | When | What it does |
 |---|---|---|
-| **Collect Reddit** (`collect_reddit.yml`) | every hour | About 10 Reddit requests, one a minute (up to 30 after a gap). Threads and their comments build up in a pool (the `reddit-pool` release asset). Comments are read again once a thread is a few hours old. Each run also starts the episode workflow when an edition is due. |
-| **Weights and Measures** (`daily_briefing.yml`) | checks every 30 minutes | Makes the edition that is due: scores the pool, checks stories against trusted sources, writes the script, voices it and publishes. A check with nothing to do ends in a few seconds. |
+| **Weights and Measures** (`daily_briefing.yml`) | checks every 30 minutes | Makes the edition that is due: reads the discussions, scores them, checks stories against trusted sources, writes the script, voices it and publishes. A check with nothing to do ends in a few seconds. |
 | **Check models** (`check_models.yml`) | button, and on every push of model code to a `claude/` branch | One small test of every model, without making an episode (about 25 free requests). The run page shows a table of what works, and the artifact `voice-samples` has one sentence per host from each Fish model. |
 
-**Discussions come from three places.** Reddit (the pool above), plus, in every episode since 16 Dec 2026,
-**Hacker News** (up to 25 AI and 12 science threads from the last 36 hours, with their top comments) and
-**Lemmy** (an open, Reddit-like forum with a free API; by default the science communities on lemmy.world and
-lemmy.ml and technology on lemmy.world, `LEMMY_COMMUNITIES`). Neither needs a key or blocks GitHub. Threads on
-the same link are merged into one story, and all of them are scored together.
+**Discussions come from four places**, read at the start of every episode. None needs a key or blocks GitHub:
 
-**Reddit blocks GitHub's servers** (every hourly request since late November 2026). From then until 16 Dec the
-episodes were built from Hacker News alone, and only from its AI threads, so the science half of the show had
-nothing to choose from. A home computer can collect Reddit instead and upload it: `collector/HOME_PC.md`, about
-ten minutes, once. The hourly collector keeps trying and, since 16 Dec 2026, tries again the next hour after a
-refusal instead of waiting three hours.
+| Source | What is read | On 17 Dec 2026 |
+|---|---|---|
+| **Hacker News** | up to 25 AI threads (50+ points, last 36 hours) and 12 science threads (15+ points, last 48 hours), with their top comments | 22 AI, 6 science |
+| **Slashdot** | the science section, and the AI and science stories of the front page, with the source each summary links and the best-moderated comments | 9 |
+| **Lemmy** | an open network of forum communities: science (lemmy.world, lemmy.ml), health, space, technology, futurology, the local-model community (`sh.itjust.works/localllama`) and artificial intelligence (`LEMMY_COMMUNITIES`), last 36-48 hours | 37 |
+| **Lobsters** | a small programmers' link site with careful comment threads: its AI, ML and science tags | 1 |
+
+Threads on the same link are merged into one story, and all of them are scored together. On 17 Dec 2026 they
+gave 73 stories, 37 of them about science. If a source is down or returns nothing, the others make the episode
+and the health bar says which one was quiet.
+
+**Reddit was removed on 17 Dec 2026.** It was the main source until it refused GitHub's servers (every request
+from late November 2026). From then until 16 Dec the episodes were built from Hacker News alone, and only from
+its AI threads, so the science half of the show had nothing to choose from. The hourly Reddit collector, the
+home-PC collector and `subreddits.txt` are gone; reading Reddit had also cost every episode four minutes of
+waiting on refused requests.
 
 ### When episodes are made
 
@@ -73,8 +88,8 @@ edition, after = evening", so every late morning run made a second *evening* edi
 found it done: one episode a day and no morning show from 6 to 12 November. Now:
 
 - the edition is chosen by what is due and missing, never by the clock alone;
-- there is a check every half hour (48 a day instead of 4), and the hourly Reddit collector checks too;
-- a check that arrives up to 2.5 hours **before** a start time waits for it, reading Reddit meanwhile, instead
+- there is a check every half hour (48 a day instead of 4);
+- a check that arrives up to 2.5 hours **before** a start time waits for it instead
   of trusting the next check to arrive in time;
 - when a check finds an earlier run already waiting or building, it stops.
 
@@ -156,14 +171,16 @@ At the top of the play page, one line says whether the show's machinery is worki
 - 🟢 **All working**: every model asked did its job.
 - 🟡 **Working, on backups**: a model failed (overloaded, empty answer, gone from the free list) and another
   did the job. Nothing to do.
-- 🔴 **Needs you**: nothing did a job, Reddit has given no data for a day, a key was refused, or no episode run
+- 🔴 **Needs you**: nothing did a job, a key was refused, or no episode run
   has finished for 18 hours. The row says what to do.
 
-Tap it for one row per job (writing, fact check, card repair, thread scoring, voices, Reddit, sources, free
-limits) with each model it tried, whether a model had to check its own writing, and a link to the run's log.
-The **Sources** row gives the threads from Reddit, Hacker News and Lemmy, and how many stories were about
-science; it turns yellow when there were none, so the episode is AI only. Each episode run
-writes it into `quiz.json`.
+Tap it for one row per job (writing, fact check, card repair, thread scoring, voices, sources, free limits) with
+each model it tried, whether a model had to check its own writing, and a link to the run's log. The **Writing**
+row turns yellow when something had to be repaired in the script: a model's working notes cut out, a script
+written twice, or a rewrite that came back far too long and was not used. The **Sources** row gives the threads
+from Hacker News, Slashdot, Lemmy and Lobsters, and how many stories were about science; it turns yellow when a
+source gave nothing or there was no science, so the episode is AI only. Each episode run writes it into
+`quiz.json`.
 
 ### One-tap feedback
 
@@ -212,8 +229,8 @@ shown only when a card was dropped, so a story does not end up with a single car
 ## Files you edit
 
 - `due.py`: when each edition starts and should be ready (or set `MORNING_START` / `EVENING_START` below).
-- `subreddits.txt`: which subreddits, with weights and subject (`ai` or `science`). Hacker News and Lemmy titles
-  are sorted into AI or science by their words (a new climate model is science, not AI).
+- Discussion titles are sorted into AI or science by their words (a new climate model is science, not AI).
+  The Lemmy communities are a setting (`LEMMY_COMMUNITIES`, below).
 - `interests.txt`: what you personally want more of. Matching threads rank higher.
 - `feeds.txt`: trusted outlets used to confirm stories (Hugging Face Daily Papers and Hacker News are built in).
 
@@ -223,7 +240,7 @@ shown only when a card was dropped, so a story does not end up with a single car
 |---|---|
 | Writing | **Gemini 4 Hydrogen** (free key), then OpenRouter free models (Nemotron 3 Ultra, GLM 5.3, Nemotron 3.5 Super VL, Gemma 4 31B). Once a model works, it keeps writing the rest of the episode. |
 | Scoring threads, choosing game templates | Perplexity Decider Flash V1.3, Decider V1.3 and LingDT Decision Fast (free, through OpenRouter's Decisions API), then Nemotron 3.5 Super VL answering the same questions as JSON. Eight at a time for up to 4 minutes (`SCORING_BUDGET_S`); threads not scored by then are scored in one batched call. |
-| Checking a claim found only on Reddit | Gemini 4 Hydrogen with Google Search, at most twice a run. The pages it cites are fetched and read; only a page that could be read counts as a source. |
+| Checking a claim found only in a discussion | Gemini 4 Hydrogen with Google Search, at most twice a run. The pages it cites are fetched and read; only a page that could be read counts as a source. |
 | Game cards | Written by the writing chain, repaired by free coding models (Flint 1.1, GLM 5.3, Gemma 4 31B), fact-checked by `CHECK_MODELS` (Gemini 4 Hydrogen, then GLM 5.3, Super VL, Gemma 4). |
 | Fact check and re-check of each script, topics, quiz, dossier notes | OpenRouter free models (Nemotron 3.5 Super VL, GLM 5.3, Gemma 4). The model that wrote a script checks it only when no other model answers, and the health bar says so. Gemini only as a last resort. |
 | Voices | Fish Audio S3 Pro (OpenRouter, free, three requests in flight); if S3 refuses, the whole episode is voiced again with S2.1 Pro Free, so the hosts never change voice halfway. Then Gemini TTS (free key), then Edge. |
@@ -241,8 +258,12 @@ An empty answer counts as a failure (until 16 Dec 2026 it counted as a success, 
 Lightning answered every script check of 15 Dec with nothing and were never rested: 12-16 minutes an episode).
 Free models that reason by default get a reasoning budget, so they cannot spend the whole answer thinking.
 A model that times out is skipped for the rest of the run, and a model whose last call of a run failed then
-**rests for 16 hours** (doubling each time, at most 48): it goes to the back of every chain until then. A limit
-that was reached (HTTP 429) is not a failure and causes no rest. The first version of this rule rested a model
+**rests for 16 hours** (doubling each time, at most 48): it goes to the back of every chain until then - unless
+it answered more often than it failed in that run. (On 17 Dec 2026 Gemini wrote five requests of the morning
+episode, answered the sixth with nothing and was rested, so the evening would have gone to a weaker model.) A
+limit that was reached (HTTP 429) is not a failure and causes no rest. When Gemini answers with nothing, the log
+now says why (an error inside the reply, a blocked request, or the thinking and answer token counts), and a reply
+that just stops is tried once more. The first version of this rule rested a model
 for 6 hours, less than the gap between editions, and only if it had never answered - so it did not catch a
 model that answers short requests and times out on long ones.
 
@@ -261,7 +282,7 @@ inference API, for every customer), and its addresses now answer `OK` as plain t
 `github:` entry still present in `WRITER_MODELS`, `HELPER_MODELS` or `CHECK_MODELS` is ignored with one line in
 the log; delete it from the variable, and delete the `GITHUB_MODELS` variable if you set one.
 
-NVIDIA's free endpoints log prompts. Public Reddit threads are fine, but never send company or confidential
+NVIDIA's free endpoints log prompts. Public forum threads are fine, but never send company or confidential
 documents to a free model.
 
 OpenRouter's free models (text and Fish) share one daily request limit that resets at 00:00 UTC.
@@ -295,7 +316,7 @@ Optional variables:
 | `DECISION_MODELS` | Perplexity Decider Flash V1.3, Decider V1.3, LingDT Decision Fast, Nemotron 3.5 Super VL (all free) | Models that score each thread and choose the game's templates. A paid one that charges money is dropped while the cap is 0 |
 | `FISH_MODEL` | `fish-audio/s3-pro:free,fish-audio/s2.1-pro-free:free` | Fish models for the voices, in order. `fish-audio/s2.1-pro-free:free` alone goes back to the old voice without a code change |
 | `CODER_MODELS` | `openrouter:free,…` | Models that repair game cards (the free coding models first) |
-| `WEB_CHECK_MODEL` | `gemini:gemini-4-hydrogen` | Web check for claims found only on Reddit (Gemini with Google Search). An OpenRouter decision model can be named instead. `off` disables it |
+| `WEB_CHECK_MODEL` | `gemini:gemini-4-hydrogen` | Web check for claims found only in a discussion (Gemini with Google Search). An OpenRouter decision model can be named instead. `off` disables it |
 | `SCORING` | `auto` | `batch` or `decisions` |
-| `LEMMY_COMMUNITIES` | `lemmy.world/science\|2\|science,lemmy.ml/science\|2\|science,lemmy.world/technology\|1\|auto` | Lemmy communities read each episode: `server/community\|weight\|subject`, comma-separated. `auto` sorts each title into AI or science. Empty value = the default |
+| `LEMMY_COMMUNITIES` | `lemmy.world/science\|2\|science,lemmy.ml/science\|2\|science,lemmy.world/health\|2\|science,lemmy.ml/space\|1\|science,lemmy.world/technology\|1\|auto,futurology.today/futurology\|1\|auto,sh.itjust.works/localllama\|2\|ai,lemmy.ml/artificial_intel\|1\|ai` | Lemmy communities read each episode: `server/community\|weight\|subject`, comma-separated. `auto` sorts each title into AI or science. Empty value = the default |
 | `FISH_VOICE_A`, `FISH_VOICE_B` | set | Fish Audio voice ids for Sarah and Laura |
