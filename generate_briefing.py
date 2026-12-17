@@ -174,9 +174,11 @@ NO_JSON_MODE = ("nemotron-3-ultra", "nemotron-3.5-lightning", "nano-omni")
 # that reasons by default can spend the whole allowance thinking and answer with nothing: Nemotron 3.5 Super VL
 # and Lightning returned 0 words on every script check of 15 Dec 2026 (8 calls, 12-16 minutes an episode). With a
 # 4000-token budget Super VL answered the same check with 478 words in 53 s (Check models run, 16 Dec 2026).
-# GLM 5.3 always reasons and defaults to its longest effort, so it is asked for the shortest. Nemotron 3 Ultra,
-# which writes most scripts and answers, keeps its own setting.
-FREE_REASONING = {"z-ai/glm": {"effort": "low"}, "nemotron-3.5": {"max_tokens": 4000}}
+# GLM 5.3 always reasons and defaults to its longest effort, so it is asked for the shortest. Nemotron 3 Ultra
+# kept its own setting until 17 Dec 2026, when it reasoned for its whole 12,000 tokens on a rewrite (283 s,
+# empty answer; 311 s on 16 Dec): it now gets 6,000, half again what Super VL needs for a script check.
+FREE_REASONING = {"z-ai/glm": {"effort": "low"}, "nemotron-3.5": {"max_tokens": 4000},
+                  "nemotron-3-ultra": {"max_tokens": 6000}}
 # Never picked automatically from OpenRouter's free list: coding-only, guardrail, tiny, audio, decision-only or
 # tool-call-only models, models that may train on prompts, and "~" aliases (they repeat a listed model).
 NOT_FOR_WRITING = (r"safety|lyria|code|flint|particle|inkling|liquid|lfm|omni|span-|decider|decision|heygen|"
@@ -352,7 +354,11 @@ SOURCES = {}        # threads per source and science stories found, for the heal
 
 def load_health(state):
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    HEALTH.update({m: h for m, h in (state.get("model_health") or {}).items() if isinstance(h, dict)})
+    # Rests saved before 17 Dec 2026 carry no reason. A first one (n = 1) may come from the old rule that rested a
+    # model for one passing failure after it had done most of the run's work, so it is not honoured; the model is
+    # judged again at the end of this run.
+    HEALTH.update({m: h for m, h in (state.get("model_health") or {}).items()
+                   if isinstance(h, dict) and ("why" in h or int(h.get("n", 1)) > 1)})
     COOLING.update(m for m, h in HEALTH.items() if h.get("until", "") > now)
     if COOLING:
         log(f"  resting after failing in recent runs (tried last): {', '.join(sorted(COOLING))}")
@@ -364,7 +370,11 @@ def save_health():
     (429/402) is not a failure: the limit resets by itself. A resting model is still used when everything
     ahead of it fails."""
     now = dt.datetime.now(dt.timezone.utc)
-    failed = (DEAD - QUOTA) | {m for m, n in FAIL_STREAK.items() if n > 0}
+    # One passing failure at the end of a run is no reason to rest a model that did most of the run's work. On
+    # 17 Dec 2026 Gemini 4 Hydrogen answered five requests of the morning run and the sixth with nothing, and was
+    # rested for 16 hours, so the evening was written by a weaker model. A model dropped for the run (a timeout,
+    # failures in a row, a hard error) still rests, and so does one that failed at least as often as it worked.
+    failed = (DEAD - QUOTA) | {m for m, n in FAIL_STREAK.items() if n > 0 and OK_COUNT[m] <= FAIL_COUNT[m]}
     for m in list(HEALTH):
         if m in WORKED and m not in failed:
             del HEALTH[m]
@@ -372,12 +382,15 @@ def save_health():
         if m in COOLING:
             continue   # failed again while resting: keep its date
         n = int(HEALTH.get(m, {}).get("n", 0)) + 1
-        HEALTH[m] = {"n": n, "until": (now + dt.timedelta(hours=min(48, COOL_HOURS * 2 ** (n - 1)))).isoformat()}
+        HEALTH[m] = {"n": n, "until": (now + dt.timedelta(hours=min(48, COOL_HOURS * 2 ** (n - 1)))).isoformat(),
+                     "why": str(LAST_WHY.get(m, "failed"))[:80]}
     cut = (now - dt.timedelta(days=4)).isoformat()
     return {m: h for m, h in HEALTH.items() if h.get("until", "") > cut}
 
 
 WORKED = set()
+OK_COUNT = Counter()     # answers per model this run
+FAIL_COUNT = Counter()   # failed calls per model this run
 
 
 def model_failed(model, why, limit):
@@ -385,6 +398,7 @@ def model_failed(model, why, limit):
     overloaded or rate-limited model costs a few minutes once instead of on every later call."""
     with _FAIL_LOCK:
         LAST_WHY[model] = why
+        FAIL_COUNT[model] += 1
         FAIL_STREAK[model] += 1
         n = FAIL_STREAK[model]
         drop = n >= limit and model not in DEAD
@@ -399,6 +413,7 @@ def model_failed(model, why, limit):
 def model_ok(model):
     with _FAIL_LOCK:
         FAIL_STREAK[model] = 0
+        OK_COUNT[model] += 1
         WORKED.add(model)
 
 
@@ -545,21 +560,41 @@ def _gemini_stream(model, prompt, json_mode, role="writer"):
                     time.sleep(30)
                     continue
                 return r.status_code, "", err
-            parts, finish = [], ""
+            # Gemini 4 Hydrogen answered with nothing in most runs of 15-17 Dec 2026, after 15-260 s and with no
+            # reason in the log. An error sent inside the stream, a blocked prompt and the token counts are now
+            # read, so the log says which; a stream that ends with neither an answer nor a finish reason (the
+            # server gave up) is tried once more after 15 s, like an HTTP 503.
+            parts, finish, block, err, usage = [], "", "", None, {}
             for line in r.iter_lines(decode_unicode=True):
                 if time.time() - t0 > 600:   # still streaming after ten minutes: treat as no reply
                     raise requests.Timeout(f"{model}: reply timed out after 600s")
                 if not line or not line.startswith("data:"):
                     continue
                 chunk = json.loads(line[5:].strip())
+                if chunk.get("error"):
+                    err = chunk["error"] if isinstance(chunk["error"], dict) else {"message": str(chunk["error"])}
+                    break
+                block = (chunk.get("promptFeedback") or {}).get("blockReason") or block
+                usage = chunk.get("usageMetadata") or usage
                 cand = (chunk.get("candidates") or [{}])[0]
                 finish = cand.get("finishReason") or finish
                 for p in cand.get("content", {}).get("parts", []):
                     if p.get("text") and not p.get("thought"):
                         parts.append(p["text"])
+            text = "".join(parts).strip()
+            if err is not None:
+                msg = str(err.get("message") or err)[:200]
+                if err.get("code") == 429 and not gemini_refused(429, msg):
+                    return 429, "", msg   # the day's free requests are used up
+                return 503, "", f"error inside the reply: {msg}"
             if finish and finish != "STOP":
                 log(f"    {model}: stopped early ({finish})")
-            return 200, "".join(parts).strip(), ""
+            if not text:
+                why = (f"empty reply: finish={finish or 'none'}" + (f", blocked={block}" if block else "")
+                       + f", thinking tokens={usage.get('thoughtsTokenCount', '?')}"
+                       + f", answer tokens={usage.get('candidatesTokenCount', '?')}")
+                return (503 if not finish and not block else 200), "", why
+            return 200, text, ""
     return 429, "", "per-minute limit"
 
 
@@ -779,7 +814,7 @@ def llm(prompt, json_mode=False, min_words=0, label="", role="writer", avoid=())
                 errors.append(f"{model}: {status}")
                 break
             if status in (500, 502, 503, 504) and attempt == 1:
-                log(f"    {model}: HTTP {status}; retry in 15s")
+                log(f"    {model}: HTTP {status}; retry in 15s" + (f" | {err[:140]}" if err else ""))
                 time.sleep(15)
                 continue
             log(f"    {model}: HTTP {status} -> next | {err[:140]}")
@@ -1070,6 +1105,10 @@ def job_row(job, roles):
 def health_report(state, engine, reddit_n, source_note):
     rows = [job_row("Writing", ("writer",)), job_row("Fact check & helpers", ("helper", "checker")),
             job_row("Card repair", ("coder",)), job_row("Thread scoring", ("decisions",))]
+    notes = [t for j, t in HEALTH_NOTES if j == "writing"]
+    if notes:   # notes cut from the script, a rewrite that was not used, a script far over length
+        rows[0]["text"] += "".join(f" · ⚠ {t}" for t in notes)
+        rows[0]["level"] = max(rows[0]["level"], "warn", key=HEALTH_RANK.get)
     own = [c for c in CHECKS if c["own"]]
     if own:   # a model checking its own writing is not an independent check
         rows[1]["text"] += f" · a model checked its own writing in {len(own)} of {len(CHECKS)} checks"
@@ -2714,6 +2753,10 @@ Return only the revised dialogue."""
     if turns_words(revised) < max(120, 0.6 * target):
         log(f"    revision too short ({turns_words(revised)} words) - keeping the draft")
         return turns
+    if turns_words(revised) > 1.5 * max(target, n):   # 17 Dec 2026: 6,210 words for 1,475 went to the voices
+        log(f"    revision too long ({turns_words(revised)} words for a target of {target}) - keeping the draft")
+        HEALTH_NOTES.append(("writing", f"a rewrite came back {turns_words(revised)} words long and was not used"))
+        return turns
     if problems or over:
         revised = recheck(seg, revised, problems, sources, cap, position, note, writer=model)
     return revised
@@ -2764,7 +2807,8 @@ Return an empty "open" list if everything is fixed."""
     for item in still:
         i, new = _num(item.get("turn")), str(item.get("new_text") or "")
         m = LINE_RE.match(new)
-        new = clean_speech(m.group(2) if m else new)
+        new = m.group(2) if m else new
+        new = clean_speech(new) if not NOTES_RE.search(new) else ""   # a correction with notes in it is not used
         old = out[int(i) - 1][1] if i is not None and 1 <= int(i) <= len(out) else ""
         if old and new and 0.3 * words(old) <= words(new) <= 2.5 * words(old) + 12:
             out[int(i) - 1][1] = new
@@ -2781,26 +2825,143 @@ Return an empty "open" list if everything is fixed."""
     return out
 
 
-def parse_dialogue(text):
-    turns = []
+# ----- Keeping a model's working notes out of the script -----
+# On 17 Dec 2026 Gemini 4 Hydrogen answered the science rewrite with the script, then about 2,800 words checking
+# its own work ("--- Let's check EVERY single rule and count! ... Turn 41: ... Checked! ... Format check"), then
+# the script a second time: 6,210 words for a 1,475-word segment. Every line that did not start with a host's name
+# was added to the turn above it, so Laura read the notes aloud, the story was told twice and the episode ran 52
+# minutes instead of 20. Now the reply is cut into stretches of dialogue: notes between them are dropped, an
+# earlier version that a later stretch repeats is dropped, and a turn is cut where notes begin.
+NOTES_RE = re.compile(
+    r"(?:^|\s)(?:-{3,}|={3,}|\*{3,}|_{3,})(?:\s|$)"     # a rule between the script and the notes
+    r"|\(\d+\)\s+\d+[.)]\s"                              # "(26) 2. Sarah: ..." - a line with its word count
+    r"|\b(?:Turn|Line)s? \d+\s*[:(]"                     # "Turn 41: ..."
+    r"|\bChecked!|\bFormat check\b|\breturn ONLY\b|\bJARGON LIMIT\b|\bat most ONE number\b"
+    r"|\bLet'?s (?:check|count|verify|re-?check) EVERY\b|(?i:\bword count\b|\bcount(?:ing)? (?:the )?words\b)"
+    r"|\b(?:PROBLEMS|SOURCES|SCRIPT)\b")
+# Lines that are about the script rather than part of it: lists, headings, labels ("Changes made:", "Lines:").
+NOTE_LINE_RE = re.compile(r"^(?:[-*•#>]|\d+[.)]\s|(?:Notes?|Changes?|Edits?|Fix(?:es)?|Revisions?|Summary|"
+                          r"Checklist|Check|Draft|Final|Revised)\b[^.!?]{0,40}:)|:$")
+# The way reasoning starts, for a stray line after a blank one (real speech has already started with a name).
+REASONING_START = re.compile(r"^(?:Let me|Let'?s|I need|I'?ll|I will|I should|Wait\b|Hmm|Now,? let|Okay,? (?:so|let|now)|"
+                             r"OK,? (?:so|let|now)|Double-check|Re-?check|Check\b|Looking at|Counting)", re.I)
+MAX_TURN_WORDS = 200   # the longest turn in 1,700 turns from 10-17 Dec 2026 had 90 words
+CUT_TURNS = [0]        # turns cut or dropped this run because they carried notes
+
+
+def _same_line(a, b):
+    wa, wb = set(re.findall(r"[a-z0-9']+", a.lower())), set(re.findall(r"[a-z0-9']+", b.lower()))
+    return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= 0.6
+
+
+def _versions(a, b):
+    """True when two stretches are versions of the same script: most turns of the shorter are in the longer,
+    nearly word for word (a draft and its rewrite in one reply)."""
+    small, big = (a, b) if len(a) <= len(b) else (b, a)
+    hits = sum(1 for _, t in small if any(_same_line(t, u) for _, u in big))
+    return hits >= max(1, 0.5 * len(small))
+
+
+def spoken_turn(t):
+    """A turn as it may be read aloud: cut where a model's notes begin, and never longer than a person speaks in
+    one go. Returns "" when nothing spoken is left."""
+    m = NOTES_RE.search(t)
+    if m:
+        t = t[:m.start()].rstrip(" -=*_:;,")
+    if words(t) > MAX_TURN_WORDS:   # no notes found, but this is not one person speaking: keep whole sentences
+        keep = ""
+        for sent in re.split(r"(?<=[.!?])\s+", t):
+            if words(keep) + words(sent) > 120:
+                break
+            keep = f"{keep} {sent}".strip()
+        t = keep
+    return t.strip()
+
+
+def dialogue_stretches(text):
+    """The reply cut into stretches of dialogue. A line that is not a turn continues the turn above it only when it
+    reads like speech; a rule, heading, list, label or notes end the stretch and are dropped."""
+    text = re.sub(rf"([.!?…])(?=\**(?:{A}|{B})\**\s*:\s)", r"\1\n", text)   # "Everything is ready.Laura: So,"
+    stretches, cur, gap = [], [], False
     for raw in text.splitlines():
         line = raw.strip()
         if not line:
+            gap = True
             continue
         m = LINE_RE.match(line)
         if m:
-            turns.append([A if m.group(1).lower() == A.lower() else B, m.group(2).strip()])
-        elif turns and not line.startswith(("#", "[", "(")):
-            turns[-1][1] += " " + line
+            cur.append([A if m.group(1).lower() == A.lower() else B, m.group(2).strip()])
+            if NOTES_RE.search(m.group(2)):   # the turn runs into notes: what follows is not this stretch
+                stretches.append(cur)
+                cur = []
+        elif line.startswith(("[", "(")) and not NOTES_RE.search(line):
+            pass   # a stage direction
+        elif cur and not NOTES_RE.search(line) and not NOTE_LINE_RE.search(line) \
+                and not (gap and REASONING_START.match(line)):
+            cur[-1][1] += " " + line
+        elif cur:
+            stretches.append(cur)
+            cur = []
+        gap = False
+    if cur:
+        stretches.append(cur)
+    return stretches
+
+
+def parse_dialogue(text):
+    stretches, kept = dialogue_stretches(text), []
+
+    def spoken_words(st):
+        return sum(words(spoken_turn(t)) for _, t in st)
+    for st in stretches:
+        for i, k in enumerate(kept):
+            if _versions(k, st):   # the script written again: keep the later version unless it was cut short
+                if spoken_words(st) >= 0.8 * spoken_words(k):
+                    kept[i] = st
+                break
+        else:
+            kept.append(st)
+    if len(stretches) > 1:
+        log(f"    reply had {len(stretches)} stretches of dialogue with notes or a second version between them "
+            f"-> kept {len(kept)} ({sum(spoken_words(k) for k in kept)} words)")
     out = []
-    for spk, t in turns:
-        t = clean_speech(t)
+    for spk, t in (turn for st in kept for turn in st):
+        s = spoken_turn(t)
+        if s != t.strip():
+            CUT_TURNS[0] += 1
+            log(f"    notes cut from a turn: \"{t[len(s):len(s) + 90].strip()}...\"")
+        t = clean_speech(s)
         if not t:
             continue
         if out and out[-1][0] == spk:   # the same host twice in a row (both scripts of 14 Nov 2026): one turn
             out[-1] = (spk, out[-1][1] + " " + t)
         else:
             out.append((spk, t))
+    return out
+
+
+def screen_script(sections, planned):
+    """The last look before the voices, over every section (greeting and close too): no turn may carry a
+    model's notes or be longer than a person speaks in one go. What was removed during the run is logged and
+    shown on the play page's health bar, and a script far over its planned length is reported."""
+    out = []
+    for title, turns in sections:
+        kept = []
+        for spk, t in turns:
+            s = spoken_turn(t)
+            if s != t:
+                CUT_TURNS[0] += 1
+            if s:
+                kept.append((spk, s))
+        out.append((title, kept))
+    if CUT_TURNS[0]:
+        HEALTH_NOTES.append(("writing", f"a model's own notes were cut from {CUT_TURNS[0]} turn(s)"))
+        gh_note("warning", "Notes cut from the script", f"{CUT_TURNS[0]} turn(s) carried a model's working notes; "
+                                                        "they were cut before the voices.")
+    total = sum(turns_words(t) for _, t in out)
+    if planned and total > 1.6 * planned:
+        HEALTH_NOTES.append(("writing", f"the script is {total} words for about {planned} planned"))
+        gh_note("warning", "Long script", f"{total} words for about {planned} planned")
     return out
 
 
@@ -4977,6 +5138,7 @@ def main():
     greeting, closing, summary, threads = write_bookends(state, written, theme, edition, now, bool(deep), source_note,
                                                          new_feedback_text(fresh, pace_change), play)
     sections = [("Welcome", greeting)] + [(s["title"], t) for s, t in written] + [("Close", closing)]
+    sections = screen_script(sections, sum(int(s["words"]) for s in plan) + 200)
     pcm, marks, engine = voice_episode(sections, state, edition)
     BUILD_DIR.mkdir(exist_ok=True)
     filename = f"ai_{date_key}_{edition}_{now:%H%M}.mp3"
