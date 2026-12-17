@@ -733,10 +733,12 @@ def expand_chain(chain, role="writer"):
     return out
 
 
-def llm(prompt, json_mode=False, min_words=0, label="", role="writer", avoid=()):
+def llm(prompt, json_mode=False, min_words=0, label="", role="writer", avoid=(), pick=True):
     """Returns (text, model). role 'writer' = quality chain, 'helper' = free-first chain, 'checker' = the
     stricter chain that checks puzzles, 'coder' = free coding models that build exact JSON. Models in `avoid`
-    (the one that wrote the text being checked) are asked only after every other model has failed."""
+    (the one that wrote the text being checked) are asked only after every other model has failed.
+    pick=False: a writer call whose text is not spoken (the plan, the game cards) does not choose the writer
+    that later writing tries first."""
     chain = expand_chain({"writer": WRITER_CHAIN, "checker": CHECK_CHAIN, "coder": CODER_CHAIN}.get(role, HELPER_CHAIN), role)
     if not chain:
         raise RuntimeError("No LLM provider configured")
@@ -795,7 +797,7 @@ def llm(prompt, json_mode=False, min_words=0, label="", role="writer", avoid=())
                             continue
                         break
                 if text and n >= min_words:
-                    if role == "writer":
+                    if role == "writer" and pick:
                         WRITER_PICK[:] = [(prov, model)]
                     return text, model
                 errors.append(f"{model}: short ({n})")
@@ -2463,7 +2465,9 @@ Return JSON only:
                  "item_ids": [<ids>], "angle": "<what to explain and what makes it interesting in itself - not how it relates to his job>",
                  "claims_to_check": ["<claim from the thread>", "..."], "connects_to": "<past episode or empty>",
                  "words": <number>}}]}}"""
-    text, _ = llm(prompt, json_mode=True, label="editor")
+    # The plan is not spoken, so the model that wrote it does not become the script's writer. On 17 Dec 2026
+    # Gemini 4 Hydrogen was busy (HTTP 503) for the plan only, and the whole evening script went to the backup.
+    text, _ = llm(prompt, json_mode=True, label="editor", pick=False)
     plan = as_obj(parse_json(text), "segments")
     ids = {s["id"] for s in stories}
     segs = []
@@ -3017,8 +3021,10 @@ def screen_script(sections, planned):
                 CUT_TURNS[0] += 1
             # A turn said again nearly word for word is a second copy of the script (no such repeat in the
             # 1,700 turns of 10-16 Dec 2026; short replies such as "Exactly." may repeat).
-            if s and words(s) >= 8 and any(_same_line(s, k) for _, k in kept):
+            twin = next((k for _, k in kept if _same_line(s, k)), None) if s and words(s) >= 8 else None
+            if twin:
                 repeats += 1
+                log(f"  repeated turn removed ({spk}, {title[:30]}): \"{s[:90]}\" ~ \"{twin[:90]}\"")
                 continue
             if s:
                 kept.append((spk, s))
@@ -4697,7 +4703,8 @@ def write_cards(seg, turns, spec, theme_key, theme, recent, first):
               .replace("{lab}", lab).replace("{session}", session).replace("{session_json}", session_json)
               + f"\n\nRECENT GAMES (vary the angle):\n{seen}\n\nListener: {LISTENER_PROFILE}\nToday's theme: {theme}"
                 f"\n\nSEGMENT: {seg['title']}\n{script}")
-    text, model = llm(prompt, json_mode=True, min_words=60, label=f"cards for \"{seg['title'][:30]}\"", role="writer")
+    text, model = llm(prompt, json_mode=True, min_words=60, label=f"cards for \"{seg['title'][:30]}\"",
+                      role="writer", pick=False)
     CARD_WRITERS.add(model)
     data = parse_json(text)
     return data if isinstance(data, dict) else {}
