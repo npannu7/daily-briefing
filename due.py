@@ -11,17 +11,16 @@ edition, so there was no morning show for days. This file replaces the clock rul
     evening   15:00 IST         18:00      23:30
 
 An edition is DUE when it has not been published today and the time is between "start" and "stop". A run that
-arrives up to WAIT_AHEAD_MIN before "start" waits for it (reading Reddit in the meantime) instead of giving up,
-because the next run GitHub starts may be hours away. Any run, at any time, started by anything (GitHub's
-schedule, the hourly Reddit collector, the Run workflow button, an outside pinger) then does the right thing.
+arrives up to WAIT_AHEAD_MIN before "start" waits for it instead of giving up, because the next run GitHub
+starts may be hours away. Any run, at any time, started by anything (GitHub's schedule, the Run workflow
+button, an outside pinger) then does the right thing.
 
 Standard library only: the workflows call it before Python packages are installed.
 
     python due.py                         -> prints edition=..., wait=..., why=...
     python due.py --github-output         -> also writes them to $GITHUB_OUTPUT
     python due.py --edition morning       -> a manual run: that edition, now (unless it exists; --force overrides)
-    python due.py --wait --pool reddit/pool.json
-                                          -> waits until the edition's start time, topping up the Reddit pool
+    python due.py --wait                  -> waits until the edition's start time, then says what to make
 """
 import datetime as dt
 import json
@@ -127,42 +126,12 @@ def other_runs_active():
                for r in runs)
 
 
-def pool_age_hours(pool_file):
-    try:
-        iso = json.loads(Path(pool_file).read_text(encoding="utf-8")).get("updated_at", "")
-        when = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
-        return (dt.datetime.now(dt.timezone.utc) - when).total_seconds() / 3600
-    except (OSError, ValueError, TypeError):
-        return 1e9
-
-
-def wait_and_top_up(seconds, pool_file=None, slack_min=0):
-    """Wait for the edition's start time. The Reddit collector normally runs every hour, but GitHub has been
-    starting it only three or four times a day, so the wait is used to read Reddit (one request a minute).
-    When there is no wait, the pool is stale and the episode is not yet running late (slack_min = minutes
-    left until it should be ready), a short top-up of at most 8 minutes still runs."""
-    end = time.time() + max(0, seconds)
-    requests = 0
-    if pool_file:
-        age = pool_age_hours(pool_file)
-        if seconds >= 120:
-            requests = min(60, int(seconds // 62))
-        elif age > 2 and slack_min >= 75:
-            requests = 8
-        print(f"Reddit pool last updated {age:.1f} h ago; top-up: {requests} request(s)", flush=True)
-    if requests:
-        budget = max(60, int(seconds) - 20) if seconds >= 120 else 8 * 62
-        try:
-            subprocess.run([sys.executable, str(ROOT / "collector" / "reddit_collector.py"), "--pool", str(pool_file),
-                            "--repo", os.getenv("GITHUB_REPOSITORY", "npannu7/daily-briefing"),
-                            "--requests", str(requests), "--pause", "60", "--budget", str(budget)],
-                           timeout=budget + 300, check=False)
-        except (OSError, subprocess.SubprocessError) as e:
-            print(f"Reddit top-up skipped: {e}", flush=True)
-    left = end - time.time()
-    if left > 0:
-        print(f"Waiting {left / 60:.0f} more min for the edition's start time", flush=True)
-        time.sleep(left)
+def wait_for_start(seconds):
+    """Wait for the edition's start time. (Until 17 Dec 2026 the wait was used to read Reddit, one request a
+    minute; Reddit refused GitHub's servers from late November and is no longer a source.)"""
+    if seconds > 0:
+        print(f"Waiting {seconds / 60:.0f} min for the edition's start time", flush=True)
+        time.sleep(seconds)
 
 
 def arg(name, default=""):
@@ -180,9 +149,7 @@ def main():
     name, wait, why = decide(edition, force)
     if "--wait" in sys.argv:   # inside the build job: wait for the start time, then say what to make
         if name != "none":
-            now = dt.datetime.now(TZ)
-            slack = WINDOWS[name][2] - (now.hour * 60 + now.minute) - wait / 60
-            wait_and_top_up(wait, arg("--pool") or None, slack)
+            wait_for_start(wait)
             name, wait, why = decide(edition, force)
             if wait > 90:   # should not happen; never loop
                 name, why = "none", "still not due after waiting"

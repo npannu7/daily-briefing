@@ -48,6 +48,31 @@ def check_prompt():
             '{"problems": [{"quote": "...", "issue": "...", "fix": "..."}], "terms": ["..."]}')
 
 
+def run_rewrite(model):
+    """A real-size rewrite as the episode asks for it: does the model answer within its thinking budget, and does
+    the dialogue come back without notes or a second copy? (17 Dec 2026: Nemotron 3 Ultra thought for 283 s and
+    answered nothing; Gemini answered with the script twice and its checking in between.)"""
+    latest = sorted(Path("transcripts").glob("*.txt"))[-1]
+    turns = [l for l in latest.read_text(encoding="utf-8").splitlines() if l[:6] in (f"{g.A}:", f"{g.B}:")][:40]
+    prompt = (f"Revise this podcast segment. Keep the format (every line \"{g.A}: ...\" or \"{g.B}: ...\"). At most "
+              f"one number per turn; shorten it to about 500 words.\n\nSCRIPT:\n" + "\n".join(turns)
+              + "\n\nReturn only the revised dialogue.")
+    t0 = time.time()
+    try:
+        status, text, err = g._openrouter(model, prompt, False, "writer")
+    except Exception as e:   # noqa: BLE001 - a test reports every failure
+        status, text, err = 0, "", str(e)
+    secs = time.time() - t0
+    if status != 200 or not text:
+        return ("limit" if status == 429 else "bad"), f"{err or 'HTTP ' + str(status)} ({secs:.0f} s)"[:160]
+    before = g.CUT_TURNS[0]
+    out = g.parse_dialogue(text)
+    n = g.turns_words(out)
+    cut = g.CUT_TURNS[0] - before
+    return ("ok" if n >= 250 and not cut else "bad"), (f"{len(out)} turns, {n} words, {secs:.0f} s"
+                                                       + (f", notes cut from {cut} turn(s)" if cut else ""))
+
+
 def run_fish(model):
     import requests
     OUT.mkdir(exist_ok=True)
@@ -85,6 +110,8 @@ def main():
         if m in checkers:
             state, note = run_text(m, long_prompt)
             rows.append(("Script check", m, state, note))
+        if m == g.FREE_WRITERS[0]:   # the free writer that takes over when Gemini cannot write
+            rows.append(("Script rewrite", m, *run_rewrite(m)))
         for job, group in (("Writing", g.FREE_WRITERS), ("Fact check", g.FREE_CHECKERS + g.FREE_HELPERS),
                            ("Card repair", g.FREE_CODERS)):
             if m in group:
