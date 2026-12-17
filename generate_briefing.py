@@ -1119,7 +1119,7 @@ def health_report(state, engine, source_note):
 
     now = dt.datetime.now(dt.timezone.utc)
     if SOURCES:   # every discussion source, and whether the science half of the show had anything to choose from
-        sci, quiet = SOURCES.get("science", 0), [k for k in SOURCE_NAMES if not SOURCES.get(k)]
+        sci, quiet = SOURCES.get("science", 0), [k for k in EXPECTED_SOURCES if not SOURCES.get(k)]
         rows.append({"job": "Sources", "level": "ok" if sci and not quiet else "warn",
                      "text": " · ".join(f"{'✓' if SOURCES.get(k) else '✗'} {k} {SOURCES.get(k, 0)}" for k in SOURCE_NAMES)
                      + f" threads · {sci} of {SOURCES.get('stories', 0)} stories about science"
@@ -1327,6 +1327,7 @@ def memory_text(state, n=8):
 FRESH_H = 36           # older than this is not news for a show that comes out twice a day
 SCIENCE_FRESH_H = 48   # science has far fewer threads and moves more slowly
 SOURCE_NAMES = ("Hacker News", "Slashdot", "Lemmy", "Lobsters")
+EXPECTED_SOURCES = ("Hacker News", "Slashdot", "Lemmy")   # always have threads; Lobsters often has none
 
 
 def age_hours(iso):
@@ -5100,7 +5101,7 @@ def main():
     stories = build_stories(posts, state)
     SOURCES.update({**{k: len(v) for k, v in found.items()},
                     "science": sum(1 for x in stories if x["subject"] != "ai"), "stories": len(stories)})
-    quiet = [k for k, v in found.items() if not v]
+    quiet = [k for k in EXPECTED_SOURCES if not found.get(k)]
     if quiet:
         gh_note("warning", "A source gave nothing", f"No threads from {', '.join(quiet)} this run. "
                                                     "See the health bar on the play page.")

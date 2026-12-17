@@ -178,8 +178,8 @@ Tap it for one row per job (writing, fact check, card repair, thread scoring, vo
 each model it tried, whether a model had to check its own writing, and a link to the run's log. The **Writing**
 row turns yellow when something had to be repaired in the script: a model's working notes cut out, a script
 written twice, or a rewrite that came back far too long and was not used. The **Sources** row gives the threads
-from Hacker News, Slashdot, Lemmy and Lobsters, and how many stories were about science; it turns yellow when a
-source gave nothing or there was no science, so the episode is AI only. Each episode run writes it into
+from Hacker News, Slashdot, Lemmy and Lobsters, and how many stories were about science; it turns yellow when Hacker
+News, Slashdot or Lemmy gave nothing, or there was no science, so the episode is AI only. Each episode run writes it into
 `quiz.json`.
 
 ### One-tap feedback
