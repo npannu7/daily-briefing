@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-17T01:12:03+00:00",
-  "level": "act",
-  "summary": "Needs you",
+  "at": "2026-12-17T10:01:53+00:00",
+  "level": "warn",
+  "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
     "level": "warn",
-    "text": "✗ Gemini 4 Hydrogen (empty reply) · ✓ nemotron-3-ultra-550b-a55b"
+    "text": "✓ Gemini 4 Hydrogen · ✓ nemotron-3-ultra-550b-a55b · ⚠ 1 repeated turn(s) removed (a script written twice)"
    },
    {
     "job": "Fact check & helpers",
     "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ✓ glm-5.3 · every check by a different model (5)"
+    "text": "✓ nemotron-3.5-super-vl · ✓ Gemini 4 Hydrogen · every check by a different model (5)"
    },
    {
     "job": "Card repair",
@@ -41,26 +41,337 @@
     "level": "ok"
    },
    {
-    "job": "Reddit",
-    "level": "act",
-    "text": "No Reddit data - built from Hacker News and Lemmy · GitHub's requests refused (no data)",
-    "do": "Reddit blocks GitHub's servers. Set up the home-PC collector (about ten minutes, once).",
-    "link": "https://github.com/npannu7/daily-briefing/blob/main/collector/HOME_PC.md"
-   },
-   {
     "job": "Sources",
     "level": "ok",
-    "text": "Reddit 0 · Hacker News 27 · Lemmy 20 threads · 17 of 43 stories about science"
+    "text": "✓ Hacker News 28 · ✓ Slashdot 7 · ✓ Lemmy 37 · ✓ Lobsters 1 threads · 34 of 66 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 260/1000 today · Gemini 11/20 today"
+    "text": "OpenRouter 430/1000 today · Gemini 1/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/49917263494"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/49998273611"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-17_evening_1500.mp3",
+   "title": "Evening - 17 Dec: AI Proves More Theorems in Lean",
+   "label": "Thursday 17 Dec evening",
+   "date": "2026-12-17",
+   "edition": "evening",
+   "published": "2026-12-17T15:00:08.158970+05:30",
+   "duration": 1079,
+   "theme": "AI proves more theorems; FDA clears first multi-cancer blood test",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "AI Proves More Theorems in Lean",
+     "category": "thread"
+    },
+    {
+     "title": "How a Blood Test Detects Many Cancers at Once",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Auditing AI's Math Proofs",
+    "brief": "You audit the AI proof pipeline: probe claims, spot findings.",
+    "segments": [
+     {
+      "title": "AI Proves More Theorems in Lean",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "lab",
+        "text": "Each tactic must work for the proof to advance. Adjust success rate and proof length to see rolled yield.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Each tactic works",
+          "unit": "%",
+          "min": 80.0,
+          "max": 99.0,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "n",
+          "label": "Tactics in a proof",
+          "unit": "",
+          "min": 1.0,
+          "max": 60.0,
+          "step": 1.0,
+          "value": 30.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "ok",
+          "label": "Whole proof works",
+          "unit": "%",
+          "expr": "100*(p/100)^n",
+          "digits": 1,
+          "lo": 0.00015324955408658938,
+          "hi": 99.0
+         },
+         {
+          "id": "fails",
+          "label": "Proofs that fail, of 100",
+          "unit": "",
+          "expr": "100-ok",
+          "digits": 0,
+          "lo": 1.0,
+          "hi": 99.99984675044591
+         }
+        ],
+        "chart": {
+         "x": "n",
+         "y": [
+          "ok"
+         ]
+        },
+        "goal": {
+         "target": "ok",
+         "min": 50.0,
+         "max": 100.0,
+         "text": "Get at least 50 of 100 proofs fully working",
+         "success": "Small tactic failure rates multiply; long proofs need near-perfect steps."
+        },
+        "template": "chain",
+        "view": {
+         "kind": "runs",
+         "p": "p",
+         "n": "n",
+         "step": "tactic",
+         "run": "proof"
+        }
+       },
+       {
+        "type": "match",
+        "q": "Match each term to its role in Lean",
+        "pairs": [
+         [
+          "Lean kernel",
+          "Tiny trusted core checking every proof step"
+         ],
+         [
+          "Tactic",
+          "Lean's word for a proof step"
+         ],
+         [
+          "Mathlib",
+          "Community library of formalized definitions"
+         ],
+         [
+          "Spec(Z)",
+          "Spectrum of integers in algebraic geometry"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "Lean's kernel is the only truth; AI tactics are just search."
+     },
+     {
+      "title": "How a Blood Test Detects Many Cancers at Once",
+      "bet": {
+       "claim": "A 0.15% false positive rate means a positive result is almost certainly cancer.",
+       "truth": false,
+       "why": "At low prevalence, even a tiny false positive rate swamps true positives — PPV is only 77%."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the steps from blood draw to result",
+        "items": [
+         "Tumor sheds DNA fragments into blood",
+         "Lab reads methylation patterns on fragments",
+         "Model scores each cancer type from patterns",
+         "Signal crosses threshold: Cancer Signal Detected",
+         "Test predicts tissue of origin for workup"
+        ],
+        "why": "cfDNA → methylation sequencing → pattern scoring → threshold → origin prediction guides diagnostics."
+       },
+       {
+        "type": "lab",
+        "text": "Slide prevalence to see why most positives can be false even with a superb test.",
+        "inputs": [
+         {
+          "id": "prev",
+          "label": "Share who have cancer",
+          "unit": "%",
+          "min": 0.1,
+          "max": 5.0,
+          "step": 0.05,
+          "value": 0.5
+         },
+         {
+          "id": "sens",
+          "label": "Catches real cases (sensitivity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 50.0
+         },
+         {
+          "id": "spec",
+          "label": "Clears the rest (specificity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 99.80000000000001
+         }
+        ],
+        "outputs": [
+         {
+          "id": "tp",
+          "label": "Real cases test positive, of 1000",
+          "unit": "",
+          "expr": "1000*prev/100*sens/100",
+          "digits": 1,
+          "lo": 0.5,
+          "hi": 49.95
+         },
+         {
+          "id": "fp",
+          "label": "Test positive by mistake, of 1000",
+          "unit": "",
+          "expr": "1000*(1-prev/100)*(1-spec/100)",
+          "digits": 1,
+          "lo": 0.9499999999998954,
+          "hi": 499.5
+         },
+         {
+          "id": "ppv",
+          "label": "Of those test positive, really have cancer",
+          "unit": "%",
+          "expr": "100*tp/(tp+fp)",
+          "digits": 1,
+          "lo": 0.1,
+          "hi": 98.1335952848725
+         }
+        ],
+        "goal": {
+         "target": "ppv",
+         "min": 70.0,
+         "max": 80.0,
+         "text": "Find the prevalence where PPV hits 77% (the pivotal study result).",
+         "success": "Pivotal study prevalence was ~1.5% — three times the hypothetical younger cohort."
+        },
+        "template": "base_rate",
+        "view": {
+         "kind": "dots",
+         "prev": "prev",
+         "tp": "tp",
+         "fp": "fp",
+         "who": "people screened",
+         "condition": "have cancer",
+         "flagged": "test positive"
+        }
+       }
+      ],
+      "takeaway": "One blood test screens for 100+ cancers but misses most early ones."
+     }
+    ],
+    "words": [
+     {
+      "term": "Lean kernel",
+      "means": "Tiny trusted core that checks every proof step"
+     },
+     {
+      "term": "Tactic",
+      "means": "Lean's word for a proof step like apply lemma"
+     },
+     {
+      "term": "Mathlib",
+      "means": "Community library of formalized math definitions built over years"
+     },
+     {
+      "term": "Garbage in gospel out",
+      "means": "Wrong formal statement makes proof prove something else"
+     },
+     {
+      "term": "cfDNA",
+      "means": "DNA fragments tumors shed into the bloodstream"
+     },
+     {
+      "term": "Methylation",
+      "means": "Chemical tags on DNA that silence genes — tissue barcodes"
+     },
+     {
+      "term": "CSO",
+      "means": "Cancer Signal Origin — the test's predicted tissue type"
+     },
+     {
+      "term": "PPV",
+      "means": "Positive predictive value — chance a positive test truly means cancer"
+     }
+    ],
+    "chips": [
+     "More on the kernel",
+     "Show the tactic loop",
+     "Less Hacker News hearsay",
+     "Deeper on formalization gap"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the Lean proof pipeline described, why is the language model treated as a suggestion engine rather than the authority on correctness?",
+     "options": [
+      "Because Lean's kernel is the tiny trusted core that machine-checks each tactic, and it only verifies the proof against the formal statement provided.",
+      "Because the model writes the final proof object directly, bypassing the kernel.",
+      "Because the model has access to Mathlib but cannot read textbook definitions.",
+      "Because the kernel is too slow to verify proofs in real time."
+     ],
+     "answer": 0,
+     "explain": "The language model only suggests tactics; Lean's small trusted kernel machine-checks each step and validates the proof against the formal statement supplied, not the user's intent.",
+     "segment": "AI Proves More Theorems in Lean"
+    },
+    {
+     "q": "The script treats the claim of 62 total Lean theorems as unconfirmed. Which of the following best reflects the evidence status described?",
+     "options": [
+      "The MIT repository page loaded successfully and displayed all 62 machine-checked proofs.",
+      "Terence Tao independently verified all 62 proofs on The Daily Show.",
+      "Only a Hacker News thread and screenshots exist; the MIT page timed out, and there is no preprint, collaborator blog post, or independent replication.",
+      "The collaborators posted a formal preprint on arXiv that was peer-reviewed before the episode aired."
+     ],
+     "answer": 2,
+     "explain": "The script states the sixty-two theorem claim rests solely on a Hacker News thread and screenshots, with the MIT page timing out and no preprint, collaborator post, or independent replication available.",
+     "segment": "AI Proves More Theorems in Lean"
+    },
+    {
+     "q": "How does the Galleri test use methylation patterns to suggest where a cancer might be located?",
+     "options": [
+      "It measures protein biomarkers released by tumors into the bloodstream.",
+      "It uses circulating tumor cells captured by a microfluidic device to identify the primary organ.",
+      "It sequences the cancer's entire genome and compares it to a reference tumor library.",
+      "It detects cell-free DNA fragments and reads their tissue-specific methylation signatures, which act like barcodes indicating the tissue of origin."
+     ],
+     "answer": 3,
+     "explain": "Tumors shed cell-free DNA whose tissue-specific methylation patterns act like barcodes; next-generation sequencing reads these patterns and a model predicts the tissue of origin.",
+     "segment": "How a Blood Test Detects Many Cancers at Once"
+    },
+    {
+     "q": "Based on the script, which statement best captures the test's performance trade-off in a screening population?",
+     "options": [
+      "Its sensitivity is uniform across all stages, catching 80% of stage-one cancers.",
+      "It has a very low false positive rate but misses about two-thirds of cancers overall, and a positive result still requires diagnostic confirmation.",
+      "It catches approximately two-thirds of all cancers with a 77% false positive rate.",
+      "It is approved to replace mammography and colonoscopy for adults over fifty."
+     ],
+     "answer": 1,
+     "explain": "The test has a very low false positive rate but misses roughly two-thirds of cancers overall, so a positive screen triggers diagnostic workup rather than replacing established screening.",
+     "segment": "How a Blood Test Detects Many Cancers at Once"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-17_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-17_morning_0600.mp3",
    "title": "Morning - 17 Dec: Why Full Scan Reports Still Stump Artificial Intelligence",
