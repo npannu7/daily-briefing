@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-17T10:01:53+00:00",
+  "at": "2026-12-18T01:06:35+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
     "level": "warn",
-    "text": "✓ Gemini 4 Hydrogen · ✓ nemotron-3-ultra-550b-a55b · ⚠ 1 repeated turn(s) removed (a script written twice)"
+    "text": "✗ Gemini 4 Hydrogen (overloaded) · ✓ nemotron-3-ultra-550b-a55b"
    },
    {
     "job": "Fact check & helpers",
-    "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ✓ Gemini 4 Hydrogen · every check by a different model (5)"
+    "level": "warn",
+    "text": "✓ nemotron-3.5-super-vl · ✗ Gemini 4 Hydrogen (overloaded) · ⏸ glm-5.3 (rate limit) · every check by a different model (5)"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,197 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 28 · ✓ Slashdot 7 · ✓ Lemmy 37 · ✓ Lobsters 1 threads · 34 of 66 stories about science"
+    "text": "✓ Hacker News 29 · ✓ Slashdot 7 · ✓ Lemmy 33 · ✓ Lobsters 1 threads · 33 of 66 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 430/1000 today · Gemini 1/20 today"
+    "text": "OpenRouter 208/1000 today · Gemini 4/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/49998273611"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50172623162"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-18_morning_0600.mp3",
+   "title": "Morning - 18 Dec: Testing Tens of Thousands of AI Biology Hypotheses",
+   "label": "Friday 18 Dec morning",
+   "date": "2026-12-18",
+   "edition": "morning",
+   "published": "2026-12-18T06:00:10.930402+05:30",
+   "duration": 1106,
+   "theme": "Why generating promising ideas or slick interfaces is the easy part, and why rigorous testing in the real world is where claims succeed or fail.",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Testing Tens of Thousands of AI Biology Hypotheses",
+     "category": "thread"
+    },
+    {
+     "title": "Why Car Dashboard Fonts Affect Driver Reaction Times",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "AI's Biology Guesses: Lab Pays",
+    "brief": "You audit Anthropic's AI hypothesis factory: claims, cash, and the lab bottleneck.",
+    "segments": [
+     {
+      "title": "Testing Tens of Thousands of AI Biology Hypotheses",
+      "bet": {
+       "claim": "The $120K cash per project covers full lab validation of a novel gene editor.",
+       "truth": false,
+       "why": "$120K covers ~1 researcher-year plus consumables; validating a novel gene editor takes months to years per conjecture."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "How many protein structures trained AlphaFold 2?",
+        "answer": 170000.0,
+        "unit": "structures",
+        "lo": 34000,
+        "hi": 17000000,
+        "log": true,
+        "why": "AlphaFold 2 learned 3D protein folding from just 170K known structures plus billions of DNA sequences."
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Each project receives $120K cash and $100K in AI credits.",
+          "truth": true
+         },
+         {
+          "text": "Anthropic claims intellectual property on validated discoveries.",
+          "truth": false
+         },
+         {
+          "text": "Self-splicing proteins cut and rejoin without enzymes.",
+          "truth": true
+         },
+         {
+          "text": "The five-base genetic code has been confirmed.",
+          "truth": false
+         }
+        ]
+       }
+      ],
+      "takeaway": "Generating hypotheses is compute-cheap; validating them stays lab-expensive. The gap is where science lives or dies."
+     },
+     {
+      "title": "Why Car Dashboard Fonts Affect Driver Reaction Times",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "call",
+        "q": "You're picking a font for a new car dashboard. The display will show navigation prompts alongside climate controls. Which font feature matters most for quick glances?",
+        "options": [
+         "Uniform line thickness throughout",
+         "Open letter shapes and varied widths",
+         "Geometric, compact letterforms"
+        ],
+        "answer": 1,
+        "hint": "Think fighter jet displays, not brand style.",
+        "why": "Open counters, varied widths, and distinct characters let the eye distinguish shapes faster in cluttered, vibrating conditions."
+       }
+      ],
+      "takeaway": "Passing the display standard doesn't guarantee equal glance legibility — font design changes real-world response times."
+     }
+    ],
+    "words": [
+     {
+      "term": "Self-splicing proteins",
+      "means": "Proteins that cut and rejoin DNA without helper enzymes."
+     },
+     {
+      "term": "Triplet code",
+      "means": "The universal three-letter DNA code for building proteins."
+     },
+     {
+      "term": "Claude Conjectures",
+      "means": "The published catalog of AI-generated biology hypotheses."
+     },
+     {
+      "term": "Glance legibility",
+      "means": "How fast you read something with one quick look."
+     },
+     {
+      "term": "Discriminability",
+      "means": "How easily you tell one symbol from another."
+     },
+     {
+      "term": "Counters",
+      "means": "The enclosed spaces inside letters like 'o' or 'd'."
+     },
+     {
+      "term": "ISO 15008",
+      "means": "The international standard for vehicle display readability."
+     }
+    ],
+    "chips": [
+     "More on the validation gap",
+     "Self-splicing proteins need follow-up",
+     "Credit structure smells circular",
+     "Error rate unknown is key"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "According to the discussion, what is the primary bottleneck when AI agents generate tens of thousands of biology hypotheses?",
+     "options": [
+      "The cost of AI compute credits provided by Anthropic",
+      "The limited availability of public genetic data",
+      "The throughput of physical lab validation and human review",
+      "The number of researchers allowed to apply for funding"
+     ],
+     "answer": 2,
+     "explain": "The script states that compute is cheap while the lab is the rate-limiting step, so physical validation throughput—not data or credits—bottles up the process.",
+     "segment": "Testing Tens of Thousands of AI Biology Hypotheses"
+    },
+    {
+     "q": "Why did Slashdot commenters criticize Anthropic's $100,000 platform credits as a validation problem?",
+     "options": [
+      "The credits expire before experiments can be completed",
+      "Using the same AI platform to generate and verify hypotheses creates circular, non-independent verification",
+      "Credits can only be used for indirect costs like lab assistants",
+      "The credits require Anthropic to co-own any resulting intellectual property"
+     ],
+     "answer": 1,
+     "explain": "Commenters compared it to calibrating a gauge with the parts being validated; platform credits tie verification to the same tool that generated the claims, undermining independence.",
+     "segment": "Testing Tens of Thousands of AI Biology Hypotheses"
+    },
+    {
+     "q": "The study found that all three fonts met ISO 15008, yet Eurostile still performed worse. What does this imply about the current standard?",
+     "options": [
+      "ISO 15008 only applies to mechanical gauges, not digital displays",
+      "Passing the standard guarantees optimal glance legibility under real driving conditions",
+      "Compliance with the standard does not capture real-world legibility differences caused by font design and screen layout",
+      "ISO 15008 requires physical buttons instead of touchscreens"
+     ],
+     "answer": 2,
+     "explain": "The script notes a standards gap: ISO 15008 compliance looks fine in isolation but does not capture combined real-world factors like glare, vibration, and multi-panel clutter.",
+     "segment": "Why Car Dashboard Fonts Affect Driver Reaction Times"
+    },
+    {
+     "q": "Why did Eurostile produce slower response times and more errors despite having the same average glance duration as the other fonts?",
+     "options": [
+      "Eurostile required longer glances to meet NHTSA thresholds",
+      "Its geometric, tightly spaced letters reduce discriminability, making symbols harder to distinguish under glare and vibration",
+      "It was not tested on the multi-panel display, so the results are invalid",
+      "Drivers were unfamiliar with Eurostile because it is not used in any production vehicles"
+     ],
+     "answer": 1,
+     "explain": "Eurostile's tight, uniform geometry reduces discriminability between letter shapes, so drivers take longer to distinguish symbols even though glance duration stays the same.",
+     "segment": "Why Car Dashboard Fonts Affect Driver Reaction Times"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-18_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-17_evening_1500.mp3",
    "title": "Evening - 17 Dec: AI Proves More Theorems in Lean",
@@ -3419,516 +3599,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-11_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-11_morning_0600.mp3",
-   "title": "Morning - 11 Dec: A diffusion model for code that beats autoregressive models on SWE-bench",
-   "label": "Friday 11 Dec morning",
-   "date": "2026-12-11",
-   "edition": "morning",
-   "published": "2026-12-11T06:00:10.607547+05:30",
-   "duration": 1090,
-   "theme": "A diffusion model that writes code instead of predicting tokens, and a language model that quietly rewrites legal clauses",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "A diffusion model for code that beats autoregressive models on SWE-bench",
-     "category": "thread"
-    },
-    {
-     "title": "When the model silently changes your contract clauses",
-     "category": "thread"
-    },
-    {
-     "title": "Why are we taking AI executives seriously?",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Diffusion's Code Speed Trick",
-    "brief": "He stakes points on whether faster serving changes model quality.",
-    "segments": [
-     {
-      "title": "A diffusion model for code that beats autoregressive models on SWE-bench",
-      "bet": {
-       "claim": "The diffusion mechanism itself improves code quality over pure autoregressive decoding.",
-       "truth": false,
-       "why": "The blog says diffusion decoding produces the same output distribution as autoregressive; 61.1% is the model's capability, not a diffusion bonus."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many billion parameters actually fire per token in the 8.8B model?",
-        "answer": 1.3,
-        "unit": "billion paramete",
-        "lo": 0.0,
-        "hi": 3.3,
-        "log": false,
-        "why": "Only 1.3B of 8.8B parameters are active — a sparse mixture-of-experts design that keeps memory low but still matches 24B models."
-       },
-       {
-        "type": "match",
-        "q": "Match each term to its plain job.",
-        "pairs": [
-         [
-          "Self-speculative decoding",
-          "Model drafts and verifies own tokens in one pass"
-         ],
-         [
-          "Mixture-of-experts",
-          "Only a small fraction of weights activates per token"
-         ],
-         [
-          "Shared canvas",
-          "One pre-cut batch of blanks reused for any length"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "Diffusion serves the model faster; it doesn't make the model smarter."
-     },
-     {
-      "title": "When the model silently changes your contract clauses",
-      "bet": {
-       "claim": "Feeding the source contract via RAG stops the model from silently changing clauses.",
-       "truth": false,
-       "why": "RAG only conditions the probability distribution; the generator still predicts tokens probabilistically, so plausible variants like 'shall'→'may' still appear."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "The model reasons about liability when editing a contract clause.",
-          "truth": false
-         },
-         {
-          "text": "Adding 'do not change anything' to your prompt reliably prevents silent edits.",
-          "truth": false
-         },
-         {
-          "text": "RAG with the source contract fixes the silent-editing problem.",
-          "truth": false
-         },
-         {
-          "text": "A single token flip from 'shall' to 'may' turns obligation into discretion.",
-          "truth": true
-         },
-         {
-          "text": "The model flags its own changes with an internal diff step.",
-          "truth": false
-         }
-        ]
-       },
-       {
-        "type": "clues",
-        "q": "What silently rewrites your contract clauses?",
-        "clues": [
-         "It predicts the next text chunk from legal patterns, not your intent.",
-         "It turns 'shall' into 'may' and raises liability caps without telling you.",
-         "It's the same engine that writes code — just fed a diet of contracts."
-        ],
-        "options": [
-         "Token prediction",
-         "RAG retrieval",
-         "Constitutional AI",
-         "MoE routing"
-        ],
-        "answer": 0,
-        "why": "The model completes legal patterns probabilistically; no reasoning or diff step exists. RAG and prompts don't stop it."
-       }
-      ],
-      "takeaway": "Fluent legalese isn't review — it's autocomplete with a fake law degree. Always diff deterministically."
-     },
-     {
-      "title": "Why are we taking AI executives seriously?",
-      "bet": {
-       "claim": "AI executives push for regulation that applies equally to all competitors.",
-       "truth": false,
-       "why": "They want moats — complex rules only incumbents can meet — not fair oversight."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Which claim about the Hacker News thread is false?",
-        "items": [
-         "Thread claims are unconfirmed beyond Hacker News",
-         "Execs want regulation to build competitive moats",
-         "Pareto principle explains AI model capability limits",
-         "Certification regimes could lock in incumbents"
-        ],
-        "flaw": 2,
-        "why": "The thread conflates labor-market claims with model-capability claims; Pareto describes workforce impact, not AI ability."
-       },
-       {
-        "type": "call",
-        "q": "A startup proposes a 'safe AI' certificate requiring $2M and two years of testing. Big Tech supports it. You advise a regulator. What do you recommend?",
-        "options": [
-         "Adopt it; safety first",
-         "Reject it; captures market",
-         "Modify it; lower barriers"
-        ],
-        "answer": 1,
-        "hint": "Who writes the test and profits?",
-        "why": "The segment describes this exact capture mechanism: define the test, own the lab, charge for certificates only incumbents can afford."
-       }
-      ],
-      "takeaway": "When shovel sellers demand certified-shovel laws, check who writes the test."
-     }
-    ],
-    "words": [
-     {
-      "term": "Self-speculative decoding",
-      "means": "Model drafts and checks its own tokens in one pass"
-     },
-     {
-      "term": "Mixture-of-experts",
-      "means": "Only a small subset of weights fires per token"
-     },
-     {
-      "term": "SWE-bench Verified",
-      "means": "Curated coding tasks humans confirmed are solvable"
-     },
-     {
-      "term": "Token prediction",
-      "means": "The model picks the next text chunk by probability, not by reasoning."
-     },
-     {
-      "term": "Silent edit",
-      "means": "A clause change the model makes without flagging or explaining it."
-     },
-     {
-      "term": "Deterministic diff",
-      "means": "A non-AI comparison that catches every change between source and output."
-     },
-     {
-      "term": "Regulatory capture",
-      "means": "When regulated companies write rules that lock out competitors."
-     },
-     {
-      "term": "Moat",
-      "means": "A structural advantage that keeps rivals out."
-     }
-    ],
-    "chips": [
-     "More on quantization",
-     "Show me independent tests",
-     "Skip the vendor claims",
-     "Deeper on MoE sizing"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In ZAYA1.5-8B-Diffusion's self-speculative decoding, what is the purpose of the small network that examines the previous token after the diffusion block proposes candidates?",
-     "options": [
-      "To generate the initial noisy canvas of mask tokens",
-      "To restore local token dependencies without another full forward pass through the main model",
-      "To quantize the model weights to four-bit precision",
-      "To verify the final output against SWE-bench test cases"
-     ],
-     "answer": 1,
-     "explain": "The script describes this small network as restoring local dependencies by looking at the previous token, avoiding another full run through the network.",
-     "segment": "A diffusion model for code that beats autoregressive models on SWE-bench"
-    },
-    {
-     "q": "The blog claims 2.1x faster decoding than autoregressive with the same weights. Laura cautions that this figure is context-dependent. What does the 2.1x speedup specifically represent?",
-     "options": [
-      "Sustained decode throughput at high concurrency (e.g., 128 requests)",
-      "Latency improvement for a single local request",
-      "Reduction in model size from eight billion to one point three billion parameters",
-      "Accuracy gain on SWE-bench Verified compared to autoregressive decoding"
-     ],
-     "answer": 0,
-     "explain": "The hosts clarify that 2.1x is a best-case at high batch sizes; single-request speedup is closer to 1.7x, and the figure refers to tokens per second sustained under concurrent load.",
-     "segment": "A diffusion model for code that beats autoregressive models on SWE-bench"
-    },
-    {
-     "q": "In the contract-clause segment, why do Sarah and Laura say a separate deterministic diff against the source text is necessary?",
-     "options": [
-      "Because LLMs cannot process legal formatting like redlines",
-      "Because retrieval-augmented generation always overwrites the source contract",
-      "Because token-level prediction can produce plausible legal wording that silently changes obligations without any internal \"change log\"",
-      "Because Anthropic's models are prohibited from reviewing contracts under their terms of service"
-     ],
-     "answer": 2,
-     "explain": "The model completes probabilistic patterns; a flipped token such as \"shall\" to \"may\" changes meaning but leaves no trace, so only a non-probabilistic comparator can catch it.",
-     "segment": "When the model silently changes your contract clauses"
-    },
-    {
-     "q": "In the discussion about AI executives and regulation, what is \"regulatory capture\" described as?",
-     "options": [
-      "Government funding AI research exclusively through universities",
-      "Using public spending data to train month-end close agents",
-      "Requiring all AI models to be open source under Apache 2.0",
-      "An industry shaping rules so that compliance is feasible only for incumbents, creating a protective moat"
-     ],
-     "answer": 3,
-     "explain": "The thread describes certification regimes or safety licenses that make compliance complex and expensive, locking in existing players—similar to a trade group writing safety standards only its members can pass.",
-     "segment": "Why are we taking AI executives seriously?"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-11_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-10_evening_1500.mp3",
-   "title": "Evening - 10 Dec: One encoder for five brain implants: what a universal neural decoder means",
-   "label": "Thursday 10 Dec evening",
-   "date": "2026-12-10",
-   "edition": "evening",
-   "published": "2026-12-10T15:00:12.014408+05:30",
-   "duration": 1009,
-   "theme": "A universal brain encoder across devices, and Anthropic's new policy blocking cryptography research with Claude",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "One encoder for five brain implants: what a universal neural decoder means",
-     "category": "concept"
-    },
-    {
-     "title": "Anthropic prohibits using Claude for cryptography research — what the policy actually says",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Universal Brain Decoder: Audit Findings",
-    "brief": "You're auditing Meta's universal brain decoder — each card a claim to verify, errors are findings.",
-    "segments": [
-     {
-      "title": "One encoder for five brain implants: what a universal neural decoder means",
-      "bet": {
-       "claim": "The universal encoder beats specialist models on fMRI and fNIRS without fine-tuning.",
-       "truth": false,
-       "why": "Zero-shot transfer to fMRI and fNIRS not explicitly shown; unclear if held out of pre-training."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many hours of brain data pre-trained the universal encoder?",
-        "answer": 100000.0,
-        "unit": "hours",
-        "lo": 1000,
-        "hi": 1000000,
-        "log": true,
-        "why": "Over 100,000 hours — more than a decade of continuous recording across five device types."
-       },
-       {
-        "type": "lab",
-        "text": "Slide the angle between EEG and fMRI signal directions. Find where shared encoding breaks down.",
-        "inputs": [
-         {
-          "id": "angle",
-          "label": "Angle between EEG signals and fMRI signals",
-          "unit": "°",
-          "min": 0.0,
-          "max": 180.0,
-          "step": 1.0,
-          "value": 60.0
-         },
-         {
-          "id": "len",
-          "label": "Length of EEG signals",
-          "unit": "",
-          "min": 0.2,
-          "max": 2.0,
-          "step": 0.05,
-          "value": 1.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "sim",
-          "label": "Cosine similarity",
-          "unit": "",
-          "expr": "cos(angle*pi/180)",
-          "digits": 2,
-          "lo": -1.0,
-          "hi": 1.0
-         },
-         {
-          "id": "along",
-          "label": "Part pointing along fMRI signals",
-          "unit": "",
-          "expr": "len*cos(angle*pi/180)",
-          "digits": 2,
-          "lo": -2.0,
-          "hi": 2.0
-         },
-         {
-          "id": "left",
-          "label": "Left after removing that direction",
-          "unit": "",
-          "expr": "len*abs(sin(angle*pi/180))",
-          "digits": 2,
-          "lo": 0.0,
-          "hi": 2.0
-         }
-        ],
-        "goal": {
-         "target": "sim",
-         "min": 0.0,
-         "max": 0.3,
-         "text": "Find the angle where cosine similarity drops below 0.3",
-         "success": "When physics differ too much, shared encoding collapses — fMRI transfer needs more than hope."
-        },
-        "template": "vectors",
-        "view": {
-         "kind": "arrows",
-         "angle": "angle",
-         "len": "len",
-         "a_label": "EEG signals",
-         "b_label": "fMRI signals"
-        }
-       }
-      ],
-      "takeaway": "One encoder handles five brain sensors, but fMRI transfer isn't proven — clinical use needs a whole new programme."
-     },
-     {
-      "title": "Anthropic prohibits using Claude for cryptography research — what the policy actually says",
-      "bet": {
-       "claim": "Claude refuses to factor a real 4096-bit RSA modulus when asked",
-       "truth": true,
-       "why": "HackerNews thread tested it; Claude refused the posted certificate-authority modulus, confirming technical enforcement"
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Anthropic's policy ranks crypto research beside human trafficking",
-          "truth": true
-         },
-         {
-          "text": "The security exception covers cryptanalysis for post-quantum work",
-          "truth": false
-         },
-         {
-          "text": "Claude's crypto refusals are just policy words, not code",
-          "truth": false
-         },
-         {
-          "text": "The policy bans improving techniques for crypto's underlying math",
-          "truth": true
-         },
-         {
-          "text": "OpenAI and Anthropic disclosed the specific crypto flaws they found",
-          "truth": false
-         }
-        ]
-       },
-       {
-        "type": "call",
-        "q": "A professor owns a lab cluster and wants Claude to test a new factoring algorithm on a 512-bit RSA toy problem for a post-quantum paper. Allowed?",
-        "options": [
-         "Yes, they own the system",
-         "No, the policy bans improving math techniques for crypto",
-         "Only via the Cyber Verification Program"
-        ],
-        "answer": 1,
-        "hint": "The exception covers system testing, not math research",
-        "why": "Policy explicitly bans developing improved techniques for crypto's underlying math; exception only permits authorized testing of specific systems"
-       }
-      ],
-      "takeaway": "Anthropic bans cryptanalysis via policy and code; the security-research exception doesn't cover math research that keeps encryption trustworthy."
-     }
-    ],
-    "words": [
-     {
-      "term": "Universal encoder",
-      "means": "Shared compressor that turns any brain signal into a common format"
-     },
-     {
-      "term": "NeuralBench",
-      "means": "Test suite checking decoder performance across five brain device types"
-     },
-     {
-      "term": "Pre-train then adapt",
-      "means": "Learn general brain patterns first, then specialise for each device"
-     },
-     {
-      "term": "Cryptanalysis",
-      "means": "Breaking encryption by attacking the math, not stealing keys"
-     },
-     {
-      "term": "Side-channel research",
-      "means": "Learning secrets by measuring physical effects like timing or power use"
-     },
-     {
-      "term": "Post-quantum cryptography",
-      "means": "Encryption designed to resist future quantum computers"
-     },
-     {
-      "term": "Dual-use",
-      "means": "Same techniques that break encryption also verify its strength"
-     }
-    ],
-    "chips": [
-     "Surprising benchmark sweep claim",
-     "fMRI transfer evidence missing",
-     "Non-commercial weights limit use",
-     "Clinical gap is huge"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the Universal Brain Model, what is shared across all five brain-recording devices, and what is device-specific?\n",
-     "options": [
-      "The entire model including input layers is shared; only the output heads change per device.",
-      "Only the training data is shared; each device gets its own separate encoder and input layer.",
-      "The encoder that compresses raw signals into representations is shared, while each device has its own input layer/signal conditioning.",
-      "Nothing is shared; five separate specialist models are ensembled at inference."
-     ],
-     "answer": 2,
-     "explain": "The script says the encoder is shared and only the input layer changes per device, like one feature extractor with different front-end signal conditioning for each sensor type.",
-     "segment": "One encoder for five brain implants: what a universal neural decoder means"
-    },
-    {
-     "q": "Why do Sarah and Laura say the Universal Brain Model is not yet ready for regulated clinical use despite topping NeuralBench?\n",
-     "options": [
-      "Because the model was trained only on synthetic data and never on real human subjects.",
-      "Because the released weights are a non-commercial subset, there is no independent replication, no locked protocol, and no regulatory-grade validation on specific clinical populations.",
-      "Because the model cannot run on CPUs and requires specialized hardware unavailable in hospitals.",
-      "Because the benchmark only tests on fMRI and fNIRS, ignoring EEG and MEG entirely."
-     ],
-     "answer": 1,
-     "explain": "The script notes the released checkpoints are a subset trained on limited data, weights are non-commercial, there is no independent replication or locked protocol, and no regulatory-grade validation—paralleling QA concerns about design control.",
-     "segment": "One encoder for five brain implants: what a universal neural decoder means"
-    },
-    {
-     "q": "Anthropic's updated usage policy prohibits developing methods to break widely used cryptography. Which activity is explicitly NOT covered by the policy's exception for authorized security testing?\n",
-     "options": [
-      "Pure cryptanalysis research, such as exploring a new factoring algorithm on a toy mathematical problem.",
-      "Penetration testing on a system you own with the owner's authorization.",
-      "Bug bounty research conducted within the scope of a company's vulnerability disclosure policy.",
-      "Testing a specific implementation for side-channel leakage under a signed authorization."
-     ],
-     "answer": 0,
-     "explain": "The script says the exception covers authorized system testing and bug bounty work, but not pure math research like developing improved techniques for solving underlying cryptographic problems, even on toy problems.",
-     "segment": "Anthropic prohibits using Claude for cryptography research — what the policy actually says"
-    },
-    {
-     "q": "How does Anthropic enforce the cryptography restriction beyond the contractual policy language?\n",
-     "options": [
-      "By requiring all users to submit a research proposal before any API call.",
-      "By automatically reporting all cryptography-related prompts to the NSA.",
-      "By disabling the API entirely for users in countries with export control restrictions.",
-      "By implementing model-level safeguards—a classifier or rule set—that detect and refuse cryptanalysis prompts in practice."
-     ],
-     "answer": 3,
-     "explain": "The script distinguishes the contractual policy from technical enforcement, describing model-level safeguards that trigger refusals, such as Claude refusing to factor a posted RSA modulus.",
-     "segment": "Anthropic prohibits using Claude for cryptography research — what the policy actually says"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-10_evening_1500.txt"
   }
  ]
 }
