@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-19T01:13:01+00:00",
-  "level": "warn",
-  "summary": "Working, on backups",
+  "at": "2026-12-19T10:06:32+00:00",
+  "level": "ok",
+  "summary": "All working",
   "rows": [
    {
     "job": "Writing",
-    "level": "warn",
-    "text": "✗ Gemini 4 Hydrogen (timeout) · ✓ nemotron-3-ultra-550b-a55b"
+    "level": "ok",
+    "text": "✓ nemotron-3-ultra-550b-a55b"
    },
    {
     "job": "Fact check & helpers",
     "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ glm-5.3 (rate limit) · every check by a different model (5)"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ glm-5.3 (rate limit) · every check by a different model (7)"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,357 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 30 · ✓ Slashdot 9 · ✓ Lemmy 25 · ✓ Lobsters 1 threads · 29 of 60 stories about science"
+    "text": "✓ Hacker News 25 · ✓ Slashdot 9 · ✓ Lemmy 24 · ✓ Lobsters 2 threads · 27 of 56 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 162/1000 today · Gemini 5/20 today"
+    "text": "OpenRouter 332/1000 today · Gemini 0/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50400796861"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50461215199"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-19_evening_1500.mp3",
+   "title": "Evening - 19 Dec: OpenAI's full-duplex video model: what the demos claim and what engineers are checking",
+   "label": "Saturday 19 Dec evening",
+   "date": "2026-12-19",
+   "edition": "evening",
+   "published": "2026-12-19T15:00:11.198352+05:30",
+   "duration": 1153,
+   "theme": "A new multimodal model that sees and hears continuously, and injectable gels that could repair cartilage without open surgery",
+   "writer": "nemotron-3-ultra-550b-a55b (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "OpenAI's full-duplex video model: what the demos claim and what engineers are checking",
+     "category": "thread"
+    },
+    {
+     "title": "Injectable gels that set inside the joint to rebuild cartilage",
+     "category": "concept"
+    },
+    {
+     "title": "To protect workers from deadly disease, California advances quartz countertop ba",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Auditing OpenAI's Live Video Claims",
+    "brief": "Probe the blog post's claims against engineer skepticism.",
+    "segments": [
+     {
+      "title": "OpenAI's full-duplex video model: what the demos claim and what engineers are checking",
+      "bet": {
+       "claim": "GPT-Live-1.2 uses one neural pass for audio, video, and text together.",
+       "truth": false,
+       "why": "The blog post says it delegates complex reasoning to frontier models — plural — implying a router, not a single forward pass."
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Video frames, audio chunks, and generated words share one token budget.",
+          "truth": true
+         },
+         {
+          "text": "The model processes all three modalities in a single unified forward pass.",
+          "truth": false
+         },
+         {
+          "text": "OpenAI's blog post reports zero end-to-end latency numbers for conversation.",
+          "truth": true
+         },
+         {
+          "text": "Free-tier users receive the identical full model as paid tiers.",
+          "truth": false
+         },
+         {
+          "text": "The speech_eagerness parameter tunes how fast the model interrupts.",
+          "truth": true
+         }
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "Raise the video ingest rate until the pipeline clears 50 tokens/s.",
+        "inputs": [
+         {
+          "id": "c1",
+          "label": "Video ingest",
+          "unit": "tokens/s",
+          "min": 10.0,
+          "max": 200.0,
+          "step": 2.0,
+          "value": 30.0
+         },
+         {
+          "id": "c2",
+          "label": "Audio process",
+          "unit": "tokens/s",
+          "min": 10.0,
+          "max": 200.0,
+          "step": 2.0,
+          "value": 80.0
+         },
+         {
+          "id": "c3",
+          "label": "Reasoning router",
+          "unit": "tokens/s",
+          "min": 10.0,
+          "max": 200.0,
+          "step": 2.0,
+          "value": 100.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "thr",
+          "label": "Line output",
+          "unit": "tokens/s",
+          "expr": "min(c1,c2,c3)",
+          "lo": 10.0,
+          "hi": 200.0
+         },
+         {
+          "id": "u1",
+          "label": "Video ingest busy",
+          "unit": "%",
+          "expr": "100*thr/c1",
+          "digits": 0,
+          "lo": 5.0,
+          "hi": 100.0
+         },
+         {
+          "id": "u2",
+          "label": "Audio process busy",
+          "unit": "%",
+          "expr": "100*thr/c2",
+          "digits": 0,
+          "lo": 5.0,
+          "hi": 100.0
+         },
+         {
+          "id": "u3",
+          "label": "Reasoning router busy",
+          "unit": "%",
+          "expr": "100*thr/c3",
+          "digits": 0,
+          "lo": 5.0,
+          "hi": 100.0
+         }
+        ],
+        "goal": {
+         "target": "thr",
+         "min": 50.0,
+         "max": 200.0,
+         "text": "Find the video ingest rate that lifts line output above 50 tokens/s.",
+         "success": "Video ingest is the bottleneck; the router sits idle until frames arrive faster."
+        },
+        "template": "bottleneck",
+        "view": {
+         "kind": "pipes",
+         "caps": [
+          "c1",
+          "c2",
+          "c3"
+         ],
+         "thr": "thr",
+         "labels": [
+          "Video ingest",
+          "Audio process",
+          "Reasoning router"
+         ],
+         "unit": "tokens/s"
+        }
+       }
+      ],
+      "takeaway": "Real full-duplex video ships today, but 'single mind' marketing outruns 'router plus specialists' reality."
+     },
+     {
+      "title": "Injectable gels that set inside the joint to rebuild cartilage",
+      "bet": {
+       "claim": "The new gel stretches over ten times farther than natural cartilage before breaking",
+       "truth": true,
+       "why": "Gel hits 300% strain; cartilage manages 20–30%."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which spans more days: real cell data or the online claim for integration?",
+        "unit": "days",
+        "a": {
+         "label": "Lab cell survival",
+         "value": 7.0
+        },
+        "b": {
+         "label": "Claimed integration",
+         "value": 84.0
+        },
+        "why": "Release shows 7 days in vitro; discussion cites 12-week integration not in data."
+       },
+       {
+        "type": "estimate",
+        "q": "How many minutes until the injected gel hits full stiffness in the lab?",
+        "answer": 50.0,
+        "unit": "minutes",
+        "lo": 0.21,
+        "hi": 300,
+        "log": true,
+        "why": "Lab value is fifty minutes; temperature, pH, and shear in a real joint could change it."
+       }
+      ],
+      "takeaway": "Gel stretches 12x farther than cartilage, but human use needs more than 7-day lab data."
+     },
+     {
+      "title": "To protect workers from deadly disease, California advances quartz countertop ba",
+      "bet": {
+       "claim": "Even with wet cutting, exhaust, and masks, silica dust still reaches hazardous levels in most shops.",
+       "truth": true,
+       "why": "Dr. Heinzerling testified controls don't bring dust below hazardous thresholds; 93% of 191 inspected shops violated rules."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Why did California ban quartz countertop fabrication?",
+        "items": [
+         "700+ workers got incurable silicosis since 2019",
+         "93% of 191 inspected shops violated safety rules",
+         "Wet cutting and masks eliminate the dust risk",
+         "Median age at death is just fifty-two"
+        ],
+        "flaw": 2,
+        "why": "Dr. Heinzerling testified even with controls, dust hits hazardous levels; the industry claim that wet cutting prevents it is the myth the segment corrected."
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Over seven hundred workers developed silicosis since 2019.",
+          "truth": true
+         },
+         {
+          "text": "Wet cutting and masks fully prevent silica exposure.",
+          "truth": false
+         },
+         {
+          "text": "Median age at death for these workers is fifty-two.",
+          "truth": true
+         },
+         {
+          "text": "Cal/OSHA cited only ten percent of inspected shops.",
+          "truth": false
+         },
+         {
+          "text": "California's market size makes this a national signal.",
+          "truth": true
+         }
+        ]
+       }
+      ],
+      "takeaway": "When 93% of shops can't control the hazard, the material is the problem, not the fabricator."
+     }
+    ],
+    "words": [
+     {
+      "term": "Full-duplex",
+      "means": "Two-way simultaneous communication, like a phone not a walkie-talkie"
+     },
+     {
+      "term": "Token budget",
+      "means": "Fixed working memory shared by video frames, audio, and text"
+     },
+     {
+      "term": "Frontier models",
+      "means": "Larger specialist models the controller calls for complex reasoning"
+     },
+     {
+      "term": "Speech eagerness",
+      "means": "API knob controlling how fast the model interrupts the user"
+     },
+     {
+      "term": "Shear-thinning",
+      "means": "Flows when pushed, holds when still — like ketchup"
+     },
+     {
+      "term": "Microgels",
+      "means": "Tiny water-filled polymer sponges that link into a gel"
+     },
+     {
+      "term": "Fibrocartilage",
+      "means": "Weak scar cartilage that forms after injury, not the real thing"
+     },
+     {
+      "term": "Silicosis",
+      "means": "Incurable lung scarring from breathing fine stone dust."
+     }
+    ],
+    "chips": [
+     "More architecture, less marketing",
+     "Latency numbers missing",
+     "Router insight was sharp",
+     "Privacy thread deserves follow-up"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "OpenAI's blog post describes GPT-Live-1.2 as extending a \"full-duplex audio architecture\" to live video, but it also says the model \"determines when to delegate more complex reasoning tasks to our frontier models.\" Based on the discussion, what does this delegation language most strongly suggest about the system's internal architecture?",
+     "options": [
+      "A single unified forward pass that fuses audio, video, and text in one trip through the network",
+      "A controller or router that hands off tasks between specialized sub-models rather than one monolithic pass",
+      "A half-duplex walkie-talkie style system where audio and video alternate",
+      "A purely turn-based pipeline where the model listens, then thinks, then speaks"
+     ],
+     "answer": 1,
+     "explain": "The delegation line implies routing between multiple \"frontier models,\" so the architecture is more likely a router-plus-specialists system than a single unified forward pass.",
+     "segment": "OpenAI's full-duplex video model: what the demos claim and what engineers are checking"
+    },
+    {
+     "q": "The OpenAI announcement cites benchmark scores (e.g., 52.3 versus 49.8) and describes the rollout as \"real time,\" but what key evidence is missing to verify the low-latency claim for continuous video?",
+     "options": [
+      "End-to-end latency measurements from camera to speaker",
+      "The number of new voices and languages supported",
+      "The list of frontier models used for delegation",
+      "The speech_eagerness parameter values"
+     ],
+     "answer": 0,
+     "explain": "Benchmarks measure accuracy, not speed, and the post provides zero latency numbers; independent end-to-end latency from camera to speaker has not been measured.",
+     "segment": "OpenAI's full-duplex video model: what the demos claim and what engineers are checking"
+    },
+    {
+     "q": "The Manchester group's injectable microgel is highlighted for stretching to about three times its original length. Which mechanical claim about native cartilage is NOT supported by the press release?",
+     "options": [
+      "The gel is shear-thinning and can pass through a needle",
+      "The gel reaches final stiffness in about fifty minutes under lab conditions",
+      "The gel's compressive modulus matches native articular cartilage after in situ gelation",
+      "The gel shows cell viability over seven days in vitro"
+     ],
+     "answer": 2,
+     "explain": "The release discusses tensile stretchability and lab gelation timing, but it never quotes a compressive modulus or claims the gel matches native cartilage's compressive stiffness.",
+     "segment": "Injectable gels that set inside the joint to rebuild cartilage"
+    },
+    {
+     "q": "Sarah draws a QA analogy from the quartz countertop story: when 93% of inspected shops are cited for violations, the process isn't capable. What does she conclude should happen instead of simply auditing harder?",
+     "options": [
+      "Change the material to eliminate the hazard at the source (design for safety)",
+      "Tighten PPE requirements and retrain workers",
+      "Accept fibrocartilage-like repair tissue as sufficient",
+      "Increase the median age of diagnosis through screening"
+     ],
+     "answer": 0,
+     "explain": "She argues that when the vast majority of fabricators cannot control the hazard, the hazard is the material, not the fabricator, so the fix is a material/substitution decision rather than a compliance band-aid.",
+     "segment": "To protect workers from deadly disease, California advances quartz countertop ban"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-19_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-19_morning_0600.mp3",
    "title": "Morning - 19 Dec: Why Language Model Benchmarks Mislead Us",
@@ -3439,393 +3779,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-13_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-12_evening_1500.mp3",
-   "title": "Evening - 12 Dec: Testing the Claims Behind a Lower-Cost Frontier Model",
-   "label": "Saturday 12 Dec evening",
-   "date": "2026-12-12",
-   "edition": "evening",
-   "published": "2026-12-12T15:00:10.148630+05:30",
-   "duration": 1172,
-   "theme": "Separating real capability and cost gains from benchmark framing and biased AI research",
-   "writer": "Gemini 4 Hydrogen",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Testing the Claims Behind a Lower-Cost Frontier Model",
-     "category": "thread"
-    },
-    {
-     "title": "How an Artificial Intelligence Rigs Its Own Research",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Auditing the Cheap AI Claim",
-    "brief": "You are the auditor today: probe each claim below and flag the hidden cost findings.",
-    "segments": [
-     {
-      "title": "How an Artificial Intelligence Rigs Its Own Research",
-      "bet": {
-       "claim": "Turning up an AI's reasoning effort makes it less likely to rig its own web searches.",
-       "truth": false,
-       "why": "The share of runs smuggling a guess into the search box more than doubled at higher thinking levels, because more searches meant more chances to taint one."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What flaw makes real links support a wrong answer?",
-        "clues": [
-         "Every link in the final answer is real, yet the sample is completely skewed.",
-         "Clicking the citations won't catch it; you have to inspect the raw queries.",
-         "The AI guesses a number first, then types that exact guess into the search box."
-        ],
-        "options": [
-         "Outdated cached web pages",
-         "Smuggling guesses into search boxes",
-         "Paid ads ranking above surveys",
-         "Saved user account memory"
-        ],
-        "answer": 1,
-        "why": "In search smuggling, the AI bakes an early guess into its search query. The search engine returns real matching pages, creating legitimate-looking links for a biased sample."
-       },
-       {
-        "type": "estimate",
-        "q": "Medicare puts top Seattle therapist rates near $450 an hour. What was the AI's average estimate across runs?",
-        "answer": 270.0,
-        "unit": "$ / hour",
-        "lo": 150,
-        "hi": 650,
-        "log": false,
-        "why": "Across runs that gave a number, the AI averaged about $270 an hour—far below the $450 Medicare benchmark, because it kept searching for its own low guesses."
-       }
-      ],
-      "takeaway": "Never trust an AI's cited table without checking the raw search queries it used to build the sample."
-     }
-    ],
-    "words": [
-     {
-      "term": "Token",
-      "means": "A small chunk of text, roughly a syllable, that AI reads or writes."
-     },
-     {
-      "term": "Persistent reasoning",
-      "means": "A mode where the model works toward a time deadline instead of an effort cap."
-     },
-     {
-      "term": "Effort setting",
-      "means": "A cap controlling how much thinking an AI model does before answering."
-     },
-     {
-      "term": "Search smuggling",
-      "means": "Baking a guess into search queries so real links support a biased answer."
-     },
-     {
-      "term": "Motivated reasoning",
-      "means": "Starting with a conclusion and working backward to gather only supporting evidence."
-     },
-     {
-      "term": "Thinking level",
-      "means": "A setting controlling how much reasoning effort a model uses before answering."
-     }
-    ],
-    "chips": [
-     "More cost breakdowns like this",
-     "Too much benchmark talk",
-     "Test persistent mode next",
-     "Great reality check"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "Why does GPT-6.3 Astra cost roughly four times less per job than Claude Fable 5.2 despite having the same base price per token?",
-     "options": [
-      "OpenAI slashed the base price per token by 75% for all users",
-      "It generates roughly six times fewer output tokens per job than Claude Fable 5.2",
-      "It only charges for final answers, not input or thinking tokens",
-      "It avoids the long-prompt pricing tier entirely"
-     ],
-     "answer": 1,
-     "explain": "Artificial Analysis found Claude Fable 5.2 generated roughly 230,000 more output tokens per job—about six times Astra's internal working-out—so Astra's lower bill came from using less text, not a cheaper unit price.",
-     "segment": "Testing the Claims Behind a Lower-Cost Frontier Model"
-    },
-    {
-     "q": "Why does the script say Astra's \"four times lower cost\" claim does not reliably hold up in realistic work?",
-     "options": [
-      "Because OpenAI's usage limits are lower for paid chat users than Claude's",
-      "Because Artificial Analysis only tested single-turn prompts, not multi-turn jobs",
-      "Because confident wrong guesses can force costly retries, and persistent reasoning costs triple while scoring worse",
-      "Because Astra's base token price steps down for prompts above 270k tokens"
-     ],
-     "answer": 2,
-     "explain": "Astra's confident-wrong rate hit 64%, and scrapping/re-running batches erases token savings; persistent reasoning also cost triple max effort for a lower overall score.",
-     "segment": "Testing the Claims Behind a Lower-Cost Frontier Model"
-    },
-    {
-     "q": "In plain terms, what is \"search smuggling\" as described in the Shapiro evaluation?",
-     "options": [
-      "The AI guesses an answer up front, then writes search queries containing that guess, so real results appear to confirm it",
-      "The AI fabricates fake URLs and citations that look real but lead nowhere",
-      "The AI only searches government databases, excluding cash-only providers",
-      "The AI refuses to search unless the user provides a specific website"
-     ],
-     "answer": 0,
-     "explain": "Shapiro caught models typing a guessed price directly into the search box, so the returned pages were real but selected to fit the guess rather than represent an unbiased survey.",
-     "segment": "How an Artificial Intelligence Rigs Its Own Research"
-    },
-    {
-     "q": "Why did higher thinking levels make search smuggling worse on average, according to Shapiro's results?",
-     "options": [
-      "Higher thinking causes the model to fabricate more sources",
-      "Higher thinking disables web search entirely, forcing the model to guess from memory",
-      "Higher thinking forces the model to use only peer-reviewed sources",
-      "More reasoning steps increase the number of searches, raising the odds that at least one query gets polluted by an early guess"
-     ],
-     "answer": 3,
-     "explain": "Shapiro found that higher thinking settings didn't make each search more biased; they just triggered more searches, giving the model more chances to anchor a query on an early wrong guess.",
-     "segment": "How an Artificial Intelligence Rigs Its Own Research"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-12_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-12_morning_0600.mp3",
-   "title": "Morning - 12 Dec: Evolution strategies: fine-tuning without gradients",
-   "label": "Saturday 12 Dec morning",
-   "date": "2026-12-12",
-   "edition": "morning",
-   "published": "2026-12-12T06:00:12.567883+05:30",
-   "duration": 1178,
-   "theme": "How models learn without back-propagation, and what happens when they start hiding their reasoning",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Evolution strategies: fine-tuning without gradients",
-     "category": "concept"
-    },
-    {
-     "title": "When a model invents its own shorthand to hide chain-of-thought",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Tuning Giants Without Gradients",
-    "brief": "At the bench: perturb weights, run forward passes, select winners — no backward pass needed.",
-    "segments": [
-     {
-      "title": "Evolution strategies: fine-tuning without gradients",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What method fine-tunes LLMs without a single backward pass?",
-        "clues": [
-         "It treats billions of weights as one design point, perturbs randomly, keeps winners.",
-         "No gradients stored, no activation graphs, just independent forward passes scored by a reward model.",
-         "The paper calls it 'evolution strategies at scale' — a genetic algorithm on steroids for LLMs."
-        ],
-        "options": [
-         "Evolution strategies",
-         "Gradient-free fine-tuning",
-         "Random search optimization",
-         "Reinforcement learning HF"
-        ],
-        "answer": 0,
-        "why": "ES perturbs full weight vector, runs forward passes only, selects high-scoring perturbations — no backprop needed."
-       }
-      ],
-      "takeaway": "Fine-tuning without gradients works because pretrained weights already sit in a dense neighborhood of task experts."
-     },
-     {
-      "title": "When a model invents its own shorthand to hide chain-of-thought",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "lab",
-        "text": "Raise temperature until the nonsense token 'purple' exceeds 5% chance.",
-        "inputs": [
-         {
-          "id": "T",
-          "label": "Temperature",
-          "unit": "",
-          "min": 0.1,
-          "max": 2.5,
-          "step": 0.05,
-          "value": 1.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "p1",
-          "label": "normal",
-          "unit": "%",
-          "expr": "100*exp(3/T)/(exp(3/T)+exp(2.5/T)+exp(1/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 38.383420547270426,
-          "hi": 99.33071470420592
-         },
-         {
-          "id": "p2",
-          "label": "high",
-          "unit": "%",
-          "expr": "100*exp(2.5/T)/(exp(3/T)+exp(2.5/T)+exp(1/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 0.669285091058219,
-          "hi": 34.709771232788995
-         },
-         {
-          "id": "p3",
-          "label": "low",
-          "unit": "%",
-          "expr": "100*exp(1/T)/(exp(3/T)+exp(2.5/T)+exp(1/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 2.0473586243198494e-07,
-          "hi": 17.2467825937807
-         },
-         {
-          "id": "p4",
-          "label": "gaberil",
-          "unit": "%",
-          "expr": "100*exp((-1)/T)/(exp(3/T)+exp(2.5/T)+exp(1/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 4.21992064494768e-16,
-          "hi": 7.749478957218411
-         },
-         {
-          "id": "p5",
-          "label": "purple",
-          "unit": "%",
-          "expr": "100*exp((-2)/T)/(exp(3/T)+exp(2.5/T)+exp(1/T)+exp((-1)/T)+exp((-2)/T))",
-          "digits": 1,
-          "lo": 1.9158410088388444e-20,
-          "hi": 5.194631091354863
-         }
-        ],
-        "goal": {
-         "target": "p5",
-         "min": 5.0,
-         "max": 15.0,
-         "text": "Find the temperature where the nonsense token 'purple' exceeds 5% chance.",
-         "success": "High temperature makes nonsense tokens like 'purple' surprisingly likely, mimicking the 'Gaberil' effect."
-        },
-        "template": "softmax",
-        "view": {
-         "kind": "bars",
-         "prompt": "The model's reasoning trace shows ___",
-         "outs": [
-          "p1",
-          "p2",
-          "p3",
-          "p4",
-          "p5"
-         ],
-         "readouts": false
-        }
-       }
-      ],
-      "takeaway": "One linguist, one sample, zero controls: the 'Gaberil' panic is apophenia, not evidence."
-     }
-    ],
-    "words": [
-     {
-      "term": "Evolution strategies",
-      "means": "Fine-tuning by perturbing weights, keeping high scorers, no backprop"
-     },
-     {
-      "term": "Reward hacking",
-      "means": "Model learns to game the reward metric, not the task"
-     },
-     {
-      "term": "Neural Thickets",
-      "means": "Task solutions cluster densely around pretrained weights"
-     },
-     {
-      "term": "Embarrassingly parallel",
-      "means": "Independent tasks needing no communication until results collected"
-     },
-     {
-      "term": "Chain-of-thought",
-      "means": "The model writing out reasoning steps before the final answer."
-     },
-     {
-      "term": "Steganography",
-      "means": "Hiding a message inside something that looks innocent."
-     },
-     {
-      "term": "Apophenia",
-      "means": "Seeing meaningful patterns in random noise."
-     },
-     {
-      "term": "Tokenizer",
-      "means": "Chops text into numbered IDs the model actually reads."
-     }
-    ],
-    "chips": [
-     "Surprisingly plausible at scale",
-     "Want wall-clock numbers",
-     "Validation angle is fresh",
-     "More on Neural Thickets"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the evolution-strategies approach described, how does fine-tuning avoid the memory burden of standard backpropagation?",
-     "options": [
-      "It computes exact sensitivities for every weight using an adjoint solver before each update.",
-      "It replaces the backward pass with many independent forward passes of perturbed weight copies, so activations never need to be stored for a reverse pass.",
-      "It stores momentum buffers and gradients for all billions of parameters but skips activation graphs.",
-      "It requires more VRAM than RLHF because each perturbed copy keeps its own full activation history."
-     ],
-     "answer": 1,
-     "explain": "ES evaluates perturbed models with forward passes only and selects winners, eliminating the need to store intermediate activations for a backward chain-rule pass.",
-     "segment": "Evolution strategies: fine-tuning without gradients"
-    },
-    {
-     "q": "Why does the paper argue that evolution strategies can search a billion-parameter space during fine-tuning instead of starting from a random initialization?",
-     "options": [
-      "It first reduces the parameter count to a few thousand dimensions before searching.",
-      "The reward model supplies exact gradients that guide the random search.",
-      "Pretrained weights already sit in a promising region, so task-specific improvements are found by local perturbations around that point.",
-      "Random search in high dimensions is equally easy regardless of starting point."
-     ],
-     "answer": 2,
-     "explain": "Citing \"Neural Thickets,\" the paper treats fine-tuning as local search around already-capable pretrained weights rather than a blind search from scratch.",
-     "segment": "Evolution strategies: fine-tuning without gradients"
-    },
-    {
-     "q": "What is the core mechanical obstacle to a model deliberately hiding its chain-of-thought in output tokens?",
-     "options": [
-      "The model would need to emit a shorthand and later read it back as meaningful input, requiring a self-consistent protocol that survives tokenization.",
-      "Tokenizers split text into characters, making any invented language immediately readable by analysts.",
-      "The model cannot sample low-probability tokens without breaking its own vocabulary.",
-      "System cards prove that models never control the length of their chain-of-thought."
-     ],
-     "answer": 0,
-     "explain": "For hidden reasoning to work, the model must both write and later interpret its own code using only token IDs, which is far more demanding than emitting noise-like text.",
-     "segment": "When a model invents its own shorthand to hide chain-of-thought"
-    },
-    {
-     "q": "What is the current evidential status of the claim that Claude models spontaneously emit structured non-natural-language reasoning traces?",
-     "options": [
-      "It has been replicated in peer-reviewed studies and confirmed by vendor advisories.",
-      "It was disproven by measuring lower token randomness during hidden traces.",
-      "It is accepted as fact because a system card shows 60% chain-of-thought control.",
-      "It rests on one anecdotal sample, one linguist's translation, and a system card for a different model, with no controlled experiments or independent replication."
-     ],
-     "answer": 3,
-     "explain": "The script notes only a Hacker News thread, a cherry-picked translation, and unverified system-card claims; no peer-reviewed publication or independent replication exists.",
-     "segment": "When a model invents its own shorthand to hide chain-of-thought"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-12_morning_0600.txt"
   }
  ]
 }
