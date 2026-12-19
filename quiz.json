@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-18T10:08:22+00:00",
-  "level": "ok",
-  "summary": "All working",
+  "at": "2026-12-19T01:13:01+00:00",
+  "level": "warn",
+  "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
-    "level": "ok",
-    "text": "✓ nemotron-3-ultra-550b-a55b"
+    "level": "warn",
+    "text": "✗ Gemini 4 Hydrogen (timeout) · ✓ nemotron-3-ultra-550b-a55b"
    },
    {
     "job": "Fact check & helpers",
     "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ glm-5.3 (rate limit) · every check by a different model (7)"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ glm-5.3 (rate limit) · every check by a different model (5)"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,213 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 20 · ✓ Slashdot 5 · ✓ Lemmy 32 · ✓ Lobsters 1 threads · 31 of 54 stories about science"
+    "text": "✓ Hacker News 30 · ✓ Slashdot 9 · ✓ Lemmy 25 · ✓ Lobsters 1 threads · 29 of 60 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 405/1000 today · Gemini 0/20 today"
+    "text": "OpenRouter 162/1000 today · Gemini 5/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50245645004"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50400796861"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-19_morning_0600.mp3",
+   "title": "Morning - 19 Dec: Why Language Model Benchmarks Mislead Us",
+   "label": "Saturday 19 Dec morning",
+   "date": "2026-12-19",
+   "edition": "morning",
+   "published": "2026-12-19T06:00:07.549853+05:30",
+   "duration": 1120,
+   "theme": "Measurement limits in language model benchmarks and what ancient DNA reveals about Ice Age migration",
+   "writer": "Gemini 4 Hydrogen",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Why Language Model Benchmarks Mislead Us",
+     "category": "thread"
+    },
+    {
+     "title": "Ancient Siberian DNA in Ice Age France",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Elastic Rulers: Benchmark Truths",
+    "brief": "He stakes points on what holds up when leaderboard numbers bend.",
+    "segments": [
+     {
+      "title": "Why Language Model Benchmarks Mislead Us",
+      "bet": {
+       "claim": "The exact same model on the exact same benchmark can score 20 percentage points differently across runs.",
+       "truth": true,
+       "why": "Eugene Yan ran a tool-use benchmark 20 times with identical model and judge; scores swung nearly 20 points."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Which claim about AI benchmarks does not hold up?",
+        "items": [
+         "Public leaderboards blend nine tests with arbitrary weights into one master score.",
+         "A multimodal coding benchmark barely changed when researchers removed all images.",
+         "Benchmark creators now sell individual test tasks for up to ten thousand dollars.",
+         "Models that verify their own work earn higher scores on standard evaluations."
+        ],
+        "flaw": 3,
+        "why": "Graders mark models wrong for taking extra steps to verify; they demand rigid format, not careful checking."
+       },
+       {
+        "type": "call",
+        "q": "You need an AI to summarize FDA warning letters. The public leaderboard shows Model A at 82%, Model B at 79%. Your budget allows one deep test. What do you do?",
+        "options": [
+         "Pick Model A; 3% gap is decisive",
+         "Run both on 50 real letters; compare outputs",
+         "Check leaderboard methodology; trust the higher score"
+        ],
+        "answer": 1,
+        "hint": "Public scores swing 20 points on identical runs.",
+        "why": "The segment shows public benchmarks have 20-point random swings and hidden flaws; only your own tasks reveal true fit."
+       }
+      ],
+      "takeaway": "Use public benchmarks only as a rough shortlist; run your own evaluations on your actual tasks."
+     },
+     {
+      "title": "Ancient Siberian DNA in Ice Age France",
+      "bet": {
+       "claim": "Radiocarbon dating measured the ancient DNA directly for the 23,000-year age",
+       "truth": false,
+       "why": "Date came from radiocarbon on tooth and bone collagen, not the DNA itself."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Order the steps from bone to ancestry claim",
+        "items": [
+         "Drill petrous bone for dense sample",
+         "Extract and sequence short DNA fragments",
+         "Radiocarbon date tooth collagen for age",
+         "Model ancestry with reference genomes"
+        ],
+        "why": "Petrous bone preserves DNA best; collagen gives date; reference panels enable mixture modelling."
+       },
+       {
+        "type": "clues",
+        "q": "What unsampled group can mislead ancestry models?",
+        "clues": [
+         "Missing from reference panels, it steals credit",
+         "Related to known groups but never sampled",
+         "Called 'ghost' because it haunts statistical models"
+        ],
+        "options": [
+         "Ghost population",
+         "Ancient migrant wave",
+         "Lost reference genome",
+         "Unsampled ancestor group"
+        ],
+        "answer": 0,
+        "why": "If the true source group isn't in the reference panel, qpAdm misattributes its signal to a related sampled group."
+       }
+      ],
+      "takeaway": "One woman's genome reveals Ice Age mixing across continents, but the route stays debated."
+     }
+    ],
+    "words": [
+     {
+      "term": "Goodhart's law",
+      "means": "When a measure becomes a target, it stops being a good measure."
+     },
+     {
+      "term": "Benchmark contamination",
+      "means": "Test questions leak into training data, so models recite answers."
+     },
+     {
+      "term": "Reward hacking",
+      "means": "Model finds a loophole to please the grader without solving the problem."
+     },
+     {
+      "term": "Saturation",
+      "means": "All decent models score near the top, so the test cannot tell them apart."
+     },
+     {
+      "term": "Petrous bone",
+      "means": "Dense skull base that preserves ancient DNA best"
+     },
+     {
+      "term": "Ghost population",
+      "means": "Unsampled group that distorts ancestry models"
+     },
+     {
+      "term": "qpAdm",
+      "means": "Statistical tool that tests if a genome mixes reference groups"
+     },
+     {
+      "term": "Admixture event",
+      "means": "When separate populations interbreed and merge gene pools"
+     }
+    ],
+    "chips": [
+     "More benchmark horror stories",
+     "Go deeper on private evals",
+     "Streetlight effect nailed it",
+     "Goodhart's law hits hard"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "According to the episode, what is the core problem with \"benchmark contamination\" in language model evaluations?",
+     "options": [
+      "It causes models to memorize answers rather than reason through fresh problems.",
+      "It inflates compute costs by forcing models to retrain on public test sets.",
+      "It automatically disqualifies models from public leaderboards for violating terms of service.",
+      "It reduces the number of tasks a model can attempt within a fixed time limit."
+     ],
+     "answer": 0,
+     "explain": "The script defines contamination as test questions leaking into training data, so the model recites memorized answers instead of reasoning through a fresh problem.",
+     "segment": "Why Language Model Benchmarks Mislead Us"
+    },
+    {
+     "q": "What does the episode recommend as the proper way to use public AI leaderboards before making a purchasing or deployment decision?",
+     "options": [
+      "Treat the top-ranked model as validated for production because independent auditors have already certified it.",
+      "Ignore them entirely, since every public benchmark has been proven to suffer from grader bugs.",
+      "Use them only as a rough filter to build a shortlist, then run your own private evaluations on your own tasks.",
+      "Average the scores across all leaderboards to cancel out individual benchmark biases."
+     ],
+     "answer": 2,
+     "explain": "The author says public benchmarks are fine for a rough sense to narrow a shortlist, but you must build your own private evaluations on your own tasks before deciding.",
+     "segment": "Why Language Model Benchmarks Mislead Us"
+    },
+    {
+     "q": "How did the researchers determine the roughly 23,000-year age of the Cuzoul de Vers burial?",
+     "options": [
+      "By counting mutations in the ancient DNA and comparing them to modern Siberian mutation rates.",
+      "By stratigraphic depth of the burial site relative to known Ice Age tool layers.",
+      "By comparing the genome to the 24,000-year-old Mal'ta individual and assuming contemporaneity.",
+      "By radiocarbon dating the tooth and bone collagen, since DNA itself does not provide a date."
+     ],
+     "answer": 3,
+     "explain": "The script states the calendar window comes from radiocarbon dating of tooth and bone collagen, not from the DNA itself.",
+     "segment": "Ancient Siberian DNA in Ice Age France"
+    },
+    {
+     "q": "Why do the researchers caution that the \"Siberian-related ancestry\" label might not represent a direct Siberian source population?",
+     "options": [
+      "Because the petrous bone DNA was too fragmented to distinguish Siberian from local French variants.",
+      "Because the statistical mixing model can misattribute ancestry if an unsampled \"ghost\" population was the actual source.",
+      "Because radiocarbon dating showed the burial was too recent for any Siberian group to have reached France.",
+      "Because the Mal'ta genome is from Native Americans, not from Siberia."
+     ],
+     "answer": 1,
+     "explain": "The script notes that qpAdm is sensitive to the reference panel, and a missing unsampled group could cause the model to misattribute the signal as Siberian-related.",
+     "segment": "Ancient Siberian DNA in Ice Age France"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-19_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-18_evening_1500.mp3",
    "title": "Evening - 18 Dec: A Local Model's Coding Report Card: 32 Tasks, 15 Bugs, One Checklist",
@@ -3630,192 +3826,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-12_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-11_evening_1500.mp3",
-   "title": "Evening - 11 Dec: Google's AI Ultra plan and which coding agents qualify",
-   "label": "Friday 11 Dec evening",
-   "date": "2026-12-11",
-   "edition": "evening",
-   "published": "2026-12-11T15:00:12.198260+05:30",
-   "duration": 1055,
-   "theme": "Google's AI Ultra coding agent tier and Grafana's open-weight observability models",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Google's AI Ultra plan and which coding agents qualify",
-     "category": "thread"
-    },
-    {
-     "title": "Grafana releases open-weight models for observability",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Google's Ultra Agent Gatekeeping",
-    "brief": "You audit Google's Ultra pilot: seven agents, four models, one data clause, thirty days.",
-    "segments": [
-     {
-      "title": "Google's AI Ultra plan and which coding agents qualify",
-      "bet": {
-       "claim": "Inference-only permissions mean your code is never used for training.",
-       "truth": false,
-       "why": "Inference-only means the app cannot fine-tune, but Google retains the right to use your data for their own post-training."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each Ultra plan term to its plain meaning.",
-        "pairs": [
-         [
-          "Eligible coding agents",
-          "Seven blessed tools only"
-         ],
-         [
-          "Inference-only permissions",
-          "App runs model, cannot tune"
-         ],
-         [
-          "Post-training",
-          "Your data updates model later"
-         ],
-         [
-          "Separate allowance",
-          "Extra quota for third-party tools"
-         ]
-        ]
-       },
-       {
-        "type": "flaw",
-        "q": "Four claims about the Ultra pilot — one fails the audit.",
-        "items": [
-         "Ultra provides a separate monthly quota for seven named coding agents.",
-         "The blog cites benchmark scores proving the seven agents boost productivity.",
-         "Google retains the right to train on your code for post-training.",
-         "The thirty-day pilot period ends January ninth, twenty twenty-seven."
-        ],
-        "flaw": 1,
-        "why": "The blog post cites no benchmarks; it only says 'reception has been incredible' — vibes, not numbers."
-       }
-      ],
-      "takeaway": "Google tests a walled-garden subscription for coding agents — gatekeeping, data clauses, and a 30-day clock."
-     },
-     {
-      "title": "Grafana releases open-weight models for observability",
-      "bet": {
-       "claim": "Grafana's model sits on the best size-accuracy trade-off of its own benchmark",
-       "truth": false,
-       "why": "The leaderboard shows bigger newer models beat it; their fine-tuned 27B isn't on that curve."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Four claims about Grafana's new observability models:",
-        "items": [
-         "Fine-tuned on twelve thousand synthetic agent sessions",
-         "Beats base Qwen by seventeen points on their benchmark",
-         "Runs on a standard laptop at four-bit quantization",
-         "Judge model scores twenty-two points higher than predecessor"
-        ],
-        "flaw": 2,
-        "why": "The 27B model needs sixteen gigabytes at four-bit — prosumer GPU or Apple Silicon Max, not a standard laptop."
-       }
-      ],
-      "takeaway": "Grafana distilled a decade of observability into a 27B model you can run — but the harness matters more."
-     }
-    ],
-    "words": [
-     {
-      "term": "Eligible coding agents",
-      "means": "Seven specific tools Google blesses; no forks or custom harnesses allowed."
-     },
-     {
-      "term": "Post-training",
-      "means": "Using your prompts and code later to update the model's weights."
-     },
-     {
-      "term": "Inference-only permissions",
-      "means": "The app runs the model but cannot fine-tune it itself."
-     },
-     {
-      "term": "Separate allowance",
-      "means": "Extra monthly quota just for the seven third-party tools."
-     },
-     {
-      "term": "open-weight",
-      "means": "You get the trained numbers, not the training code or data."
-     },
-     {
-      "term": "fine-tuning",
-      "means": "Training a finished model further on a specific task."
-     },
-     {
-      "term": "quantization",
-      "means": "Compressing each model weight to fewer bits to save memory."
-     }
-    ],
-    "chips": [
-     "Gatekeeping feels deliberate",
-     "Data clause is sneaky",
-     "No benchmarks, just vibes",
-     "Thirty days is tight"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the Google AI Ultra pilot, Laura notes that the blog describes 'inference-only permissions' for the coding agents, yet commenters flagged a clause reserving the right to train on user data. What is the practical distinction between these two ideas for a user concerned about data governance?",
-     "options": [
-      "The coding agents can fine-tune the Gemini models on user code, but Google itself cannot access that data.",
-      "The application may run the model on user inputs (inference), but Google may still use those prompts and code for its own post-training afterward.",
-      "Google guarantees that no user data leaves the agent environment, satisfying GMP-style data integrity requirements.",
-      "User data is excluded from post-training because the models are released under an open-weight license."
-     ],
-     "answer": 1,
-     "explain": "The script states that inference-only means the app can run the model but not fine-tune it, while Google retains the right to use subscriber data for its own post-training.",
-     "segment": "Google's AI Ultra plan and which coding agents qualify"
-    },
-    {
-     "q": "Sarah explains that Ultra subscribers receive a separate monthly allowance to run Gemini models inside the seven third-party coding agents, with no impact on their quota in Antigravity, Google's own coding agent. Why does this separation matter when evaluating the pilot?",
-     "options": [
-      "It isolates consumption so usage in partner tools does not drain the subscriber's quota for Google's own coding agent.",
-      "It lets subscribers use Antigravity and the third-party agents interchangeably under one shared quota.",
-      "It grants unlimited API access to all seven agents without consuming any separate credits.",
-      "It forces users to exhaust their main Ultra API credits before the separate allowance becomes available."
-     ],
-     "answer": 0,
-     "explain": "The script explicitly says subscribers get a separate monthly allowance for the seven tools and that usage there has no impact on the Antigravity quota.",
-     "segment": "Google's AI Ultra plan and which coding agents qualify"
-    },
-    {
-     "q": "Grafana announced that O11y-1 Flash was fine-tuned on 11,976 assistant-turn examples. According to the script, where did these examples come from, and what does that imply about the claim that the model was trained on real production telemetry?",
-     "options": [
-      "They were scraped from public Grafana dashboards, so the claim is accurate but raises privacy concerns.",
-      "They were synthetic traces generated by Grafana's own assistant through internal evaluation tasks, so the claim is false.",
-      "They were anonymized customer incident logs, so the claim is true but subject to data residency rules.",
-      "They were sourced from public AI forums, making the claim impossible to verify from the announcement."
-     ],
-     "answer": 1,
-     "explain": "The script says the training traces were synthetic data generated by Grafana's own Assistant, not production telemetry from customers.",
-     "segment": "Grafana releases open-weight models for observability"
-    },
-    {
-     "q": "Laura describes Grafana's release as 'open-weight, not open-source,' comparing it to receiving a finished alloy composition without the heat-treatment schedule. What does this mean in practical terms?",
-     "options": [
-      "Users receive the trained parameters (weights) under Apache 2.0, but not necessarily the training code, data pipeline, or exact recipe.",
-      "Users can modify the training code and data pipeline but cannot access the learned model parameters.",
-      "The models are fully open-source, including weights, training data, and the agent orchestration harness.",
-      "The weights are public, but users must pay Grafana to run inference on any hardware."
-     ],
-     "answer": 0,
-     "explain": "The script defines open-weight as access to the trained parameters without necessarily receiving the training code, data pipeline, or exact recipe.",
-     "segment": "Grafana releases open-weight models for observability"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-11_evening_1500.txt"
   }
  ]
 }
