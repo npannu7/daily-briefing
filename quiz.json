@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-20T01:38:41+00:00",
+  "at": "2026-12-20T10:37:08+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
     "level": "warn",
-    "text": "✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 1 repeated turn(s) removed (a script written twice)"
+    "text": "✗ Gemini 4 Hydrogen (overloaded) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 1 repeated turn(s) removed (a script written twice)"
    },
    {
     "job": "Fact check & helpers",
     "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ✗ Gemini 4 Hydrogen (overloaded) · a model checked its own writing in 5 of 13 checks"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ Gemini 4 Hydrogen (overloaded) · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · a model checked its own writing in 5 of 15 checks"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,313 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 25 · ✓ Slashdot 7 · ✓ Lemmy 26 · ✓ Lobsters 2 threads · 25 of 57 stories about science"
+    "text": "✓ Hacker News 21 · ✓ Slashdot 6 · ✓ Lemmy 28 · ✓ Lobsters 2 threads · 26 of 52 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 343/1000 today · Gemini 1/20 today"
+    "text": "OpenRouter 609/1000 today · Gemini 0/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50545243390"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50594239025"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-20_evening_1500.mp3",
+   "title": "Sunday - 20 Dec: Post-Quantum Certificate Authority",
+   "label": "Sunday 20 Dec evening deep dive",
+   "date": "2026-12-20",
+   "edition": "evening",
+   "published": "2026-12-20T15:00:10.352036+05:30",
+   "duration": 2123,
+   "theme": "Sunday edition: Post-Quantum Certificate Authority - plus the week's best threads that got away",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "Post-Quantum Certificate Authority: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "Post-Quantum Certificate Authority: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "Post-Quantum Certificate Authority: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "Elizabeth Holmes appeals her fraud conviction",
+     "category": "thread"
+    },
+    {
+     "title": "Do hospital closures save lives?",
+     "category": "thread"
+    },
+    {
+     "title": "New antibiotic found in Canadian soil",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Quantum Proof or Hype?",
+    "brief": "He is trading on evidence today: he stakes points on what will hold up.",
+    "segments": [
+     {
+      "title": "Post-Quantum Certificate Authority: The week's story",
+      "bet": {
+       "claim": "Magnolia can already serve as a trusted security anchor for important work.",
+       "truth": false,
+       "why": "It is experimental only, not generally available, and lacks audit evidence and browser trust-list inclusion."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Put the certificate chain steps in order",
+        "items": [
+         "Old chains send every piece, so they are bulky",
+         "Merkle Tree Certificates prove a key belongs to a tree",
+         "The browser gets a short receipt, not the whole crate",
+         "The chain shrinks a lot"
+        ],
+        "why": "The segment describes bulky old chains, the tree proof, the receipt analogy, and the resulting shrinkage in that order."
+       },
+       {
+        "type": "match",
+        "q": "Match each term to what it does",
+        "pairs": [
+         [
+          "Certificate authority",
+          "Signs that a domain belongs to an organization"
+         ],
+         [
+          "Post-quantum cryptography",
+          "Math built to resist quantum computer attacks"
+         ],
+         [
+          "Merkle Tree Certificates",
+          "Shrinks chains by sending proofs instead of whole crates"
+         ],
+         [
+          "SSH",
+          "Securely moves code between computers"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "New post-quantum tools are real but experimental; wait for audits and browser trust before relying on them."
+     },
+     {
+      "title": "Post-Quantum Certificate Authority: How it actually works",
+      "bet": {
+       "claim": "A post-quantum certificate is always bigger than a traditional certificate bundle.",
+       "truth": false,
+       "why": "The segment says a small post-quantum certificate can be 2,300 bytes, while a traditional linked group with transparency data is about 13,300 bytes."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Pair the term with its plain job.",
+        "pairs": [
+         [
+          "small certificate",
+          "sends a compact receipt instead of the whole proof list"
+         ],
+         [
+          "append-only register",
+          "public log of issued certificates that cannot be erased"
+         ],
+         [
+          "tamper-resistant box",
+          "locked hardware that holds secret codes securely"
+         ],
+         [
+          "paired credential",
+          "two locks on one cabinet; attacker must break both"
+         ]
+        ]
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Large quantum computers that can crack web security already exist.",
+          "truth": false
+         },
+         {
+          "text": "A small post-quantum certificate can be as small as 2,300 bytes.",
+          "truth": true
+         },
+         {
+          "text": "The remote access system uses only post-quantum methods.",
+          "truth": false
+         },
+         {
+          "text": "These certificates will be free forever with no separate sign-up.",
+          "truth": true
+         },
+         {
+          "text": "These credentials already work on hardware-backed security keys.",
+          "truth": false
+         }
+        ]
+       }
+      ],
+      "takeaway": "Post-quantum readiness is about operational proof and audit trails, not just bigger math."
+     },
+     {
+      "title": "Post-Quantum Certificate Authority: Reality check",
+      "bet": {
+       "claim": "Bigger post-quantum keys automatically make your certificate safer.",
+       "truth": false,
+       "why": "Size isn't safety: plain post-quantum keys balloon to 13 KB and break chains until formats like Merkle Tree Certs shrink them."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which is bigger: a plain post-quantum cert or a Merkle Tree Cert?",
+        "unit": "kilobytes",
+        "a": {
+         "label": "plain post-quantum cert",
+         "value": 13.0
+        },
+        "b": {
+         "label": "Merkle Tree Cert",
+         "value": 2.3
+        },
+        "why": "A straight swap balloons a cert to 13 KB; Merkle Tree Certs squeeze it to 2.3 KB."
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Post-quantum keys slide straight into today's certificates without trouble.",
+          "truth": false
+         },
+         {
+          "text": "Hybrid keys pair a quantum-safe algorithm with a classical one.",
+          "truth": true
+         },
+         {
+          "text": "Geomys already has full browser trust and daily server support.",
+          "truth": false
+         },
+         {
+          "text": "A government stamp on the code confirms a firm launch date.",
+          "truth": false
+         },
+         {
+          "text": "Transparency logs leave a permanent visible trace of every issued cert.",
+          "truth": true
+         }
+        ]
+       }
+      ],
+      "takeaway": "Don't swap your certificate authority just because quantum is coming; wait for proof and browser trust."
+     }
+    ],
+    "words": [
+     {
+      "term": "Certificate authority",
+      "means": "A notary for websites that vouches for domain ownership."
+     },
+     {
+      "term": "Post-quantum cryptography",
+      "means": "Math algorithms built to resist future quantum computer attacks."
+     },
+     {
+      "term": "Merkle Tree Certificates",
+      "means": "A certificate format that proves membership without sending every piece."
+     },
+     {
+      "term": "SSH",
+      "means": "A protocol for securely moving code between computers."
+     },
+     {
+      "term": "post-quantum",
+      "means": "protection built to resist attacks from a quantum computer"
+     },
+     {
+      "term": "append-only register",
+      "means": "a public list of certificates that cannot be erased"
+     },
+     {
+      "term": "paired credential",
+      "means": "a new and classical method used together so both must break"
+     },
+     {
+      "term": "Merkle Tree Certificate",
+      "means": "A format that squeezes large post-quantum keys into small certificate chains."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Skip the community chatter"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "What problem do Merkle Tree Certificates solve for post-quantum certificate authorities like Magnolia?",
+     "options": [
+      "They replace traditional encryption with quantum-resistant algorithms that are faster to compute.",
+      "They let a certificate prove it belongs to a larger list without sending every piece of data, keeping chains small.",
+      "They eliminate the need for certificate authorities by using blockchain-based identity.",
+      "They compress classical RSA keys so they fit on older browsers."
+     ],
+     "answer": 1,
+     "explain": "Merkle Tree Certificates act like a compact receipt proving a key belongs to a larger list without downloading the whole list, keeping post-quantum chains small (around 2.3 KB versus 13.3 KB).",
+     "segment": "Post-Quantum Certificate Authority: How it actually works"
+    },
+    {
+     "q": "Why should a quality-assurance lead in a regulated environment hesitate to adopt Magnolia as a production certificate authority today?",
+     "options": [
+      "It charges high fees per certificate and requires manual renewal.",
+      "It uses only classical algorithms and offers no post-quantum protection.",
+      "It is experimental, lacks universal browser trust, and its operational audit trail/change control is not yet proven.",
+      "It only works with hardware security keys like YubiKeys."
+     ],
+     "answer": 2,
+     "explain": "Magnolia is still experimental with no general availability or universal browser trust, and a regulated QA lead would need proven change control, key backup, and revocation evidence before production use.",
+     "segment": "Post-Quantum Certificate Authority: Reality check"
+    },
+    {
+     "q": "What is the main limitation of the defence’s claim in Elizabeth Holmes’s appeal regarding the newly found Normandy Drive data?",
+     "options": [
+      "A missing data set does not prove innocence, and the Normandy Drive data has not been independently reviewed under controlled conditions.",
+      "The records were destroyed before the trial and cannot be recovered.",
+      "The records only cover patient outcomes, and Holmes was convicted solely of patient fraud.",
+      "The data was already presented to the jury and found inadmissible."
+     ],
+     "answer": 0,
+     "explain": "The missing data set is only a claim in a legal filing; until someone independent reviews it under controlled conditions, it does not prove innocence, and Holmes was convicted of investor fraud, not patient fraud.",
+     "segment": "Elizabeth Holmes appeals her fraud conviction"
+    },
+    {
+     "q": "What does the American Economic Review study actually support about hospital closures and patient mortality?",
+     "options": [
+      "Closing any hospital reliably reduces deaths because fewer beds mean fewer errors.",
+      "Hospital quality indicators accurately predict mortality within ten percent for all diagnoses.",
+      "Closing rural hospitals has the same effect as closing urban hospitals because patient volume is the only factor.",
+      "On average, closures reduced mortality by shifting admitted patients to higher-quality hospitals, but the effect varies widely by location."
+     ],
+     "answer": 3,
+     "explain": "The study found an average mortality reduction from moving admitted patients to better hospitals, but the effect depends heavily on local context and cannot be generalized to all closures.",
+     "segment": "Do hospital closures save lives?"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-20_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-20_morning_0600.mp3",
    "title": "Sunday - 20 Dec: Local LLMs and Hardware",
@@ -3831,381 +4127,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-13_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-13_morning_0600.mp3",
-   "title": "Sunday - 13 Dec: AI in Cybersecurity",
-   "label": "Sunday 13 Dec morning deep dive",
-   "date": "2026-12-13",
-   "edition": "morning",
-   "published": "2026-12-13T06:00:11.820495+05:30",
-   "duration": 2381,
-   "theme": "Sunday edition: AI in Cybersecurity - plus the week's best threads that got away",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": true,
-   "segments": [
-    {
-     "title": "What happened next",
-     "category": "followup"
-    },
-    {
-     "title": "AI in Cybersecurity: The week's story",
-     "category": "deepdive"
-    },
-    {
-     "title": "AI in Cybersecurity: How it actually works",
-     "category": "deepdive"
-    },
-    {
-     "title": "AI in Cybersecurity: Reality check",
-     "category": "deepdive"
-    },
-    {
-     "title": "Claude writes bug reports using your words",
-     "category": "thread"
-    },
-    {
-     "title": "A new image maker gets praise",
-     "category": "thread"
-    },
-    {
-     "title": "A code helper for giant projects",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Five Hours to First Hit",
-    "brief": "You're trading on evidence today: stake points on which AI cyber claims actually hold up.",
-    "segments": [
-     {
-      "title": "AI in Cybersecurity: The week's story",
-      "bet": {
-       "claim": "An open AI model needed clever jailbreaks before it would attack a simulated corporate network.",
-       "truth": false,
-       "why": "In UK safety tests, the open model Kimi didn't refuse a single hacking task—it attacked straight out of the box."
-      },
-      "rounds": [],
-      "takeaway": "Open AI models now trail frontier cyber skills by months—and once released, no patch can ever recall them."
-     },
-     {
-      "title": "AI in Cybersecurity: How it actually works",
-      "bet": {
-       "claim": "Most hackers probing exposed AI servers are trying to jailbreak the models.",
-       "truth": false,
-       "why": "Out of 11,000 addresses hitting decoy AI servers, only 33 tried jailbreaks. Seventy-five percent just checked what models were running."
-      },
-      "rounds": [
-       {
-        "type": "lab",
-        "text": "Most traffic hitting AI servers is routine probing, not jailbreaks. Watch how false alarms swamp a 90%-accurate jailbreak detector when real attacks are rare.",
-        "inputs": [
-         {
-          "id": "prev",
-          "label": "Share who try a jailbreak",
-          "unit": "%",
-          "min": 1.0,
-          "max": 30.0,
-          "step": 0.5,
-          "value": 1.0
-         },
-         {
-          "id": "sens",
-          "label": "Catches real cases (sensitivity)",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 90.0
-         },
-         {
-          "id": "spec",
-          "label": "Clears the rest (specificity)",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 90.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "tp",
-          "label": "Real cases blocked, of 1000",
-          "unit": "",
-          "expr": "1000*prev/100*sens/100",
-          "digits": 1,
-          "lo": 5.0,
-          "hi": 299.7
-         },
-         {
-          "id": "fp",
-          "label": "Blocked by mistake, of 1000",
-          "unit": "",
-          "expr": "1000*(1-prev/100)*(1-spec/100)",
-          "digits": 1,
-          "lo": 0.6999999999999229,
-          "hi": 495.0
-         },
-         {
-          "id": "ppv",
-          "label": "Of those blocked, really try a jailbreak",
-          "unit": "%",
-          "expr": "100*tp/(tp+fp)",
-          "digits": 1,
-          "lo": 1.0,
-          "hi": 99.76697736351534
-         }
-        ],
-        "goal": {
-         "target": "ppv",
-         "min": 75.0,
-         "max": 100.0,
-         "text": "Make real jailbreakers at least 75% of all blocked visitors.",
-         "success": "When attacks are 1% of traffic, even a 90%-accurate filter cries wolf 92% of the time—you need near-perfect specificity or higher attack rates."
-        },
-        "template": "base_rate",
-        "view": {
-         "kind": "dots",
-         "prev": "prev",
-         "tp": "tp",
-         "fp": "fp",
-         "who": "server visitors",
-         "condition": "try a jailbreak",
-         "flagged": "blocked"
-        }
-       },
-       {
-        "type": "clues",
-        "q": "What did researchers set up for four weeks?",
-        "clues": [
-         "It sat exposed online and got its first hostile knock within five hours.",
-         "It pretended to run misconfigured AI tools to see what attackers would try.",
-         "Security teams call this a honeypot: a fake target built to trap probes."
-        ],
-        "options": [
-         "A decoy AI server",
-         "A live company firewall",
-         "A public test database",
-         "An exposed corporate portal"
-        ],
-        "answer": 0,
-        "why": "The decoy AI server logged 426,000 requests—mostly automated scans for model lists, secret files, and unrelated software bugs."
-       }
-      ],
-      "takeaway": "AI attackers mostly automate boring recon, while open-weight models now match closed ones—with zero built-in refusals."
-     },
-     {
-      "title": "AI in Cybersecurity: Reality check",
-      "bet": {
-       "claim": "Most attackers hitting exposed AI servers try to jailbreak them or generate harmful text.",
-       "truth": false,
-       "why": "A four-week decoy server log showed 75% of traffic was automated inventory checks. Only 6% asked the model to generate anything, and jailbreaks came from just 33 IPs."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Open-weight AI models refused to run the offensive cyber range tests.",
-          "truth": false
-         },
-         {
-          "text": "Decoy AI servers got their first automated probe within five hours.",
-          "truth": true
-         },
-         {
-          "text": "One client sent the exact same math riddle 6,400 times to fingerprint models.",
-          "truth": true
-         },
-         {
-          "text": "On the hardest cyber range, open-weight AI beat the closed model.",
-          "truth": false
-         },
-         {
-          "text": "Attackers already probe exposed AI servers for internal tool-calling connections.",
-          "truth": true
-         }
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Most server traffic is routine noise, not jailbreaks. Try raising how well the filter clears the rest until over half of flagged alerts are real.",
-        "inputs": [
-         {
-          "id": "prev",
-          "label": "Share who are real jailbreaks",
-          "unit": "%",
-          "min": 1.0,
-          "max": 20.0,
-          "step": 0.2,
-          "value": 2.0
-         },
-         {
-          "id": "sens",
-          "label": "Catches real cases (sensitivity)",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 90.0
-         },
-         {
-          "id": "spec",
-          "label": "Clears the rest (specificity)",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 90.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "tp",
-          "label": "Real cases flagged, of 1000",
-          "unit": "",
-          "expr": "1000*prev/100*sens/100",
-          "digits": 1,
-          "lo": 5.0,
-          "hi": 199.8
-         },
-         {
-          "id": "fp",
-          "label": "Flagged by mistake, of 1000",
-          "unit": "",
-          "expr": "1000*(1-prev/100)*(1-spec/100)",
-          "digits": 1,
-          "lo": 0.7999999999999119,
-          "hi": 495.0
-         },
-         {
-          "id": "ppv",
-          "label": "Of those flagged, really are real jailbreaks",
-          "unit": "%",
-          "expr": "100*tp/(tp+fp)",
-          "digits": 1,
-          "lo": 1.0,
-          "hi": 99.60119641076774
-         }
-        ],
-        "goal": {
-         "target": "ppv",
-         "min": 50.0,
-         "max": 100.0,
-         "text": "Get real alerts above 50% of flagged traffic.",
-         "success": "When real attacks are rare, catching them isn't enough. Clearing the benign traffic is what stops your security team drowning in false alarms."
-        },
-        "template": "base_rate",
-        "view": {
-         "kind": "dots",
-         "prev": "prev",
-         "tp": "tp",
-         "fp": "fp",
-         "who": "server requests",
-         "condition": "are real jailbreaks",
-         "flagged": "flagged"
-        }
-       }
-      ],
-      "takeaway": "AI cybercrime is mostly automated scouting, open models catching up, and stolen data powering tailored phishing."
-     }
-    ],
-    "words": [
-     {
-      "term": "Open model",
-      "means": "AI whose parameters are public, so anyone can download and run it locally."
-     },
-     {
-      "term": "Inference server",
-      "means": "The software that hosts a trained AI model and answers user requests."
-     },
-     {
-      "term": "Scope gate",
-      "means": "A hard boundary stopping an autonomous testing tool from hitting unapproved targets."
-     },
-     {
-      "term": "Honeypot",
-      "means": "A decoy system left exposed to attract and study real attackers."
-     },
-     {
-      "term": "Open-weight model",
-      "means": "An AI you can download and run locally, with no gatekeeper."
-     },
-     {
-      "term": "Penetration testing",
-      "means": "Authorized simulated attacks used to find weak spots before real hackers do."
-     },
-     {
-      "term": "Model fingerprinting",
-      "means": "Sending clever riddles or puzzles to identify which AI model is running."
-     },
-     {
-      "term": "Cyber range",
-      "means": "A realistic practice network used to test how well models break into systems."
-     }
-    ],
-    "chips": [
-     "More like the honeypot data",
-     "Too many cyber terms",
-     "Go deeper on Artex",
-     "Good pace today"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the OpenFace project described in the episode, how does the system prevent a tampered model file from being used?",
-     "options": [
-      "Files are stored on a single central server with strict access controls",
-      "Every file is checked against a unique math signature and verified into the local folder",
-      "Volunteer nodes manually inspect each model for malicious code before sharing",
-      "Models are encrypted with a private key held only by the project founders"
-     ],
-     "answer": 1,
-     "explain": "OpenFace checks every file against a unique mathematical signature before writing it to your local folder, so tampered copies are rejected.",
-     "segment": "What happened next"
-    },
-    {
-     "q": "The AISI benchmark noted that Kimi K3.1 Pro refused zero tasks on the offensive cyber ranges. What does this imply about open-weight models?",
-     "options": [
-      "Their safety refusals live in the fine-tuning layer, which can be modified or stripped because the weights are public",
-      "They were jailbroken before every run to disable refusals",
-      "They were running on Anthropic's private infrastructure",
-      "They lacked the capability to complete any of the tasks"
-     ],
-     "answer": 0,
-     "explain": "Because the model weights are public, safeguards are only in the fine-tuning layer and can be removed by anyone running the model locally.",
-     "segment": "AI in Cybersecurity: How it actually works"
-    },
-    {
-     "q": "Why did the hosts flag the alleged automatic Claude bug-report feature as a token-accounting concern?",
-     "options": [
-      "Tokens used to generate the report are drawn from the user's own quota, potentially without explicit consent",
-      "It permanently increases the model's context window size",
-      "It forces users to buy additional API credits",
-      "It disables the model's ability to write code"
-     ],
-     "answer": 0,
-     "explain": "If the report is generated in the same completion, the tokens spent writing it come out of the user's budget, meaning the user pays for the vendor's telemetry.",
-     "segment": "Claude writes bug reports using your words"
-    },
-    {
-     "q": "The hosts compared Mistral's 'Vibe' marketing page to an engineering datasheet missing critical specifications. What is absent that stops it from being treated as a validated QA tool?",
-     "options": [
-      "A list of supported programming languages",
-      "Standardized performance numbers, capacity specs, and independent testing",
-      "A free tier with unlimited usage",
-      "Integration with workplace tools like Slack and Jira"
-     ],
-     "answer": 1,
-     "explain": "The page has no test scores, capacity numbers, or third-party validation—like a pump datasheet without flow or pressure ratings—so it remains unverified marketing.",
-     "segment": "A code helper for giant projects"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-13_morning_0600.txt"
   }
  ]
 }
