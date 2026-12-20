@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-19T10:06:32+00:00",
-  "level": "ok",
-  "summary": "All working",
+  "at": "2026-12-20T01:38:41+00:00",
+  "level": "warn",
+  "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
-    "level": "ok",
-    "text": "✓ nemotron-3-ultra-550b-a55b"
+    "level": "warn",
+    "text": "✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 1 repeated turn(s) removed (a script written twice)"
    },
    {
     "job": "Fact check & helpers",
-    "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ glm-5.3 (rate limit) · every check by a different model (7)"
+    "level": "warn",
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ✗ Gemini 4 Hydrogen (overloaded) · a model checked its own writing in 5 of 13 checks"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,444 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 25 · ✓ Slashdot 9 · ✓ Lemmy 24 · ✓ Lobsters 2 threads · 27 of 56 stories about science"
+    "text": "✓ Hacker News 25 · ✓ Slashdot 7 · ✓ Lemmy 26 · ✓ Lobsters 2 threads · 25 of 57 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 332/1000 today · Gemini 0/20 today"
+    "text": "OpenRouter 343/1000 today · Gemini 1/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50461215199"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50545243390"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-20_morning_0600.mp3",
+   "title": "Sunday - 20 Dec: Local LLMs and Hardware",
+   "label": "Sunday 20 Dec morning deep dive",
+   "date": "2026-12-20",
+   "edition": "morning",
+   "published": "2026-12-20T06:00:07.816568+05:30",
+   "duration": 1998,
+   "theme": "Sunday edition: Local LLMs and Hardware - plus the week's best threads that got away",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "Local LLMs and Hardware: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "Local LLMs and Hardware: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "Local LLMs and Hardware: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "Small Smart Programs Tested on a Mac",
+     "category": "thread"
+    },
+    {
+     "title": "Computer Tools Flag Errors in Science Papers",
+     "category": "thread"
+    },
+    {
+     "title": "Apple Pauses Always Listening Features Over Privacy",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "bench",
+    "title": "The Laptop That Took 93 Minutes",
+    "brief": "He is at a test bench today: he turns the knobs and takes the measurement.",
+    "segments": [
+     {
+      "title": "Local LLMs and Hardware: The week's story",
+      "bet": {
+       "claim": "A bigger local model gives more accurate text than a smaller one.",
+       "truth": false,
+       "why": "On the Mac mini tests, the smallest model was fastest and invented the fewest facts; bigger was not better."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each idea to what it does.",
+        "pairs": [
+         [
+          "Memory set",
+          "84 million stored readings tagged with the next word"
+         ],
+         [
+          "Hybrid ranking",
+          "Scores only the few dozen words the memories suggest"
+         ],
+         [
+          "Full vocabulary",
+          "Every possible next word the model could pick"
+         ]
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "Try shrinking the model and cutting its weight size to fit the card and hit 100 words per second.",
+        "inputs": [
+         {
+          "id": "P",
+          "label": "Parameters",
+          "unit": "billion",
+          "min": 1.0,
+          "max": 120.0,
+          "step": 2.0,
+          "value": 33.0
+         },
+         {
+          "id": "bits",
+          "label": "Bits per weight (quantization)",
+          "unit": "bits",
+          "min": 2.0,
+          "max": 16.0,
+          "step": 0.5,
+          "value": 16.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "size",
+          "label": "Memory needed (incl. ~10% extra)",
+          "unit": "GB",
+          "expr": "P*bits/8*1.1",
+          "digits": 1,
+          "lo": 0.275,
+          "hi": 264.0
+         },
+         {
+          "id": "free",
+          "label": "Left over on a 24 GB graphics card",
+          "unit": "GB",
+          "expr": "24-size",
+          "digits": 1,
+          "lo": -240.0,
+          "hi": 23.725
+         },
+         {
+          "id": "speed",
+          "label": "Tokens per second, at best",
+          "unit": "",
+          "expr": "1000/(P*1*bits/8)",
+          "digits": 0,
+          "lo": 4.166666666666667,
+          "hi": 4000.0
+         }
+        ],
+        "goal": {
+         "target": "speed",
+         "min": 100.0,
+         "max": 200.0,
+         "text": "Get at least 100 words per second and fit on the card",
+         "success": "You found that a smaller, tighter model can be quick and still fit."
+        },
+        "template": "model_memory",
+        "view": {
+         "kind": "memory",
+         "size": "size",
+         "speed": "speed",
+         "vram": 24.0,
+         "device": "a 24 GB graphics card",
+         "model": "a large open model"
+        }
+       }
+      ],
+      "takeaway": "Bigger is not always better; a small, well-targeted model can beat a large one."
+     },
+     {
+      "title": "Local LLMs and Hardware: How it actually works",
+      "bet": {
+       "claim": "The hybrid system beat the plain transformer on both speed and accuracy.",
+       "truth": true,
+       "why": "0.76 ms per word and about one-third accuracy versus 1.19 ms and 0.251 accuracy for the plain model."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What made the tiny model faster?",
+        "clues": [
+         "It keeps 84 million old snapshots to guess the next word.",
+         "It searches past hidden states and scores only about thirty candidates.",
+         "Two memories plus a tiny picker run at 0.76 milliseconds per word."
+        ],
+        "options": [
+         "Hybrid memory system",
+         "Plain transformer",
+         "Mixture of experts",
+         "Quantized model"
+        ],
+        "answer": 0,
+        "why": "The hybrid used two memories and a tiny scorer, beating the plain transformer's 1.19 ms per word."
+       },
+       {
+        "type": "lab",
+        "text": "Shrink the 95B model until it fits on your 24 GB card.",
+        "inputs": [
+         {
+          "id": "P",
+          "label": "Parameters",
+          "unit": "billion",
+          "min": 1.0,
+          "max": 120.0,
+          "step": 2.0,
+          "value": 95.0
+         },
+         {
+          "id": "bits",
+          "label": "Bits per weight (quantization)",
+          "unit": "bits",
+          "min": 2.0,
+          "max": 16.0,
+          "step": 0.5,
+          "value": 16.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "size",
+          "label": "Memory needed (incl. ~10% extra)",
+          "unit": "GB",
+          "expr": "P*bits/8*1.1",
+          "digits": 1,
+          "lo": 0.275,
+          "hi": 264.0
+         },
+         {
+          "id": "free",
+          "label": "Left over on a 24 GB graphics card",
+          "unit": "GB",
+          "expr": "24-size",
+          "digits": 1,
+          "lo": -240.0,
+          "hi": 23.725
+         },
+         {
+          "id": "speed",
+          "label": "Tokens per second, at best",
+          "unit": "",
+          "expr": "1000/(P*1*bits/8)",
+          "digits": 0,
+          "lo": 4.166666666666667,
+          "hi": 4000.0
+         }
+        ],
+        "goal": {
+         "target": "free",
+         "min": 0.0,
+         "max": 24.0,
+         "text": "Get free memory to zero or more.",
+         "success": "It fits, showing memory—not raw math—is the wall for local models."
+        },
+        "template": "model_memory",
+        "view": {
+         "kind": "memory",
+         "size": "size",
+         "speed": "speed",
+         "vram": 24.0,
+         "device": "a 24 GB graphics card",
+         "model": "a 95B mixture-of-experts model"
+        }
+       }
+      ],
+      "takeaway": "Local AI is a memory-management problem, not a math problem."
+     },
+     {
+      "title": "Local LLMs and Hardware: Reality check",
+      "bet": {
+       "claim": "The memories need more RAM than the whole tiny model.",
+       "truth": true,
+       "why": "The segment states 14 million parameters for the core but about 18 gigabytes of RAM just for the memories."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which is slower per token: the tiny hybrid or the bigger model?",
+        "unit": "milliseconds",
+        "a": {
+         "label": "tiny hybrid",
+         "value": 0.8
+        },
+        "b": {
+         "label": "bigger model",
+         "value": 8.0
+        },
+        "why": "The bigger model takes 8 ms per token versus 0.8 ms—ten times longer for barely better accuracy."
+       },
+       {
+        "type": "lab",
+        "text": "Shrink a 14-billion-parameter model until it fits on an 8-gigabyte phone and still types at least 1 token per second.",
+        "inputs": [
+         {
+          "id": "P",
+          "label": "Parameters",
+          "unit": "billion",
+          "min": 1.0,
+          "max": 120.0,
+          "step": 2.0,
+          "value": 13.0
+         },
+         {
+          "id": "bits",
+          "label": "Bits per weight (quantization)",
+          "unit": "bits",
+          "min": 2.0,
+          "max": 16.0,
+          "step": 0.5,
+          "value": 16.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "size",
+          "label": "Memory needed (incl. ~10% extra)",
+          "unit": "GB",
+          "expr": "P*bits/8*1.1",
+          "digits": 1,
+          "lo": 0.275,
+          "hi": 264.0
+         },
+         {
+          "id": "free",
+          "label": "Left over on an 8-gigabyte phone",
+          "unit": "GB",
+          "expr": "8-size",
+          "digits": 1,
+          "lo": -256.0,
+          "hi": 7.725
+         },
+         {
+          "id": "speed",
+          "label": "Tokens per second, at best",
+          "unit": "",
+          "expr": "100/(P*1*bits/8)",
+          "digits": 0,
+          "lo": 0.4166666666666667,
+          "hi": 400.0
+         }
+        ],
+        "goal": {
+         "target": "free",
+         "min": 1.0,
+         "max": 8.0,
+         "text": "Get size under 8 GB and speed at least 1 token/s",
+         "success": "You found the model only fits once you cut it to about 4 billion parameters at 4 bits each."
+        },
+        "template": "model_memory",
+        "view": {
+         "kind": "memory",
+         "size": "size",
+         "speed": "speed",
+         "vram": 8.0,
+         "device": "an 8-gigabyte phone",
+         "model": "a 14-billion-parameter model"
+        }
+       }
+      ],
+      "takeaway": "A tiny model with smart memory can beat a bigger plain model on speed and accuracy, but the memory footprint can be huge."
+     }
+    ],
+    "words": [
+     {
+      "term": "quantization",
+      "means": "Using fewer bits per weight to shrink a model."
+     },
+     {
+      "term": "tokens per second",
+      "means": "How many words or word-parts a model produces each second."
+     },
+     {
+      "term": "memory wall",
+      "means": "The point where a model's memory needs exceed the hardware's capacity."
+     },
+     {
+      "term": "Hidden state",
+      "means": "A saved snapshot of the network's inner activity."
+     },
+     {
+      "term": "Mixture of experts",
+      "means": "A model that routes each input to only some internal parts."
+     },
+     {
+      "term": "token",
+      "means": "A chunk of text, often part of a word, that the model predicts next."
+     },
+     {
+      "term": "parameters",
+      "means": "The adjustable numbers inside the model; 14 million is tiny for a language model."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Keep the lab format"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the AdlerQA test on the 16 GB Mac mini, why could the researchers not fairly compare all ten models after fixing their app bugs?",
+     "options": [
+      "The answer key was written after the model runs were completed.",
+      "Ollama only supports models with fewer than four billion parameters.",
+      "The logs for the other three real-app runs no longer existed, creating a missing-data problem.",
+      "The small Qwen model was the only one that could run offline."
+     ],
+     "answer": 2,
+     "explain": "Sarah notes that after fixing the bugs, the logs for the other three real-app runs no longer exist, so only the models themselves could be compared in offline tables, making the comparison shaky.",
+     "segment": "What happened next"
+    },
+    {
+     "q": "In the hybrid next-word predictor discussed in the hardware segment, what do the two memories do before the tiny network makes its final choice?",
+     "options": [
+      "They propose a short list of candidate next words for the network to score.",
+      "They retrain the transformer on the last four tokens.",
+      "They compress the model to fit inside one millisecond of runtime.",
+      "They check grammar and reading comprehension to filter out bad guesses."
+     ],
+     "answer": 0,
+     "explain": "Laura explains that the two memories propose candidates and the network scores only the few dozen words they suggest, not the full vocabulary.",
+     "segment": "Local LLMs and Hardware: The week's story"
+    },
+    {
+     "q": "According to the paper, what is the main limitation of the hybrid next-word predictor?",
+     "options": [
+      "It requires an internet connection to fetch hidden states.",
+      "It cannot run on a single processor core.",
+      "It only works with models larger than seventy million parameters.",
+      "Its accuracy advantage disappears on grammar and understanding tests."
+     ],
+     "answer": 3,
+     "explain": "The script states the gain does not carry over to grammar or inference benchmarks, where the hybrid simply follows its base network, making it a specialist tool.",
+     "segment": "Local LLMs and Hardware: How it actually works"
+    },
+    {
+     "q": "Why should Blacklight Science’s list of suspect science papers not be treated as proof of misconduct?",
+     "options": [
+      "The journals have already retracted every paper on the list.",
+      "A strange number pattern could be a sensor error, unit mistake, or copy-paste error rather than fraud.",
+      "The program only scans papers written by Nobel Prize winners.",
+      "The method has been independently replicated and published in detail."
+     ],
+     "answer": 1,
+     "explain": "Commenters note that odd number strings can have innocent causes, and no independent outlet has confirmed the claims or reviewed the method in enough detail.",
+     "segment": "Computer Tools Flag Errors in Science Papers"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-20_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-19_evening_1500.mp3",
    "title": "Evening - 19 Dec: OpenAI's full-duplex video model: what the demos claim and what engineers are checking",
