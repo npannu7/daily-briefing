@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-21T00:57:27+00:00",
+  "at": "2026-12-21T10:08:58+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
-    "level": "warn",
-    "text": "✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 3 repeated turn(s) removed (a script written twice)"
+    "level": "ok",
+    "text": "⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
     "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ✗ Gemini 4 Hydrogen (overloaded) · a model checked its own writing in 1 of 5 checks"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ✓ Gemini 4 Hydrogen · every check by a different model (6)"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,278 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 28 · ✓ Slashdot 5 · ✓ Lemmy 29 · ✓ Lobsters 2 threads · 32 of 59 stories about science"
+    "text": "✓ Hacker News 26 · ✓ Slashdot 8 · ✓ Lemmy 31 · ✗ Lobsters 0 threads · 32 of 61 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 165/1000 today · Gemini 0/20 today"
+    "text": "OpenRouter 377/1000 today · Gemini 1/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50687478296"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50748946944"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-21_evening_1500.mp3",
+   "title": "Evening - 21 Dec: Did the U.S. ignore warnings about AI chips being diverted to China?",
+   "label": "Monday 21 Dec evening",
+   "date": "2026-12-21",
+   "edition": "evening",
+   "published": "2026-12-21T15:00:16.462951+05:30",
+   "duration": 1130,
+   "theme": "Warnings about AI chip diversion to China, and the first manufactured plate for a stellarator fusion plant",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Did the U.S. ignore warnings about AI chips being diverted to China?",
+     "category": "thread"
+    },
+    {
+     "title": "The first radial plate for a stellarator fusion plant",
+     "category": "thread"
+    },
+    {
+     "title": "The US Senate Just Passed Sweeping AI Chip Export Controls, Setting Up House Vot",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Chip Smuggler Alert",
+    "brief": "You are the auditor today: each card is a claim or record to probe, and wrong statements are findings.",
+    "segments": [
+     {
+      "title": "Did the U.S. ignore warnings about AI chips being diverted to China?",
+      "bet": {
+       "claim": "The US chip-smuggler blacklist added names every month for over a year.",
+       "truth": false,
+       "why": "It went more than thirteen months with no new names, the longest gap since 2008."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "How many months passed with no new names on the chip blacklist?",
+        "answer": 13.0,
+        "unit": "months",
+        "lo": 1.0,
+        "hi": 36,
+        "log": false,
+        "why": "Commerce added nobody for over thirteen months, the longest gap since 2008."
+       },
+       {
+        "type": "clues",
+        "q": "What slowed the US response?",
+        "clues": [
+         "A warning sat untouched for over a year.",
+         "The list meant to stop chip smugglers stopped growing.",
+         "No new names were added to the trade blacklist for more than thirteen months."
+        ],
+        "options": [
+         "Staff cuts",
+         "A hiring freeze",
+         "No action taken",
+         "A system outage"
+        ],
+        "answer": 2,
+        "why": "Commerce took no action on the twelve names and added nobody for over thirteen months."
+       }
+      ],
+      "takeaway": "A warning is not a confirmed deviation; check the primary source before opening a CAPA."
+     },
+     {
+      "title": "The first radial plate for a stellarator fusion plant",
+      "bet": {
+       "claim": "Making this plate proves the whole fusion plant already works.",
+       "truth": false,
+       "why": "The article calls it a demonstration step toward Alpha; it does not show net energy gain or grid power."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What is this shaped part?",
+        "clues": [
+         "It holds cables under huge force inside a twisted magnetic bottle.",
+         "It is not flat; its curves match 3D magnet coils in a stellarator.",
+         "Proxima Fusion made the first radial plate for their stellarator magnet."
+        ],
+        "options": [
+         "A stellarator plate",
+         "A tokamak wall",
+         "A reactor pipe",
+         "A magnet coil"
+        ],
+        "answer": 0,
+        "why": "It is a 3D-shaped structural plate holding magnet cables under extreme force, not a flat slab, pipe, or coil itself."
+       },
+       {
+        "type": "match",
+        "q": "Match each part to its job",
+        "pairs": [
+         [
+          "Stellarator",
+          "Twisted magnetic bottle, inherently stable shape"
+         ],
+         [
+          "Tokamak",
+          "Simple ring where coils are thinner outside"
+         ],
+         [
+          "Radial plate",
+          "Holds magnet cables under extreme force"
+         ],
+         [
+          "Net energy gain",
+          "Plasma gives out more energy than it consumes"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "One precision plate proves the part can be made; it does not prove the plant works."
+     },
+     {
+      "title": "The US Senate Just Passed Sweeping AI Chip Export Controls, Setting Up House Vot",
+      "bet": {
+       "claim": "A location check can retrieve an advanced chip already shipped to China.",
+       "truth": false,
+       "why": "The segment says checks only change what happens next; they do not get chips already in the wild back."
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "The bill covers current Blackwell chips, not just future designs.",
+          "truth": true
+         },
+         {
+          "text": "Location checks can retrieve chips already shipped abroad.",
+          "truth": false
+         },
+         {
+          "text": "The top civil fine is one point two million dollars per violation.",
+          "truth": true
+         },
+         {
+          "text": "The law only restricts remote access, not physical chip exports.",
+          "truth": false
+         }
+        ]
+       },
+       {
+        "type": "duel",
+        "q": "Which costs more per violation?",
+        "unit": "dollars",
+        "a": {
+         "label": "Chip-rule civil penalty",
+         "value": 1200000.0
+        },
+        "b": {
+         "label": "Retrieving a diverted chip",
+         "value": 0.0
+        },
+        "why": "The segment sets the fine at one point two million dollars and says location checks cannot pull back chips already in the wild."
+       }
+      ],
+      "takeaway": "The Senate has voted to make advanced chips harder to move, but whether it stops diversion is still open."
+     }
+    ],
+    "words": [
+     {
+      "term": "export controls",
+      "means": "Laws that limit shipping certain technology across borders."
+     },
+     {
+      "term": "trade blacklist",
+      "means": "A list of people or firms barred from trading."
+     },
+     {
+      "term": "Stellarator",
+      "means": "A twisted magnetic bottle designed to be inherently stable."
+     },
+     {
+      "term": "Radial plate",
+      "means": "A 3D-shaped structural part holding magnet cables under force."
+     },
+     {
+      "term": "Net energy gain",
+      "means": "Fusion puts out more energy than it consumes."
+     },
+     {
+      "term": "Memorandum of understanding",
+      "means": "A signed roadmap, not a construction permit."
+     },
+     {
+      "term": "diversion",
+      "means": "Shipping chips to an unauthorized destination."
+     },
+     {
+      "term": "location verification",
+      "means": "Checking where a chip physically is after export."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Keep it short"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the AI chip diversion discussion, Laura compares the State Department cable to a manufacturing quality issue. What does she say is required before treating the warning as a CAPA-level issue?",
+     "options": [
+      "A public admission of guilt from Commerce Department officials",
+      "Underlying inspection reports and material traceability, not just a memo summary",
+      "A unanimous Senate vote on export controls",
+      "A signed memorandum of understanding with Taiwan"
+     ],
+     "answer": 1,
+     "explain": "Laura says she would want to see inspection reports and material traceability before opening a CAPA, because a warning is not a confirmed deviation.",
+     "segment": "Did the U.S. ignore warnings about AI chips being diverted to China?"
+    },
+    {
+     "q": "According to the CBS report discussed, what does the Commerce Department's record suggest about its response to the State Department's list of suspected smugglers?",
+     "options": [
+      "It took no action on any of the twelve names and had a blacklist gap of over thirteen months",
+      "It immediately blacklisted all twelve companies and charged Supermicro",
+      "It delegated enforcement entirely to Taiwan's de facto embassy",
+      "It verified all one point two billion dollars in smuggled hardware within six months"
+     ],
+     "answer": 0,
+     "explain": "The script states Commerce took no action on any of the twelve names and went more than thirteen months without adding a single entity to the blacklist; Supermicro itself was not charged.",
+     "segment": "Did the U.S. ignore warnings about AI chips being diverted to China?"
+    },
+    {
+     "q": "Laura compares the stellarator plate to a first article inspection. What does successfully manufacturing this plate demonstrate, and what does it NOT demonstrate?",
+     "options": [
+      "It proves net energy gain has been achieved and the commercial plant is ready",
+      "It proves the process can make the part to specification, but not that the full fusion plant works",
+      "It proves electron-beam welding is unnecessary for structural components",
+      "It proves tokamaks are superior to stellarators for grid power"
+     ],
+     "answer": 1,
+     "explain": "Laura and Sarah agree the plate is a genuine manufacturing milestone showing the part can be made to spec, but it is not validation of net energy gain, grid power, or a commercial plant.",
+     "segment": "The first radial plate for a stellarator fusion plant"
+    },
+    {
+     "q": "The Senate-passed Export Controls Modernization Act would require location verification on certain advanced chips. Based on the discussion, what is a key limitation of this approach?",
+     "options": [
+      "It cannot retrieve chips already in the wild, and whether it actually stops diversion remains unproven",
+      "It automatically shuts down all foreign data centers using American chips",
+      "It bans all chip-making equipment exports permanently",
+      "It lowers the maximum civil penalty to discourage over-enforcement"
+     ],
+     "answer": 0,
+     "explain": "Sarah notes that if chips are already in the wild, location verification does not retrieve them, and Laura concludes whether the bill actually slows diversion is still an open question.",
+     "segment": "The US Senate Just Passed Sweeping AI Chip Export Controls, Setting Up House Vote"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-21_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-21_morning_0600.mp3",
    "title": "Morning - 21 Dec: A DeepMind researcher resigns over AI safety concerns",
