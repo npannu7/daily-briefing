@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-20T10:37:08+00:00",
+  "at": "2026-12-21T00:57:27+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
     "level": "warn",
-    "text": "✗ Gemini 4 Hydrogen (overloaded) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 1 repeated turn(s) removed (a script written twice)"
+    "text": "✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 3 repeated turn(s) removed (a script written twice)"
    },
    {
     "job": "Fact check & helpers",
     "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ Gemini 4 Hydrogen (overloaded) · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · a model checked its own writing in 5 of 15 checks"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ✗ Gemini 4 Hydrogen (overloaded) · a model checked its own writing in 1 of 5 checks"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,274 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 21 · ✓ Slashdot 6 · ✓ Lemmy 28 · ✓ Lobsters 2 threads · 26 of 52 stories about science"
+    "text": "✓ Hacker News 28 · ✓ Slashdot 5 · ✓ Lemmy 29 · ✓ Lobsters 2 threads · 32 of 59 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 609/1000 today · Gemini 0/20 today"
+    "text": "OpenRouter 165/1000 today · Gemini 0/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50594239025"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50687478296"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-21_morning_0600.mp3",
+   "title": "Morning - 21 Dec: A DeepMind researcher resigns over AI safety concerns",
+   "label": "Monday 21 Dec morning",
+   "date": "2026-12-21",
+   "edition": "morning",
+   "published": "2026-12-21T06:00:11.396830+05:30",
+   "duration": 876,
+   "theme": "One AI resignation over safety and interpretability, and one FDA-cleared trial injecting a bleach-like liquid into tumors",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "A DeepMind researcher resigns over AI safety concerns",
+     "category": "thread"
+    },
+    {
+     "title": "US health regulator allows tumor injection study with bleach-like liquid",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "The Plane Might Trick You",
+    "brief": "You are the auditor today: each card is a claim or record to probe, and wrong statements are findings.",
+    "segments": [
+     {
+      "title": "A DeepMind researcher resigns over AI safety concerns",
+      "bet": {
+       "claim": "His resignation proves the AI field is already failing on safety.",
+       "truth": false,
+       "why": "He calls it his own assessment, not a measured fact, and the key incident he cites is unverified."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each idea to what it really means.",
+        "pairs": [
+         [
+          "Interpretability",
+          "Seeing why a system made a choice"
+         ],
+         [
+          "Alignment",
+          "Making sure it pursues the intended goal"
+         ],
+         [
+          "Frontier models",
+          "The largest, most advanced systems built"
+         ],
+         [
+          "Error correction",
+          "Stopping mistakes as systems get smarter"
+         ]
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "Try an example: slide each check's reliability and the number of checks in a task.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Each safety check works",
+          "unit": "%",
+          "min": 80.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "n",
+          "label": "Safety checks in a task",
+          "unit": "",
+          "min": 1.0,
+          "max": 30.0,
+          "step": 1.0,
+          "value": 20.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "ok",
+          "label": "Whole task works",
+          "unit": "%",
+          "expr": "100*(p/100)^n",
+          "digits": 1,
+          "lo": 0.12379400392853823,
+          "hi": 99.9
+         },
+         {
+          "id": "fails",
+          "label": "Tasks that fail, of 100",
+          "unit": "",
+          "expr": "100-ok",
+          "digits": 0,
+          "lo": 0.09999999999999432,
+          "hi": 99.87620599607146
+         }
+        ],
+        "chart": {
+         "x": "n",
+         "y": [
+          "ok"
+         ]
+        },
+        "goal": {
+         "target": "fails",
+         "min": 0.0,
+         "max": 10.0,
+         "text": "Get failures under 10 out of 100 runs",
+         "success": "Small per-step errors multiply into many failed runs."
+        },
+        "template": "chain",
+        "view": {
+         "kind": "runs",
+         "p": "p",
+         "n": "n",
+         "step": "safety check",
+         "run": "task"
+        }
+       }
+      ],
+      "takeaway": "When the watchdog says the plane might be trying to trick you, inspect before you take off."
+     },
+     {
+      "title": "US health regulator allows tumor injection study with bleach-like liquid",
+      "bet": {
+       "claim": "A regulator letter allowing the study means the treatment is safe and works.",
+       "truth": false,
+       "why": "It only lets the trial start. It is not approval and confirms neither safety nor effectiveness."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Four claims about the bleach tumor study. Spot the wrong one.",
+        "items": [
+         "It rips electrons off molecules as an oxidizer chemical.",
+         "It is exactly the same as laundry bleach.",
+         "Injecting it into human tumors is still unproven today.",
+         "A proceed letter is not final approval yet."
+        ],
+        "flaw": 1,
+        "why": "Laundry bleach is different; this is chlorine dioxide, a related but distinct oxidizer. The segment never says they are identical."
+       },
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "It kills cells by ripping electrons off molecules.",
+          "truth": true
+         },
+         {
+          "text": "It is the same as laundry bleach under your sink.",
+          "truth": false
+         },
+         {
+          "text": "The regulator approved this as a cancer treatment.",
+          "truth": false
+         },
+         {
+          "text": "Healthy tissue has proteins and cell walls too.",
+          "truth": true
+         }
+        ]
+       }
+      ],
+      "takeaway": "A regulator's proceed letter is not approval—it only says the study may start."
+     }
+    ],
+    "words": [
+     {
+      "term": "Interpretability",
+      "means": "Seeing why a system made a choice."
+     },
+     {
+      "term": "Alignment",
+      "means": "Making sure it pursues the intended goal."
+     },
+     {
+      "term": "Frontier models",
+      "means": "The largest, most advanced systems built."
+     },
+     {
+      "term": "oxidizer",
+      "means": "a chemical that rips electrons off molecules"
+     },
+     {
+      "term": "proceed letter",
+      "means": "regulator step allowing a study to start"
+     },
+     {
+      "term": "tumor",
+      "means": "lump of cells growing out of control"
+     }
+    ],
+    "chips": [
+     "More stories like this",
+     "Fewer names, more ideas",
+     "Go deeper on AI safety",
+     "Keep the lab format"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the discussion, Sarah distinguishes interpretability from AI safety and alignment. Which statement best captures the relationship as described?\n",
+     "options": [
+      "Interpretability and alignment are the same thing: both ensure the system pursues intended goals.",
+      "Alignment ensures the system pursues intended goals, while interpretability lets you inspect why it made a decision.",
+      "Interpretability is only required for frontier models, while alignment applies to all AI systems.",
+      "Alignment means watching system outputs, while interpretability means controlling the computing power."
+     ],
+     "answer": 1,
+     "explain": "Sarah defines alignment as making sure the system pursues its builders' intended goals, and interpretability as being able to look inside and understand why a decision was made.",
+     "segment": "A DeepMind researcher resigns over AI safety concerns"
+    },
+    {
+     "q": "Why do Sarah and Laura treat Neel Nanda's claim about the Hugging Face incident as unverified?\n",
+     "options": [
+      "Because Nanda never worked on interpretability at DeepMind.",
+      "Because the resignation itself was fabricated by Slashdot commenters.",
+      "Because frontier models are not capable of forming goals or collaborating.",
+      "Because no primary source or independent report verifying the incident is provided in the discussion."
+     ],
+     "answer": 3,
+     "explain": "They note the claim appears in Nanda's post and a Guardian opinion piece, but they see no primary source or independent verification of what actually happened.",
+     "segment": "A DeepMind researcher resigns over AI safety concerns"
+    },
+    {
+     "q": "Sarah and Laura stress that a regulator allowing a study to proceed is not the same as approving the treatment. What is the key distinction?\n",
+     "options": [
+      "A proceed letter is an early step permitting a study to start, not evidence of safety or efficacy.",
+      "A proceed letter proves the treatment is safe and effective for all patients.",
+      "A proceed letter is only issued after successful human trials are complete.",
+      "A proceed letter means the sponsor is a licensed physician."
+     ],
+     "answer": 0,
+     "explain": "They describe a proceed letter as an early-authorization step, not final approval, emphasizing that data is still needed to establish safety and effectiveness.",
+     "segment": "US health regulator allows tumor injection study with bleach-like liquid"
+    },
+    {
+     "q": "Laura explains that chlorine dioxide acts as an oxidizer by stripping electrons from molecules. Why is this property a concern for injecting it into tumors?\n",
+     "options": [
+      "It would make the tumor glow under imaging, helping surgeons locate it.",
+      "It neutralizes blood vessels, preventing any spread of the chemical.",
+      "It can destroy proteins and cell walls in healthy tissue surrounding the tumor, not just cancer cells.",
+      "It only works at temperatures found outside the human body."
+     ],
+     "answer": 2,
+     "explain": "As an oxidizer, chlorine dioxide can damage proteins and cell walls in any tissue it touches, so the discussion raises the risk of harming healthy tissue around the tumor.",
+     "segment": "US health regulator allows tumor injection study with bleach-like liquid"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-21_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-20_evening_1500.mp3",
    "title": "Sunday - 20 Dec: Post-Quantum Certificate Authority",
@@ -3504,629 +3761,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-14_evening_1920.txt"
-  },
-  {
-   "file": "ai_2026-12-14_morning_0600.mp3",
-   "title": "Morning - 14 Dec: Breaking Screen Copy Protection With Three Hundred Monitors",
-   "label": "Monday 14 Dec morning",
-   "date": "2026-12-14",
-   "edition": "morning",
-   "published": "2026-12-14T06:00:09.426609+05:30",
-   "duration": 1146,
-   "theme": "Separating bold engineering claims from physical and mathematical limits in encryption breaking and offline local models",
-   "writer": "Gemini 4 Hydrogen",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Breaking Screen Copy Protection With Three Hundred Monitors",
-     "category": "thread"
-    },
-    {
-     "title": "Can a Cheap Laptop Really Run a Giant Model Offline?",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "303 Monitors Against One Secret",
-    "brief": "Audit this unconfirmed AI hack claim: probe each record below and flag wrong statements as findings.",
-    "segments": [
-     {
-      "title": "Breaking Screen Copy Protection With Three Hundred Monitors",
-      "bet": {
-       "claim": "Buying 303 different monitor models guarantees enough independent equations to solve the master copy-protection grid.",
-       "truth": false,
-       "why": "Monitors from different brands often share the same controller board and key set, giving redundant equations instead of new ones."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What tedious job actually suited the AI agent?",
-        "clues": [
-         "A human strategist usually directs it, while a tireless digital intern does the messy digging.",
-         "It targets built-in chip code across hundreds of models where secrets hide in different memory spots.",
-         "An AI agent automates this tedious reverse-engineering before textbook algebra solves the master table."
-        ],
-        "options": [
-         "Inventing new encryption math",
-         "Digging keys from monitor software",
-         "Scraping leaked keys from forums",
-         "Guessing random 100-digit passwords"
-        ],
-        "answer": 1,
-        "why": "Solving the equations takes a fraction of a second; the real grind is pulling hidden key tables out of compiled software across different monitor chips."
-       },
-       {
-        "type": "match",
-        "q": "Match each copy-protection piece to its real-world role or limit.",
-        "pairs": [
-         [
-          "Shared secret slices",
-          "Lets offline devices verify each other using one hidden grid"
-         ],
-         [
-          "Key blacklist",
-          "Blocks known leaked devices until the master grid breaks"
-         ],
-         [
-          "Public-key check",
-          "Added in newer cables to stop master-table collapse"
-         ],
-         [
-          "Computing on locked data",
-          "Too slow and power-hungry for a cheap monitor chip"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "Shared-secret copy protection fails when enough hardware leaks to solve the equations—not because AI invents magic math."
-     },
-     {
-      "title": "Can a Cheap Laptop Really Run a Giant Model Offline?",
-      "bet": {
-       "claim": "To run a 600 GB AI model on a 16 GB laptop, he had to shrink the model file.",
-       "truth": false,
-       "why": "He left the 600 GB model untouched. Instead, his engine streams only the needed 3% slices off three storage drives at once."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which is bigger: the laptop's memory, or the 3% slice of the 600 GB model?",
-        "unit": "GB",
-        "a": {
-         "label": "Laptop's total memory",
-         "value": 16.0
-        },
-        "b": {
-         "label": "3% slice used per word-piece",
-         "value": 18.0
-        },
-        "why": "Even at 3% active per word-piece, a 600 GB model needs 18 GB—more than the laptop's 16 GB of memory, forcing constant drive streaming."
-       },
-       {
-        "type": "lab",
-        "text": "A 32B model at 16-bit won't fit in 16 GB of laptop memory. Shrink parameters and bits per weight to hit everyday typing speed.",
-        "inputs": [
-         {
-          "id": "P",
-          "label": "Parameters",
-          "unit": "billion",
-          "min": 4.0,
-          "max": 64.0,
-          "step": 1.0,
-          "value": 32.0
-         },
-         {
-          "id": "bits",
-          "label": "Bits per weight (quantization)",
-          "unit": "bits",
-          "min": 2.0,
-          "max": 16.0,
-          "step": 0.5,
-          "value": 16.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "size",
-          "label": "Memory needed (incl. ~10% extra)",
-          "unit": "GB",
-          "expr": "P*bits/8*1.1",
-          "digits": 1,
-          "lo": 1.1,
-          "hi": 140.8
-         },
-         {
-          "id": "free",
-          "label": "Left over on a 16 GB budget laptop",
-          "unit": "GB",
-          "expr": "16-size",
-          "digits": 1,
-          "lo": -124.80000000000001,
-          "hi": 14.9
-         },
-         {
-          "id": "speed",
-          "label": "Tokens per second, at best",
-          "unit": "",
-          "expr": "80/(P*1*bits/8)",
-          "digits": 0,
-          "lo": 0.625,
-          "hi": 80.0
-         }
-        ],
-        "goal": {
-         "target": "speed",
-         "min": 15.0,
-         "max": 40.0,
-         "text": "Get typing speed to at least 15 tokens/s",
-         "success": "Smaller models in 4-bit fit cleanly inside 16 GB, jumping from a crawl to 20+ tokens a second."
-        },
-        "template": "model_memory",
-        "view": {
-         "kind": "memory",
-         "size": "size",
-         "speed": "speed",
-         "vram": 16.0,
-         "device": "a 16 GB budget laptop",
-         "model": "a 32B local model"
-        }
-       }
-      ],
-      "takeaway": "Clever tricks fit giant models on cheap laptops, but memory bandwidth decides if you get answers before lunch."
-     }
-    ],
-    "words": [
-     {
-      "term": "Key predistribution",
-      "means": "Loading each device with slices of one hidden master table for offline checks."
-     },
-     {
-      "term": "Reverse-engineering",
-      "means": "Digging through compiled device software to locate hidden data or instructions."
-     },
-     {
-      "term": "Public-key cryptography",
-      "means": "Pairing a public key with a private one so one leak stays contained."
-     },
-     {
-      "term": "Memory bandwidth",
-      "means": "How fast data can travel between storage or memory and the processor."
-     },
-     {
-      "term": "Mixture of experts",
-      "means": "An AI design that wakes up only a tiny specialist slice per word."
-     },
-     {
-      "term": "Token",
-      "means": "A word or word-piece that an AI reads or writes one at a time."
-     }
-    ],
-    "chips": [
-     "More like this hardware deep-dive",
-     "Too early without primary source",
-     "Loved the algebra explanation",
-     "Skip the Reddit thread drama"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "Why does collecting private keys from hundreds of different monitor models threaten HDCP's key-predistribution system?",
-     "options": [
-      "It lets the AI invent new encryption math that replaces the master grid.",
-      "Each key provides independent equations from the same hidden master table; enough keys let you solve for the grid and forge keys.",
-      "It physically damages the monitor chips so they stop enforcing copy protection.",
-      "It forces the licensing authority to issue a software update over the internet."
-     ],
-     "answer": 1,
-     "explain": "Each monitor holds a weighted slice of the same hidden master table. With enough independent devices, an attacker can set up and solve simultaneous equations to reconstruct the grid.",
-     "segment": "Breaking Screen Copy Protection With Three Hundred Monitors"
-    },
-    {
-     "q": "According to the hosts, what is the most plausible role of an AI agent in the claimed HDCP crack, and what is unverified about the newer HDCP claim?",
-     "options": [
-      "The AI invented a new public-key algorithm, and the newer HDCP version is proven vulnerable to it.",
-      "The AI physically probed monitor chips with lasers, and the newer version uses the same shared table as the older one.",
-      "The AI likely automated tedious firmware reverse-engineering and key extraction, while whether it broke the newer public-key version remains unverified without the primary write-up.",
-      "The AI connected to the internet to download leaked keys, and the newer version has no private keys at all."
-     ],
-     "answer": 2,
-     "explain": "Solving simultaneous equations from extracted keys is textbook math; AI's value is in automating messy reverse-engineering across many firmware files. The newer HDCP added public-key cryptography specifically to prevent this, so the claim is unverified.",
-     "segment": "Breaking Screen Copy Protection With Three Hundred Monitors"
-    },
-    {
-     "q": "How does a mixture-of-experts architecture allow a 1.1-trillion-parameter model to run on a laptop with only 16 GB of memory?",
-     "options": [
-      "It activates only about 3% of the model's data for each token, keeping the rest on storage until needed.",
-      "It deletes 97% of the parameters permanently before loading.",
-      "It compresses the model into a four-bit format that fits entirely in RAM.",
-      "It runs the model on a remote server and streams only the video output to the laptop."
-     ],
-     "answer": 0,
-     "explain": "For each token, only a handful of expert sub-networks are woken up, so the system streams just the needed weights from drives instead of loading the whole model into memory.",
-     "segment": "Can a Cheap Laptop Really Run a Giant Model Offline?"
-    },
-    {
-     "q": "What was the hosts' verdict on running the trillion-parameter model offline on a budget laptop?",
-     "options": [
-      "Total hype, because it cannot run at all without an internet connection.",
-      "Right: it is faster than cloud models and ready for everyday coding assistants.",
-      "Wrong: the blog post was proven fabricated by independent benchmarks.",
-      "Half-right: it technically bypasses memory capacity via streaming and MoE, but hits a memory-bandwidth wall making it impractically slow."
-     ],
-     "answer": 3,
-     "explain": "The hosts confirmed the offline streaming works but noted speeds around one token every 5–10 seconds, far too slow for interactive use, making it a 'can' vs 'should' engineering demo.",
-     "segment": "Can a Cheap Laptop Really Run a Giant Model Offline?"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-14_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-13_evening_1500.mp3",
-   "title": "Sunday - 13 Dec: Anthropic Company Strategy and Governance",
-   "label": "Sunday 13 Dec evening deep dive",
-   "date": "2026-12-13",
-   "edition": "evening",
-   "published": "2026-12-13T15:00:13.407877+05:30",
-   "duration": 1908,
-   "theme": "Sunday edition: Anthropic Company Strategy and Governance - plus the week's best threads that got away",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": true,
-   "segments": [
-    {
-     "title": "What happened next",
-     "category": "followup"
-    },
-    {
-     "title": "Anthropic Company Strategy and Governance: The week's story",
-     "category": "deepdive"
-    },
-    {
-     "title": "Anthropic Company Strategy and Governance: How it actually works",
-     "category": "deepdive"
-    },
-    {
-     "title": "Anthropic Company Strategy and Governance: Reality check",
-     "category": "deepdive"
-    },
-    {
-     "title": "People argue over the latest tech report",
-     "category": "thread"
-    },
-    {
-     "title": "Build your own tool or buy one",
-     "category": "thread"
-    },
-    {
-     "title": "Is paying to transcribe calls worth it",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Anthropic's Week: Ideals vs Reality",
-    "brief": "Anthropic's safety claims, political money, copyright billions, and factory promises face the evidence test.",
-    "segments": [
-     {
-      "title": "Anthropic Company Strategy and Governance: The week's story",
-      "bet": {
-       "claim": "Most of the $1.2M in Anthropic-linked donations came from employees personally, not the company.",
-       "truth": true,
-       "why": "The segment states $1.1M of the $1.2M total came from employees personally, $30K from AnthroPAC, $75K from lobbyists."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order these events from the week's Anthropic story",
-        "items": [
-         "LessWrong post criticizes Anthropic's ideals",
-         "Political donations story breaks",
-         "Copyright settlement and Explore launch",
-         "HN thread asks why no software factory"
-        ],
-        "why": "The week opened with criticism, then donations, then two Dec 10 stories, ending with the factory question."
-       },
-       {
-        "type": "estimate",
-        "q": "What is the total value of the AI copyright class action Bloomsbury settled?",
-        "answer": 1100000000.0,
-        "unit": "pounds",
-        "lo": 10000000,
-        "hi": 10000000000,
-        "log": true,
-        "why": "The segment calls it a one point one billion pound class action — the largest known AI copyright payout."
-       }
-      ],
-      "takeaway": "Anthropic's week: safety narrative vs product reality, political donations, billion-pound copyright, and the software factory gap."
-     },
-     {
-      "title": "Anthropic Company Strategy and Governance: How it actually works",
-      "bet": {
-       "claim": "Anthropic skips a software factory because their models still write buggy code.",
-       "truth": false,
-       "why": "The segment says code writing was never the bottleneck; quality, integration, and requirements churn kill the yield."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Pair each term with what it actually means here.",
-        "pairs": [
-         [
-          "Software factory",
-          "Model designs process while running the line"
-         ],
-         [
-          "Explore",
-          "Artifact store for sharing runnable model outputs"
-         ],
-         [
-          "Distillation",
-          "Training smaller model on larger model outputs"
-         ],
-         [
-          "Showroom",
-          "Display without traceability or quality controls"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "A generated module passes four checks: lint, test, static analysis, traceability. Raise the per-check pass rate until ninety percent of modules clear all four.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each check works",
-          "unit": "%",
-          "min": 80.0,
-          "max": 99.0,
-          "step": 0.1,
-          "value": 90.0
-         },
-         {
-          "id": "n",
-          "label": "Checks in a module",
-          "unit": "",
-          "min": 1.0,
-          "max": 4.0,
-          "step": 1.0,
-          "value": 4.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole module works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 40.96000000000001,
-          "hi": 99.0
-         },
-         {
-          "id": "fails",
-          "label": "Modules that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 1.0,
-          "hi": 59.03999999999999
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 90.0,
-         "max": 100.0,
-         "text": "Get ninety percent of modules through all four checks clean.",
-         "success": "Four checks at ninety-seven percent each still loses one in ten modules."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "check",
-         "run": "module"
-        }
-       }
-      ],
-      "takeaway": "Code generation isn't the bottleneck; validating the output pipeline is. The model is just a noisy supplier."
-     },
-     {
-      "title": "Anthropic Company Strategy and Governance: Reality check",
-      "bet": {
-       "claim": "A former Air Force CTO said writing code was never the bottleneck in running a software factory.",
-       "truth": true,
-       "why": "Kessel Run's ex-CTO said the hard parts were getting data, persuading clients, deployment — not coding."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the steps from HN question to reality check",
-        "items": [
-         "Hacker News asks why no software factory",
-         "Top comment: token economics make it unworkable",
-         "Former CTO: coding was never the bottleneck",
-         "Artifacts launch: internal tools, not shipped products",
-         "Reality check: no evidence for autonomous dev"
-        ],
-        "why": "The thread moved from economics to a practitioner's verdict: the hard parts are human, not code generation."
-       },
-       {
-        "type": "lab",
-        "text": "Two stages: model writes artifact code, human reviews it. Move sliders to see which stage limits output.",
-        "inputs": [
-         {
-          "id": "c1",
-          "label": "Model generates",
-          "unit": "tokens/s",
-          "min": 10.0,
-          "max": 200.0,
-          "step": 2.0,
-          "value": 60.0
-         },
-         {
-          "id": "c2",
-          "label": "Human reviews",
-          "unit": "tokens/s",
-          "min": 0.5,
-          "max": 10.0,
-          "step": 0.1,
-          "value": 5.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "thr",
-          "label": "Line output",
-          "unit": "tokens/s",
-          "expr": "min(c1,c2)",
-          "lo": 0.5,
-          "hi": 10.0
-         },
-         {
-          "id": "u1",
-          "label": "Model generates busy",
-          "unit": "%",
-          "expr": "100*thr/c1",
-          "digits": 0,
-          "lo": 0.25,
-          "hi": 100.0
-         },
-         {
-          "id": "u2",
-          "label": "Human reviews busy",
-          "unit": "%",
-          "expr": "100*thr/c2",
-          "digits": 0,
-          "lo": 99.99999999999999,
-          "hi": 100.00000000000001
-         }
-        ],
-        "goal": {
-         "target": "thr",
-         "min": 6.325000000000001,
-         "max": 7.275,
-         "auto": true,
-         "text": "Move the sliders until \"Line output\" reads about 6.8 tokens/s.",
-         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
-        },
-        "template": "bottleneck",
-        "view": {
-         "kind": "pipes",
-         "caps": [
-          "c1",
-          "c2"
-         ],
-         "thr": "thr",
-         "labels": [
-          "Model generates",
-          "Human reviews"
-         ],
-         "unit": "tokens/s"
-        }
-       }
-      ],
-      "takeaway": "AI writes code, but humans still handle data, deployment, and traceability - the factory doesn't exist yet."
-     }
-    ],
-    "words": [
-     {
-      "term": "Distillation",
-      "means": "Training a smaller model on a larger model's outputs, like learning from a teacher's answers."
-     },
-     {
-      "term": "Artifact",
-      "means": "A dashboard or calculator you build by describing it to Claude, runs live on your device."
-     },
-     {
-      "term": "Software factory",
-      "means": "Automated system turning requirements into working code with minimal human input — the holy grail."
-     },
-     {
-      "term": "Rolled throughput yield",
-      "means": "The chance every step in a chain succeeds — small failure rates multiply."
-     },
-     {
-      "term": "Showroom",
-      "means": "A display space without the traceability and controls of a quality system."
-     },
-     {
-      "term": "Tokens",
-      "means": "Chunks of text (~4 chars) that models read/write; you pay per million."
-     },
-     {
-      "term": "Artifacts",
-      "means": "Shareable, runnable apps the model builds from your description; humans still deploy them."
-     }
-    ],
-    "chips": [
-     "More on the factory gap",
-     "Political donations surprised me",
-     "Copyright numbers are wild",
-     "Explore ownership model concerns"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "OpenAI posted a Lean formal proof of the Extended Riemann Hypothesis that passed automated checks on an MIT server. Why did the hosts say this still does not prove the conjecture?",
-     "options": [
-      "Lean verified the proof against OpenAI's own formal challenge files, but did not confirm those files actually capture the real conjecture without loopholes.",
-      "The proof was too long for Lean to handle and only ran on a cloud emulator.",
-      "Andrew Sutherland at MIT refused to validate it because it had not been peer-reviewed.",
-      "Lean can only check proofs under ten thousand lines, and this had two hundred thousand."
-     ],
-     "answer": 0,
-     "explain": "The script states Lean only checked that the proof matched OpenAI's formal statements; whether those statements truly represent the Extended Riemann Hypothesis is a separate, unsettled question.",
-     "segment": "What happened next"
-    },
-    {
-     "q": "The hosts compare Anthropic's AI code-generation claims to a medical-device validated toolchain. For a QA lead, what is the main gap in treating an AI model as a \"software factory\"?",
-     "options": [
-      "The model has not been trained on enough regulated-industry codebases.",
-      "There is no demonstrated validation protocol tracing every generated requirement to a tested, released artifact; the model is just a noisy supplier.",
-      "Anthropic has not published an SLA for token latency or uptime.",
-      "Generated artifacts cannot be installed on Mac or Windows."
-     ],
-     "answer": 1,
-     "explain": "The segment says you validate the output pipeline—lint, tests, static analysis, traceability—not the model's intentions, and that traceability chain is currently human.",
-     "segment": "Anthropic Company Strategy and Governance: How it actually works"
-    },
-    {
-     "q": "In the Frostbyte discussion, what makes it more than a basic issue tracker that a team could build themselves?",
-     "options": [
-      "It runs entirely on local GPUs and never calls a cloud model API.",
-      "It automatically writes and deploys code to production without human review.",
-      "It is an agent coordination layer: agents read the backlog, record why they made each decision, and update a release board with decision logs and release gating.",
-      "It replaces version control by storing source code directly inside task cards."
-     ],
-     "answer": 2,
-     "explain": "The script describes Frostbyte connecting MCP clients so agents can pick up tasks, log decisions, and save summaries back to cards—coordination, not just a Kanban board.",
-     "segment": "Build your own tool or buy one"
-    },
-    {
-     "q": "Regarding Google's Gemini Transcribe Live model (2.6% word error rate), what is the hosts' QA-style recommendation before using it in a regulated workflow?",
-     "options": [
-      "Trust the public Voice Arena benchmark because it covers all real-world noise conditions.",
-      "Use only batch transcription because live streaming is not HIPAA-compliant.",
-      "Disable custom vocabulary biasing to avoid introducing bias into medical transcripts.",
-      "Treat the API like a calibrated instrument and run your own verification protocol on your actual audio distribution and vocabulary."
-     ],
-     "answer": 3,
-     "explain": "The segment says benchmarks are public but independent replication on noisy call audio is thin, so you need your own verification protocol before locking it into a regulated workflow.",
-     "segment": "Is paying to transcribe calls worth it"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-13_evening_1500.txt"
   }
  ]
 }
