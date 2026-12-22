@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-22T01:04:15+00:00",
-  "level": "ok",
-  "summary": "All working",
+  "at": "2026-12-22T10:06:19+00:00",
+  "level": "warn",
+  "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
-    "level": "ok",
-    "text": "✓ Gemini 4 Hydrogen · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
+    "level": "warn",
+    "text": "✗ Gemini 4 Hydrogen (overloaded) · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 1 repeated turn(s) removed (a script written twice)"
    },
    {
     "job": "Fact check & helpers",
-    "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✓ Gemini 4 Hydrogen · every check by a different model (5)"
+    "level": "warn",
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · a model checked its own writing in 2 of 5 checks"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,210 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 31 · ✓ Slashdot 10 · ✓ Lemmy 27 · ✗ Lobsters 0 threads · 25 of 63 stories about science"
+    "text": "✓ Hacker News 35 · ✓ Slashdot 9 · ✓ Lemmy 29 · ✗ Lobsters 0 threads · 28 of 65 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 169/1000 today · Gemini 5/20 today"
+    "text": "OpenRouter 346/1000 today · Gemini 1/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/50911497878"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51000672927"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-22_evening_1500.mp3",
+   "title": "Evening - 22 Dec: Smarter Models, Shorter Leash",
+   "label": "Tuesday 22 Dec evening",
+   "date": "2026-12-22",
+   "edition": "evening",
+   "published": "2026-12-22T15:00:08.698630+05:30",
+   "duration": 862,
+   "theme": "Anthropic's new models arrive with restrictions that split the community, and SpaceX tries to catch both stages of Starship",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Smarter Models, Shorter Leash",
+     "category": "thread"
+    },
+    {
+     "title": "Catching the Whole Rocket",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Smarter Models, Shorter Leash",
+    "brief": "He is trading on evidence today: he stakes points on what will hold up.",
+    "segments": [
+     {
+      "title": "Smarter Models, Shorter Leash",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each idea to what it actually does.",
+        "pairs": [
+         [
+          "Policy layer",
+          "Checks prompts at the door before the model sees them"
+         ],
+         [
+          "Zero-knowledge proof",
+          "Prove a rule was followed without showing the secret"
+         ],
+         [
+          "Intelligence explosion",
+          "AI designing smarter AI in a never-ending loop"
+         ],
+         [
+          "Verification program",
+          "Way for security teams to apply for exemptions"
+         ]
+        ]
+       },
+       {
+        "type": "clues",
+        "q": "What is Anthropic trying to prevent?",
+        "clues": [
+         "Each new version helps build the next one.",
+         "AI finding algorithms that make AI more powerful.",
+         "Anthropic used the phrase intelligence explosion."
+        ],
+        "options": [
+         "Intelligence explosion",
+         "Policy layer",
+         "Zero-knowledge proof",
+         "Verification program"
+        ],
+        "answer": 0,
+        "why": "The segment links blocking AI research to fears of an intelligence explosion—a loop where AI designs its own successor."
+       }
+      ],
+      "takeaway": "The same model can be a tool or a gatekeeper, depending on who holds the key."
+     },
+     {
+      "title": "Catching the Whole Rocket",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "The ship returns at orbital velocity.",
+          "truth": true
+         },
+         {
+          "text": "A caught booster can fly again immediately.",
+          "truth": false
+         },
+         {
+          "text": "The booster lands on its own legs.",
+          "truth": false
+         },
+         {
+          "text": "Reentry heat comes from air compressing ahead.",
+          "truth": true
+         },
+         {
+          "text": "Both stages were caught on this flight.",
+          "truth": false
+         }
+        ]
+       }
+      ],
+      "takeaway": "Catching the rocket is the easy part; proving rapid turnaround and reflight is where real engineering begins."
+     }
+    ],
+    "words": [
+     {
+      "term": "Policy layer",
+      "means": "A gate between user and model that can block or refuse responses."
+     },
+     {
+      "term": "Zero-knowledge proof",
+      "means": "Proving you followed a rule without revealing the secret itself."
+     },
+     {
+      "term": "Intelligence explosion",
+      "means": "A loop where AI helps design an even more powerful successor."
+     },
+     {
+      "term": "Orbital velocity",
+      "means": "Speed fast enough to keep falling around Earth instead of hitting it."
+     },
+     {
+      "term": "Reentry",
+      "means": "Coming back through the atmosphere, where air compresses and creates intense heat."
+     },
+     {
+      "term": "Heat shield",
+      "means": "Protective layer that stops a vehicle burning up during reentry."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many names",
+     "Go deeper on crypto",
+     "Less forum chatter"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In Anthropic's described setup, what is the key distinction between the model's internal training changes and the policy layer that sits between the user and the model?",
+     "options": [
+      "Both the training changes and the policy layer are embedded directly inside the model weights, with no external component.",
+      "The policy layer is inside the model weights, while the training changes are an external guard that checks credentials.",
+      "The training changes are part of the model itself and limit what it knows, while the policy layer is an external gate that can refuse or block responses.",
+      "The training changes apply only to security researchers, while the policy layer applies to all users."
+     ],
+     "answer": 2,
+     "explain": "Sarah explains that training changes are part of the model itself, while a policy layer acts like a guard at a door checking credentials before letting prompts through.",
+     "segment": "Smarter Models, Shorter Leash"
+    },
+    {
+     "q": "According to the discussion, what does Anthropic's proposed cryptographic enforcement (e.g., FlashProve) actually verify, and what does it not verify?",
+     "options": [
+      "It proves the model weights are cryptographically signed and cannot be altered by anyone, including Anthropic.",
+      "It verifies that safety checks ran and which model is running, but does not prove the checks actually worked or prevent a back-room model.",
+      "It verifies user identity and blocks all unauthorized prompts at the weight level before inference.",
+      "It verifies that the model has completed pretraining and is cleared for public release."
+     ],
+     "answer": 1,
+     "explain": "Sarah notes FlashProve uses zero-knowledge proofs to show rules were followed without revealing secrets, but the blog is careful to say this proves checks ran, not that they worked.",
+     "segment": "Smarter Models, Shorter Leash"
+    },
+    {
+     "q": "Why is catching the upper-stage ship harder than catching the lower-stage booster, according to the script?",
+     "options": [
+      "The ship is heavier and cannot relight its engines, while the booster can.",
+      "The ship does not use steering fins, while the booster relies on them exclusively.",
+      "The ship is caught by a drone ship at sea, while the booster is caught by the tower arms.",
+      "The ship returns at orbital velocity and must survive intense reentry heating before aiming at the tower, while the booster does a controlled descent from lower altitude."
+     ],
+     "answer": 3,
+     "explain": "Laura explains the ship comes back at orbital velocity, needs a heat shield and precise reentry path, whereas the booster does a controlled descent with engines relighting and steering fins adjusting.",
+     "segment": "Catching the Whole Rocket"
+    },
+    {
+     "q": "Why does Sarah say the claim of rapid reusability is still unproven even if the lower-stage catch succeeded?",
+     "options": [
+      "Catching a stage is not the same as demonstrating it passes inspections and can be flown again quickly; there is no evidence of a second flight of the same hardware.",
+      "The booster was damaged beyond repair during the catch and cannot be reflown.",
+      "The FAA has not yet issued a license for reflight of caught hardware.",
+      "The tower arms cannot support the weight of a stage for a second launch."
+     ],
+     "answer": 0,
+     "explain": "Sarah emphasizes that catching is a milestone, but reusability requires evidence the hardware can be checked and reflown quickly; the sources show only a single maneuver, not turnaround.",
+     "segment": "Catching the Whole Rocket"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-22_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-22_morning_0600.mp3",
    "title": "Morning - 22 Dec: When an Experimental AI Model Drifts Off Its Goal",
@@ -3763,202 +3956,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-15_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-15_morning_0600.mp3",
-   "title": "Morning - 15 Dec: Testing a Fast New Open Model Against the Hype",
-   "label": "Tuesday 15 Dec morning",
-   "date": "2026-12-15",
-   "edition": "morning",
-   "published": "2026-12-15T06:00:12.612068+05:30",
-   "duration": 1027,
-   "theme": "Measuring big claims in artificial intelligence—from a fast new open model to the sheer volume of machine-written text.",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Testing a Fast New Open Model Against the Hype",
-     "category": "thread"
-    },
-    {
-     "title": "Writing an Entire Public Internet Every Fifteen Days",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Auditing DeepSeek's Flashy New Model",
-    "brief": "You're auditing the launch claims: probe each card for findings.",
-    "segments": [
-     {
-      "title": "Testing a Fast New Open Model Against the Hype",
-      "bet": {
-       "claim": "DeepSeek Flash v4.1 runs on a 64 GB Mac Mini at 4-bit quantization",
-       "truth": false,
-       "why": "Rumored 500B parameters need ~250 GB VRAM at 4-bit; 64 GB falls far short."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many tokens did the API marketplace serve in the first few hours?",
-        "answer": 400000000000.0,
-        "unit": "tokens",
-        "lo": 10000000000,
-        "hi": 1000000000000,
-        "log": true,
-        "why": "Commenters reported 400 billion tokens served via API in the first few hours after release."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Parallel tool calling lets the model read three files at once instead of waiting.",
-          "truth": true
-         },
-         {
-          "text": "Flash in the name means the model is small enough to run on a laptop.",
-          "truth": false
-         },
-         {
-          "text": "The 61.1% Terminal-Bench score directly improves on the previous 42.3% result.",
-          "truth": false
-         },
-         {
-          "text": "DeepSeek leads GPT-6.2 Sol on SWE-sweep at 13.1% versus 11.6%.",
-          "truth": true
-         },
-         {
-          "text": "API input and output tokens cost the same per million.",
-          "truth": false
-         }
-        ]
-       }
-      ],
-      "takeaway": "DeepSeek Flash v4.1 advances coding agents with open weights and parallel tools, but 500B params demand serious hardware."
-     },
-     {
-      "title": "Writing an Entire Public Internet Every Fifteen Days",
-      "bet": {
-       "claim": "LLM output tokens in 2026 surpassed the entire private human text stock by late summer.",
-       "truth": true,
-       "why": "15 quadrillion output tokens vs 8.1 quadrillion private human tokens; models passed the total in months."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which is bigger: all LLM output tokens in 2026, or the entire accumulated human digital text stock?",
-        "unit": "quadrillion tokens",
-        "a": {
-         "label": "2026 LLM output",
-         "value": 15.0
-        },
-        "b": {
-         "label": "All human digital text",
-         "value": 8.7
-        },
-        "why": "Models in one year produced nearly double the tokens humans accumulated over decades of digital history."
-       },
-       {
-        "type": "estimate",
-        "q": "How many quadrillion tokens make up the indexed public web, the baseline for the 'every 15 days' claim?",
-        "answer": 0.6,
-        "unit": "quadrillion toke",
-        "lo": 0.22,
-        "hi": 11,
-        "log": true,
-        "why": "The curated, crawlable web holds 0.6 quadrillion tokens — models now match this every two weeks."
-       }
-      ],
-      "takeaway": "One year of model output exceeds all human digital text ever, but redundancy and privacy make the comparison misleading."
-     }
-    ],
-    "words": [
-     {
-      "term": "Parallel tool calling",
-      "means": "Model fires several independent tools at once, cutting wait time between calls."
-     },
-     {
-      "term": "KV cache",
-      "means": "Temporary memory storing attention states so the model doesn't recompute them."
-     },
-     {
-      "term": "Quantization",
-      "means": "Compressing weights from 16 bits to 4 or 8 bits to save memory."
-     },
-     {
-      "term": "Output tokens",
-      "means": "The actual text a model generates, not the prompt you gave it."
-     },
-     {
-      "term": "Indexed public web",
-      "means": "Text on public websites a search engine can find and read."
-     },
-     {
-      "term": "Reasoning tokens",
-      "means": "Internal 'thinking' steps a model produces before giving its final answer."
-     }
-    ],
-    "chips": [
-     "Surprising hardware reality check",
-     "Parallel tools insight was sharp",
-     "Benchmark nuances well explained",
-     "More on local inference please"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "Why can't DeepSeek's Terminal-Bench 4.0 score (42.3) be directly compared to its 4.1 score (61.1)?",
-     "options": [
-      "The newer model used four-bit quantization while the older used eight-bit.",
-      "They are results from different test versions, so they are not apples-to-apples.",
-      "The 4.1 score was measured on a Mac Mini, while 4.0 used a GPU cluster.",
-      "The 4.0 benchmark included internet access, while 4.1 was offline."
-     ],
-     "answer": 1,
-     "explain": "Laura notes the changelog lists different benchmark versions (4.0 vs 4.1), so the score jump partly reflects a changed test, not just model improvement.",
-     "segment": "Testing a Fast New Open Model Against the Hype"
-    },
-    {
-     "q": "Laura tells someone in validation that the model should be treated as a specific configuration rather than a generic part number. Why?",
-     "options": [
-      "The open license prohibits use in regulated medical-device software.",
-      "Benchmark scores on Terminal-Bench are not externally verified.",
-      "The model's parameter count is officially undisclosed.",
-      "Inference depends on the combined stack of weights, quantization, and hardware, so you must qualify that whole deployment."
-     ],
-     "answer": 3,
-     "explain": "She says open weights let you run your own test protocol, but the hardware barrier means you are validating model + quantization + hardware together, not the weights alone.",
-     "segment": "Testing a Fast New Open Model Against the Hype"
-    },
-    {
-     "q": "The episode assesses the claim \"AI writes the equivalent of the public internet every fifteen days\" as only half-right. What is the main reason?",
-     "options": [
-      "The public web is actually sixteen times larger than the paper estimates.",
-      "The calculation excludes reasoning tokens and tool-call outputs.",
-      "Token count measures raw output volume, not necessarily unique or comparable information content.",
-      "Most model output is published on Stack Overflow and blogs within hours."
-     ],
-     "answer": 2,
-     "explain": "Sarah says \"equivalent\" implies comparable information content, but the figure is just a raw token count inflated by verbosity and near-duplicate outputs.",
-     "segment": "Writing an Entire Public Internet Every Fifteen Days"
-    },
-    {
-     "q": "What asymmetry does the episode identify in comparing LLM output to the indexed public web?",
-     "options": [
-      "It counts all machine output, including ephemeral and private tokens, against only the crawlable subset of human text.",
-      "Human text is deduplicated while model output is counted once per unique prompt.",
-      "The public web total includes private emails and enterprise files.",
-      "Model output tokens are priced higher than human-generated tokens."
-     ],
-     "answer": 0,
-     "explain": "Laura explains the claim compares exhaustive machine output capture against a searchable subset of human output, with no deduplication on either side.",
-     "segment": "Writing an Entire Public Internet Every Fifteen Days"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-15_morning_0600.txt"
   }
  ]
 }

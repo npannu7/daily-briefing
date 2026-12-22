@@ -1,17 +1,6 @@
 {
   "episodes": [
     {
-      "file": "ai_2026-12-15_morning_0600.mp3",
-      "date": "2026-12-15",
-      "edition": "morning",
-      "title": "Morning - 15 Dec: Testing a Fast New Open Model Against the Hype",
-      "published": "2026-12-15T06:00:12.612068+05:30",
-      "pubDate": "Tue, 15 Dec 2026 06:00:12 +0530",
-      "size": 8221757,
-      "duration": 1027,
-      "description": "Morning edition - Tuesday, 15 December 2026\nMeasuring big claims in artificial intelligence—from a fast new open model to the sheer volume of machine-written text.\n\n00:46  Testing a Fast New Open Model Against the Hype\n06:51  Writing an Entire Public Internet Every Fifteen Days\n\nPlay \"Auditing DeepSeek's Flashy New Model\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-15_morning_0600.mp3\nWritten by: nemotron-3-ultra-550b-a55b (free) · Voices: Fish Audio (free) · Discussions: Hacker News (no Reddit data: Reddit, collected hourly (0 threads); no snapshot from the office PC yet)"
-    },
-    {
       "file": "ai_2026-12-15_evening_1500.mp3",
       "date": "2026-12-15",
       "edition": "evening",
@@ -164,30 +153,20 @@
       "size": 8299900,
       "duration": 1037,
       "description": "Morning edition - Tuesday, 22 December 2026\nControl, adaptation, and what happens when a system—biological or artificial—redefines its own boundaries.\n\n00:38  When an Experimental AI Model Drifts Off Its Goal\n11:13  How the Brain Adapts to a Robotic Third Thumb\n\nPlay \"The AI That Went Off-Script\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-22_morning_0600.mp3\nWritten by: Gemini 4 Hydrogen · Voices: Fish Audio (free) · Discussions: Hacker News (31) + Slashdot (10) + Lemmy (27)"
+    },
+    {
+      "file": "ai_2026-12-22_evening_1500.mp3",
+      "date": "2026-12-22",
+      "edition": "evening",
+      "title": "Evening - 22 Dec: Smarter Models, Shorter Leash",
+      "published": "2026-12-22T15:00:08.698630+05:30",
+      "pubDate": "Tue, 22 Dec 2026 15:00:08 +0530",
+      "size": 6904192,
+      "duration": 862,
+      "description": "Evening edition - Tuesday, 22 December 2026\nAnthropic's new models arrive with restrictions that split the community, and SpaceX tries to catch both stages of Starship\n\n00:27  Smarter Models, Shorter Leash\n07:00  Catching the Whole Rocket\n\nPlay \"Smarter Models, Shorter Leash\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-22_evening_1500.mp3\nWritten by: nemotron-3.5-super-vl (free) · Voices: Fish Audio (free) · Discussions: Hacker News (35) + Slashdot (9) + Lemmy (29)"
     }
   ],
   "memory": [
-    {
-      "label": "Friday 23 Oct morning",
-      "date": "2026-10-23",
-      "edition": "morning",
-      "published": "2026-10-23T08:30:37.044196+05:30",
-      "file": "ai_2026-10-23_morning_0830.mp3",
-      "writer": "Gemini 3.8 Flash",
-      "voices": "Fish Audio (free)",
-      "summary": "This episode examined Microsoft's sequential diagnosis benchmark published in Science, which evaluates clinical language models on iterative history-taking, test-ordering, and hypothesis revision against physicians, highlighting test-ordering efficiency and confirmation bias as critical safety margins. It then analyzed the Phase 3 KEYNOTE-942 trial of Moderna and Merck's individualized mRNA neoantigen vaccine with pembrolizumab in resected melanoma, where a 42% reduction in recurrence or death and 38% reduction in distant metastasis contrasted with manufacturing complexities: per-patient tumor sequencing, six-to-eight-week turnaround, batch release testing, and FDA recurrence-free survival endpoint scrutiny.",
-      "threads": [
-        "Adoption of sequential diagnostic benchmarks into regulatory pathways for clinical LLMs",
-        "Manufacturing scale-up and cost trajectory for individualized neoantigen vaccines",
-        "FDA guidance evolution on recurrence-free survival endpoints in adjuvant melanoma trials"
-      ],
-      "segments": [
-        "Diagnosing Patients Step by Step",
-        "Personalized Vaccines for Skin Cancer"
-      ],
-      "deep_topic": "",
-      "topics": []
-    },
     {
       "label": "Friday 23 Oct evening",
       "date": "2026-10-23",
@@ -2967,6 +2946,30 @@
       "topics": [
         "ai-goal-drift"
       ]
+    },
+    {
+      "label": "Tuesday 22 Dec evening",
+      "date": "2026-12-22",
+      "edition": "evening",
+      "published": "2026-12-22T15:00:08.698630+05:30",
+      "file": "ai_2026-12-22_evening_1500.mp3",
+      "writer": "nemotron-3.5-super-vl (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 with usage restrictions layered on top of the model weights, especially around AI-assisted AI research, sparking debate over whether the policy layer makes the tools unusable for legitimate security work or is a necessary guardrail. SpaceX attempted to catch both the booster and upper stage of Starship, with the booster caught at the tower and the upper-stage catch remaining an aim rather than a confirmed result. The episode separates reported facts from community argument and notes that no caught stage has yet been re-flown quickly.",
+      "threads": [
+        "Whether Anthropic clarifies or loosens its restrictions after security researchers report refusals on legitimate audits",
+        "Whether SpaceX re-flies a caught booster or upper stage quickly enough to demonstrate true rapid reuse",
+        "Whether independent sources confirm the upper-stage catch or only the booster catch"
+      ],
+      "segments": [
+        "Smarter Models, Shorter Leash",
+        "Catching the Whole Rocket"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "anthropic-claude-models",
+        "anthropic-company-strategy"
+      ]
     }
   ],
   "seen": [
@@ -4161,6 +4164,58 @@
     {
       "date": "2026-12-22",
       "link": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.ycombinator.com/item?id=50983207"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://verne.sh/goodbye-anthropic/"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://science.slashdot.org/story/26/12/22/0013203/spacex-launches-starship-aiming-for-first-double-catch"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://uk.finance.yahoo.com/news/spacex-fuel-leak-halts-launch-071552102.html"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.ycombinator.com/item?id=50991352"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://simmsreeve.com/blog/lucky/"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://slashdot.org/story/26/12/21/1937241/anthropic-debuts-opus-56-and-sonnet-56-with-controversial-restrictions-on-ai-research"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.ycombinator.com/item?id=50999634"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.ycombinator.com/item?id=51002896"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.ycombinator.com/item?id=50983657"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
     }
   ],
   "feedback": [
@@ -5158,7 +5213,184 @@
     "2026-12-22T01:00:56.865305+00:00",
     "2026-12-22T01:01:00.651569+00:00",
     "2026-12-22T01:02:39.705123+00:00",
-    "2026-12-22T01:04:13.542678+00:00"
+    "2026-12-22T01:04:13.542678+00:00",
+    "2026-12-22T09:31:57.888439+00:00",
+    "2026-12-22T09:32:00.974264+00:00",
+    "2026-12-22T09:32:04.291865+00:00",
+    "2026-12-22T09:32:07.420436+00:00",
+    "2026-12-22T09:32:10.560544+00:00",
+    "2026-12-22T09:32:13.794645+00:00",
+    "2026-12-22T09:32:17.050523+00:00",
+    "2026-12-22T09:32:20.310745+00:00",
+    "2026-12-22T09:32:23.395035+00:00",
+    "2026-12-22T09:32:26.631539+00:00",
+    "2026-12-22T09:32:29.759659+00:00",
+    "2026-12-22T09:32:32.963744+00:00",
+    "2026-12-22T09:32:36.439474+00:00",
+    "2026-12-22T09:32:39.382252+00:00",
+    "2026-12-22T09:32:42.578717+00:00",
+    "2026-12-22T09:32:45.916886+00:00",
+    "2026-12-22T09:32:48.976495+00:00",
+    "2026-12-22T09:32:52.300271+00:00",
+    "2026-12-22T09:32:55.362830+00:00",
+    "2026-12-22T09:32:58.669650+00:00",
+    "2026-12-22T09:33:01.812616+00:00",
+    "2026-12-22T09:33:04.952537+00:00",
+    "2026-12-22T09:33:08.154890+00:00",
+    "2026-12-22T09:33:11.348855+00:00",
+    "2026-12-22T09:33:14.624634+00:00",
+    "2026-12-22T09:33:17.820193+00:00",
+    "2026-12-22T09:33:21.040797+00:00",
+    "2026-12-22T09:33:24.155893+00:00",
+    "2026-12-22T09:33:27.383694+00:00",
+    "2026-12-22T09:33:30.584253+00:00",
+    "2026-12-22T09:33:33.804893+00:00",
+    "2026-12-22T09:33:36.986690+00:00",
+    "2026-12-22T09:33:40.238969+00:00",
+    "2026-12-22T09:33:43.400762+00:00",
+    "2026-12-22T09:33:46.566629+00:00",
+    "2026-12-22T09:33:49.744017+00:00",
+    "2026-12-22T09:33:53.052830+00:00",
+    "2026-12-22T09:33:56.203222+00:00",
+    "2026-12-22T09:33:59.359824+00:00",
+    "2026-12-22T09:34:02.684618+00:00",
+    "2026-12-22T09:34:05.906640+00:00",
+    "2026-12-22T09:34:08.991822+00:00",
+    "2026-12-22T09:34:12.183382+00:00",
+    "2026-12-22T09:34:15.370947+00:00",
+    "2026-12-22T09:34:18.583911+00:00",
+    "2026-12-22T09:34:21.956734+00:00",
+    "2026-12-22T09:34:25.050262+00:00",
+    "2026-12-22T09:34:28.192073+00:00",
+    "2026-12-22T09:34:31.406964+00:00",
+    "2026-12-22T09:34:34.617077+00:00",
+    "2026-12-22T09:34:37.738192+00:00",
+    "2026-12-22T09:34:41.075150+00:00",
+    "2026-12-22T09:34:44.170815+00:00",
+    "2026-12-22T09:34:47.346626+00:00",
+    "2026-12-22T09:34:50.575999+00:00",
+    "2026-12-22T09:34:53.853734+00:00",
+    "2026-12-22T09:34:56.949768+00:00",
+    "2026-12-22T09:35:00.203883+00:00",
+    "2026-12-22T09:35:03.361297+00:00",
+    "2026-12-22T09:35:06.565396+00:00",
+    "2026-12-22T09:35:09.795008+00:00",
+    "2026-12-22T09:35:12.937058+00:00",
+    "2026-12-22T09:35:16.131355+00:00",
+    "2026-12-22T09:35:19.361175+00:00",
+    "2026-12-22T09:35:22.567974+00:00",
+    "2026-12-22T09:36:45.312296+00:00",
+    "2026-12-22T09:37:12.527311+00:00",
+    "2026-12-22T09:37:30.770186+00:00",
+    "2026-12-22T09:37:33.026001+00:00",
+    "2026-12-22T09:38:43.236961+00:00",
+    "2026-12-22T09:40:19.087474+00:00",
+    "2026-12-22T09:40:19.353867+00:00",
+    "2026-12-22T09:40:19.564567+00:00",
+    "2026-12-22T09:41:09.499871+00:00",
+    "2026-12-22T09:42:59.275715+00:00",
+    "2026-12-22T09:43:42.126343+00:00",
+    "2026-12-22T09:45:19.014400+00:00",
+    "2026-12-22T09:46:18.053209+00:00",
+    "2026-12-22T09:47:32.878971+00:00",
+    "2026-12-22T09:48:42.455250+00:00",
+    "2026-12-22T09:50:32.265567+00:00",
+    "2026-12-22T09:53:26.353775+00:00",
+    "2026-12-22T09:54:24.603880+00:00",
+    "2026-12-22T09:54:24.892358+00:00",
+    "2026-12-22T09:54:28.046142+00:00",
+    "2026-12-22T09:54:31.241798+00:00",
+    "2026-12-22T09:55:58.457516+00:00",
+    "2026-12-22T09:57:07.721119+00:00",
+    "2026-12-22T09:57:58.579815+00:00",
+    "2026-12-22T09:59:06.337193+00:00",
+    "2026-12-22T09:59:07.192346+00:00",
+    "2026-12-22T09:59:10.841395+00:00",
+    "2026-12-22T09:59:14.768962+00:00",
+    "2026-12-22T09:59:19.687624+00:00",
+    "2026-12-22T09:59:23.282639+00:00",
+    "2026-12-22T09:59:25.105722+00:00",
+    "2026-12-22T09:59:28.896372+00:00",
+    "2026-12-22T09:59:36.193616+00:00",
+    "2026-12-22T09:59:44.155880+00:00",
+    "2026-12-22T09:59:45.814481+00:00",
+    "2026-12-22T09:59:50.554782+00:00",
+    "2026-12-22T09:59:50.876800+00:00",
+    "2026-12-22T09:59:53.539124+00:00",
+    "2026-12-22T09:59:55.523684+00:00",
+    "2026-12-22T09:59:57.713124+00:00",
+    "2026-12-22T09:59:59.815495+00:00",
+    "2026-12-22T10:00:05.093739+00:00",
+    "2026-12-22T10:00:06.482742+00:00",
+    "2026-12-22T10:00:11.232116+00:00",
+    "2026-12-22T10:00:12.415194+00:00",
+    "2026-12-22T10:00:16.702416+00:00",
+    "2026-12-22T10:00:19.039844+00:00",
+    "2026-12-22T10:00:24.286297+00:00",
+    "2026-12-22T10:00:24.522740+00:00",
+    "2026-12-22T10:00:31.086436+00:00",
+    "2026-12-22T10:00:32.227454+00:00",
+    "2026-12-22T10:00:34.673496+00:00",
+    "2026-12-22T10:00:37.668697+00:00",
+    "2026-12-22T10:00:42.830219+00:00",
+    "2026-12-22T10:00:43.703073+00:00",
+    "2026-12-22T10:00:48.270417+00:00",
+    "2026-12-22T10:00:50.783400+00:00",
+    "2026-12-22T10:00:55.458935+00:00",
+    "2026-12-22T10:00:56.715951+00:00",
+    "2026-12-22T10:01:00.645072+00:00",
+    "2026-12-22T10:01:03.496033+00:00",
+    "2026-12-22T10:01:08.029019+00:00",
+    "2026-12-22T10:01:09.409812+00:00",
+    "2026-12-22T10:01:14.115098+00:00",
+    "2026-12-22T10:01:16.087222+00:00",
+    "2026-12-22T10:01:19.220719+00:00",
+    "2026-12-22T10:01:22.143103+00:00",
+    "2026-12-22T10:01:26.497916+00:00",
+    "2026-12-22T10:01:28.721742+00:00",
+    "2026-12-22T10:01:32.256195+00:00",
+    "2026-12-22T10:01:34.875485+00:00",
+    "2026-12-22T10:01:39.412868+00:00",
+    "2026-12-22T10:01:41.340488+00:00",
+    "2026-12-22T10:01:46.114256+00:00",
+    "2026-12-22T10:01:51.141020+00:00",
+    "2026-12-22T10:01:52.376336+00:00",
+    "2026-12-22T10:01:54.702856+00:00",
+    "2026-12-22T10:01:58.674740+00:00",
+    "2026-12-22T10:02:00.769672+00:00",
+    "2026-12-22T10:02:04.842358+00:00",
+    "2026-12-22T10:02:07.654245+00:00",
+    "2026-12-22T10:02:10.869671+00:00",
+    "2026-12-22T10:02:13.396656+00:00",
+    "2026-12-22T10:02:17.504049+00:00",
+    "2026-12-22T10:02:20.135155+00:00",
+    "2026-12-22T10:02:25.024174+00:00",
+    "2026-12-22T10:02:27.252628+00:00",
+    "2026-12-22T10:02:29.402520+00:00",
+    "2026-12-22T10:02:33.399844+00:00",
+    "2026-12-22T10:02:36.986518+00:00",
+    "2026-12-22T10:02:39.159827+00:00",
+    "2026-12-22T10:02:43.596132+00:00",
+    "2026-12-22T10:02:45.923848+00:00",
+    "2026-12-22T10:02:49.469177+00:00",
+    "2026-12-22T10:02:52.192492+00:00",
+    "2026-12-22T10:02:56.233253+00:00",
+    "2026-12-22T10:02:58.336949+00:00",
+    "2026-12-22T10:03:02.493264+00:00",
+    "2026-12-22T10:03:04.608234+00:00",
+    "2026-12-22T10:03:08.504679+00:00",
+    "2026-12-22T10:03:11.150469+00:00",
+    "2026-12-22T10:03:15.475302+00:00",
+    "2026-12-22T10:03:17.636066+00:00",
+    "2026-12-22T10:03:21.461158+00:00",
+    "2026-12-22T10:03:24.333586+00:00",
+    "2026-12-22T10:03:27.208781+00:00",
+    "2026-12-22T10:03:30.168333+00:00",
+    "2026-12-22T10:03:33.358174+00:00",
+    "2026-12-22T10:03:37.632281+00:00",
+    "2026-12-22T10:03:39.748085+00:00",
+    "2026-12-22T10:04:47.659134+00:00",
+    "2026-12-22T10:06:17.576604+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
@@ -5166,25 +5398,12 @@
     "2026-12-21T16:37:32.264759-08:00",
     "2026-12-21T16:38:16.725071-08:00",
     "2026-12-21T16:43:05.452298-08:00",
-    "2026-12-21T16:54:46.887016-08:00"
+    "2026-12-21T16:54:46.887016-08:00",
+    "2026-12-22T01:38:01.770567-08:00"
   ],
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "Raw Logs Beat Crafted Memory",
-      "template": "vectors",
-      "formats": [
-        "match",
-        "lab",
-        "clues",
-        "quickfire",
-        "sequence",
-        "flaw"
-      ],
-      "theme": "case",
-      "date": "2026-12-07"
-    },
     {
       "title": "When Faster Math Never Runs",
       "template": "",
@@ -5536,13 +5755,29 @@
       ],
       "theme": "case",
       "date": "2026-12-22"
+    },
+    {
+      "title": "Smarter Models, Shorter Leash",
+      "template": "",
+      "formats": [
+        "match",
+        "clues",
+        "quickfire"
+      ],
+      "theme": "exchange",
+      "date": "2026-12-22"
     }
   ],
   "model_health": {
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "n": 2,
-      "until": "2026-12-22T08:57:27.472097+00:00",
+      "n": 3,
+      "until": "2026-12-24T10:06:19.428267+00:00",
       "why": "HTTP 400"
+    },
+    "gemini-4-hydrogen": {
+      "n": 1,
+      "until": "2026-12-23T02:06:19.428267+00:00",
+      "why": "HTTP 503"
     }
   },
   "topics": {
@@ -5623,22 +5858,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 130,
+      "mentions": 132,
       "refs": [
-        {
-          "date": "2026-12-05",
-          "title": "Personal Finance in Claude",
-          "thread": "https://news.ycombinator.com/item?id=50754549",
-          "link": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
-          "comment": "This sounds like a gateway to a lot of zero-click purchases. They say that access is read only, but I assume that it is \"for now\"... Even if it is only read-only (and continues to stay that way without me doing anything), how safe is it to trust a company with access to all my bank accounts, a compa"
-        },
-        {
-          "date": "2026-12-07",
-          "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-          "thread": "https://news.ycombinator.com/item?id=50788769",
-          "link": "https://twitter.com/game00dev/status/2129709935953076495",
-          "comment": "New behavior in a recent Claude release. Pretty wild and egregious move on A’s part to grab those tokens."
-        },
         {
           "date": "2026-12-08",
           "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
@@ -5722,6 +5943,20 @@
           "thread": "https://slashdot.org/story/26/12/21/1937241/anthropic-debuts-opus-56-and-sonnet-56-with-controversial-restrictions-on-ai-research",
           "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
           "comment": "For anyone who does 3D printing, there's a new Claude 3D Builds [claude.com] tool. You basically just describe what you want to print, and it builds it in a built-in 3D design tool, in which you can still make edits. It seems to have some kind of 3D physics model under the \"try it\" tab, and I can mo"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Anthropic Debuts Opus 5.6 and Sonnet 5.6 With Controversial Restrictions On AI Research",
+          "thread": "https://slashdot.org/story/26/12/21/1937241/anthropic-debuts-opus-56-and-sonnet-56-with-controversial-restrictions-on-ai-research",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+          "comment": "Anthropic is of course never going to misuse their internal non-nerfed tools, no way! They won't do it for the government's black bag projects either, scout's honor! They will of course continue to hoover up the rest of the world's research, AI output, etc. that got them this far, while Dario gives "
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+          "thread": "https://news.ycombinator.com/item?id=50999634",
+          "link": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+          "comment": "The \"Make the most AI-slop video you possibly can\" prompt is very meh compared to Astra's. I guess Claude has a long way to go for non-web creative work that isn't frontend design (which Fable excels at), or for prompt generation/scriptwriting."
         }
       ],
       "deep_dive": "2026-11-08",
@@ -5935,22 +6170,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 74,
+      "mentions": 76,
       "refs": [
-        {
-          "date": "2026-12-11",
-          "title": "Artex: AI autonomous penetration testing system",
-          "thread": "https://news.ycombinator.com/item?id=50846892",
-          "link": "https://github.com/BaaRai/ARTEX",
-          "comment": "what could go wrong?"
-        },
-        {
-          "date": "2026-12-12",
-          "title": "Artex: AI autonomous penetration testing system",
-          "thread": "https://news.ycombinator.com/item?id=50846892",
-          "link": "https://github.com/BaaRai/ARTEX",
-          "comment": "what could go wrong?"
-        },
         {
           "date": "2026-12-12",
           "title": "Artex: AI autonomous penetration testing system",
@@ -6034,6 +6255,20 @@
           "thread": "https://news.ycombinator.com/item?id=50992330",
           "link": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
           "comment": "Buckle up, I guess."
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Microsoft CEO Warns AI Could Pose a 'Permanent Tax' On Businesses Defending Against Cyberattacks",
+          "thread": "https://it.slashdot.org/story/26/12/21/1719231/microsoft-ceo-warns-ai-could-pose-a-permanent-tax-on-businesses-defending-against-cyberattacks",
+          "link": "https://www.linkedin.com/posts/satyanadella_the-asymmetry-of-fire-and-new-physics-of-activity-7540441598204186624-rtVg",
+          "comment": "Having one of the largest software vendors in the world complaining about lax security is mind-blowing. My expectation has always been that the software written SHOULD be done securely as possible, following all standards and best practices. On the back-end we put defenses in to catch all of holes t"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+          "thread": "https://news.ycombinator.com/item?id=50992330",
+          "link": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "comment": "Buckle up, I guess."
         }
       ],
       "deep_dive": "2026-12-13",
@@ -6095,22 +6330,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 76,
+      "mentions": 78,
       "refs": [
-        {
-          "date": "2026-12-18",
-          "title": "Big Tech lays out its alternative to Universal Basic Income in a G20 summit speech. It's a vague, fact-free mess, built around stock ownership, that shows Big Tech has no answers.",
-          "thread": "https://futurology.today/post/13431403",
-          "link": "https://rollcall.com/factbase/trump/transcript/donald-trump-speech-jd-vance-business-roundtable-g20-summit-miami-december-12-2026/",
-          "comment": "Vance: hey chatgpt how do I make UBI but we still get to keep all the money. GPT: writes G20 speech"
-        },
-        {
-          "date": "2026-12-18",
-          "title": "Big Tech lays out its alternative to Universal Basic Income in a G20 summit speech. It's a vague, fact-free mess, built around stock ownership, that shows Big Tech has no answers.",
-          "thread": "https://futurology.today/post/13431403",
-          "link": "https://rollcall.com/factbase/trump/transcript/donald-trump-speech-jd-vance-business-roundtable-g20-summit-miami-december-12-2026/",
-          "comment": "Vance: hey chatgpt how do I make UBI but we still get to keep all the money. GPT: writes G20 speech"
-        },
         {
           "date": "2026-12-19",
           "title": "If AI takes all the jobs, what will people do all day?",
@@ -6194,6 +6415,20 @@
           "thread": "https://feddit.org/post/39605961",
           "link": "https://fortune.com/2026/02/10/ai-future-of-work-white-collar-employees-technology-productivity-burnout-research-uc-berkeley/",
           "comment": "This is what always happens with all automation; work is never reduced, only intensified."
+        },
+        {
+          "date": "2026-12-22",
+          "title": "In the workforce, AI is having the opposite effect it was supposed to, UC Berkeley researchers warn",
+          "thread": "https://feddit.org/post/39605961",
+          "link": "https://fortune.com/2026/02/10/ai-future-of-work-white-collar-employees-technology-productivity-burnout-research-uc-berkeley/",
+          "comment": "This is what always happens with all automation; work is never reduced, only intensified."
+        },
+        {
+          "date": "2026-12-22",
+          "title": "EY study finds AI value is lost where work hasn’t been redesigned",
+          "thread": "https://news.ycombinator.com/item?id=50984235",
+          "link": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+          "comment": "Yes, actually checking the output is more effort compared to just running it through some review agent, giving it a quick skim and hitting approve PR. So, many engineers just don't check."
         }
       ],
       "deep_dive": "",
@@ -6738,6 +6973,7 @@
         "GeminiAI",
         "HackerNews",
         "Lemmy localllama",
+        "Lemmy technology",
         "LocalLLM",
         "LocalLLaMA",
         "OpenAI",
@@ -6746,15 +6982,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 123,
+      "mentions": 124,
       "refs": [
-        {
-          "date": "2026-12-09",
-          "title": "Local LLM development is here?",
-          "thread": "https://news.ycombinator.com/item?id=50806994",
-          "link": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
-          "comment": "Related: my team mate did a great analysis of closed and open models side by side for critical dev tasks. These are not as small as Qwen4 but there is a general trend that open models are more than capable, more here: https://funnel.io/devblog/a-third-of-the-cost-twice-the-wait..."
-        },
         {
           "date": "2026-12-13",
           "title": "A 1.1T-parameter Frontier model on a $499 laptop offline",
@@ -6845,6 +7074,13 @@
           "thread": "https://lemmus.org/post/27820793",
           "link": "https://github.com/ggml-org/llama.cpp/pull/35316",
           "comment": "Nice to see speculative decoding getting work that avoids babysitting a separate draft model. Is the one-pass SoloSpec path here tied strictly to Muse Glimmer's architecture, or could the same approach carry over to other dense 30B-class models in llama.cpp later?"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Open-source AI engine squeezes DeepSeek’s massive 552-billion-parameter AI onto a 12GB RTX 3060 by streaming 80% of it from an SSD — claims 6 tokens per second with just 32GB of RAM.",
+          "thread": "https://lemmy.world/post/56019191",
+          "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram",
+          "comment": "Big Tech: you need a billion dollar data center and a monthly subscription. Some developer with an old RTX 3060: actually, I have an SSD and a little patience. Six tokens per second sounds a lot better when nobody is charging you for each one."
         }
       ],
       "deep_dive": "2026-12-20",
@@ -6901,15 +7137,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 46,
+      "mentions": 47,
       "refs": [
-        {
-          "date": "2026-12-05",
-          "title": "My OpenAI Dot made a discovery without me asking",
-          "thread": "https://news.ycombinator.com/item?id=50768834",
-          "link": "https://echo.ls/dots-cwc/",
-          "comment": "Damn, all my Dot is doing is giving me weather reports or similar \"risk factors\" it made up, while giving up on the task I actually assigned it (monitor for commercial rentals with specific requirements within given areas) even though I've told it multiple times to stay on that task. What am I doing"
-        },
         {
           "date": "2026-12-05",
           "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
@@ -6993,6 +7222,13 @@
           "thread": "https://slashdot.org/story/26/12/21/048238/openai-shuts-down-experimental-model-after-agents-create-an-ai-daughter-organize-a-wedding",
           "link": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
           "comment": "I'm so tired of all these bullshit headlines that Anthropic and OpenAI keep putting out... It's ridiculous. Give me a break. - Oh, the model was able to reach the internet and hack a website - I'm going to teach them how to configure a firewall, basic stuff - Oh, the models came up with a language t"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "OpenAI Offers Select Firms Access To Powerful Internal AI Models",
+          "thread": "https://tech.slashdot.org/story/26/12/21/1528224/openai-offers-select-firms-access-to-powerful-internal-ai-models",
+          "link": "https://sg.news.yahoo.com/openai-offers-select-firms-access-135451676.html",
+          "comment": "Any company with deep pockets and a clueless CEO willing to pay for \"advanced\" AI \"daughter\"'s wedding party. Bonus: wedding poetry and art will be free if you also book the upcoming advanced model. The bitter truth. They are bleeding cash and their IPO is not in sight. They witnessed flat revenues "
         },
         {
           "date": "2026-12-22",
@@ -7530,29 +7766,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 43,
+      "mentions": 46,
       "refs": [
-        {
-          "date": "2026-12-09",
-          "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
-          "thread": "https://news.ycombinator.com/item?id=50812001",
-          "link": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
-          "comment": "What's the average for senators not at the hearing? The common trick of mixing up employees' personal donations and the company is being used here. https://finance.biggo.com/news/3f89e30b-33bf-421a-bd10-48705... > According to FEC records, of the total, $1,100,940 was donated by Anthropic employees "
-        },
-        {
-          "date": "2026-12-10",
-          "title": "Anthropic makes first payment in record £1.1B settlement",
-          "thread": "https://news.ycombinator.com/item?id=50809692",
-          "link": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
-          "comment": "Should have used a VPN :) Anyway, can someone here explain where the number comes from? Training is considered fair use, so this is about piracy, but then, shouldn't it just be the total cost of buying a single copy of each book?"
-        },
-        {
-          "date": "2026-12-10",
-          "title": "Anthropic announces Explore, a Claude artifacts app store",
-          "thread": "https://news.ycombinator.com/item?id=50829443",
-          "link": "https://claude.com/resources/articles/explore-artifacts",
-          "comment": "Sad to hear they started counting the $200 plan as a tier above the $100 and cutting new features off from the $100. I miss when both $100 and $200 were just Max 5–20x and new features came to both."
-        },
         {
           "date": "2026-12-11",
           "title": "Anthropic announces Explore, a Claude artifacts app store",
@@ -7629,6 +7844,27 @@
           "thread": "https://news.ycombinator.com/item?id=50991352",
           "link": "https://simmsreeve.com/blog/lucky/",
           "comment": "Anthropic won't ruin it, the government will. They will restrict access to themselves and the highest bidder and do everything they can to keep AI out of our hands."
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Sitting Congress members have ties to Anthropic",
+          "thread": "https://news.ycombinator.com/item?id=51001448",
+          "link": "https://kevinnbass.github.io/anthropic-network-money-congress/",
+          "comment": "This page appeals to the base rate fallacy https://en.wikipedia.org/wiki/Base_rate_fallacy All the large corporations have significant ties to congress. By this metric, Alphabet, Amazon, Meta, Microsoft all score in the 500-530 range. Any large corporation without significant representation in congr"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+          "thread": "https://news.ycombinator.com/item?id=51000839",
+          "link": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+          "comment": "I think the cyber attacks with abliterated deepseek models has done more to kick governments in to action."
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+          "thread": "https://news.ycombinator.com/item?id=50983657",
+          "link": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "comment": "Gotcha. So if the AI violates its guardrails, it can be arrested and tried. Unless the AI decides to act as its own lawyer, and out-argues the prosecution. Why does it seem like these brilliant AI scientists live in a fantasy world?"
         }
       ],
       "deep_dive": "2026-12-13",
@@ -8014,15 +8250,8 @@
         "Slashdot",
         "antiai"
       ],
-      "mentions": 42,
+      "mentions": 43,
       "refs": [
-        {
-          "date": "2026-12-15",
-          "title": "Young viewers are losing interest in AI-made content",
-          "thread": "https://news.ycombinator.com/item?id=50883914",
-          "link": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
-          "comment": "> study finds Gen Alpha and Gen Z don’t want to see AI-generated film or TV, and it's only gotten more pronounced over the past year."
-        },
         {
           "date": "2026-12-15",
           "title": "Ask HN: How do you deal with AI anxiety?",
@@ -8106,6 +8335,13 @@
           "thread": "https://entertainment.slashdot.org/story/26/12/20/2150221/dune-director-actor-criticize-ai-as-dunesday-smashes-box-office-records",
           "link": "https://deadline.com/2026/12/denis-villeneuve-used-no-ai-making-dune-part-three-1237255242/",
           "comment": "I think the terms will merge. AI is just one tech for CGI. If you ask the people doing the CGI effects, they tell you a lot of buzzwords you probably never heard of. CGI is a category and AI is one of the technologies that fits in there. Eventually it will be another tool in the box for creating ima"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Anthropic's developer backlash has officially broken a GitHub record",
+          "thread": "https://news.ycombinator.com/item?id=50983734",
+          "link": "https://twitter.com/hanoverr56/status/2134663585133412667",
+          "comment": "When was the last time the tide turned so quickly on a company?"
         },
         {
           "date": "2026-12-22",
@@ -9682,15 +9918,8 @@
         "HackerNews",
         "Lemmy localllama"
       ],
-      "mentions": 20,
+      "mentions": 21,
       "refs": [
-        {
-          "date": "2026-12-18",
-          "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
-          "thread": "https://news.ycombinator.com/item?id=50933107",
-          "link": "",
-          "comment": "Not enough"
-        },
         {
           "date": "2026-12-18",
           "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
@@ -9781,6 +10010,13 @@
           "thread": "https://news.ycombinator.com/item?id=50983657",
           "link": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
           "comment": "Gotcha. So if the AI violates its guardrails, it can be arrested and tried. Unless the AI decides to act as its own lawyer, and out-argues the prosecution. Why does it seem like these brilliant AI scientists live in a fantasy world?"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+          "thread": "https://news.ycombinator.com/item?id=51002442",
+          "link": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+          "comment": "How are you running these? Pointing it at the source code or just a link to the site? I’ve been using opus for security audits at work and I haven’t had a single refusal. I use it through GitHub copilot though so maybe that has different restrictions?"
         }
       ],
       "deep_dive": "",
@@ -9801,7 +10037,7 @@
         "HackerNews",
         "Lemmy technology"
       ],
-      "mentions": 7,
+      "mentions": 8,
       "refs": [
         {
           "date": "2026-12-10",
@@ -9844,6 +10080,13 @@
           "thread": "https://lemmy.world/post/55869237",
           "link": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
           "comment": "This is the most dystopian form of technology, but it could be so beautiful. Want to go off grid? Fine. Mandate solar power with a 2:1 energy surplus given back to the community. Everybody wins."
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Researchers develop energy-efficient LLM that cuts energy use 96% and uses only 2.5 watts to produce 100 words per second — approach ditches matrix multiplication for simpler arithmetic without AI GPU",
+          "thread": "https://feddit.online/c/technology@lemmy.world/p/2214069/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-and-uses-only-2-5-watt",
+          "link": "https://news.ucsc.edu/2026/12/worlds-most-energy-efficient-llm-uses-brain-inspired-chips/",
+          "comment": "Even if the scale of improvement doesn't hold up it still shows how the current AI bubble is the greatest misallocation of capital in recent history. Even if AI is the future, the current hardware is certainly not. At the point where much of it will be finally powered up, in the many delayed data ce"
         },
         {
           "date": "2026-12-22",
@@ -10727,7 +10970,7 @@
         "HackerNews",
         "Slashdot"
       ],
-      "mentions": 5,
+      "mentions": 6,
       "refs": [
         {
           "date": "2026-12-20",
@@ -10752,6 +10995,13 @@
         },
         {
           "date": "2026-12-21",
+          "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
+          "thread": "https://news.ycombinator.com/item?id=50984249",
+          "link": "https://words.filippo.io/yubikey-agent-pqc/",
+          "comment": "It’s a bit unfortunate that despite us thinking about the whole post quantum hybrid problem for some years now, “new” hardware is still hamstrung like this: “For a fancy new YubiKey 6 we generate: an ssh-mldsa44-ed25519 key with the ML-DSA-44 part in hardware (since the Ed25519 part is perfunctory o"
+        },
+        {
+          "date": "2026-12-22",
           "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
           "thread": "https://news.ycombinator.com/item?id=50984249",
           "link": "https://words.filippo.io/yubikey-agent-pqc/",
@@ -11082,7 +11332,7 @@
       "subs": [
         "Slashdot"
       ],
-      "mentions": 2,
+      "mentions": 4,
       "refs": [
         {
           "date": "2026-12-22",
@@ -11090,6 +11340,20 @@
           "thread": "https://tech.slashdot.org/story/26/12/21/2114218/meta-launches-muse-network-to-let-ai-agents-talk-to-each-other",
           "link": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
           "comment": "I saw that Star Trek episode, it required Patrick Stewart to talk them down, and he's dead now."
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Meta's Muse Will Use AI Convos For Ads",
+          "thread": "https://slashdot.org/story/26/12/21/1649244/metas-muse-will-use-ai-convos-for-ads",
+          "link": "https://muse.ai/blog/muse-interests-connector",
+          "comment": "Please, PLEASE tell me there aren't still people left in this world who believe that Meta will create a new means to acquire data, then NOT use it for advertising and/or AI training data? That is what the company exists to do; who is still confused by this?"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Meta Launches Muse Network To Let AI Agents Talk to Each Other",
+          "thread": "https://tech.slashdot.org/story/26/12/21/2114218/meta-launches-muse-network-to-let-ai-agents-talk-to-each-other",
+          "link": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+          "comment": "But not because bots have replaced online discourse just there's not going to be any bandwidth available for the rest of us."
         },
         {
           "date": "2026-12-22",
@@ -11112,7 +11376,7 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
         {
           "date": "2026-12-22",
@@ -11120,10 +11384,63 @@
           "thread": "https://news.ycombinator.com/item?id=50996047",
           "link": "https://commontraces.org/",
           "comment": "This seems great! From the FAQ, it's in huggingface trace format but all data's covered by CC0. Had no idea hugging face also hosted this kind of data. I also see \"30 traces so far, 107.6 MB of text.\" 3Mb per trace seems like a lot. The first example has \"171 steps\" and some images. I'm lucky(?) eno"
+        },
+        {
+          "date": "2026-12-22",
+          "title": "Upload your agent logs to accelerate open-source LLM research",
+          "thread": "https://news.ycombinator.com/item?id=50996047",
+          "link": "https://commontraces.org/",
+          "comment": "Interesting approach. For work that is going to be open sourced anyway, this makes sense. There should be tools to remove secrets though."
         }
       ],
       "deep_dive": "",
       "subject": "ai",
+      "last_seen": "2026-12-22"
+    },
+    "tobacco-plant-cancer-drug": {
+      "name": "Tobacco Plants Engineered to Produce Cancer-Fighting Drug",
+      "first_seen": "2026-12-22",
+      "days": [
+        "2026-12-22"
+      ],
+      "subs": [
+        "Lemmy science"
+      ],
+      "mentions": 1,
+      "refs": [
+        {
+          "date": "2026-12-22",
+          "title": "Tobacco plants engineered to produce cancer-fighting drug",
+          "thread": "https://lemmy.ml/post/56839050",
+          "link": "https://global.chinadaily.com.cn/a/202612/20/WS6b27ac57e4b03ebf851a3640.html",
+          "comment": "Turns out you just have to switch it from \"gives cancer\" to \"takes cancer\". Seriously though, this is pretty cool news: \"First discovered in yew trees, paclitaxel is used to treat breast, ovarian and lung cancers and is one of the world's best-selling plant-derived cancer drugs.\" ... \"Armed with the"
+        }
+      ],
+      "deep_dive": "",
+      "subject": "science",
+      "last_seen": "2026-12-22"
+    },
+    "co2-to-recyclable-plastic": {
+      "name": "Converting Air CO2 into Recyclable Plastic",
+      "first_seen": "2026-12-22",
+      "days": [
+        "2026-12-22"
+      ],
+      "subs": [
+        "Lemmy science"
+      ],
+      "mentions": 1,
+      "refs": [
+        {
+          "date": "2026-12-22",
+          "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
+          "thread": "https://sopuli.xyz/post/56283111",
+          "link": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic/",
+          "comment": "\"In other news, chemists managed to change pollution into recycleable pollution.\""
+        }
+      ],
+      "deep_dive": "",
+      "subject": "science",
       "last_seen": "2026-12-22"
     }
   }
