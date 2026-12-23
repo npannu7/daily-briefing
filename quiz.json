@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-23T01:02:34+00:00",
-  "level": "ok",
-  "summary": "All working",
+  "at": "2026-12-23T10:02:34+00:00",
+  "level": "warn",
+  "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
-    "level": "ok",
-    "text": "⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
+    "level": "warn",
+    "text": "✗ Gemini 4 Hydrogen (timeout) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ✓ nemotron-3.5-lightning · ⚠ 21 repeated turn(s) removed (a script written twice)"
    },
    {
     "job": "Fact check & helpers",
     "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · every check by a different model (7)"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · every check by a different model (3)"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,191 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 34 · ✓ Slashdot 8 · ✓ Lemmy 29 · ✓ Lobsters 2 threads · 24 of 64 stories about science"
+    "text": "✓ Hacker News 37 · ✓ Slashdot 8 · ✓ Lemmy 30 · ✓ Lobsters 2 threads · 33 of 69 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 160/1000 today · Gemini 1/20 today"
+    "text": "OpenRouter 317/1000 today · Gemini 2/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51185347577"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51273083422"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-23_evening_1500.mp3",
+   "title": "Evening - 23 Dec: A New Scoreboard for Home AI Models",
+   "label": "Wednesday 23 Dec evening",
+   "date": "2026-12-23",
+   "edition": "evening",
+   "published": "2026-12-23T15:00:08.778483+05:30",
+   "duration": 702,
+   "theme": "Measuring what actually works, from running language models on home hardware to predicting how proteins fold",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "A New Scoreboard for Home AI Models",
+     "category": "thread"
+    },
+    {
+     "title": "Why Protein Folding Still Puzzles Mathematicians",
+     "category": "concept"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "Home AI Scoreboard",
+    "brief": "He is the auditor today: each card is a claim or a record to probe, and wrong statements are 'findings'.",
+    "segments": [
+     {
+      "title": "A New Scoreboard for Home AI Models",
+      "bet": {
+       "claim": "Four-bit models score higher than eight-bit models on the Hugging Face leaderboard.",
+       "truth": false,
+       "why": "Segment states the leaderboard actually shows significant loss for four-bit models, and uncensored models take a bigger hit; the claim is a community take, not the board's verdict."
+      },
+      "rounds": [],
+      "takeaway": "A home model leaderboard tells you how the engine runs on a stand, not how the car drives on your road."
+     },
+     {
+      "title": "Why Protein Folding Still Puzzles Mathematicians",
+      "bet": {
+       "claim": "AlphaFold can predict any protein's exact folding pathway and dynamics.",
+       "truth": false,
+       "why": "The segment states AlphaFold excels at static shapes but struggles with intrinsically disordered proteins, shape-changing proteins, and intermediate folding states it didn't train on."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What metaphor describes protein folding as a downhill journey?",
+        "clues": [
+         "Rugged terrain guides a chain to hide greasy bits and show charged ones.",
+         "Hydrophobic parts go inside charged parts stay outside as the chain collapses.",
+         "It's a rugged terrain where the chain slides downhill to the lowest valley."
+        ],
+        "options": [
+         "energy landscape",
+         "folding funnel",
+         "amino acid chain",
+         "neural network"
+        ],
+        "answer": 1,
+        "why": "The segment describes folding as a chain sliding down a rugged terrain of energy valleys, driven by hydrophobic bits hiding inside and charged bits staying outside."
+       },
+       {
+        "type": "match",
+        "q": "Pair each protein concept with its plain description.",
+        "pairs": [
+         [
+          "energy landscape",
+          "rugged terrain where a chain slides downhill to a folded state"
+         ],
+         [
+          "intrinsically disordered proteins",
+          "remain flexible, act as scaffolds or signaling hubs"
+         ],
+         [
+          "globular proteins",
+          "have a compact, stable core and fold to a single shape"
+         ],
+         [
+          "AlphaFold",
+          "AI that predicts shape from sequence using patterns from known structures"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "AI gives a fast shape guess, but folding's dynamics, disorder and pathways remain open problems."
+     }
+    ],
+    "words": [
+     {
+      "term": "quantization",
+      "means": "Numbers inside a model compressed to take less memory."
+     },
+     {
+      "term": "thermal throttling",
+      "means": "Speed drops after a chip runs hot for minutes."
+     },
+     {
+      "term": "crossover",
+      "means": "Smaller models sometimes beat larger ones on specific tasks."
+     },
+     {
+      "term": "energy landscape",
+      "means": "rugged terrain where a protein chain slides downhill to its folded shape"
+     },
+     {
+      "term": "intrinsically disordered proteins",
+      "means": "flexible proteins that don't settle into one stable shape, often acting as scaffolds"
+     },
+     {
+      "term": "globular proteins",
+      "means": "compact proteins with a stable core that fold to a single 3D shape"
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on harness",
+     "Show real-world throttling"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "The script compares a local LLM running fast at first and then slowing down to a CNC machine that holds tolerance for the first part but drifts as the spindle warms up. What real-world bottleneck does this analogy illustrate?",
+     "options": [
+      "Memory bandwidth limits on consumer hardware",
+      "Thermal throttling during sustained inference",
+      "Insufficient context length for long prompts",
+      "Quantization error in four-bit models"
+     ],
+     "answer": 1,
+     "explain": "The script explicitly says thermal throttling is not captured by the leaderboard: a model may look fast for the first ten queries, then slow down as the chip heats up, just like a CNC drifting as the spindle warms.",
+     "segment": "A New Scoreboard for Home AI Models"
+    },
+    {
+     "q": "From a QA standpoint, what does Laura conclude about using the Hugging Face local LLM leaderboard as a purchase decision?",
+     "options": [
+      "It is fully reliable because it ranks models by accuracy, memory, and speed",
+      "It is useless unless the models are uncensored",
+      "It is half-right: useful under fixed conditions, but it cannot predict real-world performance because it omits thermals, memory bandwidth, and actual context size",
+      "It should be trusted only for models larger than fourteen billion parameters"
+     ],
+     "answer": 2,
+     "explain": "Laura says the leaderboard is a starting point, not a purchase decision, and is only as good as its test fixture; without controlling the harness, the number does not tell you if the part will pass in your line.",
+     "segment": "A New Scoreboard for Home AI Models"
+    },
+    {
+     "q": "In control-systems terms, how does the script describe the relationship between a protein's folding pathway and its final folded shape?",
+     "options": [
+      "The folding pathway is the transient response, and the final shape is the steady state",
+      "The folding pathway is the steady state, and the final shape is the transient response",
+      "Control-systems terminology does not apply to biological folding",
+      "The pathway and final shape are identical in AlphaFold's predictions"
+     ],
+     "answer": 0,
+     "explain": "Sarah and Laura agree that the folding pathway is like the transient response and the final shape is the steady state; designing only for steady state can miss oscillations, overshoot, or instability.",
+     "segment": "Why Protein Folding Still Puzzles Mathematicians"
+    },
+    {
+     "q": "Why does Sarah say a computational protein-shape prediction cannot be validated for a drug target without additional experimental data?",
+     "options": [
+      "Because AlphaFold only works on disordered proteins",
+      "Because all neural networks must be audited under GMP before use",
+      "Because crystallography and NMR are faster than AI predictions",
+      "Because knowing the final shape is not enough; the folding pathway and misfolded states are also needed to confirm it is the right target"
+     ],
+     "answer": 3,
+     "explain": "Sarah notes that if a tool predicts a shape but the pathway is unknown, you cannot validate it for a drug target; experimental methods like crystallography and NMR are still needed to confirm computational claims.",
+     "segment": "Why Protein Folding Still Puzzles Mathematicians"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-23_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-23_morning_0600.mp3",
    "title": "Morning - 23 Dec: The AI that runs without matrix multiplication",
