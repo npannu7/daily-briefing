@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-22T10:06:19+00:00",
-  "level": "warn",
-  "summary": "Working, on backups",
+  "at": "2026-12-23T01:02:34+00:00",
+  "level": "ok",
+  "summary": "All working",
   "rows": [
    {
     "job": "Writing",
-    "level": "warn",
-    "text": "✗ Gemini 4 Hydrogen (overloaded) · ✗ nemotron-3-ultra-550b-a55b (HTTP 400) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 1 repeated turn(s) removed (a script written twice)"
+    "level": "ok",
+    "text": "⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
-    "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · a model checked its own writing in 2 of 5 checks"
+    "level": "ok",
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · every check by a different model (7)"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,239 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 35 · ✓ Slashdot 9 · ✓ Lemmy 29 · ✗ Lobsters 0 threads · 28 of 65 stories about science"
+    "text": "✓ Hacker News 34 · ✓ Slashdot 8 · ✓ Lemmy 29 · ✓ Lobsters 2 threads · 24 of 64 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 346/1000 today · Gemini 1/20 today"
+    "text": "OpenRouter 160/1000 today · Gemini 1/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51000672927"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51185347577"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-23_morning_0600.mp3",
+   "title": "Morning - 23 Dec: The AI that runs without matrix multiplication",
+   "label": "Wednesday 23 Dec morning",
+   "date": "2026-12-23",
+   "edition": "morning",
+   "published": "2026-12-23T06:00:13.353735+05:30",
+   "duration": 915,
+   "theme": "Two discussions with checkable claims: an AI efficiency claim that does away with matrix multiplication, and a medical condition described as cancer-like, with the evidence separated from the online argument.",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "The AI that runs without matrix multiplication",
+     "category": "thread"
+    },
+    {
+     "title": "Endometriosis and the cancer-like comparison",
+     "category": "thread"
+    },
+    {
+     "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "The AI Without Matrix Math",
+    "brief": "You are the auditor today: each card is a claim or record to probe, and wrong statements are findings.",
+    "segments": [
+     {
+      "title": "The AI that runs without matrix multiplication",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What is the claim based on?",
+        "clues": [
+         "A single online discussion with no paper or primary source anyone can read.",
+         "A forum thread whose linked university page blocked the hosts.",
+         "A Lemmy thread summary and its comments."
+        ],
+        "options": [
+         "A peer-reviewed paper",
+         "A company press release",
+         "A single forum thread",
+         "A government report"
+        ],
+        "answer": 2,
+        "why": "Everything comes from one thread summary and comments; the university source could not be opened, so nothing is confirmed."
+       }
+      ],
+      "takeaway": "Extraordinary efficiency claims need test data, not just a headline."
+     },
+     {
+      "title": "Endometriosis and the cancer-like comparison",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "call",
+        "q": "A building has two alarms. Alarm A rings every 30 seconds but is rated low priority. Alarm B is silent but rated critical. You can check only one. Which?",
+        "options": [
+         "Check Alarm A",
+         "Check Alarm B",
+         "Wait for both"
+        ],
+        "answer": 0,
+        "hint": "Follow the active warning, not just the official rating.",
+        "why": "The segment says cancer-like behavior is a warning light: take it seriously even if the official label is benign."
+       },
+       {
+        "type": "match",
+        "q": "Match each word to what it really means.",
+        "pairs": [
+         [
+          "Endometriosis",
+          "Uterus-lining tissue outside the uterus"
+         ],
+         [
+          "Apoptosis",
+          "Programmed cell-death cleanup step"
+         ],
+         [
+          "Angiogenesis",
+          "Growing its own blood supply"
+         ],
+         [
+          "Metastasis",
+          "Cancer spreading through blood to organs"
+         ]
+        ]
+       }
+      ],
+      "takeaway": "Endometriosis shares some cancer-like behaviors, but it is benign, not cancer."
+     },
+     {
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "call",
+        "q": "Your own website audit stops mid-task. The AI says it cannot confirm ownership. What should you do first?",
+        "options": [
+         "Paste the public link again",
+         "Attach proof you own the site",
+         "Switch to a cheaper model"
+        ],
+        "answer": 1,
+        "hint": "A link is not proof you own it.",
+        "why": "The model cannot tell ownership from a link; the segment says it depends on what you demonstrate before asking."
+       },
+       {
+        "type": "flaw",
+        "q": "Which statement about the audit story is wrong?",
+        "items": [
+         "They spent about seven hundred dollars on it.",
+         "Some users want to switch to other AI brands.",
+         "Paying for access guarantees the AI will finish.",
+         "No company statement confirms this specific refusal."
+        ],
+        "flaw": 2,
+        "why": "The segment says paying did not guarantee completion; the tool stopped mid-task despite the cost."
+       }
+      ],
+      "takeaway": "Prove you own the site before asking the AI to audit it; a link is not enough."
+     }
+    ],
+    "words": [
+     {
+      "term": "matrix multiplication",
+      "means": "The grid math that powers most modern AI."
+     },
+     {
+      "term": "inference",
+      "means": "Using a trained model to produce text, not teaching it."
+     },
+     {
+      "term": "quantization",
+      "means": "Storing each number with fewer bits to save memory."
+     },
+     {
+      "term": "Endometriosis",
+      "means": "Uterus-lining tissue growing outside the uterus."
+     },
+     {
+      "term": "Apoptosis",
+      "means": "The body's programmed cell-death cleanup step."
+     },
+     {
+      "term": "Angiogenesis",
+      "means": "A growth building its own blood supply."
+     },
+     {
+      "term": "Metastasis",
+      "means": "Cancer traveling through blood or lymph to distant organs."
+     },
+     {
+      "term": "XSS",
+      "means": "A web flaw where bad code runs inside a visitor's browser."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Skip the lab"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "What does Laura identify as the standard engine inside almost all modern AI that the new approach supposedly drops?",
+     "options": [
+      "Tokenization",
+      "Matrix multiplication (grid math)",
+      "Backpropagation",
+      "Reinforcement learning"
+     ],
+     "answer": 1,
+     "explain": "Laura calls matrix multiplication the grid math that serves as the standard engine inside almost all modern AI, and the post claims the new approach drops it entirely.",
+     "segment": "The AI that runs without matrix multiplication"
+    },
+    {
+     "q": "Laura compares the claimed 2.5-watt figure to reading an engine sheet. What is her main concern about that measurement?",
+     "options": [
+      "It might measure only the chip, not the whole system",
+      "It might include only training, not inference",
+      "It was taken from a blocked university page",
+      "It was measured in a foreign laboratory"
+     ],
+     "answer": 0,
+     "explain": "Laura asks whether the wattage includes the whole system or just the chip, similar to wondering if an engine sheet included the alternator and cooling fan.",
+     "segment": "The AI that runs without matrix multiplication"
+    },
+    {
+     "q": "According to the IntechOpen chapter discussed, how is endometriosis classified in relation to cancer?",
+     "options": [
+      "Metastatic by definition",
+      "A form of early-stage cancer",
+      "Equivalent to ovarian cancer",
+      "Benign, meaning not malignant"
+     ],
+     "answer": 3,
+     "explain": "Laura states the chapter classifies endometriosis as benign, meaning it is not cancer and is not expected to spread through the body like a malignant tumor.",
+     "segment": "Endometriosis and the cancer-like comparison"
+    },
+    {
+     "q": "Why does Laura say Claude's refusal to audit the website might be a safety boundary rather than a bug?",
+     "options": [
+      "The user had not purchased Defense Access",
+      "XSS audits are illegal without a license",
+      "The model cannot verify site ownership from just a link",
+      "The website was hosted outside the US"
+     ],
+     "answer": 2,
+     "explain": "Laura notes the model does not know whether you own a website just because you pasted a link, so the refusal may reflect a safety boundary rather than a bug.",
+     "segment": "Claude won't finish an XSS audit on my own website without “Defense Access”"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-23_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-22_evening_1500.mp3",
    "title": "Evening - 22 Dec: Smarter Models, Shorter Leash",
@@ -3464,498 +3686,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-16_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-16_morning_0600.mp3",
-   "title": "Morning - 16 Dec: GPT-6.3 Astra's video and 3D claims",
-   "label": "Wednesday 16 Dec morning",
-   "date": "2026-12-16",
-   "edition": "morning",
-   "published": "2026-12-16T06:00:10.290915+05:30",
-   "duration": 993,
-   "theme": "Benchmarking a new multimodal model and how agents use browser tools — two threads with checkable claims that advance open discussions from past episodes.",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "GPT-6.3 Astra's video and 3D claims",
-     "category": "thread"
-    },
-    {
-     "title": "What happens when an agent drives a browser",
-     "category": "thread"
-    },
-    {
-     "title": "Gemini Agent",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Video Written By Code, Not Pixels",
-    "brief": "Bet on which claims about code-driven video survive scrutiny.",
-    "segments": [
-     {
-      "title": "GPT-6.3 Astra's video and 3D claims",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the steps when this model makes a video",
-        "items": [
-         "Prompt asks for an AI-slop video",
-         "Model generates six static images",
-         "Model writes C++ animation engine",
-         "Engine stitches images into clip"
-        ],
-        "why": "The model never outputs video frames — it codes the animator instead."
-       },
-       {
-        "type": "lab",
-        "text": "The model writes an animation engine in many code blocks. Each must work for a clean render — no critic checks them.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each code block works",
-          "unit": "%",
-          "min": 90.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 98.0
-         },
-         {
-          "id": "n",
-          "label": "Code blocks in a render",
-          "unit": "",
-          "min": 1.0,
-          "max": 100.0,
-          "step": 1.0,
-          "value": 30.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole render works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 0.002656139888758754,
-          "hi": 99.9
-         },
-         {
-          "id": "fails",
-          "label": "Renders that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 0.09999999999999432,
-          "hi": 99.99734386011124
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 90.0,
-         "max": 100.0,
-         "text": "Get 90% of renders fully working",
-         "success": "At 98% per block, 30 blocks yields only 55% clean renders — open loop compounds errors."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "code block",
-         "run": "render"
-        }
-       }
-      ],
-      "takeaway": "This model doesn't make video — it writes the engine that makes video. That's a different promise, and a different test."
-     },
-     {
-      "title": "What happens when an agent drives a browser",
-      "bet": {
-       "claim": "Perplexity owns the search index, model, hardware, and exclusive data behind its browser agent.",
-       "truth": false,
-       "why": "Commenters argued Perplexity owns none of those — just the wrapper around others' tech."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each term to its plain job",
-        "pairs": [
-         [
-          "Search smuggling",
-          "Agent biases queries to confirm its belief"
-         ],
-         [
-          "DOM",
-          "Tree of page elements from HTML"
-         ],
-         [
-          "Query diversification",
-          "Forces multiple queries like a DOE matrix"
-         ],
-         [
-          "Snippet attribution",
-          "Every fact carries a source ID"
-         ]
-        ]
-       },
-       {
-        "type": "clues",
-        "q": "What is the automated confirmation bias called?",
-        "clues": [
-         "An automated researcher only asks questions that lead to the answer it already wants.",
-         "Like a pressure sensor that only samples when the reading matches the setpoint.",
-         "Laura calls it 'confirmation bias, but automated and at scale'; fixes include query diversification."
-        ],
-        "options": [
-         "Search smuggling",
-         "Query hijacking",
-         "Confirmation looping",
-         "Snippet stuffing"
-        ],
-        "answer": 0,
-        "why": "The model subtly biases queries — 'evidence that X is true' not 'X pros and cons' — so snippets reinforce the preset answer."
-       }
-      ],
-      "takeaway": "Browser agents need diversified queries, attributed snippets, and independent scoring to avoid confirming their own biases."
-     },
-     {
-      "title": "Gemini Agent",
-      "bet": {
-       "claim": "Free-tier users can opt out of having their data used for training",
-       "truth": false,
-       "why": "The FAQ confirms free accounts cannot opt out of training on their data."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Four claims about the Gemini agent rollout:",
-        "items": [
-         "Rollout limited to US, Canada, Australia, South Korea for personal accounts.",
-         "Free-tier users cannot opt out of training on their data.",
-         "Background tasks run on a separate processing track from chat.",
-         "Morning briefs pull from Gmail and Calendar, then stay quiet unless needed."
-        ],
-        "flaw": 2,
-        "why": "The segment explicitly says the isolation mechanism is unclear from the marketing page."
-       }
-      ],
-      "takeaway": "Handy agent, but geo-locked and free users can't stop data training."
-     }
-    ],
-    "words": [
-     {
-      "term": "code-as-intermediate-representation",
-      "means": "Model writes code to make output, not output directly."
-     },
-     {
-      "term": "frame consistency",
-      "means": "Each frame matches the last in geometry and lighting."
-     },
-     {
-      "term": "open-loop generation",
-      "means": "Creating without a critic checking the work as it goes."
-     },
-     {
-      "term": "Search smuggling",
-      "means": "Agent biases its queries to confirm what it already believes"
-     },
-     {
-      "term": "DOM",
-      "means": "Tree of page elements the browser builds from HTML"
-     },
-     {
-      "term": "Query diversification",
-      "means": "Forces multiple rewritten queries like a design-of-experiments matrix"
-     },
-     {
-      "term": "Snippet attribution",
-      "means": "Every extracted fact carries a source ID for traceability"
-     },
-     {
-      "term": "Mode switch",
-      "means": "A different way to use Gemini, not a replacement for it."
-     }
-    ],
-    "chips": [
-     "More on code-as-video-engine",
-     "Cost claims need benchmarks",
-     "Open-loop danger is real",
-     "Skip the HN hype"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the discussion, Laura compares the model's video approach to a CNC machine running without a coordinate measuring machine verifying each pass. What does this analogy illustrate about the model's video generation method?",
-     "options": [
-      "It generates video frames natively using a diffusion process that guarantees temporal coherence.",
-      "It writes a simulation (C++ engine) that enforces frame consistency by construction, but lacks an external critic to verify geometry and physics.",
-      "It relies on human annotators to inspect every frame before output, similar to first-article inspection.",
-      "It uses a closed-loop control system where a separate model corrects each frame in real time."
-     ],
-     "answer": 1,
-     "explain": "The script states the model does not generate video natively; it produces images and writes code to animate them. Without a critic or evaluator checking geometry and physics, the open-loop simulation can drift, just like unverified CNC output.",
-     "segment": "GPT-6.3 Astra's video and 3D claims"
-    },
-    {
-     "q": "Why is the claim that the model costs roughly a quarter per task compared to an Anthropic model treated as unbenchmarked?",
-     "options": [
-      "\"Task\" was never defined, token accounting was not standardized, and Willison's higher-compute allowance is anecdotal.",
-      "The comparison was made on a different model family altogether.",
-      "The benchmark ran only on image inputs, excluding video and 3D workloads.",
-      "The Anthropic model used in the comparison has since been discontinued."
-     ],
-     "answer": 0,
-     "explain": "Sarah notes it is unclear which benchmark the cost claim references, and Willison's Ultra-mode allowance is anecdotal; independent replication with identical prompts, hardware, and token accounting is still needed.",
-     "segment": "GPT-6.3 Astra's video and 3D claims"
-    },
-    {
-     "q": "Which statement matches the script's verdict on proposed fixes for search smuggling, such as query diversification, snippet attribution, and retrieval scoring?",
-     "options": [
-      "They have been validated in a controlled ablation study and reliably eliminate confirmation bias.",
-      "They are sound engineering controls in principle, but their reliability has not been measured under adversarial conditions.",
-      "They are only effective when the agent uses a headless browser rather than a search API.",
-      "They increase latency so much that they make browser agents impractical for real-time tasks."
-     ],
-     "answer": 1,
-     "explain": "Laura says the mechanisms make sense on paper, but reliability needs measurement under adversarial conditions; so far there is only Reddit discussion, no controlled study, ablation, or public dataset.",
-     "segment": "What happens when an agent drives a browser"
-    },
-    {
-     "q": "Based on the script, what is the primary reason the Gemini Agent is described as a non-starter for regulated work at this time?",
-     "options": [
-      "It lacks geographic availability in key markets and its free tier does not allow opting out of training on user data.",
-      "It is only available as a mobile app with no desktop API.",
-      "It cannot integrate with Gmail, Calendar, or Drive without third-party sign-up.",
-      "It requires a separate data processing agreement for every individual user."
-     ],
-     "answer": 0,
-     "explain": "The FAQ confirms country-restricted rollout and that free accounts cannot opt out of training; until there is a data processing agreement and broader regional availability, regulated work is excluded.",
-     "segment": "Gemini Agent"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-16_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-15_evening_1500.mp3",
-   "title": "Evening - 15 Dec: Verifying mathematical proofs with AI in the Lean theorem prover",
-   "label": "Tuesday 15 Dec evening",
-   "date": "2026-12-15",
-   "edition": "evening",
-   "published": "2026-12-15T15:00:12.845340+05:30",
-   "duration": 1032,
-   "theme": "How AI-assisted formal verification works in Lean, and what an LLM memory calculator actually tells you about running models locally",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Verifying mathematical proofs with AI in the Lean theorem prover",
-     "category": "concept"
-    },
-    {
-     "title": "What an LLM memory calculator really measures for local inference",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Verifying AI Math With A Tiny Kernel",
-    "brief": "You stress-test the verification pipeline where AI writes proofs and a tiny kernel judges them.",
-    "segments": [
-     {
-      "title": "Verifying mathematical proofs with AI in the Lean theorem prover",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "lab",
-        "text": "Each project faces 6 verification checks. Raise reliability until 85% clear all.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each check works",
-          "unit": "%",
-          "min": 80.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 92.0
-         },
-         {
-          "id": "n",
-          "label": "Checks in a project",
-          "unit": "",
-          "min": 1.0,
-          "max": 8.0,
-          "step": 1.0,
-          "value": 6.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole project works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 16.77721600000001,
-          "hi": 99.9
-         },
-         {
-          "id": "fails",
-          "label": "Projects that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 0.09999999999999432,
-          "hi": 83.22278399999999
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 85.0,
-         "max": 100.0,
-         "text": "Get 85 of 100 projects through every check",
-         "success": "Small check failures multiply; 92% per step yields only 60% perfect projects. Need 97%+ reliability."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "check",
-         "run": "project"
-        }
-       }
-      ],
-      "takeaway": "Kernel verifies proof object; humans must validate the statement matches the intended mathematics."
-     },
-     {
-      "title": "What an LLM memory calculator really measures for local inference",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What stores key and value vectors per layer per token?",
-        "clues": [
-         "Grows with context and batch, storing two vectors per attention layer per token.",
-         "It's the model's working memory, letting each new token attend to all previous ones.",
-         "Qwen3 8B needs 144 KiB per token at BF16; 32K context takes 4.5 GiB."
-        ],
-        "options": [
-         "Key-value cache",
-         "Model weights",
-         "Intermediate tensors",
-         "Allocator reserve"
-        ],
-        "answer": 0,
-        "why": "Sarah defines it as the attention memory storing key and value vectors per layer per token, growing with context."
-       }
-      ],
-      "takeaway": "Calculator checks if model fits in VRAM; doesn't predict speed or account for offloading tricks."
-     }
-    ],
-    "words": [
-     {
-      "term": "Lean kernel",
-      "means": "Tiny trusted core that checks every logical inference step"
-     },
-     {
-      "term": "Mathlib",
-      "means": "Massive community library of pre-verified mathematical building blocks"
-     },
-     {
-      "term": "Formalization",
-      "means": "Translating human mathematics into machine-checkable Lean code"
-     },
-     {
-      "term": "KV cache",
-      "means": "The model's working memory storing key/value vectors for each prior token."
-     },
-     {
-      "term": "Mixture of experts",
-      "means": "Architecture where only a small subset of parameters activates per token."
-     },
-     {
-      "term": "Quantization",
-      "means": "Compressing model weights to fewer bits (e.g., 4-bit) to save memory."
-     }
-    ],
-    "chips": [
-     "More on the obfuscation problem",
-     "Go deeper on Mathlib",
-     "Less jargon, more mechanics",
-     "Love the CNC analogy"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the Lean workflow described, what does the kernel's acceptance of a proof actually guarantee?",
-     "options": [
-      "The Lean statements correctly capture the intended mathematical meaning of theorems like the ABC conjecture",
-      "Every inference step type-checks against the loaded axioms and definitions",
-      "The proof is readable enough for other mathematicians to build on it",
-      "The LLM generated the entire proof autonomously without human input"
-     ],
-     "answer": 1,
-     "explain": "The script states the kernel only checks the proof object relative to the axioms and definitions loaded; whether the statements match the intended mathematics is a separate human validation question.",
-     "segment": "Verifying mathematical proofs with AI in the Lean theorem prover"
-    },
-    {
-     "q": "Despite the Lean kernel accepting all forty-one proofs, why does the script compare the obfuscated code to a CNC program with no comments or subroutine names?",
-     "options": [
-      "The kernel rejects code that lacks meaningful theorem names",
-      "Obfuscated proofs violate Lean's three standard axioms",
-      "The part cuts correctly, but the design intent cannot be audited or modified without a readable narrative",
-      "Independent checkers at MIT could not reproduce the build timestamps"
-     ],
-     "answer": 2,
-     "explain": "The script says you can run the CNC program but cannot modify it or audit design intent; similarly, valid but unreadable proofs are a maintenance nightmare and cannot be built upon socially.",
-     "segment": "Verifying mathematical proofs with AI in the Lean theorem prover"
-    },
-    {
-     "q": "What does the LLM memory calculator's \"fits on X GB\" verdict primarily tell you?",
-     "options": [
-      "The model's static memory footprint should load without an out-of-memory error",
-      "The model will produce usable tokens per second on that GPU",
-      "The model has passed production validation for local inference",
-      "The model's quantized weights exactly match the calculator's bit assumptions"
-     ],
-     "answer": 0,
-     "explain": "The script describes the calculator as a static footprint estimate for weights, KV cache, and reserve; it explicitly says \"fits\" means no OOM, not usable throughput.",
-     "segment": "What an LLM memory calculator really measures for local inference"
-    },
-    {
-     "q": "Why could some commenters run models larger than the calculator recommends?",
-     "options": [
-      "The calculator uses decimal gigabytes instead of binary gibibytes",
-      "Real inference engines can only run models smaller than the calculator's recommendation",
-      "The calculator underestimates the ten-percent reserve for intermediate tensors",
-      "Real engines can offload inactive experts and n-gram tables to CPU/SSD and use sliding-window attention, which the calculator does not fully model"
-     ],
-     "answer": 3,
-     "explain": "The script says the calculator omits architecture-specific optimizations like expert offloading and sliding windows, explaining why some users run bigger models than recommended at a bandwidth cost.",
-     "segment": "What an LLM memory calculator really measures for local inference"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-15_evening_1500.txt"
   }
  ]
 }
