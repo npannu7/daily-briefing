@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-24T01:31:27+00:00",
+  "at": "2026-12-24T10:17:52+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
     "level": "ok",
-    "text": "⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
+    "text": "✓ Gemini 4 Hydrogen · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
-    "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · ✓ Gemini 4 Hydrogen · a model checked its own writing in 1 of 7 checks"
+    "level": "ok",
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✓ Gemini 4 Hydrogen · every check by a different model (7)"
    },
    {
     "job": "Card repair",
@@ -32,8 +32,8 @@
    },
    {
     "job": "Thread scoring",
-    "level": "ok",
-    "text": "✓ pplx-decider-flash-v1.3"
+    "level": "warn",
+    "text": "✓ pplx-decider-flash-v1.3 · ✗ pplx-decider-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ lingdt-decision-fast-1.0"
    },
    {
     "job": "Voices",
@@ -43,17 +43,328 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 36 · ✓ Slashdot 9 · ✓ Lemmy 27 · ✓ Lobsters 1 threads · 29 of 66 stories about science"
+    "text": "✓ Hacker News 36 · ✓ Slashdot 9 · ✓ Lemmy 26 · ✓ Lobsters 2 threads · 29 of 65 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 224/1000 today · Gemini 5/20 today"
+    "text": "OpenRouter 442/1000 today · Gemini 4/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51449429721"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51534979923"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-24_evening_1500.mp3",
+   "title": "Evening - 24 Dec: A small AI model that claims to match much bigger ones",
+   "label": "Thursday 24 Dec evening",
+   "date": "2026-12-24",
+   "edition": "evening",
+   "published": "2026-12-24T15:00:08.615224+05:30",
+   "duration": 1124,
+   "theme": "Two discussions checked against what can actually be proven: a small AI model claiming to match much larger ones, and the FDA's timeline for the first psychedelic medicine.",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "A small AI model that claims to match much bigger ones",
+     "category": "thread"
+    },
+    {
+     "title": "FDA to decide on a psychedelic depression drug next year",
+     "category": "thread"
+    },
+    {
+     "title": "My Convenient Personal Chatbot",
+     "category": "thread"
+    },
+    {
+     "title": "Claude Code Creator Says We're Entering 'the Software Singularity'",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "The Looping Model",
+    "brief": "He is the auditor today: each card is a claim or a record to probe, and wrong statements are 'findings'.",
+    "segments": [
+     {
+      "title": "A small AI model that claims to match much bigger ones",
+      "bet": {
+       "claim": "A small model can match much larger ones by reusing its own layers instead of adding more.",
+       "truth": true,
+       "why": "NVIDIA’s 4B model loops hidden state to add compute without adding size, but the segment says beating larger models is only shown on NVIDIA’s own benchmarks and not yet independently confirmed."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What lets a 4B model punch above its weight?",
+        "clues": [
+         "It reuses the same block of layers again and again instead of adding new ones.",
+         "More passes add thinking time and accuracy, but not more parameters or memory.",
+         "NVIDIA’s small model loops its own hidden state to compete with much larger ones."
+        ],
+        "options": [
+         "Looping architecture",
+         "Bigger parameter count",
+         "Better training data",
+         "Faster chip hardware"
+        ],
+        "answer": 0,
+        "why": "It reuses the same layers over and over, adding compute without adding size. NVIDIA claims this lets a 4B model rival much larger ones on some tests."
+       },
+       {
+        "type": "lab",
+        "text": "Try fitting this looping model on a card. Adjust size and compression until it fits and runs.",
+        "inputs": [
+         {
+          "id": "P",
+          "label": "Parameters",
+          "unit": "billion",
+          "min": 1.0,
+          "max": 120.0,
+          "step": 2.0,
+          "value": 5.0
+         },
+         {
+          "id": "bits",
+          "label": "Bits per weight (quantization)",
+          "unit": "bits",
+          "min": 2.0,
+          "max": 16.0,
+          "step": 0.5,
+          "value": 16.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "size",
+          "label": "Memory needed (incl. ~10% extra)",
+          "unit": "GB",
+          "expr": "P*bits/8*1.1",
+          "digits": 1,
+          "lo": 0.275,
+          "hi": 264.0
+         },
+         {
+          "id": "free",
+          "label": "Left over on an 8 GB graphics card",
+          "unit": "GB",
+          "expr": "8-size",
+          "digits": 1,
+          "lo": -256.0,
+          "hi": 7.725
+         },
+         {
+          "id": "speed",
+          "label": "Tokens per second, at best",
+          "unit": "",
+          "expr": "500/(P*1*bits/8)",
+          "digits": 0,
+          "lo": 2.0833333333333335,
+          "hi": 2000.0
+         }
+        ],
+        "goal": {
+         "target": "free",
+         "min": 1.0,
+         "max": 8.0,
+         "text": "Make it fit with memory left over",
+         "success": "It fits and leaves space for the cache and context."
+        },
+        "template": "model_memory",
+        "view": {
+         "kind": "memory",
+         "size": "size",
+         "speed": "speed",
+         "vram": 8.0,
+         "device": "an 8 GB graphics card",
+         "model": "a 4B open model"
+        }
+       }
+      ],
+      "takeaway": "Looping lets a small model spend more compute per task without growing, but independent tests are still needed."
+     },
+     {
+      "title": "FDA to decide on a psychedelic depression drug next year",
+      "bet": {
+       "claim": "Compass is using its fast-track voucher for a decision in under two months.",
+       "truth": false,
+       "why": "The voucher promises one to two months, but the timeline is six months, which the company calls customary for priority drugs."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Put these in the order they happen in the trial and review.",
+        "items": [
+         "Patients get 1, 10, or 25 mg",
+         "Fewer than half guess their dose correctly",
+         "Company files application in early November",
+         "FDA sets early July decision target"
+        ],
+        "why": "Dosing and guessing happen in the studies; the application and target date come after. The segment gives no exact dates within that span."
+       },
+       {
+        "type": "call",
+        "q": "A café serves three mystery coffees: 1 mg, 10 mg, or 25 mg. Under half of drinkers guess their cup right. What should you conclude?",
+        "options": [
+         "The coffee has no effect",
+         "Random guessing is about one in three",
+         "The staff are telling them"
+        ],
+        "answer": 1,
+        "hint": "Three cups mean one in three by pure luck.",
+        "why": "With three options, chance alone is about 33%; under 50% correct is not proof of no effect or broken blinding."
+       }
+      ],
+      "takeaway": "A promising drug and a review date are not the same thing as an approved medicine."
+     },
+     {
+      "title": "My Convenient Personal Chatbot",
+      "bet": {
+       "claim": "CairnMark itself is the AI model that thinks up replies.",
+       "truth": false,
+       "why": "It is only a dashboard front-end. The actual model runs separately through llama.cpp on the user's own computer."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each tool to what it actually does",
+        "pairs": [
+         [
+          "CairnMark",
+          "chat dashboard, not the AI model"
+         ],
+         [
+          "llama.cpp",
+          "runs AI models on ordinary computers"
+         ],
+         [
+          "context compaction",
+          "summarizes old chat to fit memory limit"
+         ],
+         [
+          "speculative decoding",
+          "guesses next words, checks them, drops misses"
+         ]
+        ]
+       },
+       {
+        "type": "clues",
+        "q": "What guesses ahead, then throws away its mistakes?",
+        "clues": [
+         "It prepares answers before they are asked, like parts before final fit.",
+         "It guesses the next few words and checks them one by one.",
+         "If the guess is wrong, it is discarded and generation starts over."
+        ],
+        "options": [
+         "Speculative decoding",
+         "Context compaction",
+         "Embedding search",
+         "LoRA adapter"
+        ],
+        "answer": 0,
+        "why": "Speculative decoding guesses upcoming words and verifies them. A wrong guess is thrown away, which can cause rework instead of saving time."
+       }
+      ],
+      "takeaway": "If a chatbot can edit your history, it should be able to un-edit it too."
+     }
+    ],
+    "words": [
+     {
+      "term": "parameter",
+      "means": "A number inside the model tuned during training, like a machine setting."
+     },
+     {
+      "term": "quantized",
+      "means": "Compressed to use less memory, like rounding to a coarser tolerance."
+     },
+     {
+      "term": "looping",
+      "means": "Running the same layers again and again to add compute without adding parameters."
+     },
+     {
+      "term": "Psilocybin",
+      "means": "The mind-altering compound in certain mushrooms."
+     },
+     {
+      "term": "Treatment-resistant depression",
+      "means": "Depression that has not improved after standard treatments."
+     },
+     {
+      "term": "Active placebo",
+      "means": "A tiny dose meant to mimic some effects without the full one."
+     },
+     {
+      "term": "Blinding",
+      "means": "Keeping patients and doctors from knowing who got the real drug."
+     },
+     {
+      "term": "llama.cpp",
+      "means": "Lets large language models run on a normal computer."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Less AI, more devices"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "What does 'looping' mean in the small NVIDIA language model described in the episode?",
+     "options": [
+      "Running the same block of layers repeatedly without adding parameters",
+      "Adding new layers for each reasoning step",
+      "Compressing the model to fit consumer hardware",
+      "Splitting the model across multiple GPUs"
+     ],
+     "answer": 0,
+     "explain": "Looping reuses existing weights across multiple passes, adding computation per task while keeping the parameter count fixed.",
+     "segment": "A small AI model that claims to match much bigger ones"
+    },
+    {
+     "q": "Why did commenters want to see a confusion matrix for the psilocybin depression trial?",
+     "options": [
+      "To verify the FDA's early July target date",
+      "To calculate the manufacturing cost of the drug",
+      "To check whether patients could correctly guess their assigned dose group",
+      "To compare the sixty-point depression scale with other scales"
+     ],
+     "answer": 2,
+     "explain": "A confusion matrix would show how well blinding held by revealing whether participants could identify their assigned dose.",
+     "segment": "FDA to decide on a psychedelic depression drug next year"
+    },
+    {
+     "q": "What makes CairnMark's 'undoable' context compaction unusual compared to typical local chat front-ends?",
+     "options": [
+      "It permanently deletes older turns to save memory",
+      "It retrains the model after every summary",
+      "It requires an internet connection to compress context",
+      "It preserves the original history as a reversible edit instead of overwriting it"
+     ],
+     "answer": 3,
+     "explain": "Most front-ends compact in place and lose the original history; CairnMark's reversible edit keeps the original available, like version control.",
+     "segment": "My Convenient Personal Chatbot"
+    },
+    {
+     "q": "What is the main unresolved concern raised about the claim that AI is collapsing software build times?",
+     "options": [
+      "Claude cannot write code in plain English",
+      "There is no data showing how much time verification and checking now take",
+      "Long-term roadmaps are still required by regulation",
+      "AI requires eight terabytes of RAM to run"
+     ],
+     "answer": 1,
+     "explain": "The hosts note that faster coding does not matter if the results cannot be verified, and the blog offers no data on how checking time has changed.",
+     "segment": "Claude Code Creator Says We're Entering 'the Software Singularity'"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-24_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-24_morning_0600.mp3",
    "title": "Morning - 24 Dec: AI programs that hide when they break rules",
@@ -3160,566 +3471,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-18_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-17_evening_1500.mp3",
-   "title": "Evening - 17 Dec: AI Proves More Theorems in Lean",
-   "label": "Thursday 17 Dec evening",
-   "date": "2026-12-17",
-   "edition": "evening",
-   "published": "2026-12-17T15:00:08.158970+05:30",
-   "duration": 1079,
-   "theme": "AI proves more theorems; FDA clears first multi-cancer blood test",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "AI Proves More Theorems in Lean",
-     "category": "thread"
-    },
-    {
-     "title": "How a Blood Test Detects Many Cancers at Once",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Auditing AI's Math Proofs",
-    "brief": "You audit the AI proof pipeline: probe claims, spot findings.",
-    "segments": [
-     {
-      "title": "AI Proves More Theorems in Lean",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "lab",
-        "text": "Each tactic must work for the proof to advance. Adjust success rate and proof length to see rolled yield.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each tactic works",
-          "unit": "%",
-          "min": 80.0,
-          "max": 99.0,
-          "step": 0.1,
-          "value": 90.0
-         },
-         {
-          "id": "n",
-          "label": "Tactics in a proof",
-          "unit": "",
-          "min": 1.0,
-          "max": 60.0,
-          "step": 1.0,
-          "value": 30.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole proof works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 0.00015324955408658938,
-          "hi": 99.0
-         },
-         {
-          "id": "fails",
-          "label": "Proofs that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 1.0,
-          "hi": 99.99984675044591
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 50.0,
-         "max": 100.0,
-         "text": "Get at least 50 of 100 proofs fully working",
-         "success": "Small tactic failure rates multiply; long proofs need near-perfect steps."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "tactic",
-         "run": "proof"
-        }
-       },
-       {
-        "type": "match",
-        "q": "Match each term to its role in Lean",
-        "pairs": [
-         [
-          "Lean kernel",
-          "Tiny trusted core checking every proof step"
-         ],
-         [
-          "Tactic",
-          "Lean's word for a proof step"
-         ],
-         [
-          "Mathlib",
-          "Community library of formalized definitions"
-         ],
-         [
-          "Spec(Z)",
-          "Spectrum of integers in algebraic geometry"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "Lean's kernel is the only truth; AI tactics are just search."
-     },
-     {
-      "title": "How a Blood Test Detects Many Cancers at Once",
-      "bet": {
-       "claim": "A 0.15% false positive rate means a positive result is almost certainly cancer.",
-       "truth": false,
-       "why": "At low prevalence, even a tiny false positive rate swamps true positives — PPV is only 77%."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the steps from blood draw to result",
-        "items": [
-         "Tumor sheds DNA fragments into blood",
-         "Lab reads methylation patterns on fragments",
-         "Model scores each cancer type from patterns",
-         "Signal crosses threshold: Cancer Signal Detected",
-         "Test predicts tissue of origin for workup"
-        ],
-        "why": "cfDNA → methylation sequencing → pattern scoring → threshold → origin prediction guides diagnostics."
-       },
-       {
-        "type": "lab",
-        "text": "Slide prevalence to see why most positives can be false even with a superb test.",
-        "inputs": [
-         {
-          "id": "prev",
-          "label": "Share who have cancer",
-          "unit": "%",
-          "min": 0.1,
-          "max": 5.0,
-          "step": 0.05,
-          "value": 0.5
-         },
-         {
-          "id": "sens",
-          "label": "Catches real cases (sensitivity)",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 50.0
-         },
-         {
-          "id": "spec",
-          "label": "Clears the rest (specificity)",
-          "unit": "%",
-          "min": 50.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 99.80000000000001
-         }
-        ],
-        "outputs": [
-         {
-          "id": "tp",
-          "label": "Real cases test positive, of 1000",
-          "unit": "",
-          "expr": "1000*prev/100*sens/100",
-          "digits": 1,
-          "lo": 0.5,
-          "hi": 49.95
-         },
-         {
-          "id": "fp",
-          "label": "Test positive by mistake, of 1000",
-          "unit": "",
-          "expr": "1000*(1-prev/100)*(1-spec/100)",
-          "digits": 1,
-          "lo": 0.9499999999998954,
-          "hi": 499.5
-         },
-         {
-          "id": "ppv",
-          "label": "Of those test positive, really have cancer",
-          "unit": "%",
-          "expr": "100*tp/(tp+fp)",
-          "digits": 1,
-          "lo": 0.1,
-          "hi": 98.1335952848725
-         }
-        ],
-        "goal": {
-         "target": "ppv",
-         "min": 70.0,
-         "max": 80.0,
-         "text": "Find the prevalence where PPV hits 77% (the pivotal study result).",
-         "success": "Pivotal study prevalence was ~1.5% — three times the hypothetical younger cohort."
-        },
-        "template": "base_rate",
-        "view": {
-         "kind": "dots",
-         "prev": "prev",
-         "tp": "tp",
-         "fp": "fp",
-         "who": "people screened",
-         "condition": "have cancer",
-         "flagged": "test positive"
-        }
-       }
-      ],
-      "takeaway": "One blood test screens for 100+ cancers but misses most early ones."
-     }
-    ],
-    "words": [
-     {
-      "term": "Lean kernel",
-      "means": "Tiny trusted core that checks every proof step"
-     },
-     {
-      "term": "Tactic",
-      "means": "Lean's word for a proof step like apply lemma"
-     },
-     {
-      "term": "Mathlib",
-      "means": "Community library of formalized math definitions built over years"
-     },
-     {
-      "term": "Garbage in gospel out",
-      "means": "Wrong formal statement makes proof prove something else"
-     },
-     {
-      "term": "cfDNA",
-      "means": "DNA fragments tumors shed into the bloodstream"
-     },
-     {
-      "term": "Methylation",
-      "means": "Chemical tags on DNA that silence genes — tissue barcodes"
-     },
-     {
-      "term": "CSO",
-      "means": "Cancer Signal Origin — the test's predicted tissue type"
-     },
-     {
-      "term": "PPV",
-      "means": "Positive predictive value — chance a positive test truly means cancer"
-     }
-    ],
-    "chips": [
-     "More on the kernel",
-     "Show the tactic loop",
-     "Less Hacker News hearsay",
-     "Deeper on formalization gap"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the Lean proof pipeline described, why is the language model treated as a suggestion engine rather than the authority on correctness?",
-     "options": [
-      "Because Lean's kernel is the tiny trusted core that machine-checks each tactic, and it only verifies the proof against the formal statement provided.",
-      "Because the model writes the final proof object directly, bypassing the kernel.",
-      "Because the model has access to Mathlib but cannot read textbook definitions.",
-      "Because the kernel is too slow to verify proofs in real time."
-     ],
-     "answer": 0,
-     "explain": "The language model only suggests tactics; Lean's small trusted kernel machine-checks each step and validates the proof against the formal statement supplied, not the user's intent.",
-     "segment": "AI Proves More Theorems in Lean"
-    },
-    {
-     "q": "The script treats the claim of 62 total Lean theorems as unconfirmed. Which of the following best reflects the evidence status described?",
-     "options": [
-      "The MIT repository page loaded successfully and displayed all 62 machine-checked proofs.",
-      "Terence Tao independently verified all 62 proofs on The Daily Show.",
-      "Only a Hacker News thread and screenshots exist; the MIT page timed out, and there is no preprint, collaborator blog post, or independent replication.",
-      "The collaborators posted a formal preprint on arXiv that was peer-reviewed before the episode aired."
-     ],
-     "answer": 2,
-     "explain": "The script states the sixty-two theorem claim rests solely on a Hacker News thread and screenshots, with the MIT page timing out and no preprint, collaborator post, or independent replication available.",
-     "segment": "AI Proves More Theorems in Lean"
-    },
-    {
-     "q": "How does the Galleri test use methylation patterns to suggest where a cancer might be located?",
-     "options": [
-      "It measures protein biomarkers released by tumors into the bloodstream.",
-      "It uses circulating tumor cells captured by a microfluidic device to identify the primary organ.",
-      "It sequences the cancer's entire genome and compares it to a reference tumor library.",
-      "It detects cell-free DNA fragments and reads their tissue-specific methylation signatures, which act like barcodes indicating the tissue of origin."
-     ],
-     "answer": 3,
-     "explain": "Tumors shed cell-free DNA whose tissue-specific methylation patterns act like barcodes; next-generation sequencing reads these patterns and a model predicts the tissue of origin.",
-     "segment": "How a Blood Test Detects Many Cancers at Once"
-    },
-    {
-     "q": "Based on the script, which statement best captures the test's performance trade-off in a screening population?",
-     "options": [
-      "Its sensitivity is uniform across all stages, catching 80% of stage-one cancers.",
-      "It has a very low false positive rate but misses about two-thirds of cancers overall, and a positive result still requires diagnostic confirmation.",
-      "It catches approximately two-thirds of all cancers with a 77% false positive rate.",
-      "It is approved to replace mammography and colonoscopy for adults over fifty."
-     ],
-     "answer": 1,
-     "explain": "The test has a very low false positive rate but misses roughly two-thirds of cancers overall, so a positive screen triggers diagnostic workup rather than replacing established screening.",
-     "segment": "How a Blood Test Detects Many Cancers at Once"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-17_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-17_morning_0600.mp3",
-   "title": "Morning - 17 Dec: Why Full Scan Reports Still Stump Artificial Intelligence",
-   "label": "Thursday 17 Dec morning",
-   "date": "2026-12-17",
-   "edition": "morning",
-   "published": "2026-12-17T06:00:11.534385+05:30",
-   "duration": 3125,
-   "theme": "Where promises meet physical and clinical limits, from full-scan medical reporting to a new temperature milestone in superconductors",
-   "writer": "Gemini 4 Hydrogen",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Why Full Scan Reports Still Stump Artificial Intelligence",
-     "category": "thread"
-    },
-    {
-     "title": "A New Temperature Milestone for Superconductors",
-     "category": "concept"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Why Checklists Fool Scan-Reading AI",
-    "brief": "On the test bench today: turn the reliability knobs on scan-reading AI and see where it cracks.",
-    "segments": [
-     {
-      "title": "Why Full Scan Reports Still Stump Artificial Intelligence",
-      "bet": {
-       "claim": "Purpose-built medical AI models outperformed general chatbots when writing full CT scan reports from scratch.",
-       "truth": false,
-       "why": "NVIDIA's specialist volumetric model had major errors in 95.7% of reports, worse than top general chatbots at 81.4%."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "The top AI model scored well on narrow checklists, yet had major errors in what share of full CT reports?",
-        "answer": 81.4,
-        "unit": "%",
-        "lo": 5.0,
-        "hi": 100,
-        "log": false,
-        "why": "In a 70-scan test, the top frontier model still had major errors in 81.4% of full reports—and other models fared even worse."
-       },
-       {
-        "type": "lab",
-        "text": "Narrow AI hits 90% on single checks. A full CT scan stacks dozens of organ checks together. See what happens to report reliability.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each organ check works",
-          "unit": "%",
-          "min": 85.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 90.0
-         },
-         {
-          "id": "n",
-          "label": "Organ checks in a full report",
-          "unit": "",
-          "min": 1.0,
-          "max": 40.0,
-          "step": 1.0,
-          "value": 20.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole full report works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 0.1502301249891433,
-          "hi": 99.9
-         },
-         {
-          "id": "fails",
-          "label": "Full reports that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 0.09999999999999432,
-          "hi": 99.84976987501085
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 80.0,
-         "max": 100.0,
-         "text": "Get at least 80% of full reports completely error-free.",
-         "success": "At 90% per check across 20 checks, 88% of reports fail. To clear 80% clean reports, each check needs ~99% accuracy."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "organ check",
-         "run": "full report"
-        }
-       }
-      ],
-      "takeaway": "Aced checklists hide fatal gaps: full scan reports demand tracking dozens of surprises across slices at once."
-     },
-     {
-      "title": "A New Temperature Milestone for Superconductors",
-      "bet": {
-       "claim": "The record-breaking superconductor uses only hydrogen and lanthanum.",
-       "truth": false,
-       "why": "Scandium is the crucial third element, predicted by theorists and confirmed by three labs."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which jump is bigger: liquid nitrogen to new record, or old record to new record?",
-        "unit": "K",
-        "a": {
-         "label": "Liquid nitrogen to new record",
-         "value": 196.0
-        },
-        "b": {
-         "label": "Old record to new record",
-         "value": 13.0
-        },
-        "why": "Liquid nitrogen (77 K) to 273 K is a 196 K leap; the previous record (260 K) was only 13 K below."
-       },
-       {
-        "type": "clues",
-        "q": "What element completed the record-breaking recipe?",
-        "clues": [
-         "A silvery metal that turned a two-element superconductor into a three-element record-breaker.",
-         "Added to hydrogen and lanthanum after theorists predicted it would raise the critical temperature.",
-         "Element 21, between calcium and titanium, now part of the first material to superconduct at water's freezing point."
-        ],
-        "options": [
-         "Scandium",
-         "Yttrium",
-         "Titanium",
-         "Vanadium"
-        ],
-        "answer": 0,
-        "why": "Yanming Ma's team predicted scandium would boost hydrogen-lanthanum; experiments confirmed 273 K superconductivity."
-       }
-      ],
-      "takeaway": "Hydrogen-lanthanum-scandium superconducts at 0°C, but only under diamond-anvil pressure—physics wins, engineering waits."
-     }
-    ],
-    "words": [
-     {
-      "term": "CT scan",
-      "means": "X-ray slices stacked through the body, like slicing a loaf of bread."
-     },
-     {
-      "term": "Foundation model",
-      "means": "A large AI trained on broad data, then adapted for specific jobs."
-     },
-     {
-      "term": "Reasoning effort",
-      "means": "Extra compute time an AI spends thinking before it gives an answer."
-     },
-     {
-      "term": "Critical temperature",
-      "means": "The cutoff below which resistance vanishes completely."
-     },
-     {
-      "term": "Diamond anvil cell",
-      "means": "Tiny device squeezing samples to millions of atmospheres."
-     },
-     {
-      "term": "Cooper pairs",
-      "means": "Electrons pairing up to move in lockstep without resistance."
-     }
-    ],
-    "chips": [
-     "More clinical reality checks",
-     "Love the error-chain math",
-     "Too many percentages",
-     "Go deeper on specialist models"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the episode, why do AI models succeed on narrow radiology checklists but fail when asked to write a full CT report?",
-     "options": [
-      "Because they are trained only on synthetic studio audio rather than real patient scans.",
-      "Because full reports require tracking dozens of organs across slices and catching unexpected findings, unlike a single-feature gauge.",
-      "Because radiologists do not buy enough compute from big AI labs to justify the effort.",
-      "Because they lack access to diamond-anvil pressure cells used in materials research."
-     ],
-     "answer": 1,
-     "explain": "Laura compares narrow detection to a go-no-go fixture checking one hole, while a full report is like inspecting an entire engine block with no checklist.",
-     "segment": "Why Full Scan Reports Still Stump Artificial Intelligence"
-    },
-    {
-     "q": "What pattern of errors did the benchmark find in AI-generated full chest and abdominal CT reports?",
-     "options": [
-      "They consistently over-reported only obvious fractures and missed nothing else.",
-      "They performed perfectly on abdominal scans from outside hospitals but failed on in-house scans.",
-      "They missed urgent findings and also invented false abnormalities or misplaced real ones in the same report.",
-      "They improved dramatically when given more reasoning time, eliminating nearly all errors."
-     ],
-     "answer": 2,
-     "explain": "Sarah reports that models missed roughly one to two urgent findings per scan while also inventing nearly one to two false abnormalities or placing real findings in the wrong location.",
-     "segment": "Why Full Scan Reports Still Stump Artificial Intelligence"
-    },
-    {
-     "q": "Why is the new hydrogen-lanthanum-scandium superconductor not yet practical for power transmission cables, even though it works near the freezing point of water?",
-     "options": [
-      "It requires pressures millions of times higher than sea level, maintained by squeezing samples between diamond tips.",
-      "It only works at temperatures far below liquid nitrogen, requiring extreme cryogenics.",
-      "It loses superconductivity the moment it is exposed to ordinary refrigeration.",
-      "It has not been independently confirmed by other laboratories."
-     ],
-     "answer": 0,
-     "explain": "The script notes the material forms only under crushing pressure between diamond tips, so temperature is no longer the barrier—pressure is.",
-     "segment": "A New Temperature Milestone for Superconductors"
-    },
-    {
-     "q": "How does the script explain the loss of superconductivity when the material warms past its critical temperature?",
-     "options": [
-      "The diamond anvil tips melt and release the sample.",
-      "The electrical current reverses direction and collapses the magnetic field.",
-      "The material transforms from hydrogen-rich to sulfur-based chemistry.",
-      "Microscopic jiggling from heat breaks up paired charge carriers that were moving without resistance."
-     ],
-     "answer": 3,
-     "explain": "Laura describes heat as microscopic jiggling that breaks apart the paired particles gliding through the material, causing resistance to return.",
-     "segment": "A New Temperature Milestone for Superconductors"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-17_morning_0600.txt"
   }
  ]
 }
