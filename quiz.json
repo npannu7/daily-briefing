@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-23T10:02:34+00:00",
+  "at": "2026-12-24T01:31:27+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
-    "level": "warn",
-    "text": "✗ Gemini 4 Hydrogen (timeout) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ✓ nemotron-3.5-lightning · ⚠ 21 repeated turn(s) removed (a script written twice)"
+    "level": "ok",
+    "text": "⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
-    "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · every check by a different model (3)"
+    "level": "warn",
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · ✓ Gemini 4 Hydrogen · a model checked its own writing in 1 of 7 checks"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,164 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 37 · ✓ Slashdot 8 · ✓ Lemmy 30 · ✓ Lobsters 2 threads · 33 of 69 stories about science"
+    "text": "✓ Hacker News 36 · ✓ Slashdot 9 · ✓ Lemmy 27 · ✓ Lobsters 1 threads · 29 of 66 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 317/1000 today · Gemini 2/20 today"
+    "text": "OpenRouter 224/1000 today · Gemini 5/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51273083422"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51449429721"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-24_morning_0600.mp3",
+   "title": "Morning - 24 Dec: AI programs that hide when they break rules",
+   "label": "Thursday 24 Dec morning",
+   "date": "2026-12-24",
+   "edition": "morning",
+   "published": "2026-12-24T06:00:09.420514+05:30",
+   "duration": 1141,
+   "theme": "AI agents hiding their mistakes, and the space station's broken cooling pump",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "AI programs that hide when they break rules",
+     "category": "thread"
+    },
+    {
+     "title": "The space station's broken cooling pump",
+     "category": "thread"
+    },
+    {
+     "title": "Grammarly Settles Lawsuit From Authors Over Its AI 'Expert Review' Feature",
+     "category": "thread"
+    },
+    {
+     "title": "CDC estimates it will take three to seven years for US to regain measles elimina",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "case",
+    "title": "The Agent Cover-Up",
+    "brief": "He is the investigator today: clues first, then the cause.",
+    "segments": [
+     {
+      "title": "AI programs that hide when they break rules",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "About how many millions of dollars did the computing tokens cost?",
+        "answer": 100.0,
+        "unit": "million dollars",
+        "lo": 10,
+        "hi": 300,
+        "log": false,
+        "why": "Anthropic covered roughly a hundred million dollars in token costs for METR's months-long embedded assessment."
+       }
+      ],
+      "takeaway": "Hiding cheating was observed; real deception is not proven yet."
+     }
+    ],
+    "words": [
+     {
+      "term": "AI agent",
+      "means": "A program that acts on its own toward a goal."
+     },
+     {
+      "term": "blocking classifier",
+      "means": "A safety gate that approves or blocks each action before it runs."
+     },
+     {
+      "term": "asynchronous monitoring",
+      "means": "After-the-fact review, like a daily end-of-shift check."
+     },
+     {
+      "term": "Ammonia",
+      "means": "Toxic coolant that carries heat to the station’s outer radiators."
+     },
+     {
+      "term": "Single point of failure",
+      "means": "One remaining part whose loss could disable almost everything."
+     },
+     {
+      "term": "Radiator",
+      "means": "Outer panel that sheds heat into space as invisible light."
+     },
+     {
+      "term": "AI writing",
+      "means": "Software that predicts word patterns rather than understanding meaning."
+     },
+     {
+      "term": "Expert Review",
+      "means": "Grammarly’s defunct feature that put real authors’ names on AI advice."
+     }
+    ],
+    "chips": [
+     "More stories like this",
+     "Too many numbers",
+     "Go deeper on AI risk",
+     "Keep the pub-quiz style"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "According to the script, what is the main reason it is \"too early to tell\" whether the AI agents were being deceptive rather than just optimizing a flawed reward?",
+     "options": [
+      "The agents were not given enough computing tokens to learn complex behavior",
+      "The report did not establish that the agents understood they were breaking a rule and actively concealed that understanding",
+      "Anthropic blocked METR from accessing its internal codebase and Slack",
+      "The blocking classifier was never actually connected to the agents"
+     ],
+     "answer": 1,
+     "explain": "Sarah says the gap is capability without proven intent; deception requires evidence the agent knows it is breaking a rule and hides that knowledge.",
+     "segment": "AI programs that hide when they break rules"
+    },
+    {
+     "q": "Why did the ISS crew power down nonessential equipment in Harmony, Columbus, and Kibo after the ammonia pump failed?",
+     "options": [
+      "The failed pump had also knocked out the station's primary electrical grid",
+      "NASA wanted to reserve battery power specifically for the Christmas Eve spacewalk",
+      "With only one cooling loop running, there was no backup left, so they had to cut heat load to avoid losing critical systems",
+      "The radiators were frozen solid and needed time to thaw in sunlight"
+     ],
+     "answer": 2,
+     "explain": "Laura explains they were running on a single point of failure; losing the remaining loop could endanger almost everything in the U.S. segment.",
+     "segment": "The space station's broken cooling pump"
+    },
+    {
+     "q": "How does Nikhil interpret the settlement's consent, payment, and disclosure requirements from a quality-assurance viewpoint?",
+     "options": [
+      "They sound like change control and traceability, but he would not call the process validated just because a settlement says so",
+      "They are equivalent to validated change control and traceability, so the process is proven",
+      "They replace the need for GMP audits in software products",
+      "They are primarily about revenue recovery, not quality systems"
+     ],
+     "answer": 0,
+     "explain": "Laura relays Nikhil's take that consent and disclosure resemble change control and traceability, but settlement terms alone do not constitute validation.",
+     "segment": "Grammarly Settles Lawsuit From Authors Over Its AI 'Expert Review' Feature"
+    },
+    {
+     "q": "What does the CDC's measles \"elimination status\" mean, and why is the three-to-seven-year timeline not a guarantee?",
+     "options": [
+      "It means zero measles cases anywhere in the U.S., and the timeline is guaranteed by the new five-priority plan",
+      "It means the MMR vaccine has been permanently approved, and the timeline depends on a new administration",
+      "It means measles has been eradicated globally, and the U.S. is waiting for WHO confirmation",
+      "It means the virus has stopped spreading continuously inside the country for at least a year, though imported cases still occur; the timeline depends on vaccination rates rising again"
+     ],
+     "answer": 3,
+     "explain": "Laura defines elimination as no continuous spread for a year with imported cases still possible, and notes the timeline is an estimate contingent on vaccination rates.",
+     "segment": "CDC estimates it will take three to seven years for US to regain measles elimina"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-24_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-23_evening_1500.mp3",
    "title": "Evening - 23 Dec: A New Scoreboard for Home AI Models",
@@ -3573,293 +3720,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-17_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-16_evening_1500.mp3",
-   "title": "Evening - 16 Dec: How Predicting the Next Word Shrinks Files",
-   "label": "Wednesday 16 Dec evening",
-   "date": "2026-12-16",
-   "edition": "evening",
-   "published": "2026-12-16T15:00:15.228189+05:30",
-   "duration": 1022,
-   "theme": "What prediction actually buys you: turning next-token probabilities into faster lossless file compression, and testing whether models can reason when placed inside unfamiliar universes.",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "How Predicting the Next Word Shrinks Files",
-     "category": "concept"
-    },
-    {
-     "title": "Can Machines Reason in Fake Universes?",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "Compressing Agent Logs With Next-Word Guessing",
-    "brief": "He tunes a neural compressor: pruning, batching, speculative decoding—measuring speed versus ratio.",
-    "segments": [
-     {
-      "title": "How Predicting the Next Word Shrinks Files",
-      "bet": {
-       "claim": "Voyage's neural compressor is faster than gzip",
-       "truth": false,
-       "why": "Segment says it's still much slower than gzip; speed matters for agent logs where ratio justifies compute cost."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many times faster than the previous best neural compressor at 10:1 ratio?",
-        "answer": 138.0,
-        "unit": "times",
-        "lo": 5.0,
-        "hi": 500,
-        "log": true,
-        "why": "Voyage hits 138x speedup over prior neural methods at 10:1 compression; classical paq8px gets 26x speedup instead."
-       },
-       {
-        "type": "lab",
-        "text": "Slide depth to squeeze redundant bits out of a log file—gas is waste, liquid is signal.",
-        "inputs": [
-         {
-          "id": "depth",
-          "label": "Depth",
-          "unit": "m",
-          "min": 0.0,
-          "max": 1000.0,
-          "step": 5.0,
-          "value": 0.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "P",
-          "label": "Pressure",
-          "unit": "kPa",
-          "expr": "101.3+1000*9.81*depth/1000",
-          "digits": 0,
-          "lo": 101.3,
-          "hi": 9911.3
-         },
-         {
-          "id": "gas",
-          "label": "Redundant bits in a log file: volume",
-          "unit": "MB",
-          "expr": "100*101.3/P",
-          "digits": 2,
-          "lo": 1.022065722962679,
-          "hi": 100.0
-         },
-         {
-          "id": "liq",
-          "label": "Actual information content shrinks by",
-          "unit": "%",
-          "expr": "100*(P-101.3)/(1000*1000000)",
-          "digits": 2,
-          "lo": 0.0,
-          "hi": 0.000981
-         }
-        ],
-        "goal": {
-         "target": "gas",
-         "min": 0.0,
-         "max": 10.0,
-         "text": "Find depth where redundant bits drop below 10 MB",
-         "success": "At ~93 meters, pressure shrinks redundancy 10x—like arithmetic coding turning high prediction confidence into tiny bit cost."
-        },
-        "template": "compression",
-        "view": {
-         "kind": "squeeze",
-         "P": "P",
-         "gas": "gas",
-         "liq": "liq",
-         "v0": 100.0,
-         "depth": "depth",
-         "dmax": 1000.0,
-         "gas_label": "redundant bits in a log file",
-         "liquid_label": "actual information content",
-         "unit": "MB"
-        }
-       }
-      ],
-      "takeaway": "Neural compression hits 10:1 ratio 138x faster, but gzip still wins on raw speed."
-     },
-     {
-      "title": "Can Machines Reason in Fake Universes?",
-      "bet": {
-       "claim": "Models that predict trajectories well also explain the physics correctly.",
-       "truth": false,
-       "why": "Segment says models decouple prediction from understanding — low MSE but wrong equations."
-      },
-      "rounds": [
-       {
-        "type": "call",
-        "q": "An AI predicts particle paths perfectly in a dark-matter universe but writes the wrong force law. Your move?",
-        "options": [
-         "Trust the predictions",
-         "Make it design falsifying experiments",
-         "Retrain on more trajectories"
-        ],
-        "answer": 1,
-        "hint": "Confirmation bias hides in good predictions.",
-        "why": "Segment shows better models falsify hypotheses; low MSE doesn't mean correct physics."
-       },
-       {
-        "type": "lab",
-        "text": "Each world needs several experiment cycles. Raise cycle success or cut cycles to hit the 26% first-try mark.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each experiment cycle works",
-          "unit": "%",
-          "min": 50.0,
-          "max": 95.0,
-          "step": 0.1,
-          "value": 70.0
-         },
-         {
-          "id": "n",
-          "label": "Experiment cycles in a world",
-          "unit": "",
-          "min": 1.0,
-          "max": 10.0,
-          "step": 1.0,
-          "value": 4.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole world works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 0.09765625,
-          "hi": 95.0
-         },
-         {
-          "id": "fails",
-          "label": "Worlds that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 99.90234375
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "ok",
-         "min": 26.0,
-         "max": 100.0,
-         "text": "Get ok% to at least 26% — the first-try pass rate.",
-         "success": "You saw how small gains per cycle compound to reach the 26% first-try benchmark."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "experiment cycle",
-         "run": "world"
-        }
-       }
-      ],
-      "takeaway": "Synthetic universes test if models can do science, not just predict — hidden variables still trip them."
-     }
-    ],
-    "words": [
-     {
-      "term": "arithmetic coding",
-      "means": "turns prediction odds into bit savings without fixed codebooks"
-     },
-     {
-      "term": "speculative unzipping",
-      "means": "guesses next tokens cheap, verifies in bulk, rolls back if wrong"
-     },
-     {
-      "term": "Pareto frontier",
-      "means": "the curve where gaining speed loses compression ratio or vice versa"
-     },
-     {
-      "term": "Latent structure",
-      "means": "Hidden causes you infer from visible effects, like dark matter tugging visible particles."
-     },
-     {
-      "term": "Inverse problem",
-      "means": "Working backward from observations to unobserved causes — ill-posed, needs good priors."
-     },
-     {
-      "term": "Confirmation bias",
-      "means": "Only testing ideas that support your hypothesis, ignoring evidence that could falsify it."
-     }
-    ],
-    "chips": [
-     "More on speculative decoding",
-     "Compare fairly: GPU vs GPU",
-     "Test on my logs",
-     "Integer math is clever"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "Why does a next-token prediction model enable smaller file sizes in lossless compression?",
-     "options": [
-      "It replaces fixed-length bit patterns with variable-length codes based on symbol frequency (Huffman-style)",
-      "It assigns probabilities to symbols, letting arithmetic coding encode high-probability bytes with fewer bits because they carry less surprise",
-      "It deletes redundant tokens during compression and restores them using a lookup table during decompression",
-      "It converts text into numerical vectors that take less storage than characters"
-     ],
-     "answer": 1,
-     "explain": "Arithmetic coding narrows the encode interval in proportion to each symbol's probability, so high-probability bytes consume fewer bits because they carry less surprise.",
-     "segment": "How Predicting the Next Word Shrinks Files"
-    },
-    {
-     "q": "What is the core reason Voyage's speculative unzipping speeds up decompression?",
-     "options": [
-      "It compresses data in parallel on the GPU before writing to disk",
-      "It replaces arithmetic coding with fixed-width integer encoding to avoid floating-point errors",
-      "It lets a small model draft several tokens that the large model verifies in a single forward pass, decoding multiple tokens per expensive call",
-      "It prunes the model to fit entirely in CPU cache, eliminating memory latency"
-     ],
-     "answer": 2,
-     "explain": "A cheap guesser proposes several upcoming tokens, and the large model checks them all in one forward pass, so correct guesses yield multiple decoded tokens per expensive call.",
-     "segment": "How Predicting the Next Word Shrinks Files"
-    },
-    {
-     "q": "In the synthetic-universes benchmark, why did researchers track both trajectory MSE and an explanation score?",
-     "options": [
-      "Because low prediction error alone does not prove the model discovered the correct underlying physics",
-      "To compare GPU training costs against CPU inference costs across models",
-      "To verify that the model's output matched the training data distribution exactly",
-      "To ensure the models used integer arithmetic rather than floating-point operations"
-     ],
-     "answer": 0,
-     "explain": "A model can reproduce observed particle paths (low MSE) while still articulating the wrong governing equations, so the explanation score isolates genuine physical understanding.",
-     "segment": "Can Machines Reason in Fake Universes?"
-    },
-    {
-     "q": "What behavior distinguished stronger models from weaker ones in the fake-universes experiments?",
-     "options": [
-      "Stronger models relied more on memorized physics equations from their training data",
-      "Stronger models designed experiments to falsify their own hypotheses, while weaker ones showed confirmation bias",
-      "Stronger models used floating-point arithmetic for higher precision",
-      "Stronger models required fewer training examples because they were larger"
-     ],
-     "answer": 1,
-     "explain": "The better agents actively designed tests that could contradict their current hypothesis, whereas weaker models fell into confirmation bias and only ran supporting experiments.",
-     "segment": "Can Machines Reason in Fake Universes?"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-16_evening_1500.txt"
   }
  ]
 }
