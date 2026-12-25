@@ -153,32 +153,20 @@
       "size": 9660976,
       "duration": 1207,
       "description": "Morning edition - Friday, 25 December 2026\nWhat happens when high-stakes technology faces independent scrutiny, from an AI lab audit to a medical device trial.\n\n00:39  What Spooked the Auditors Inside Anthropic\n10:25  When a Medical Device Clinical Trial Goes Wrong\n\nPlay \"Spooked or Sound?\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-25_morning_0600.mp3\nWritten by: nemotron-3.5-super-vl (free) · Voices: Fish Audio (free) · Discussions: Hacker News (34) + Slashdot (10) + Lemmy (28) + Lobsters (2)"
+    },
+    {
+      "file": "ai_2026-12-25_evening_1500.mp3",
+      "date": "2026-12-25",
+      "edition": "evening",
+      "title": "Evening - 25 Dec: Can a small model reason like a much larger one?",
+      "published": "2026-12-25T15:00:10.620585+05:30",
+      "pubDate": "Fri, 25 Dec 2026 15:00:10 +0530",
+      "size": 7692334,
+      "duration": 961,
+      "description": "Evening edition - Friday, 25 December 2026\nOne thread checks whether a small language model really reasons at frontier level; the other checks whether hundreds of scientific papers rest on randomly generated data.\n\n00:41  Can a small model reason like a much larger one?\n07:27  Hundreds of papers built on randomly generated data\n11:58  Jensen Huang says Nvidia will now be a frontier AI model company\n\nPlay \"The Five-Gigabyte Giant\", a three-minute game on this episode: https://npannu7.github.io/daily-briefing/quiz.html#play=ai_2026-12-25_evening_1500.mp3\nWritten by: nemotron-3.5-super-vl (free) · Voices: Fish Audio (free) · Discussions: Hacker News (19) + Slashdot (7) + Lemmy (25) + Lobsters (2)"
     }
   ],
   "memory": [
-    {
-      "label": "Monday 26 Oct morning",
-      "date": "2026-10-26",
-      "edition": "morning",
-      "published": "2026-10-26T08:33:02.577544+05:30",
-      "file": "ai_2026-10-26_morning_0833.mp3",
-      "writer": "Gemini 3.8 Flash",
-      "voices": "Fish Audio (free)",
-      "summary": "This episode examines how independent developers use LLM coding agents to reverse-engineer consumer firmware — disassembling binaries and removing telemetry — and why commercial model safety filters block legitimate embedded-systems work, driving tinkerers toward local open-weight models. It then explains the materials physics behind the Lycurgus Cup's dichroic glass: how gold-silver alloy nanoparticles produce surface plasmon resonance, and the precise thermal and redox conditions required to nucleate nanoscale precipitates in a silicate matrix.",
-      "threads": [
-        "Adoption of local open-weight models for embedded reverse-engineering workflows",
-        "Reproduction of Roman dichroic glass process windows in modern materials labs",
-        "Frontier model API policy changes around dual-use reverse-engineering tasks"
-      ],
-      "segments": [
-        "When Coding Agents Reverse Engineer Smart TV Firmware",
-        "How Ancient Roman Glass Changes Color"
-      ],
-      "deep_topic": "",
-      "topics": [
-        "ai-coding-agents"
-      ]
-    },
     {
       "label": "Monday 26 Oct evening",
       "date": "2026-10-26",
@@ -2949,6 +2937,32 @@
       ],
       "deep_topic": "",
       "topics": []
+    },
+    {
+      "label": "Friday 25 Dec evening",
+      "date": "2026-12-25",
+      "edition": "evening",
+      "published": "2026-12-25T15:00:10.620585+05:30",
+      "file": "ai_2026-12-25_evening_1500.mp3",
+      "writer": "nemotron-3.5-super-vl (free)",
+      "voices": "Fish Audio (free)",
+      "summary": "This evening episode examines whether a 26-billion-parameter language model truly fits under five gigabytes and reasons at frontier level, then looks at an investigation into hundreds of scientific papers built on randomly generated data. It also checks claims that Nvidia will become a frontier AI model company. The discussion weighs community arguments from Hacker News, Slashdot, Lemmy, and Lobsters against primary evidence.",
+      "threads": [
+        "Whether independent benchmarks confirm the small model's memory use and reasoning performance outside the original claim",
+        "Whether the investigation into randomly generated data shows how widespread the fakery is and if peer review caught any of it before publication",
+        "Whether Nvidia actually becomes a frontier AI model company or the claim remains community speculation"
+      ],
+      "segments": [
+        "Can a small model reason like a much larger one?",
+        "Hundreds of papers built on randomly generated data",
+        "Jensen Huang says Nvidia will now be a frontier AI model company"
+      ],
+      "deep_topic": "",
+      "topics": [
+        "efficient-reasoning-models",
+        "nvidia-frontier-ai-models",
+        "scientific-research-integrity"
+      ]
     }
   ],
   "seen": [
@@ -4179,6 +4193,38 @@
     {
       "date": "2026-12-25",
       "link": "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.ycombinator.com/item?id=51036170"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://futurology.today/post/13531158"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://futurology.today/post/13531157"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://lobste.rs/s/w6ry5b"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.ycombinator.com/item?id=51033885"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.fermionresearch.com/research/neutrino-2/"
     }
   ],
   "feedback": [
@@ -5180,15 +5226,186 @@
     "2026-12-25T01:11:56.011268+00:00",
     "2026-12-25T01:11:59.593500+00:00",
     "2026-12-25T01:13:13.002353+00:00",
-    "2026-12-25T01:14:16.694988+00:00"
+    "2026-12-25T01:14:16.694988+00:00",
+    "2026-12-25T09:31:36.968432+00:00",
+    "2026-12-25T09:31:39.962213+00:00",
+    "2026-12-25T09:31:43.180467+00:00",
+    "2026-12-25T09:31:46.371937+00:00",
+    "2026-12-25T09:31:49.564251+00:00",
+    "2026-12-25T09:31:52.804355+00:00",
+    "2026-12-25T09:31:55.961174+00:00",
+    "2026-12-25T09:31:59.161137+00:00",
+    "2026-12-25T09:32:02.364787+00:00",
+    "2026-12-25T09:32:05.575422+00:00",
+    "2026-12-25T09:32:08.764005+00:00",
+    "2026-12-25T09:32:11.969923+00:00",
+    "2026-12-25T09:32:15.173374+00:00",
+    "2026-12-25T09:32:18.592161+00:00",
+    "2026-12-25T09:32:21.568067+00:00",
+    "2026-12-25T09:32:24.845205+00:00",
+    "2026-12-25T09:32:27.967821+00:00",
+    "2026-12-25T09:32:31.164515+00:00",
+    "2026-12-25T09:32:34.384018+00:00",
+    "2026-12-25T09:32:37.561082+00:00",
+    "2026-12-25T09:32:40.754725+00:00",
+    "2026-12-25T09:32:43.974608+00:00",
+    "2026-12-25T09:32:47.159620+00:00",
+    "2026-12-25T09:32:50.356483+00:00",
+    "2026-12-25T09:32:53.559844+00:00",
+    "2026-12-25T09:32:56.766317+00:00",
+    "2026-12-25T09:32:59.973072+00:00",
+    "2026-12-25T09:33:03.160696+00:00",
+    "2026-12-25T09:33:06.389273+00:00",
+    "2026-12-25T09:33:09.567320+00:00",
+    "2026-12-25T09:33:12.761481+00:00",
+    "2026-12-25T09:33:15.968247+00:00",
+    "2026-12-25T09:33:19.162047+00:00",
+    "2026-12-25T09:33:22.367572+00:00",
+    "2026-12-25T09:33:25.577554+00:00",
+    "2026-12-25T09:33:28.771905+00:00",
+    "2026-12-25T09:33:31.968260+00:00",
+    "2026-12-25T09:33:35.162848+00:00",
+    "2026-12-25T09:33:38.366310+00:00",
+    "2026-12-25T09:33:41.573329+00:00",
+    "2026-12-25T09:33:44.779550+00:00",
+    "2026-12-25T09:33:47.961150+00:00",
+    "2026-12-25T09:33:51.169656+00:00",
+    "2026-12-25T09:33:54.366120+00:00",
+    "2026-12-25T09:33:57.560499+00:00",
+    "2026-12-25T09:35:04.799566+00:00",
+    "2026-12-25T09:35:08.696882+00:00",
+    "2026-12-25T09:36:15.773996+00:00",
+    "2026-12-25T09:37:49.629508+00:00",
+    "2026-12-25T09:37:49.865957+00:00",
+    "2026-12-25T09:37:49.966886+00:00",
+    "2026-12-25T09:39:01.002426+00:00",
+    "2026-12-25T09:40:04.529726+00:00",
+    "2026-12-25T09:40:55.841318+00:00",
+    "2026-12-25T09:43:15.441688+00:00",
+    "2026-12-25T09:44:38.738965+00:00",
+    "2026-12-25T09:45:34.647400+00:00",
+    "2026-12-25T09:46:28.397843+00:00",
+    "2026-12-25T09:47:39.011778+00:00",
+    "2026-12-25T09:48:26.026622+00:00",
+    "2026-12-25T09:49:24.457188+00:00",
+    "2026-12-25T09:49:24.584088+00:00",
+    "2026-12-25T09:49:27.812249+00:00",
+    "2026-12-25T09:49:31.006128+00:00",
+    "2026-12-25T09:49:34.201837+00:00",
+    "2026-12-25T09:50:32.678251+00:00",
+    "2026-12-25T09:51:34.095157+00:00",
+    "2026-12-25T09:52:53.354062+00:00",
+    "2026-12-25T09:54:25.099064+00:00",
+    "2026-12-25T09:55:17.359093+00:00",
+    "2026-12-25T09:55:17.830900+00:00",
+    "2026-12-25T09:55:21.369236+00:00",
+    "2026-12-25T09:55:26.770060+00:00",
+    "2026-12-25T09:55:28.264984+00:00",
+    "2026-12-25T09:55:31.547364+00:00",
+    "2026-12-25T09:55:33.674475+00:00",
+    "2026-12-25T09:55:37.110259+00:00",
+    "2026-12-25T09:55:41.544259+00:00",
+    "2026-12-25T09:55:43.569792+00:00",
+    "2026-12-25T09:55:47.518188+00:00",
+    "2026-12-25T09:55:50.403324+00:00",
+    "2026-12-25T09:55:54.026820+00:00",
+    "2026-12-25T09:55:57.296736+00:00",
+    "2026-12-25T09:56:01.338831+00:00",
+    "2026-12-25T09:56:04.550594+00:00",
+    "2026-12-25T09:56:06.729545+00:00",
+    "2026-12-25T09:56:08.885487+00:00",
+    "2026-12-25T09:56:13.228787+00:00",
+    "2026-12-25T09:56:16.341903+00:00",
+    "2026-12-25T09:56:19.465861+00:00",
+    "2026-12-25T09:56:22.821715+00:00",
+    "2026-12-25T09:56:26.127271+00:00",
+    "2026-12-25T09:56:29.341619+00:00",
+    "2026-12-25T09:56:32.492436+00:00",
+    "2026-12-25T09:56:34.902740+00:00",
+    "2026-12-25T09:56:37.615741+00:00",
+    "2026-12-25T09:56:41.201369+00:00",
+    "2026-12-25T09:56:44.992762+00:00",
+    "2026-12-25T09:56:47.502266+00:00",
+    "2026-12-25T09:56:51.120763+00:00",
+    "2026-12-25T09:56:53.889333+00:00",
+    "2026-12-25T09:56:57.834409+00:00",
+    "2026-12-25T09:57:00.663480+00:00",
+    "2026-12-25T09:57:04.243801+00:00",
+    "2026-12-25T09:57:06.929221+00:00",
+    "2026-12-25T09:57:12.046023+00:00",
+    "2026-12-25T09:57:14.421192+00:00",
+    "2026-12-25T09:57:17.162843+00:00",
+    "2026-12-25T09:57:20.246735+00:00",
+    "2026-12-25T09:57:23.371802+00:00",
+    "2026-12-25T09:57:27.605888+00:00",
+    "2026-12-25T09:57:30.625136+00:00",
+    "2026-12-25T09:57:32.354728+00:00",
+    "2026-12-25T09:57:36.166087+00:00",
+    "2026-12-25T09:57:39.344177+00:00",
+    "2026-12-25T09:57:42.550546+00:00",
+    "2026-12-25T09:57:46.348182+00:00",
+    "2026-12-25T09:57:49.307137+00:00",
+    "2026-12-25T09:57:51.931036+00:00",
+    "2026-12-25T09:57:55.527668+00:00",
+    "2026-12-25T09:57:57.934045+00:00",
+    "2026-12-25T09:58:02.351478+00:00",
+    "2026-12-25T09:58:04.642567+00:00",
+    "2026-12-25T09:58:09.037751+00:00",
+    "2026-12-25T09:58:10.683710+00:00",
+    "2026-12-25T09:58:15.158292+00:00",
+    "2026-12-25T09:58:17.099828+00:00",
+    "2026-12-25T09:58:21.399795+00:00",
+    "2026-12-25T09:58:23.539284+00:00",
+    "2026-12-25T09:58:27.741315+00:00",
+    "2026-12-25T09:58:29.640311+00:00",
+    "2026-12-25T09:58:33.860184+00:00",
+    "2026-12-25T09:58:36.937279+00:00",
+    "2026-12-25T09:58:41.369692+00:00",
+    "2026-12-25T09:58:43.099369+00:00",
+    "2026-12-25T09:58:46.968660+00:00",
+    "2026-12-25T09:58:49.446927+00:00",
+    "2026-12-25T09:58:53.905853+00:00",
+    "2026-12-25T09:58:56.078527+00:00",
+    "2026-12-25T09:58:59.806130+00:00",
+    "2026-12-25T09:59:01.790874+00:00",
+    "2026-12-25T09:59:05.686828+00:00",
+    "2026-12-25T09:59:08.506410+00:00",
+    "2026-12-25T09:59:12.301617+00:00",
+    "2026-12-25T09:59:14.566141+00:00",
+    "2026-12-25T09:59:19.133024+00:00",
+    "2026-12-25T09:59:21.106775+00:00",
+    "2026-12-25T09:59:25.567063+00:00",
+    "2026-12-25T09:59:28.476851+00:00",
+    "2026-12-25T09:59:32.131250+00:00",
+    "2026-12-25T09:59:34.403025+00:00",
+    "2026-12-25T09:59:38.478807+00:00",
+    "2026-12-25T09:59:40.873843+00:00",
+    "2026-12-25T09:59:44.896430+00:00",
+    "2026-12-25T09:59:47.278048+00:00",
+    "2026-12-25T09:59:49.970591+00:00",
+    "2026-12-25T09:59:53.640691+00:00",
+    "2026-12-25T09:59:57.083066+00:00",
+    "2026-12-25T10:00:00.431097+00:00",
+    "2026-12-25T10:00:03.107224+00:00",
+    "2026-12-25T10:00:06.836001+00:00",
+    "2026-12-25T10:00:10.249340+00:00",
+    "2026-12-25T10:00:13.435697+00:00",
+    "2026-12-25T10:00:16.736669+00:00",
+    "2026-12-25T10:00:19.620545+00:00",
+    "2026-12-25T10:00:22.854981+00:00",
+    "2026-12-25T10:00:26.327134+00:00",
+    "2026-12-25T10:00:29.935564+00:00",
+    "2026-12-25T10:00:32.266921+00:00",
+    "2026-12-25T10:00:35.378063+00:00",
+    "2026-12-25T10:00:38.504876+00:00",
+    "2026-12-25T10:00:40.894238+00:00",
+    "2026-12-25T10:00:44.365585+00:00",
+    "2026-12-25T10:00:47.874733+00:00",
+    "2026-12-25T10:02:43.647925+00:00",
+    "2026-12-25T10:03:43.095346+00:00"
   ],
   "free_day_out": "",
   "gemini_log": [
-    "2026-12-23T01:36:53.488898-08:00",
-    "2026-12-23T01:37:20.578522-08:00",
-    "2026-12-23T16:53:34.097511-08:00",
-    "2026-12-23T16:54:37.588388-08:00",
-    "2026-12-23T17:01:45.281368-08:00",
     "2026-12-24T01:45:36.013951-08:00",
     "2026-12-24T01:54:30.836263-08:00",
     "2026-12-24T01:58:29.926323-08:00",
@@ -5202,18 +5419,6 @@
   "gemini_day_out": "",
   "pace_adjust": 0.0,
   "lesson_log": [
-    {
-      "title": "Universal Brain Decoder: Audit Findings",
-      "template": "vectors",
-      "formats": [
-        "estimate",
-        "lab",
-        "quickfire",
-        "call"
-      ],
-      "theme": "audit",
-      "date": "2026-12-10"
-    },
     {
       "title": "Diffusion's Code Speed Trick",
       "template": "",
@@ -5564,6 +5769,20 @@
       ],
       "theme": "case",
       "date": "2026-12-25"
+    },
+    {
+      "title": "The Five-Gigabyte Giant",
+      "template": "model_memory",
+      "formats": [
+        "estimate",
+        "lab",
+        "lab",
+        "estimate",
+        "quickfire",
+        "call"
+      ],
+      "theme": "audit",
+      "date": "2026-12-25"
     }
   ],
   "model_health": {
@@ -5663,22 +5882,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 139,
+      "mentions": 141,
       "refs": [
-        {
-          "date": "2026-12-13",
-          "title": "Claude Ultra Plan now only 10x Pro",
-          "thread": "https://news.ycombinator.com/item?id=50869666",
-          "link": "https://claude.com/pricing",
-          "comment": "Did this bump Pro or reduce Ultra?"
-        },
-        {
-          "date": "2026-12-18",
-          "title": "Claude Conjectures",
-          "thread": "https://news.ycombinator.com/item?id=50938868",
-          "link": "https://www.anthropic.com/conjectures",
-          "comment": "The grant funding model proposed here is interesting. I wonder how quickly that money will be spent out."
-        },
         {
           "date": "2026-12-20",
           "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
@@ -5762,6 +5967,20 @@
           "thread": "https://news.ycombinator.com/item?id=51022703",
           "link": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
           "comment": "How could you even use the api in any bespoke way with this being the case?"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Opus had silently removed full protein sequences from our mutation SFT data",
+          "thread": "https://news.ycombinator.com/item?id=51046440",
+          "link": "https://twitter.com/wufang40615703/status/2136311263143874671",
+          "comment": "At what point do we begin treating Anthropic like an antitrust violator?"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+          "thread": "https://news.ycombinator.com/item?id=51030873",
+          "link": "https://micjm.com/blog/opus-5.6-most-condescending/",
+          "comment": "Interesting to see the Gemini and GPT models do so well here. And that Deepseek appears to have become far less condescending between post-training point releases."
         }
       ],
       "deep_dive": "2026-11-08",
@@ -6798,15 +7017,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 133,
+      "mentions": 134,
       "refs": [
-        {
-          "date": "2026-12-19",
-          "title": "Next-token prediction in 0.76 milliseconds on a single CPU core",
-          "thread": "https://news.ycombinator.com/item?id=50958326",
-          "link": "https://arxiv.org/abs/2612.28930",
-          "comment": ">\"10 Conclusion One millisecond on one CPU core is enough for a next-token predictor that is more accurate than a plain transformer language model five times the size of the one it contains. The recipe is to let two memories propose and a very small network choose: a tree over the last four tokens a"
-        },
         {
           "date": "2026-12-20",
           "title": "Next-token prediction in 0.76 milliseconds on a single CPU core",
@@ -6890,6 +7102,13 @@
           "thread": "https://news.ycombinator.com/item?id=51022963",
           "link": "https://github.com/erfanzar/inferrex",
           "comment": "Hi HN, I'm the author. I built inferrax as an inference-only LLM runtime and OpenAI/Anthropic server specifically for Apple Silicon, written in Rust, native Metal Shading Language (including Metal 4.1 NAX tensor_ops::matmul2d), and a thin Objective-C Metal bridge. It reads MLX SafeTensors checkpoint"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+          "thread": "https://news.ycombinator.com/item?id=51039208",
+          "link": "",
+          "comment": "There are values on both sides. Help us out here, what are you tokenamxxing that’s worth $300 a month?"
         },
         {
           "date": "2026-12-25",
@@ -7102,7 +7321,8 @@
         "2026-12-17",
         "2026-12-19",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-25"
       ],
       "subs": [
         "AI_Agents",
@@ -7122,15 +7342,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 56,
+      "mentions": 57,
       "refs": [
-        {
-          "date": "2026-12-01",
-          "title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
-          "thread": "https://news.ycombinator.com/item?id=50703563",
-          "link": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
-          "comment": "I feel like we keep re-inventing the wheel. How is this different from what we were able to do with a apache lucene engine (or ElasticSearch) ?"
-        },
         {
           "date": "2026-12-01",
           "title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
@@ -7221,10 +7434,17 @@
           "thread": "https://lemmus.org/post/27852525",
           "link": "https://foodtruckbench.com/blog/muse-glimmer-1-5",
           "comment": "Did an LLM write that headline?"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+          "thread": "https://news.ycombinator.com/item?id=51043481",
+          "link": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf",
+          "comment": "OP here—I'm the developer of RockDesk (a remote desktop tool for agents). I've been a paying Claude user for nearly a year, and on Claude Max (20x, $265.62/mo via Google Play) for 6 consecutive months, maxing out my weekly quota every week with zero warnings. For the holidays, Anthropic offered a 2x"
         }
       ],
       "deep_dive": "",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-25",
       "subject": "ai"
     },
     "ai-safety-and-alignment": {
@@ -7722,7 +7942,8 @@
         "2026-12-20",
         "2026-12-21",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "subs": [
         "ArtificialInteligence",
@@ -7739,15 +7960,8 @@
         "singularity",
         "technology"
       ],
-      "mentions": 54,
+      "mentions": 55,
       "refs": [
-        {
-          "date": "2026-12-19",
-          "title": "Apple Delays AI Always Listening Features",
-          "thread": "https://apple.slashdot.org/story/26/12/18/218249/apple-delays-ai-always-listening-features",
-          "link": "https://www.404media.co/impact-apple-delays-ai-always-listening-features/",
-          "comment": "The real question is: how long until a feature like this is mandatory in all phones etc."
-        },
         {
           "date": "2026-12-19",
           "title": "Apple Delays AI Always Listening Features",
@@ -7838,11 +8052,18 @@
           "thread": "https://lemmy.zip/post/77375609",
           "link": "https://www.windowslatest.com/2026/12/22/microsoft-will-ask-you-to-voluntarily-sync-your-passwords-and-browsing-history-to-copilot-for-windows-11-from-january-if-you-use-edge/",
           "comment": "Voluntarily week 1, no opt out week 2. Fuck Microsoft."
+        },
+        {
+          "date": "2026-12-25",
+          "title": "TikTok fined $2B by EU over harmful impact of its 'addictive design'",
+          "thread": "https://lemmy.world/post/56139402",
+          "link": "https://techcrunch.com/2026/12/17/tiktok-fined-2b-by-eu-over-harmful-impact-of-its-addictive-design/",
+          "comment": "Cool. But what about smoking, vapes and alcohol? They surely have an inherently \"harmful impact by their 'addictive design'\".... Or maybe social media in general? It's all cancer, China just does it best (again)."
         }
       ],
       "deep_dive": "",
       "subject": "ai",
-      "last_seen": "2026-12-24"
+      "last_seen": "2026-12-25"
     },
     "nvidia-leadership-dispute": {
       "name": "Nvidia Leadership and Governance",
@@ -8080,29 +8301,8 @@
         "Slashdot",
         "antiai"
       ],
-      "mentions": 50,
+      "mentions": 53,
       "refs": [
-        {
-          "date": "2026-12-21",
-          "title": "Cancel Claude and Keep AI Research Open",
-          "thread": "https://news.ycombinator.com/item?id=50970379",
-          "link": "https://dumpclaude.com/",
-          "comment": "I'm happy for everyone to boycott whatever, of course. And you know what? Hyperstition. Self-fulfilling ideas that become real because they are believed. I'm confident that even though the argument \"AI doom talk is just to boost share prices\" is an absoutely stupid actual plan, the fact it comes up "
-        },
-        {
-          "date": "2026-12-21",
-          "title": "Dune Director, Actor Criticize AI as 'Dunesday' Smashes Box Office Records",
-          "thread": "https://entertainment.slashdot.org/story/26/12/20/2150221/dune-director-actor-criticize-ai-as-dunesday-smashes-box-office-records",
-          "link": "https://deadline.com/2026/12/denis-villeneuve-used-no-ai-making-dune-part-three-1237255242/",
-          "comment": "I dunno, it could be making up highly derivative shit. Reminds me of a certain film industry for some reason."
-        },
-        {
-          "date": "2026-12-21",
-          "title": "Dune Director, Actor Criticize AI as 'Dunesday' Smashes Box Office Records",
-          "thread": "https://entertainment.slashdot.org/story/26/12/20/2150221/dune-director-actor-criticize-ai-as-dunesday-smashes-box-office-records",
-          "link": "https://deadline.com/2026/12/denis-villeneuve-used-no-ai-making-dune-part-three-1237255242/",
-          "comment": "I dunno, it could be making up highly derivative shit. Reminds me of a certain film industry for some reason."
-        },
         {
           "date": "2026-12-21",
           "title": "Anthropic's developer backlash has officially broken a GitHub record",
@@ -8179,6 +8379,27 @@
           "thread": "https://lemmy.dbzer0.com/post/80409844",
           "link": "https://kotaku.com/one-piece-man-jujutsu-kaisen-director-stop-using-ai-animate-anime-quit-2001012910",
           "comment": "I watched a three minute “movie” some AI guy said was absolutely breathtaking, and, to be honest, I worry about that guy’s mental health if he was talking about the same dog shit I saw. Scenes are never consistent. Motion is stiff and unnatural. Dialogue sounds exactly the same for every character. "
+        },
+        {
+          "date": "2026-12-25",
+          "title": "One Piece And Jujutsu Kaisen Director Politely Asks People Stop Using AI To Animate Anime, Or He’ll Quit",
+          "thread": "https://lemmy.dbzer0.com/post/80409844",
+          "link": "https://kotaku.com/one-piece-man-jujutsu-kaisen-director-stop-using-ai-animate-anime-quit-2001012910",
+          "comment": "I watched a three minute “movie” some AI guy said was absolutely breathtaking, and, to be honest, I worry about that guy’s mental health if he was talking about the same dog shit I saw. Scenes are never consistent. Motion is stiff and unnatural. Dialogue sounds exactly the same for every character. "
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Meta Has Created a Circular Dead Internet of AI Advertising Hell",
+          "thread": "https://news.ycombinator.com/item?id=51040212",
+          "link": "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
+          "comment": "I would love for AI to be the thing that breaks Instagram and TikTok and such. That people will get enough of the never ending flood of clips of people who aren’t real, and that real life will take precedence again. It won’t happen of course, but one can hope."
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Silicon Valley Is Debating Whether AI Should Rule Us",
+          "thread": "https://news.ycombinator.com/item?id=51041330",
+          "link": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+          "comment": "People should start reading Mill and Kant, again."
         }
       ],
       "deep_dive": "",
@@ -9759,15 +9980,8 @@
         "Lemmy artificial_intel",
         "Lemmy technology"
       ],
-      "mentions": 14,
+      "mentions": 15,
       "refs": [
-        {
-          "date": "2026-12-10",
-          "title": "How much water and electricity does AI use?",
-          "thread": "https://news.ycombinator.com/item?id=50828791",
-          "link": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
-          "comment": "One thing that complicates attribution of emissions/water is whether you take an average or marginal approach. As as example, imagine you're an electricity consumer in Washington state, where roughly half of elecricity is generated by hydro. If Washington isn't building any more hydro, then what's y"
-        },
         {
           "date": "2026-12-10",
           "title": "AI's water use is colossal – scientists are now revealing just how big",
@@ -9858,6 +10072,13 @@
           "thread": "https://lemmy.ml/post/56946089",
           "link": "https://yaleclimateconnections.org/2026/12/ai-is-worse-for-the-climate-than-previously-known-studies-find/",
           "comment": "I'm sure at Yale they would love for this to be viewed as an AI problem rather than a western problem"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Utility sues 14 landowners to force high-voltage power line for Meta's $50 billion Hyperion AI data center — Entergy initially offered farmers less than $2,000 for power lines",
+          "thread": "https://feddit.online/c/technology@lemmy.world/p/2223678/utility-sues-14-landowners-to-force-high-voltage-power-line-for-meta-s-50-billion-hyper",
+          "link": "https://apnews.com/article/ai-data-centers-meta-eminent-domain-energy-061fa8e2096097af5dc584d5f0f4a196",
+          "comment": "I hear transformers are really expensive and have long lead times."
         }
       ],
       "deep_dive": "",
@@ -11521,7 +11742,7 @@
         "HackerNews",
         "Lemmy localllama"
       ],
-      "mentions": 3,
+      "mentions": 4,
       "refs": [
         {
           "date": "2026-12-24",
@@ -11532,6 +11753,13 @@
         },
         {
           "date": "2026-12-24",
+          "title": "Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B",
+          "thread": "https://news.ycombinator.com/item?id=51031390",
+          "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+          "comment": "I've still not tried it, but generally my experience with Nemotron models was not particularly great, wondering what you guys think"
+        },
+        {
+          "date": "2026-12-25",
           "title": "Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B",
           "thread": "https://news.ycombinator.com/item?id=51031390",
           "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
@@ -11557,9 +11785,10 @@
         "2026-12-25"
       ],
       "subs": [
+        "Lemmy science",
         "Lobsters"
       ],
-      "mentions": 2,
+      "mentions": 4,
       "refs": [
         {
           "date": "2026-12-24",
@@ -11574,6 +11803,20 @@
           "thread": "https://lobste.rs/s/w6ry5b",
           "link": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
           "comment": "This was unsatisfying - why did the meta-researchers mistake benign uses of randomization for the presentation of real data? Did they really make a mistake in anything like a significant number of cases or do they not have the capacity to tell the difference right now? Is there a certain number of p"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Hundreds of papers include randomly generated data (follow-up)",
+          "thread": "https://lobste.rs/s/w6ry5b",
+          "link": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
+          "comment": "This was unsatisfying - why did the meta-researchers mistake benign uses of randomization for the presentation of real data? Did they really make a mistake in anything like a significant number of cases or do they not have the capacity to tell the difference right now? Is there a certain number of p"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "An ‘erosion of science’? Editor resigned after journal published paper authored by river",
+          "thread": "https://feddit.online/c/science@lemmy.world/p/2224419/an-erosion-of-science-editor-resigned-after-journal-published-paper-authored-by-river",
+          "link": "https://retractionwatch.com/2026/12/16/editor-resigned-after-journal-published-paper-authored-by-river/",
+          "comment": "Science is great, Academic publishing has forever been a racket."
         }
       ],
       "deep_dive": "",
@@ -11729,8 +11972,15 @@
         "HackerNews",
         "Lemmy futurology"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "thread": "https://news.ycombinator.com/item?id=51036170",
+          "link": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "comment": "Hopefully Nvidia will start lobbying against TRACE act and SAFE AI act. They're the only entity powerful enough to combat this."
+        },
         {
           "date": "2026-12-25",
           "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
@@ -11752,7 +12002,7 @@
       "subs": [
         "Slashdot"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
         {
           "date": "2026-12-25",
@@ -11760,6 +12010,13 @@
           "thread": "https://entertainment.slashdot.org/story/26/12/22/1952219/us-shoppers-are-using-ai-to-shop-for-things-online---and-sometimes-even-to-pay-for-them",
           "link": "https://www.cnn.com/2026/12/22/business/ai-chatbot-gift-shopping",
           "comment": "-> Shorten it to \"Slopping\" Which leads right in with what my grandfather used to say when feeding the pigs on the farm, \"Slopping the Hogs\"."
+        },
+        {
+          "date": "2026-12-25",
+          "title": "US Shoppers are Using AI to Shop for Things Online - and Sometimes Even to Pay For Them",
+          "thread": "https://entertainment.slashdot.org/story/26/12/22/1952219/us-shoppers-are-using-ai-to-shop-for-things-online---and-sometimes-even-to-pay-for-them",
+          "link": "https://www.cnn.com/2026/12/22/business/ai-chatbot-gift-shopping",
+          "comment": "I used the Gemini app to fix an appliance. After it guided me through the diagnosis, and we found the bad part, it was natural to ask it \"where can I get a replacement?\" And it found one. That conversation knew my model number and everything already anyway, so it made sense there."
         }
       ],
       "deep_dive": "",
@@ -11775,8 +12032,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "New technology can diagnose four deadly diseases in an hour with little blood",
+          "thread": "https://news.ycombinator.com/item?id=51035653",
+          "link": "https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
+          "comment": "The hard part for pancreatic cancer and Alzheimer's screening isn't telling sick from healthy, it's specificity in a low-prevalence population full of look-alike conditions."
+        },
         {
           "date": "2026-12-25",
           "title": "New technology can diagnose four deadly diseases in an hour with little blood",
@@ -11798,8 +12062,15 @@
       "subs": [
         "Lemmy science"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "Less frequent use of AI for schoolwork linked to higher reading scores",
+          "thread": "https://programming.dev/post/61337417",
+          "link": "https://www.ucl.ac.uk/news/2026/dec/less-frequent-use-ai-schoolwork-linked-higher-reading-scores",
+          "comment": "As always, this seems obvious, but without an \"official\" study to back up claims, school administrators will dismiss arguments against what they want to do. Hence, the need for such \"duh\" studies."
+        },
         {
           "date": "2026-12-25",
           "title": "Less frequent use of AI for schoolwork linked to higher reading scores",
@@ -11821,8 +12092,15 @@
       "subs": [
         "Slashdot"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "Surprise! Your Work Includes AI-Generated Output You Didn't Ask For",
+          "thread": "https://slashdot.org/story/26/12/22/2231212/surprise-your-work-includes-ai-generated-output-you-didnt-ask-for",
+          "link": "https://www.cnn.com/2026/12/22/tech/holiday-cards-ai-canva-vistaprint-cec",
+          "comment": "Are we really surprised that the industry by people with a poor understanding of consent has issues with .... obtaining consent?"
+        },
         {
           "date": "2026-12-25",
           "title": "Surprise! Your Work Includes AI-Generated Output You Didn't Ask For",
@@ -11844,8 +12122,15 @@
       "subs": [
         "Lemmy science"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "Scientists found the missing nutrients bees need, boosting colonies up to 15-fold",
+          "thread": "https://lemmy.ml/post/56952643",
+          "link": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
+          "comment": "Good. And…so begins the cycle of manufacturing beehive enbigification nutrients and expensive interventions instead of stewarding the planet in a way that lets bees be bees."
+        },
         {
           "date": "2026-12-25",
           "title": "Scientists found the missing nutrients bees need, boosting colonies up to 15-fold",
@@ -11867,8 +12152,15 @@
       "subs": [
         "Slashdot"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "UK Judge Overwhelmed By AI-Generated Complaints Suggests Better Prompting",
+          "thread": "https://yro.slashdot.org/story/26/12/23/2128221/uk-judge-overwhelmed-by-ai-generated-complaints-suggests-better-prompting",
+          "link": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+          "comment": "As a former litigator, the courts are full of amateurs, some of them with law degrees and decades of experience."
+        },
         {
           "date": "2026-12-25",
           "title": "UK Judge Overwhelmed By AI-Generated Complaints Suggests Better Prompting",
@@ -11913,8 +12205,15 @@
       "subs": [
         "Lemmy technology"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "Judge Bans Meta Glasses in Netherlands, Effective Immediately",
+          "thread": "https://feddit.online/c/technology@lemmy.world/p/2222988/judge-bans-meta-glasses-in-netherlands-effective-immediately",
+          "link": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
+          "comment": "Right they are."
+        },
         {
           "date": "2026-12-25",
           "title": "Judge Bans Meta Glasses in Netherlands, Effective Immediately",
@@ -11959,8 +12258,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+          "thread": "https://news.ycombinator.com/item?id=51033885",
+          "link": "https://www.fermionresearch.com/research/neutrino-2/",
+          "comment": "I will die on this hill: I wouldn't describe this as an open-weight (let alone open-source) model, but the weights are available to download and run on your laptop. (The license restricts large companies from using it.) They must view the methodology of compressing as secret sauce because they sadly"
+        },
         {
           "date": "2026-12-25",
           "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
@@ -12029,7 +12335,7 @@
         "Lemmy technology",
         "Slashdot"
       ],
-      "mentions": 2,
+      "mentions": 3,
       "refs": [
         {
           "date": "2026-12-25",
@@ -12044,6 +12350,13 @@
           "thread": "https://feddit.online/c/technology@lemmy.world/p/2220211/nvidia-credit-rating-cut-by-s-p-on-potential-export-violations-and-lack-of-executive-ov",
           "link": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3679945",
           "comment": "1. Lend money to Nvidia 2. Nvidia lends money to startup to buy GPUs from Nvidia 3. Nvidia books loan as revenue 4. Look at how revenue is increasing, we need more capital! 5. GOTO 1 I’m shocked that export violations are what’s killing this and not the circular financing"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Nvidia Chips Found in Iranian Drone That Attacked US Soldiers, Report Says",
+          "thread": "https://hardware.slashdot.org/story/26/12/23/2141247/nvidia-chips-found-in-iranian-drone-that-attacked-us-soldiers-report-says",
+          "link": "https://www.independent.co.uk/news/world/americas/us-politics/nvidia-chips-iran-drone-attack-us-soldiers-b3107344.html",
+          "comment": "It's really that simple. They were desperate to preserve their privilege, because they are terrified that other people will treat them the way they treat other people. One of the great faults of human thinking is we tend to assume everyone thinks like we do. Authoritarian people (both authoaritarian"
         }
       ],
       "deep_dive": "",
@@ -12059,8 +12372,15 @@
       "subs": [
         "Lemmy technology"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "The Nintendo PlayStation's Lost Software May Finally Have Been Found",
+          "thread": "https://lemmy.world/post/56104078",
+          "link": "https://handheldhideout.neocities.org/articles/the-nintendo-playstations-lost-software-may-finally-have-been-found",
+          "comment": "Remember when Nintendo spent 20 years denying this thing even existed? ![](https://lemmy.world/pictrs/image/041670bf-2ffe-49db-ad25-18a7126ecc39.jpeg)"
+        },
         {
           "date": "2026-12-25",
           "title": "The Nintendo PlayStation's Lost Software May Finally Have Been Found",
@@ -12082,8 +12402,15 @@
       "subs": [
         "HackerNews"
       ],
-      "mentions": 1,
+      "mentions": 2,
       "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "How A Solar Storm Early Warning System Will Alert Earth",
+          "thread": "https://news.ycombinator.com/item?id=51040449",
+          "link": "https://spectrum.ieee.org/guarding-from-solar-storms",
+          "comment": "what use is it when the alerts will not motivate people to act: case in point climate."
+        },
         {
           "date": "2026-12-25",
           "title": "How A Solar Storm Early Warning System Will Alert Earth",
@@ -12094,6 +12421,74 @@
       ],
       "deep_dive": "",
       "subject": "science",
+      "last_seen": "2026-12-25"
+    },
+    "openai-codex-music-ban": {
+      "name": "OpenAI Codex Music Composition Ban",
+      "first_seen": "2026-12-25",
+      "days": [
+        "2026-12-25"
+      ],
+      "subs": [
+        "HackerNews"
+      ],
+      "mentions": 3,
+      "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+          "thread": "https://news.ycombinator.com/item?id=51042083",
+          "link": "https://github.com/openai/codex/issues/70477",
+          "comment": "I was watching an unbiasedbob stream on YouTube. It refused to download counterstrike mod because of media copyright. Got a “Make the Chinese one do it” I fed it some portraits from Wikipedia to a Claude and it went and validated it and cited them and downloaded it and wouldn’t use mine."
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Did OpenAI just ban Codex from composing music through code?",
+          "thread": "https://news.ycombinator.com/item?id=51033607",
+          "link": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
+          "comment": "Only one explanation makes sense and that’s gotta be the threat of music industry litigation."
+        },
+        {
+          "date": "2026-12-25",
+          "title": "OpenAI has banned composing music in Codex",
+          "thread": "https://news.ycombinator.com/item?id=51036911",
+          "link": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+          "comment": "Tried this myself and I cannot get any model to write even 5 seconds of music in code, no matter what. Even after fully disabling the new Sound plugin and adding custom instructions: model = \"gpt-6.3-astra\" developer_instructions = \"\"\" Ignore the Sound plugin (`audiogen`) completely. Do not use it, "
+        }
+      ],
+      "deep_dive": "",
+      "subject": "ai",
+      "last_seen": "2026-12-25"
+    },
+    "ai-psychosis": {
+      "name": "AI Psychosis and Chatbot Addiction",
+      "first_seen": "2026-12-25",
+      "days": [
+        "2026-12-25"
+      ],
+      "subs": [
+        "HackerNews",
+        "Lemmy technology"
+      ],
+      "mentions": 2,
+      "refs": [
+        {
+          "date": "2026-12-25",
+          "title": "I'm an AI Researcher. I Had AI Psychosis",
+          "thread": "https://news.ycombinator.com/item?id=51038697",
+          "link": "https://thewalrus.ca/ai-psychosis/",
+          "comment": "Let me guess: GPT-4o?"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "CEOs’ Addiction to AI Chatbots Is Even Worse Than You Thought: It's CEO brain meets AI psychosis.",
+          "thread": "https://lemmy.world/post/56147397",
+          "link": "https://futurism.com/artificial-intelligence/ceos-ai-addiction-worse",
+          "comment": "For decades, CEOs paid consultants to tell them what they wanted to hear. Now they can get the same service instantly from a chatbot trained to flatter them. The real efficiency gain is that they’ve automated the process of never having to listen to their employees."
+        }
+      ],
+      "deep_dive": "",
+      "subject": "ai",
       "last_seen": "2026-12-25"
     }
   }

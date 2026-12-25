@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-25T01:14:18+00:00",
-  "level": "warn",
-  "summary": "Working, on backups",
+  "at": "2026-12-25T10:03:46+00:00",
+  "level": "ok",
+  "summary": "All working",
   "rows": [
    {
     "job": "Writing",
-    "level": "warn",
-    "text": "✗ Gemini 4 Hydrogen (overloaded) · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 13 repeated turn(s) removed (a script written twice)"
+    "level": "ok",
+    "text": "⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
-    "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ Gemini 4 Hydrogen (overloaded) · a model checked its own writing in 1 of 5 checks"
+    "level": "ok",
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · every check by a different model (6)"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,383 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 34 · ✓ Slashdot 10 · ✓ Lemmy 28 · ✓ Lobsters 2 threads · 28 of 65 stories about science"
+    "text": "✓ Hacker News 19 · ✓ Slashdot 7 · ✓ Lemmy 25 · ✓ Lobsters 2 threads · 23 of 45 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 166/1000 today · Gemini 9/20 today"
+    "text": "OpenRouter 342/1000 today · Gemini 0/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51675820234"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51748702274"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-25_evening_1500.mp3",
+   "title": "Evening - 25 Dec: Can a small model reason like a much larger one?",
+   "label": "Friday 25 Dec evening",
+   "date": "2026-12-25",
+   "edition": "evening",
+   "published": "2026-12-25T15:00:10.620585+05:30",
+   "duration": 961,
+   "theme": "One thread checks whether a small language model really reasons at frontier level; the other checks whether hundreds of scientific papers rest on randomly generated data.",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Can a small model reason like a much larger one?",
+     "category": "thread"
+    },
+    {
+     "title": "Hundreds of papers built on randomly generated data",
+     "category": "thread"
+    },
+    {
+     "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "The Five-Gigabyte Giant",
+    "brief": "You are the auditor today: each card is a claim or record to probe, and wrong statements are findings.",
+    "segments": [
+     {
+      "title": "Can a small model reason like a much larger one?",
+      "bet": {
+       "claim": "A 26-billion-parameter model can run in under five gigabytes of memory.",
+       "truth": true,
+       "why": "The company’s own page claims 4.8 GB for its 26-billion-parameter system, though independent checks have not confirmed it."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "How many gigabytes does the company claim its 26-billion-parameter model needs?",
+        "answer": 4.8,
+        "unit": "GB",
+        "lo": 1.0,
+        "hi": 130,
+        "log": true,
+        "why": "The company claims 4.8 GB, small enough for many ordinary laptops, while community versions stall around 8 GB."
+       },
+       {
+        "type": "lab",
+        "text": "Squeeze a 26B model onto a 16 GB laptop by cutting weight precision.",
+        "inputs": [
+         {
+          "id": "P",
+          "label": "Parameters",
+          "unit": "billion",
+          "min": 1.0,
+          "max": 120.0,
+          "step": 2.0,
+          "value": 25.0
+         },
+         {
+          "id": "bits",
+          "label": "Bits per weight (quantization)",
+          "unit": "bits",
+          "min": 2.0,
+          "max": 16.0,
+          "step": 0.5,
+          "value": 16.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "size",
+          "label": "Memory needed (incl. ~10% extra)",
+          "unit": "GB",
+          "expr": "P*bits/8*1.1",
+          "digits": 1,
+          "lo": 0.275,
+          "hi": 264.0
+         },
+         {
+          "id": "free",
+          "label": "Left over on a 16 GB laptop",
+          "unit": "GB",
+          "expr": "16-size",
+          "digits": 1,
+          "lo": -248.0,
+          "hi": 15.725
+         },
+         {
+          "id": "speed",
+          "label": "Tokens per second, at best",
+          "unit": "",
+          "expr": "1000/(P*1*bits/8)",
+          "digits": 0,
+          "lo": 4.166666666666667,
+          "hi": 4000.0
+         }
+        ],
+        "goal": {
+         "target": "free",
+         "min": 1.0,
+         "max": 16.0,
+         "text": "Get free memory above zero.",
+         "success": "It fits only after heavy compression, not at full precision."
+        },
+        "template": "model_memory",
+        "view": {
+         "kind": "memory",
+         "size": "size",
+         "speed": "speed",
+         "vram": 16.0,
+         "device": "a 16 GB laptop",
+         "model": "a 26B compressed model"
+        }
+       }
+      ],
+      "takeaway": "A seller’s memory claim is not an independent audit result."
+     },
+     {
+      "title": "Hundreds of papers built on randomly generated data",
+      "bet": {
+       "claim": "Most papers flagged for random-looking data are innocent.",
+       "truth": true,
+       "why": "About two in three flagged cases were benign simulations or plot tricks, not fraud."
+      },
+      "rounds": [
+       {
+        "type": "lab",
+        "text": "Screen batches for seed-generated readings and see how many alerts are real.",
+        "inputs": [
+         {
+          "id": "prev",
+          "label": "Share who contain seed-generated data",
+          "unit": "%",
+          "min": 0.01,
+          "max": 10.0,
+          "step": 0.1,
+          "value": 1.01
+         },
+         {
+          "id": "sens",
+          "label": "Catches real cases (sensitivity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "spec",
+          "label": "Clears the rest (specificity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "tp",
+          "label": "Real cases flagged, of 1000",
+          "unit": "",
+          "expr": "1000*prev/100*sens/100",
+          "digits": 1,
+          "lo": 0.05,
+          "hi": 99.9
+         },
+         {
+          "id": "fp",
+          "label": "Flagged by mistake, of 1000",
+          "unit": "",
+          "expr": "1000*(1-prev/100)*(1-spec/100)",
+          "digits": 1,
+          "lo": 0.8999999999999009,
+          "hi": 499.95
+         },
+         {
+          "id": "ppv",
+          "label": "Of those flagged, really contain seed-generated data",
+          "unit": "%",
+          "expr": "100*tp/(tp+fp)",
+          "digits": 1,
+          "lo": 0.01,
+          "hi": 99.10714285714295
+         }
+        ],
+        "goal": {
+         "target": "ppv",
+         "min": 23.28155780395279,
+         "max": 33.19127208966708,
+         "auto": true,
+         "text": "Move the sliders until \"Of those flagged, really contain seed-generated data\" reads about 28.2 %.",
+         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
+        },
+        "template": "base_rate",
+        "view": {
+         "kind": "dots",
+         "prev": "prev",
+         "tp": "tp",
+         "fp": "fp",
+         "who": "batches",
+         "condition": "contain seed-generated data",
+         "flagged": "flagged"
+        }
+       },
+       {
+        "type": "estimate",
+        "q": "What share of flagged cases turn out to be harmless?",
+        "answer": 67.0,
+        "unit": "percent",
+        "lo": 10,
+        "hi": 90,
+        "log": false,
+        "why": "About two in three flagged papers were benign simulations or plot tricks, not fraud."
+       }
+      ],
+      "takeaway": "Random-looking numbers are not fraud unless they match a seed and are sold as real measurements."
+     },
+     {
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "bet": {
+       "claim": "Nvidia says its own language model is already the best in general AI.",
+       "truth": false,
+       "why": "Huang said OpenAI, Anthropic, Gemini and Grok will likely stay ahead in general language; Nvidia aims to be close, not first."
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Nvidia says its language model is already the best in general AI.",
+          "truth": false
+         },
+         {
+          "text": "Nvidia has been building AI models for years.",
+          "truth": true
+         },
+         {
+          "text": "More parameters always means a model reasons better.",
+          "truth": false
+         },
+         {
+          "text": "Nvidia wants partners to fine-tune its base models.",
+          "truth": true
+         },
+         {
+          "text": "Renting monitored chips for life is a technical breakthrough.",
+          "truth": false
+         }
+        ]
+       },
+       {
+        "type": "call",
+        "q": "A bike firm needs an AI controller. Nvidia's base is near the frontier; another firm's top model costs twice as much. Renting chips locks you in for five years. Pick:",
+        "options": [
+         "Pay double for the top model",
+         "Use Nvidia's base and tune it",
+         "Rent the chips for five years"
+        ],
+        "answer": 1,
+        "hint": "You don't need first place to win a specific race.",
+        "why": "Huang says Nvidia targets close, not number one, and lets partners specialise; renting is a business model, not a technical gain."
+       }
+      ],
+      "takeaway": "Nvidia wants to be the base layer others fine-tune, but 'frontier' is a claim, not a proof."
+     }
+    ],
+    "words": [
+     {
+      "term": "parameters",
+      "means": "Learned internal settings that define the model’s behavior."
+     },
+     {
+      "term": "tokens",
+      "means": "Chunks of text the model reads or writes."
+     },
+     {
+      "term": "context window",
+      "means": "How much text the model can keep in mind at once."
+     },
+     {
+      "term": "seed",
+      "means": "Starting number that makes the same random-looking list every time"
+     },
+     {
+      "term": "pseudorandom",
+      "means": "Looks random but repeats exactly if you start from the same seed"
+     },
+     {
+      "term": "base rate",
+      "means": "How often something actually occurs before any test is applied"
+     },
+     {
+      "term": "frontier model",
+      "means": "The best current system that sets the state of the art."
+     },
+     {
+      "term": "fine-tuning",
+      "means": "Tweaking a ready-made model for one particular job."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Faster pace please"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "The company claims Neutrino-2 needs only 4.8 GB of memory, while community versions using standard formats need about 8 GB. Why should a QA lead treat this memory claim with caution?",
+     "options": [
+      "Because downloadable weights automatically mean the compression method is fully open and validated.",
+      "Because 4.8 GB is larger than the 16 GB found in most consumer laptops.",
+      "Because the 4.8 GB and speed figures come from the company’s own announcement and have not been confirmed by an independent audit.",
+      "Because the model’s context window is limited to six point three gigabytes of text."
+     ],
+     "answer": 2,
+     "explain": "The memory and throughput numbers are supplier claims from the company’s own post, not independently verified results, so they should not be treated as validated for production use.",
+     "segment": "Can a small model reason like a much larger one?"
+    },
+    {
+     "q": "Laura says beating a larger rival on a few tests does not prove frontier-level reasoning. What is the main risk she identifies?",
+     "options": [
+      "Internal benchmarks can hide single-task failures and may suffer from data leakage; independent verification is needed.",
+      "The model is too small to reason at all.",
+      "The model’s context window is too small for useful work.",
+      "The company used too many benchmarks, which dilutes the average score."
+     ],
+     "answer": 0,
+     "explain": "Company-run tests can be cherry-picked or affected by training-data leakage, so an independent lab must confirm the results before the model is trusted.",
+     "segment": "Can a small model reason like a much larger one?"
+    },
+    {
+     "q": "Dan Elton set a statistical threshold so the chance of wrongly flagging a clean paper is about one in ten thousand. In quality-assurance terms, this is most like:",
+     "options": [
+      "Proving that at least one percent of all scientific papers are fraudulent.",
+      "Requiring every paper to share its raw data before publication.",
+      "Confirming that all random numbers were generated from seed 42.",
+      "Controlling the false-positive rate, similar to a gauge incorrectly rejecting a good part."
+     ],
+     "answer": 3,
+     "explain": "He deliberately limited false positives—flagging clean papers as problematic—just as a gauge system is tuned to avoid rejecting good parts.",
+     "segment": "Hundreds of papers built on randomly generated data"
+    },
+    {
+     "q": "Why is Huang’s claim that Nvidia will be a frontier AI model company considered more marketing than proven fact?",
+     "options": [
+      "Nvidia has already published independent benchmarks showing Nemotron-4 leads all language models.",
+      "It is a strategy statement from a podcast interview, not backed by published benchmarks or technical data, and Huang admitted others lead in general language.",
+      "Nvidia plans to stop selling chips and only rent monitored hardware.",
+      "Mistral 5’s 422 billion parameters automatically make it frontier-level."
+     ],
+     "answer": 1,
+     "explain": "The claim comes from a strategy speech without supporting benchmarks or data sheets, and Huang himself acknowledged that other labs remain ahead in general language.",
+     "segment": "Jensen Huang says Nvidia will now be a frontier AI model company"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-25_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-25_morning_0600.mp3",
    "title": "Morning - 25 Dec: What Spooked the Auditors Inside Anthropic",
