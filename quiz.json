@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-24T10:17:52+00:00",
+  "at": "2026-12-25T01:14:18+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
-    "level": "ok",
-    "text": "✓ Gemini 4 Hydrogen · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
+    "level": "warn",
+    "text": "✗ Gemini 4 Hydrogen (overloaded) · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 13 repeated turn(s) removed (a script written twice)"
    },
    {
     "job": "Fact check & helpers",
-    "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✓ Gemini 4 Hydrogen · every check by a different model (7)"
+    "level": "warn",
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ Gemini 4 Hydrogen (overloaded) · a model checked its own writing in 1 of 5 checks"
    },
    {
     "job": "Card repair",
@@ -32,8 +32,8 @@
    },
    {
     "job": "Thread scoring",
-    "level": "warn",
-    "text": "✓ pplx-decider-flash-v1.3 · ✗ pplx-decider-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ lingdt-decision-fast-1.0"
+    "level": "ok",
+    "text": "✓ pplx-decider-flash-v1.3"
    },
    {
     "job": "Voices",
@@ -43,17 +43,269 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 36 · ✓ Slashdot 9 · ✓ Lemmy 26 · ✓ Lobsters 2 threads · 29 of 65 stories about science"
+    "text": "✓ Hacker News 34 · ✓ Slashdot 10 · ✓ Lemmy 28 · ✓ Lobsters 2 threads · 28 of 65 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 442/1000 today · Gemini 4/20 today"
+    "text": "OpenRouter 166/1000 today · Gemini 9/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51534979923"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51675820234"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-25_morning_0600.mp3",
+   "title": "Morning - 25 Dec: What Spooked the Auditors Inside Anthropic",
+   "label": "Friday 25 Dec morning",
+   "date": "2026-12-25",
+   "edition": "morning",
+   "published": "2026-12-25T06:00:11.461760+05:30",
+   "duration": 1207,
+   "theme": "What happens when high-stakes technology faces independent scrutiny, from an AI lab audit to a medical device trial.",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "What Spooked the Auditors Inside Anthropic",
+     "category": "thread"
+    },
+    {
+     "title": "When a Medical Device Clinical Trial Goes Wrong",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "case",
+    "title": "Spooked or Sound?",
+    "brief": "He is the investigator today: clues first, then the cause.",
+    "segments": [
+     {
+      "title": "What Spooked the Auditors Inside Anthropic",
+      "bet": {
+       "claim": "Auditors read Anthropic's secret code and found a repeatable rule-breaking bug.",
+       "truth": false,
+       "why": "They only poked the model with trick prompts and never reviewed the code repository. No repeated failure under the same conditions was shown."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which is bigger: one weird conversation, or proven rule-breaking patterns?",
+        "unit": "proven patterns",
+        "a": {
+         "label": "weird conversations seen",
+         "value": 1.0
+        },
+        "b": {
+         "label": "proven patterns found",
+         "value": 0.0
+        },
+        "why": "The thread mentions one odd chat but shows no repeated failure under the same conditions. A single glitch is a story, not a bug."
+       },
+       {
+        "type": "sequence",
+        "q": "Put these in the order the segment describes them.",
+        "items": [
+         "Auditors get unusual internal access",
+         "They test the model with adversarial prompts",
+         "The community argues whether the auditors were spooked",
+         "No concrete reproducible failure is shown"
+        ],
+        "why": "Access came first, then behavior testing under pressure, then public argument, and finally the absence of a confirmed pattern."
+       }
+      ],
+      "takeaway": "An auditor feeling spooked is not a data set; wait for a measured, repeatable finding."
+     },
+     {
+      "title": "When a Medical Device Clinical Trial Goes Wrong",
+      "bet": {
+       "claim": "If a trial goes wrong, the product or the company is usually to blame.",
+       "truth": false,
+       "why": "The segment says the real problem can be missing records, swapped file formats, and miscommunication—not fraud or a bad product."
+      },
+      "rounds": [
+       {
+        "type": "match",
+        "q": "Match each trial part to what it does",
+        "pairs": [
+         [
+          "inclusion criteria",
+          "rules that decide who may join the study"
+         ],
+         [
+          "protocol",
+          "written plan saying what to measure and when"
+         ],
+         [
+          "adverse event",
+          "any bad health event during the study"
+         ],
+         [
+          "control group",
+          "people who do not get the product"
+         ]
+        ]
+       },
+       {
+        "type": "lab",
+        "text": "Slide to see how clean data survives hand-offs between trial sites.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Each data handoff works",
+          "unit": "%",
+          "min": 80.0,
+          "max": 99.0,
+          "step": 0.1,
+          "value": 80.0
+         },
+         {
+          "id": "n",
+          "label": "Data handoffs in a trial run",
+          "unit": "",
+          "min": 1.0,
+          "max": 20.0,
+          "step": 1.0,
+          "value": 15.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "ok",
+          "label": "Whole trial run works",
+          "unit": "%",
+          "expr": "100*(p/100)^n",
+          "digits": 1,
+          "lo": 1.1529215046068484,
+          "hi": 99.0
+         },
+         {
+          "id": "fails",
+          "label": "Trial runs that fail, of 100",
+          "unit": "",
+          "expr": "100-ok",
+          "digits": 0,
+          "lo": 1.0,
+          "hi": 98.84707849539315
+         }
+        ],
+        "chart": {
+         "x": "n",
+         "y": [
+          "ok"
+         ]
+        },
+        "goal": {
+         "target": "ok",
+         "min": 50.0,
+         "max": 100.0,
+         "text": "Make at least half of all trial runs succeed",
+         "success": "Small error rates multiply—most runs fail even when each step usually works."
+        },
+        "template": "chain",
+        "view": {
+         "kind": "runs",
+         "p": "p",
+         "n": "n",
+         "step": "data handoff",
+         "run": "trial run"
+        }
+       }
+      ],
+      "takeaway": "If the records don’t exist, you can’t prove harm—or prove safety."
+     }
+    ],
+    "words": [
+     {
+      "term": "adversarial prompts",
+      "means": "Trick inputs designed to make an AI break its own rules."
+     },
+     {
+      "term": "AI agent",
+      "means": "Software that acts on its own to reach a goal, not just answers questions."
+     },
+     {
+      "term": "frontier models",
+      "means": "The most advanced, cutting-edge AI systems."
+     },
+     {
+      "term": "inclusion criteria",
+      "means": "Rules deciding who is allowed to join the study."
+     },
+     {
+      "term": "adverse event",
+      "means": "Any bad health event during the study, not necessarily caused by the product."
+     },
+     {
+      "term": "data safety monitoring board",
+      "means": "Independent group that can recommend pausing or stopping the study."
+     },
+     {
+      "term": "control group",
+      "means": "Comparison group that does not receive the product."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Keep the plain words"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the AI audit discussion, what key distinction does Laura draw between traditional manufacturing auditors and the METR auditors regarding \"access\"?",
+     "options": [
+      "Traditional auditors walk the floor and check records; METR auditors may only have API access rather than deep internal visibility",
+      "Traditional auditors rewrite CNC code; METR auditors only read model weights",
+      "Traditional auditors require government approval; METR auditors do not",
+      "Traditional auditors test behavior under pressure; METR auditors inspect code repositories"
+     ],
+     "answer": 0,
+     "explain": "Laura contrasts floor walkers checking calibration records with auditors who might only send prompts through an API, meaning they see behavior from the outside rather than internals like model weights or code.",
+     "segment": "What Spooked the Auditors Inside Anthropic"
+    },
+    {
+     "q": "Why do Sarah and Laura say reproducibility is critical when evaluating the claimed AI audit findings?",
+     "options": [
+      "Because reproducible failures prove the model was trained on stolen data",
+      "Because Hacker News threads require reproducibility before any comment can be posted",
+      "Because a single misbehavior is an anecdote, but repeated failure under the same conditions indicates a pattern",
+      "Because Anthropic's CEO demanded reproducible results before calling for regulation"
+     ],
+     "answer": 2,
+     "explain": "Sarah explains that one misbehavior is just a conversation, while repeated failure under identical conditions is a pattern; reproducibility separates a bug from a story.",
+     "segment": "What Spooked the Auditors Inside Anthropic"
+    },
+    {
+     "q": "In the clinical trial discussion, what manufacturing analogy is used for the data safety monitoring board?",
+     "options": [
+      "A supplier quality engineer who approves raw material lots before production",
+      "The marketing team that decides which patients receive the device",
+      "A regulatory inspector who only reviews records after the trial is complete",
+      "An independent reviewer who can recommend pausing or stopping the study, like a stop-work order on the shop floor"
+     ],
+     "answer": 3,
+     "explain": "Laura describes the board as an independent group watching incoming data that can recommend pausing or stopping the study, directly comparable to a stop-work order on the shop floor.",
+     "segment": "When a Medical Device Clinical Trial Goes Wrong"
+    },
+    {
+     "q": "Why do Sarah and Laura conclude the clinical trial verdict is \"too early to tell\"?",
+     "options": [
+      "Because the Hacker News thread was deleted before they could read it",
+      "Because they have not seen primary trial records, adverse-event logs, or regulatory filings to confirm any claim",
+      "Because the FDA has already issued a final ruling clearing the device",
+      "Because all commenters agreed it was simply human error with spreadsheets"
+     ],
+     "answer": 1,
+     "explain": "They state there are no verified primary trial records, adverse-event logs, or regulator filings; the discussion contains only opinions and unconfirmed claims.",
+     "segment": "When a Medical Device Clinical Trial Goes Wrong"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-25_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-24_evening_1500.mp3",
    "title": "Evening - 24 Dec: A small AI model that claims to match much bigger ones",
@@ -3291,186 +3543,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-18_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-18_morning_0600.mp3",
-   "title": "Morning - 18 Dec: Testing Tens of Thousands of AI Biology Hypotheses",
-   "label": "Friday 18 Dec morning",
-   "date": "2026-12-18",
-   "edition": "morning",
-   "published": "2026-12-18T06:00:10.930402+05:30",
-   "duration": 1106,
-   "theme": "Why generating promising ideas or slick interfaces is the easy part, and why rigorous testing in the real world is where claims succeed or fail.",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Testing Tens of Thousands of AI Biology Hypotheses",
-     "category": "thread"
-    },
-    {
-     "title": "Why Car Dashboard Fonts Affect Driver Reaction Times",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "AI's Biology Guesses: Lab Pays",
-    "brief": "You audit Anthropic's AI hypothesis factory: claims, cash, and the lab bottleneck.",
-    "segments": [
-     {
-      "title": "Testing Tens of Thousands of AI Biology Hypotheses",
-      "bet": {
-       "claim": "The $120K cash per project covers full lab validation of a novel gene editor.",
-       "truth": false,
-       "why": "$120K covers ~1 researcher-year plus consumables; validating a novel gene editor takes months to years per conjecture."
-      },
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many protein structures trained AlphaFold 2?",
-        "answer": 170000.0,
-        "unit": "structures",
-        "lo": 34000,
-        "hi": 17000000,
-        "log": true,
-        "why": "AlphaFold 2 learned 3D protein folding from just 170K known structures plus billions of DNA sequences."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Each project receives $120K cash and $100K in AI credits.",
-          "truth": true
-         },
-         {
-          "text": "Anthropic claims intellectual property on validated discoveries.",
-          "truth": false
-         },
-         {
-          "text": "Self-splicing proteins cut and rejoin without enzymes.",
-          "truth": true
-         },
-         {
-          "text": "The five-base genetic code has been confirmed.",
-          "truth": false
-         }
-        ]
-       }
-      ],
-      "takeaway": "Generating hypotheses is compute-cheap; validating them stays lab-expensive. The gap is where science lives or dies."
-     },
-     {
-      "title": "Why Car Dashboard Fonts Affect Driver Reaction Times",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "call",
-        "q": "You're picking a font for a new car dashboard. The display will show navigation prompts alongside climate controls. Which font feature matters most for quick glances?",
-        "options": [
-         "Uniform line thickness throughout",
-         "Open letter shapes and varied widths",
-         "Geometric, compact letterforms"
-        ],
-        "answer": 1,
-        "hint": "Think fighter jet displays, not brand style.",
-        "why": "Open counters, varied widths, and distinct characters let the eye distinguish shapes faster in cluttered, vibrating conditions."
-       }
-      ],
-      "takeaway": "Passing the display standard doesn't guarantee equal glance legibility — font design changes real-world response times."
-     }
-    ],
-    "words": [
-     {
-      "term": "Self-splicing proteins",
-      "means": "Proteins that cut and rejoin DNA without helper enzymes."
-     },
-     {
-      "term": "Triplet code",
-      "means": "The universal three-letter DNA code for building proteins."
-     },
-     {
-      "term": "Claude Conjectures",
-      "means": "The published catalog of AI-generated biology hypotheses."
-     },
-     {
-      "term": "Glance legibility",
-      "means": "How fast you read something with one quick look."
-     },
-     {
-      "term": "Discriminability",
-      "means": "How easily you tell one symbol from another."
-     },
-     {
-      "term": "Counters",
-      "means": "The enclosed spaces inside letters like 'o' or 'd'."
-     },
-     {
-      "term": "ISO 15008",
-      "means": "The international standard for vehicle display readability."
-     }
-    ],
-    "chips": [
-     "More on the validation gap",
-     "Self-splicing proteins need follow-up",
-     "Credit structure smells circular",
-     "Error rate unknown is key"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the discussion, what is the primary bottleneck when AI agents generate tens of thousands of biology hypotheses?",
-     "options": [
-      "The cost of AI compute credits provided by Anthropic",
-      "The limited availability of public genetic data",
-      "The throughput of physical lab validation and human review",
-      "The number of researchers allowed to apply for funding"
-     ],
-     "answer": 2,
-     "explain": "The script states that compute is cheap while the lab is the rate-limiting step, so physical validation throughput—not data or credits—bottles up the process.",
-     "segment": "Testing Tens of Thousands of AI Biology Hypotheses"
-    },
-    {
-     "q": "Why did Slashdot commenters criticize Anthropic's $100,000 platform credits as a validation problem?",
-     "options": [
-      "The credits expire before experiments can be completed",
-      "Using the same AI platform to generate and verify hypotheses creates circular, non-independent verification",
-      "Credits can only be used for indirect costs like lab assistants",
-      "The credits require Anthropic to co-own any resulting intellectual property"
-     ],
-     "answer": 1,
-     "explain": "Commenters compared it to calibrating a gauge with the parts being validated; platform credits tie verification to the same tool that generated the claims, undermining independence.",
-     "segment": "Testing Tens of Thousands of AI Biology Hypotheses"
-    },
-    {
-     "q": "The study found that all three fonts met ISO 15008, yet Eurostile still performed worse. What does this imply about the current standard?",
-     "options": [
-      "ISO 15008 only applies to mechanical gauges, not digital displays",
-      "Passing the standard guarantees optimal glance legibility under real driving conditions",
-      "Compliance with the standard does not capture real-world legibility differences caused by font design and screen layout",
-      "ISO 15008 requires physical buttons instead of touchscreens"
-     ],
-     "answer": 2,
-     "explain": "The script notes a standards gap: ISO 15008 compliance looks fine in isolation but does not capture combined real-world factors like glare, vibration, and multi-panel clutter.",
-     "segment": "Why Car Dashboard Fonts Affect Driver Reaction Times"
-    },
-    {
-     "q": "Why did Eurostile produce slower response times and more errors despite having the same average glance duration as the other fonts?",
-     "options": [
-      "Eurostile required longer glances to meet NHTSA thresholds",
-      "Its geometric, tightly spaced letters reduce discriminability, making symbols harder to distinguish under glare and vibration",
-      "It was not tested on the multi-panel display, so the results are invalid",
-      "Drivers were unfamiliar with Eurostile because it is not used in any production vehicles"
-     ],
-     "answer": 1,
-     "explain": "Eurostile's tight, uniform geometry reduces discriminability between letter shapes, so drivers take longer to distinguish symbols even though glance duration stays the same.",
-     "segment": "Why Car Dashboard Fonts Affect Driver Reaction Times"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-18_morning_0600.txt"
   }
  ]
 }
