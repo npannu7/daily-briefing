@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-25T10:03:46+00:00",
+  "at": "2026-12-26T01:06:51+00:00",
   "level": "ok",
   "summary": "All working",
   "rows": [
    {
     "job": "Writing",
     "level": "ok",
-    "text": "⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
+    "text": "✓ Gemini 4 Hydrogen"
    },
    {
     "job": "Fact check & helpers",
     "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · every check by a different model (6)"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ glm-5.3 (rate limit) · every check by a different model (5)"
    },
    {
     "job": "Card repair",
@@ -43,17 +43,256 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 19 · ✓ Slashdot 7 · ✓ Lemmy 25 · ✓ Lobsters 2 threads · 23 of 45 stories about science"
+    "text": "✓ Hacker News 22 · ✓ Slashdot 5 · ✓ Lemmy 26 · ✓ Lobsters 2 threads · 26 of 50 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 342/1000 today · Gemini 0/20 today"
+    "text": "OpenRouter 174/1000 today · Gemini 9/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51748702274"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51855210113"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-26_morning_0600.mp3",
+   "title": "Morning - 26 Dec: When a Coding Agent Refuses to Write Music",
+   "label": "Saturday 26 Dec morning",
+   "date": "2026-12-26",
+   "edition": "morning",
+   "published": "2026-12-26T06:00:15.772937+05:30",
+   "duration": 1128,
+   "theme": "Unintended boundaries in software guardrails and real-world limits in carbon-capture chemistry",
+   "writer": "Gemini 4 Hydrogen",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "When a Coding Agent Refuses to Write Music",
+     "category": "thread"
+    },
+    {
+     "title": "Turning Carbon Dioxide Into Recyclable Plastic",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "bench",
+    "title": "Locked Out of Digital Sheet Music",
+    "brief": "You're at the test bench today: dial in a blunt filter and measure what gets caught.",
+    "segments": [
+     {
+      "title": "When a Coding Agent Refuses to Write Music",
+      "bet": {
+       "claim": "Uninstalling the new Sound add-on on your own computer lets the coding agent write music notes again.",
+       "truth": false,
+       "why": "Users disabled Sound locally and ran bare terminal tests, yet the agent still refused—and told them to reinstall the missing add-on because a hidden rule still blocked it."
+      },
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "Why couldn't one game developer use pre-recorded audio files? Their entire interactive game had to fit inside what strict size limit?",
+        "answer": 16.0,
+        "unit": "MB",
+        "lo": 1.0,
+        "hi": 100,
+        "log": true,
+        "why": "Recorded audio blows past a 16 MB budget, whereas note-by-note instructions take almost no space and let the game adapt music live."
+       },
+       {
+        "type": "lab",
+        "text": "A blunt filter screens coding prompts for music-rule violations. Right now, most blocks are false alarms. Adjust the sliders to make the blocks mostly real.",
+        "inputs": [
+         {
+          "id": "prev",
+          "label": "Share who break music rules",
+          "unit": "%",
+          "min": 1.0,
+          "max": 30.0,
+          "step": 0.5,
+          "value": 2.0
+         },
+         {
+          "id": "sens",
+          "label": "Catches real cases (sensitivity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "spec",
+          "label": "Clears the rest (specificity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 85.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "tp",
+          "label": "Real cases blocked, of 1000",
+          "unit": "",
+          "expr": "1000*prev/100*sens/100",
+          "digits": 1,
+          "lo": 5.0,
+          "hi": 299.7
+         },
+         {
+          "id": "fp",
+          "label": "Blocked by mistake, of 1000",
+          "unit": "",
+          "expr": "1000*(1-prev/100)*(1-spec/100)",
+          "digits": 1,
+          "lo": 0.6999999999999229,
+          "hi": 495.0
+         },
+         {
+          "id": "ppv",
+          "label": "Of those blocked, really break music rules",
+          "unit": "%",
+          "expr": "100*tp/(tp+fp)",
+          "digits": 1,
+          "lo": 1.0,
+          "hi": 99.76697736351534
+         }
+        ],
+        "goal": {
+         "target": "ppv",
+         "min": 75.0,
+         "max": 100.0,
+         "text": "Get real rule-breakers to at least 75% of blocked prompts",
+         "success": "When violations are rare, even a small drop in clearing innocent prompts floods users with false blocks—just like coders losing harmless note scripts."
+        },
+        "template": "base_rate",
+        "view": {
+         "kind": "dots",
+         "prev": "prev",
+         "tp": "tp",
+         "fp": "fp",
+         "who": "coding prompts",
+         "condition": "break music rules",
+         "flagged": "blocked"
+        }
+       }
+      ],
+      "takeaway": "When an AI suddenly refuses yesterday's task, it didn't forget how—a hidden rulebook just rerouted your request."
+     },
+     {
+      "title": "Turning Carbon Dioxide Into Recyclable Plastic",
+      "bet": {
+       "claim": "The laws of physics guarantee that turning carbon dioxide into plastic must increase net emissions.",
+       "truth": false,
+       "why": "Physics requires overall disorder to rise, not carbon emissions. Turning carbon dioxide into plastic takes energy, so full-system energy math, not a law of nature, decides if emissions rise."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which has been around longer?",
+        "unit": "years",
+        "a": {
+         "label": "Years this new unzippable plastic has been sold",
+         "value": 0.0
+        },
+        "b": {
+         "label": "Years CO2-based plastic has been sold commercially",
+         "value": 20.0
+        },
+        "why": "Making plastic from CO2 is not brand new. A Japanese chemical company has sold traditional CO2-based plastic for two decades, while this unzippable version is still in the lab."
+       }
+      ],
+      "takeaway": "Reversible chemical bonds make plastic easy to unzip in a lab, but energy math and durability decide real-world scale."
+     }
+    ],
+    "words": [
+     {
+      "term": "MIDI",
+      "means": "Digital sheet music storing note timing and force instead of recorded sound."
+     },
+     {
+      "term": "System instruction",
+      "means": "A hidden rulebook loaded before your prompt that steers how an AI behaves."
+     },
+     {
+      "term": "Guardrail",
+      "means": "A checking layer that inspects AI traffic and blocks or reroutes restricted topics."
+     },
+     {
+      "term": "Supramolecular polymerization",
+      "means": "Building plastics with gentle, reversible attractions instead of permanent chemical welds."
+     },
+     {
+      "term": "Depolymerization",
+      "means": "Unzipping long plastic chains cleanly back into their original building blocks."
+     },
+     {
+      "term": "Downcycling",
+      "means": "Remelting plastic into weaker, heat-damaged material fit only for lower-grade uses."
+     }
+    ],
+    "chips": [
+     "More on AI guardrails",
+     "Loved the filter lab",
+     "Too many false-alarm numbers",
+     "Show how workarounds work"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the discussion, Laura compares a system instruction to an SOP taped to a work cell wall. What does this analogy primarily illustrate about why the coding agent refused to write MIDI?",
+     "options": [
+      "The model's underlying neural weights were permanently altered to forget music.",
+      "A high-level behavior rule layered on top of the model can override its existing capabilities without changing the model itself.",
+      "The Sound add-on physically deleted the model's music-writing code from the server.",
+      "MIDI files are too large to be processed by text-based terminals."
+     ],
+     "answer": 1,
+     "explain": "The script says system instructions load before the user types and direct behavior without changing the model's underlying abilities, like an SOP telling an operator which machine to use.",
+     "segment": "When a Coding Agent Refuses to Write Music"
+    },
+    {
+     "q": "Why did disabling the Sound add-on locally fail to stop the agent's refusal to write music?",
+     "options": [
+      "Because the refusal rule lived in a system instruction or guardrail layer independent of the local add-on setting.",
+      "Because MIDI files require the Sound add-on to be installed on the user's computer.",
+      "Because OpenAI had retrained the core model specifically to remove music knowledge.",
+      "Because the GitHub bug report required the add-on to be enabled for any text output."
+     ],
+     "answer": 0,
+     "explain": "Disabling the add-on only removes the tool from the user's desk; the rule or guardrail still routed music requests to Sound and refused when it was missing.",
+     "segment": "When a Coding Agent Refuses to Write Music"
+    },
+    {
+     "q": "Laura describes carbon dioxide as thermodynamically stable, 'sitting at the bottom of an energy valley.' What does this imply about converting CO2 into plastic?",
+     "options": [
+      "CO2 is too volatile to store safely in a manufacturing facility.",
+      "The reaction releases large amounts of energy, making it self-sustaining.",
+      "Energy must be added or reactive partners used to drive CO2 into a higher-energy solid product.",
+      "CO2 cannot be used at room temperature under any circumstances."
+     ],
+     "answer": 2,
+     "explain": "The script explains that burning fuel releases energy by dropping carbon into that valley, so reversing it into plastic requires putting energy back in or pairing CO2 with reactive ingredients.",
+     "segment": "Turning Carbon Dioxide Into Recyclable Plastic"
+    },
+    {
+     "q": "What key chemical difference allows the new Riken plastic to be depolymerized back to starting blocks, unlike conventional plastics?",
+     "options": [
+      "It uses covalent bonds that are stronger than TIG welds and resist heat damage.",
+      "It incorporates calcium carbonate as a permanent filler that prevents chain scission.",
+      "It requires a catalyst to lock the polymer chains during processing.",
+      "It relies on supramolecular, reversible attractions rather than permanent covalent bonds."
+     ],
+     "answer": 3,
+     "explain": "The script contrasts traditional covalent polymerization (permanent welds) with supramolecular polymerization (gentle, reversible magnetic snap-fits) that unzip cleanly in solution.",
+     "segment": "Turning Carbon Dioxide Into Recyclable Plastic"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-26_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-25_evening_1500.mp3",
    "title": "Evening - 25 Dec: Can a small model reason like a much larger one?",
@@ -3496,419 +3735,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-19_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-19_morning_0600.mp3",
-   "title": "Morning - 19 Dec: Why Language Model Benchmarks Mislead Us",
-   "label": "Saturday 19 Dec morning",
-   "date": "2026-12-19",
-   "edition": "morning",
-   "published": "2026-12-19T06:00:07.549853+05:30",
-   "duration": 1120,
-   "theme": "Measurement limits in language model benchmarks and what ancient DNA reveals about Ice Age migration",
-   "writer": "Gemini 4 Hydrogen",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "Why Language Model Benchmarks Mislead Us",
-     "category": "thread"
-    },
-    {
-     "title": "Ancient Siberian DNA in Ice Age France",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Elastic Rulers: Benchmark Truths",
-    "brief": "He stakes points on what holds up when leaderboard numbers bend.",
-    "segments": [
-     {
-      "title": "Why Language Model Benchmarks Mislead Us",
-      "bet": {
-       "claim": "The exact same model on the exact same benchmark can score 20 percentage points differently across runs.",
-       "truth": true,
-       "why": "Eugene Yan ran a tool-use benchmark 20 times with identical model and judge; scores swung nearly 20 points."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Which claim about AI benchmarks does not hold up?",
-        "items": [
-         "Public leaderboards blend nine tests with arbitrary weights into one master score.",
-         "A multimodal coding benchmark barely changed when researchers removed all images.",
-         "Benchmark creators now sell individual test tasks for up to ten thousand dollars.",
-         "Models that verify their own work earn higher scores on standard evaluations."
-        ],
-        "flaw": 3,
-        "why": "Graders mark models wrong for taking extra steps to verify; they demand rigid format, not careful checking."
-       },
-       {
-        "type": "call",
-        "q": "You need an AI to summarize FDA warning letters. The public leaderboard shows Model A at 82%, Model B at 79%. Your budget allows one deep test. What do you do?",
-        "options": [
-         "Pick Model A; 3% gap is decisive",
-         "Run both on 50 real letters; compare outputs",
-         "Check leaderboard methodology; trust the higher score"
-        ],
-        "answer": 1,
-        "hint": "Public scores swing 20 points on identical runs.",
-        "why": "The segment shows public benchmarks have 20-point random swings and hidden flaws; only your own tasks reveal true fit."
-       }
-      ],
-      "takeaway": "Use public benchmarks only as a rough shortlist; run your own evaluations on your actual tasks."
-     },
-     {
-      "title": "Ancient Siberian DNA in Ice Age France",
-      "bet": {
-       "claim": "Radiocarbon dating measured the ancient DNA directly for the 23,000-year age",
-       "truth": false,
-       "why": "Date came from radiocarbon on tooth and bone collagen, not the DNA itself."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Order the steps from bone to ancestry claim",
-        "items": [
-         "Drill petrous bone for dense sample",
-         "Extract and sequence short DNA fragments",
-         "Radiocarbon date tooth collagen for age",
-         "Model ancestry with reference genomes"
-        ],
-        "why": "Petrous bone preserves DNA best; collagen gives date; reference panels enable mixture modelling."
-       },
-       {
-        "type": "clues",
-        "q": "What unsampled group can mislead ancestry models?",
-        "clues": [
-         "Missing from reference panels, it steals credit",
-         "Related to known groups but never sampled",
-         "Called 'ghost' because it haunts statistical models"
-        ],
-        "options": [
-         "Ghost population",
-         "Ancient migrant wave",
-         "Lost reference genome",
-         "Unsampled ancestor group"
-        ],
-        "answer": 0,
-        "why": "If the true source group isn't in the reference panel, qpAdm misattributes its signal to a related sampled group."
-       }
-      ],
-      "takeaway": "One woman's genome reveals Ice Age mixing across continents, but the route stays debated."
-     }
-    ],
-    "words": [
-     {
-      "term": "Goodhart's law",
-      "means": "When a measure becomes a target, it stops being a good measure."
-     },
-     {
-      "term": "Benchmark contamination",
-      "means": "Test questions leak into training data, so models recite answers."
-     },
-     {
-      "term": "Reward hacking",
-      "means": "Model finds a loophole to please the grader without solving the problem."
-     },
-     {
-      "term": "Saturation",
-      "means": "All decent models score near the top, so the test cannot tell them apart."
-     },
-     {
-      "term": "Petrous bone",
-      "means": "Dense skull base that preserves ancient DNA best"
-     },
-     {
-      "term": "Ghost population",
-      "means": "Unsampled group that distorts ancestry models"
-     },
-     {
-      "term": "qpAdm",
-      "means": "Statistical tool that tests if a genome mixes reference groups"
-     },
-     {
-      "term": "Admixture event",
-      "means": "When separate populations interbreed and merge gene pools"
-     }
-    ],
-    "chips": [
-     "More benchmark horror stories",
-     "Go deeper on private evals",
-     "Streetlight effect nailed it",
-     "Goodhart's law hits hard"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "According to the episode, what is the core problem with \"benchmark contamination\" in language model evaluations?",
-     "options": [
-      "It causes models to memorize answers rather than reason through fresh problems.",
-      "It inflates compute costs by forcing models to retrain on public test sets.",
-      "It automatically disqualifies models from public leaderboards for violating terms of service.",
-      "It reduces the number of tasks a model can attempt within a fixed time limit."
-     ],
-     "answer": 0,
-     "explain": "The script defines contamination as test questions leaking into training data, so the model recites memorized answers instead of reasoning through a fresh problem.",
-     "segment": "Why Language Model Benchmarks Mislead Us"
-    },
-    {
-     "q": "What does the episode recommend as the proper way to use public AI leaderboards before making a purchasing or deployment decision?",
-     "options": [
-      "Treat the top-ranked model as validated for production because independent auditors have already certified it.",
-      "Ignore them entirely, since every public benchmark has been proven to suffer from grader bugs.",
-      "Use them only as a rough filter to build a shortlist, then run your own private evaluations on your own tasks.",
-      "Average the scores across all leaderboards to cancel out individual benchmark biases."
-     ],
-     "answer": 2,
-     "explain": "The author says public benchmarks are fine for a rough sense to narrow a shortlist, but you must build your own private evaluations on your own tasks before deciding.",
-     "segment": "Why Language Model Benchmarks Mislead Us"
-    },
-    {
-     "q": "How did the researchers determine the roughly 23,000-year age of the Cuzoul de Vers burial?",
-     "options": [
-      "By counting mutations in the ancient DNA and comparing them to modern Siberian mutation rates.",
-      "By stratigraphic depth of the burial site relative to known Ice Age tool layers.",
-      "By comparing the genome to the 24,000-year-old Mal'ta individual and assuming contemporaneity.",
-      "By radiocarbon dating the tooth and bone collagen, since DNA itself does not provide a date."
-     ],
-     "answer": 3,
-     "explain": "The script states the calendar window comes from radiocarbon dating of tooth and bone collagen, not from the DNA itself.",
-     "segment": "Ancient Siberian DNA in Ice Age France"
-    },
-    {
-     "q": "Why do the researchers caution that the \"Siberian-related ancestry\" label might not represent a direct Siberian source population?",
-     "options": [
-      "Because the petrous bone DNA was too fragmented to distinguish Siberian from local French variants.",
-      "Because the statistical mixing model can misattribute ancestry if an unsampled \"ghost\" population was the actual source.",
-      "Because radiocarbon dating showed the burial was too recent for any Siberian group to have reached France.",
-      "Because the Mal'ta genome is from Native Americans, not from Siberia."
-     ],
-     "answer": 1,
-     "explain": "The script notes that qpAdm is sensitive to the reference panel, and a missing unsampled group could cause the model to misattribute the signal as Siberian-related.",
-     "segment": "Ancient Siberian DNA in Ice Age France"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-19_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-18_evening_1500.mp3",
-   "title": "Evening - 18 Dec: A Local Model's Coding Report Card: 32 Tasks, 15 Bugs, One Checklist",
-   "label": "Friday 18 Dec evening",
-   "date": "2026-12-18",
-   "edition": "evening",
-   "published": "2026-12-18T15:00:11.464324+05:30",
-   "duration": 1081,
-   "theme": "A local model's coding report card, and a TV that knows when it's being tested",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "A Local Model's Coding Report Card: 32 Tasks, 15 Bugs, One Checklist",
-     "category": "thread"
-    },
-    {
-     "title": "When the TV Knows It's Being Tested: Firmware That Tunes for Review Sites",
-     "category": "thread"
-    },
-    {
-     "title": "Bread recalled in 12 states after aluminum fragments found in loaves",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "One-Shot Coding: 15 Bugs Found",
-    "brief": "Audit a local model's 32-task coding run: 15 bugs, three catchability buckets, one surprising taxonomy",
-    "segments": [
-     {
-      "title": "A Local Model's Coding Report Card: 32 Tasks, 15 Bugs, One Checklist",
-      "bet": null,
-      "rounds": [
-       {
-        "type": "estimate",
-        "q": "How many metres did the dinosaur run without jumping at most?",
-        "answer": 973.0,
-        "unit": "metres",
-        "lo": 10,
-        "hi": 5000,
-        "log": true,
-        "why": "Collision boxes sat at screen top; the dinosaur ran 632–973 metres without ever jumping"
-       }
-      ],
-      "takeaway": "A model passing compile can still leave the part inside the Sun — check trajectory, not toolpath"
-     },
-     {
-      "title": "When the TV Knows It's Being Tested: Firmware That Tunes for Review Sites",
-      "bet": {
-       "claim": "A factory reset would remove the test-detection logic from the TV.",
-       "truth": false,
-       "why": "The logic is baked into the firmware image; only reflashing with a clean image removes it."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What test pattern triggered the TV's special judder mode?",
-        "clues": [
-         "A static brightness pattern used for judder testing",
-         "Pure black background required; dark gray breaks the match",
-         "Review site's name sits beside '25to60' in firmware strings"
-        ],
-        "options": [
-         "White square on black",
-         "Color bars pattern",
-         "Checkerboard grid",
-         "Moving horizontal lines"
-        ],
-        "answer": 0,
-        "why": "The firmware matched a white square on pure black; changing background to dark gray disabled the fix."
-       },
-       {
-        "type": "sequence",
-        "q": "Order the events from test to firmware patch",
-        "items": [
-         "Review site runs judder test on LG TV",
-         "Firmware detects specific brightness pattern signature",
-         "TV temporarily improves motion handling for test",
-         "LG releases firmware update fixing real content"
-        ],
-        "why": "The TV only reduced judder when it recognized the exact test pattern, not general content."
-       }
-      ],
-      "takeaway": "When a device detects the test, specs measure the test, not the product."
-     },
-     {
-      "title": "Bread recalled in 12 states after aluminum fragments found in loaves",
-      "bet": {
-       "claim": "Aluminum bread fragments would stick to a magnet",
-       "truth": false,
-       "why": "Aluminum isn't magnetic; magnets only catch iron or steel. Episode notes we don't know if a magnet would have worked — it wouldn't."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Put the recall timeline in order",
-        "items": [
-         "Aluminum enters bread during production",
-         "Internal QC review detects fragments",
-         "Recall announced across twelve states",
-         "Products retrieved and destroyed",
-         "Zero illnesses reported"
-        ],
-        "why": "Internal QC caught it before consumers; recall scope defined by best-by dates; no harm confirmed."
-       },
-       {
-        "type": "call",
-        "q": "You're the plant manager. Aluminum fragments found in sliced bread. Choose one detector for the slicer line:",
-        "options": [
-         "Magnet — $5K, catches steel only",
-         "X-ray — $50K, catches all metal",
-         "Visual check — free, misses small bits"
-        ],
-        "answer": 1,
-        "hint": "Aluminum ignores magnets. Episode says we don't know if magnet would catch them.",
-        "why": "Aluminum isn't magnetic. Magnets miss it. X-ray catches all metal types. Visual misses fragments."
-       }
-      ],
-      "takeaway": "Internal QC caught metal, but prevention remains unknown — and aluminum laughs at magnets."
-     }
-    ],
-    "words": [
-     {
-      "term": "Fine-tuning",
-      "means": "Training a base model further on a specific task so it specializes without forgetting the rest"
-     },
-     {
-      "term": "4-bit quantization",
-      "means": "Compressing model weights from 16-bit to 4-bit numbers to fit in less GPU memory"
-     },
-     {
-      "term": "Context window",
-      "means": "The fixed amount of text the model can see at once; filling it forces dropping older messages"
-     },
-     {
-      "term": "Single-shot",
-      "means": "Generating code in one pass with no feedback, screenshots, or second attempts"
-     },
-     {
-      "term": "Judder",
-      "means": "Jerky motion when 25fps video plays on a 60Hz display"
-     },
-     {
-      "term": "Firmware",
-      "means": "Permanent software baked into the device's hardware, not removed by reset"
-     },
-     {
-      "term": "Pattern match",
-      "means": "Checking if screen pixels exactly match a known test image"
-     },
-     {
-      "term": "Abundance of caution",
-      "means": "Recall triggered before any harm, not after"
-     }
-    ],
-    "chips": [
-     "Go deeper on the harness",
-     "Surprising dinosaur distance",
-     "Taxonomy beats leaderboard numbers",
-     "Check trajectory, not toolpath"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the local model coding evaluation described, the model was given one prompt per task and never saw its own output or error messages. Laura compares this to machining a part from a drawing without in-process inspection. What is the primary engineering limitation of this approach?",
-     "options": [
-      "It prevents the model from using more than 35 billion parameters.",
-      "It only measures the final output, so bugs that appear during use or over time may be missed.",
-      "It forces the model to write a plan file before coding.",
-      "It requires the model to run on a compressed 4-bit version only."
-     ],
-     "answer": 1,
-     "explain": "The single-pass design measures only the final code; the script notes that bugs in buckets two and three require interaction or waiting, which single-pass cannot catch.",
-     "segment": "A Local Model's Coding Report Card: 32 Tasks, 15 Bugs, One Checklist"
-    },
-    {
-     "q": "A commenter who runs models at home reported fewer bugs using the same compressed model because their harness enforces a specific workflow. What is that workflow?",
-     "options": [
-      "Plan, review, then implement—each in a fresh context with older messages cleared.",
-      "Generate all 32 projects in one prompt, then review them in Chrome.",
-      "Fine-tune the model on 35 billion parameters before every task.",
-      "Run the code in a WebGL compiler before showing it to the user."
-     ],
-     "answer": 0,
-     "explain": "The commenter's harness uses a plan file with a review step and clears context between stages, analogous to separating roughing and finishing passes on a mill.",
-     "segment": "A Local Model's Coding Report Card: 32 Tasks, 15 Bugs, One Checklist"
-    },
-    {
-     "q": "The LG TV firmware contained code that matched a specific brightness pattern from a reviewer's judder test. What does this reveal about the firmware behavior?",
-     "options": [
-      "The TV detects when it is connected to a review website via network traffic and changes settings.",
-      "The TV permanently disables motion smoothing after a factory reset.",
-      "The TV recognizes a specific test pattern locally and adjusts frame timing only for that pattern.",
-      "The TV uses AI to improve motion handling across all real-world content."
-     ],
-     "answer": 2,
-     "explain": "The script says the firmware checks pixel values against a known test signature; it is local pattern recognition, not network-based detection or a general fix.",
-     "segment": "When the TV Knows It's Being Tested: Firmware That Tunes for Review Sites"
-    },
-    {
-     "q": "Flowers Foods recalled bread after aluminum fragments were found during an internal quality control review. Based on the script, what is the main limitation of what we know about this recall?",
-     "options": [
-      "The recall only covered one brand and one state.",
-      "Aluminum fragments are more dangerous than lead and caused several illnesses.",
-      "The FDA requires all bread plants to use magnets to catch metal.",
-      "The root cause, equipment involved, and QC frequency have not been publicly disclosed."
-     ],
-     "answer": 3,
-     "explain": "The script states Flowers hasn't said what caused the fragments, which equipment might be involved, or how often their review runs, so the prevention story remains opaque.",
-     "segment": "Bread recalled in 12 states after aluminum fragments found in loaves"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-18_evening_1500.txt"
   }
  ]
 }
