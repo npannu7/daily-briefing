@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-26T10:05:07+00:00",
+  "at": "2026-12-27T01:56:59+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
     "level": "warn",
-    "text": "✓ Gemini 4 Hydrogen · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl · ⚠ 1 repeated turn(s) removed (a script written twice)"
+    "text": "✗ Gemini 4 Hydrogen (timeout) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
-    "level": "ok",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✓ Gemini 4 Hydrogen · every check by a different model (5)"
+    "level": "warn",
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ Gemini 4 Hydrogen (timeout) · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · a model checked its own writing in 5 of 15 checks"
    },
    {
     "job": "Card repair",
@@ -32,8 +32,8 @@
    },
    {
     "job": "Thread scoring",
-    "level": "ok",
-    "text": "✓ pplx-decider-flash-v1.3"
+    "level": "warn",
+    "text": "✗ pplx-decider-flash-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ pplx-decider-v1.3"
    },
    {
     "job": "Voices",
@@ -43,17 +43,235 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 18 · ✓ Slashdot 4 · ✓ Lemmy 23 · ✓ Lobsters 1 threads · 24 of 42 stories about science"
+    "text": "✓ Hacker News 21 · ✓ Slashdot 7 · ✓ Lemmy 22 · ✓ Lobsters 3 threads · 17 of 48 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 328/1000 today · Gemini 4/20 today"
+    "text": "OpenRouter 271/1000 today · Gemini 7/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/51913856893"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/52017241440"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-27_morning_0600.mp3",
+   "title": "Sunday - 27 Dec: AI Public Backlash",
+   "label": "Sunday 27 Dec morning deep dive",
+   "date": "2026-12-27",
+   "edition": "morning",
+   "published": "2026-12-27T06:00:08.883815+05:30",
+   "duration": 2362,
+   "theme": "Sunday edition: AI Public Backlash - plus the week's best threads that got away",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "AI Public Backlash: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "AI Public Backlash: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "AI Public Backlash: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "California nurses walk out over technology and staffing",
+     "category": "thread"
+    },
+    {
+     "title": "New studies show machines worsen climate harm",
+     "category": "thread"
+    },
+    {
+     "title": "Old guide on smart tools is already outdated",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Backlash Bets",
+    "brief": "He is trading on evidence today: he stakes points on which backlash claims will hold up.",
+    "segments": [
+     {
+      "title": "AI Public Backlash: The week's story",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "lab",
+        "text": "Adjust the cutoff to catch bots without locking out real visitors",
+        "inputs": [
+         {
+          "id": "th",
+          "label": "Reject above (requests per minute)",
+          "unit": "rpm",
+          "min": -120.0,
+          "max": 300.0,
+          "step": 5.0,
+          "value": 90.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "miss",
+          "label": "Bots let through",
+          "unit": "%",
+          "expr": "100*ncdf((th-160)/40)",
+          "digits": 1,
+          "lo": 1.288136264321338e-10,
+          "hi": 99.97673266159303
+         },
+         {
+          "id": "fa",
+          "label": "Human visitors rejected by mistake",
+          "unit": "%",
+          "expr": "100*(1-ncdf((th-20)/40))",
+          "digits": 1,
+          "lo": 1.2880807531701066e-10,
+          "hi": 99.97673266159303
+         }
+        ],
+        "goal": {
+         "target": "fa",
+         "min": 17.66389181412591,
+         "max": 27.661565080272332,
+         "auto": true,
+         "text": "Move the sliders until \"Human visitors rejected by mistake\" reads about 22.7 %.",
+         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
+        },
+        "template": "threshold",
+        "view": {
+         "kind": "bells",
+         "th": "th",
+         "neg": 20.0,
+         "pos": 160.0,
+         "sd": 40.0,
+         "lo": -120.0,
+         "hi": 300.0,
+         "neg_label": "human visitors",
+         "pos_label": "bots"
+        }
+       },
+       {
+        "type": "flaw",
+        "q": "What did the FSF say about its traffic?",
+        "items": [
+         "Bot traffic grows eight times faster than human traffic",
+         "The figure comes from the FSF's own post",
+         "Independent researchers have confirmed the eight-times traffic figure",
+         "FSF hired one extra tech person to cope"
+        ],
+        "flaw": 2,
+        "why": "The segment says the eight-times figure is from the FSF only, with no independent measurement to back it up."
+       }
+      ],
+      "takeaway": "Bot traffic can swamp small sites eight times faster than human traffic, and blocking bots can block real people too."
+     },
+     {
+      "title": "AI Public Backlash: Reality check",
+      "bet": {
+       "claim": "On the foundation's servers, machines talk to machines more than people talk to machines.",
+       "truth": true,
+       "why": "The foundation's own server logs show machine-to-machine traffic exceeds human-to-machine traffic."
+      },
+      "rounds": [],
+      "takeaway": "When most traffic isn't human, your warning signals measure the wrong thing."
+     }
+    ],
+    "words": [
+     {
+      "term": "machine traffic",
+      "means": "automated visits from bots, not people"
+     },
+     {
+      "term": "slop",
+      "means": "low-quality AI-generated content flooding the internet"
+     },
+     {
+      "term": "self-hosted",
+      "means": "running your own servers instead of someone else's platform"
+     },
+     {
+      "term": "CAPTCHA",
+      "means": "Puzzles meant to tell humans and bots apart."
+     },
+     {
+      "term": "synthetic",
+      "means": "Text or images made by AI rather than people."
+     },
+     {
+      "term": "scraper",
+      "means": "A program that automatically downloads pages over and over."
+     }
+    ],
+    "chips": [
+     "More FSF server details",
+     "Too many unchecked claims",
+     "Go deeper on slop",
+     "More creator pushback stories"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "In the coding-agent experiment where bash alone replaced read, write, and edit tools, every task passed and input tokens dropped. What did the script explicitly say was NOT checked, leaving the real-world meaning open?",
+     "options": [
+      "Whether the models used fewer input tokens",
+      "Whether four different models participated",
+      "Whether the generated code was maintainable over the long term",
+      "Whether hidden tests passed"
+     ],
+     "answer": 2,
+     "explain": "The script confirms every run passed hidden checks and input tokens fell up to 38%, but explicitly states the post says nothing about long-term maintainability.",
+     "segment": "What happened next"
+    },
+    {
+     "q": "The Free Software Foundation claimed automated traffic is growing eight times faster than human traffic, with ML-driven traffic up about 187% and scrapers up about 600%. What is the script's status on these figures?",
+     "options": [
+      "They were confirmed by an independent web-wide measurement",
+      "They are the foundation's own figures from its server logs, with no independent confirmation",
+      "They were pulled from a Guardian article that the hosts read directly",
+      "They were verified by Slashdot's technical team"
+     ],
+     "answer": 1,
+     "explain": "The hosts read the FSF post directly, but note those percentages are the foundation's own claims and they have no independent outside source confirming them.",
+     "segment": "AI Public Backlash: Reality check"
+    },
+    {
+     "q": "In the Kaiser Permanente nurse walkout discussion, what did the script identify as the core issue, rather than robots replacing nurses outright?",
+     "options": [
+      "Who gets to decide when a new tool is safe enough to use",
+      "Whether AI can monitor multiple vital-sign feeds simultaneously",
+      "Whether the union wants higher pay instead of staffing ratios",
+      "Whether the software is already FDA-approved"
+     ],
+     "answer": 0,
+     "explain": "Sarah's takeaway frames the dispute as being about who decides when a new tool is safe enough to use, not about robots replacing nurses outright.",
+     "segment": "California nurses walk out over technology and staffing"
+    },
+    {
+     "q": "The blog author compares using an LLM for code to working with an eager intern and notes reviewing AI-generated code took about three hours versus thirty minutes for human code. For someone in quality assurance, how does the script say AI output should be treated?",
+     "options": [
+      "As a final, validated design ready for production",
+      "As a replacement for human architecture decisions",
+      "As a source that never invents functions in niche libraries",
+      "Like an unverified supplier batch that must be inspected before release"
+     ],
+     "answer": 3,
+     "explain": "Sarah advises treating AI output like an unverified supplier batch that must be inspected before release, noting models still invent functions in niche libraries.",
+     "segment": "Old guide on smart tools is already outdated"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-27_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-26_evening_1500.mp3",
    "title": "Evening - 26 Dec: When Medical Chatbots Back Down Under Pressure",
@@ -3175,773 +3393,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-20_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-20_morning_0600.mp3",
-   "title": "Sunday - 20 Dec: Local LLMs and Hardware",
-   "label": "Sunday 20 Dec morning deep dive",
-   "date": "2026-12-20",
-   "edition": "morning",
-   "published": "2026-12-20T06:00:07.816568+05:30",
-   "duration": 1998,
-   "theme": "Sunday edition: Local LLMs and Hardware - plus the week's best threads that got away",
-   "writer": "nemotron-3.5-super-vl (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": true,
-   "segments": [
-    {
-     "title": "What happened next",
-     "category": "followup"
-    },
-    {
-     "title": "Local LLMs and Hardware: The week's story",
-     "category": "deepdive"
-    },
-    {
-     "title": "Local LLMs and Hardware: How it actually works",
-     "category": "deepdive"
-    },
-    {
-     "title": "Local LLMs and Hardware: Reality check",
-     "category": "deepdive"
-    },
-    {
-     "title": "Small Smart Programs Tested on a Mac",
-     "category": "thread"
-    },
-    {
-     "title": "Computer Tools Flag Errors in Science Papers",
-     "category": "thread"
-    },
-    {
-     "title": "Apple Pauses Always Listening Features Over Privacy",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "bench",
-    "title": "The Laptop That Took 93 Minutes",
-    "brief": "He is at a test bench today: he turns the knobs and takes the measurement.",
-    "segments": [
-     {
-      "title": "Local LLMs and Hardware: The week's story",
-      "bet": {
-       "claim": "A bigger local model gives more accurate text than a smaller one.",
-       "truth": false,
-       "why": "On the Mac mini tests, the smallest model was fastest and invented the fewest facts; bigger was not better."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each idea to what it does.",
-        "pairs": [
-         [
-          "Memory set",
-          "84 million stored readings tagged with the next word"
-         ],
-         [
-          "Hybrid ranking",
-          "Scores only the few dozen words the memories suggest"
-         ],
-         [
-          "Full vocabulary",
-          "Every possible next word the model could pick"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Try shrinking the model and cutting its weight size to fit the card and hit 100 words per second.",
-        "inputs": [
-         {
-          "id": "P",
-          "label": "Parameters",
-          "unit": "billion",
-          "min": 1.0,
-          "max": 120.0,
-          "step": 2.0,
-          "value": 33.0
-         },
-         {
-          "id": "bits",
-          "label": "Bits per weight (quantization)",
-          "unit": "bits",
-          "min": 2.0,
-          "max": 16.0,
-          "step": 0.5,
-          "value": 16.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "size",
-          "label": "Memory needed (incl. ~10% extra)",
-          "unit": "GB",
-          "expr": "P*bits/8*1.1",
-          "digits": 1,
-          "lo": 0.275,
-          "hi": 264.0
-         },
-         {
-          "id": "free",
-          "label": "Left over on a 24 GB graphics card",
-          "unit": "GB",
-          "expr": "24-size",
-          "digits": 1,
-          "lo": -240.0,
-          "hi": 23.725
-         },
-         {
-          "id": "speed",
-          "label": "Tokens per second, at best",
-          "unit": "",
-          "expr": "1000/(P*1*bits/8)",
-          "digits": 0,
-          "lo": 4.166666666666667,
-          "hi": 4000.0
-         }
-        ],
-        "goal": {
-         "target": "speed",
-         "min": 100.0,
-         "max": 200.0,
-         "text": "Get at least 100 words per second and fit on the card",
-         "success": "You found that a smaller, tighter model can be quick and still fit."
-        },
-        "template": "model_memory",
-        "view": {
-         "kind": "memory",
-         "size": "size",
-         "speed": "speed",
-         "vram": 24.0,
-         "device": "a 24 GB graphics card",
-         "model": "a large open model"
-        }
-       }
-      ],
-      "takeaway": "Bigger is not always better; a small, well-targeted model can beat a large one."
-     },
-     {
-      "title": "Local LLMs and Hardware: How it actually works",
-      "bet": {
-       "claim": "The hybrid system beat the plain transformer on both speed and accuracy.",
-       "truth": true,
-       "why": "0.76 ms per word and about one-third accuracy versus 1.19 ms and 0.251 accuracy for the plain model."
-      },
-      "rounds": [
-       {
-        "type": "clues",
-        "q": "What made the tiny model faster?",
-        "clues": [
-         "It keeps 84 million old snapshots to guess the next word.",
-         "It searches past hidden states and scores only about thirty candidates.",
-         "Two memories plus a tiny picker run at 0.76 milliseconds per word."
-        ],
-        "options": [
-         "Hybrid memory system",
-         "Plain transformer",
-         "Mixture of experts",
-         "Quantized model"
-        ],
-        "answer": 0,
-        "why": "The hybrid used two memories and a tiny scorer, beating the plain transformer's 1.19 ms per word."
-       },
-       {
-        "type": "lab",
-        "text": "Shrink the 95B model until it fits on your 24 GB card.",
-        "inputs": [
-         {
-          "id": "P",
-          "label": "Parameters",
-          "unit": "billion",
-          "min": 1.0,
-          "max": 120.0,
-          "step": 2.0,
-          "value": 95.0
-         },
-         {
-          "id": "bits",
-          "label": "Bits per weight (quantization)",
-          "unit": "bits",
-          "min": 2.0,
-          "max": 16.0,
-          "step": 0.5,
-          "value": 16.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "size",
-          "label": "Memory needed (incl. ~10% extra)",
-          "unit": "GB",
-          "expr": "P*bits/8*1.1",
-          "digits": 1,
-          "lo": 0.275,
-          "hi": 264.0
-         },
-         {
-          "id": "free",
-          "label": "Left over on a 24 GB graphics card",
-          "unit": "GB",
-          "expr": "24-size",
-          "digits": 1,
-          "lo": -240.0,
-          "hi": 23.725
-         },
-         {
-          "id": "speed",
-          "label": "Tokens per second, at best",
-          "unit": "",
-          "expr": "1000/(P*1*bits/8)",
-          "digits": 0,
-          "lo": 4.166666666666667,
-          "hi": 4000.0
-         }
-        ],
-        "goal": {
-         "target": "free",
-         "min": 0.0,
-         "max": 24.0,
-         "text": "Get free memory to zero or more.",
-         "success": "It fits, showing memory—not raw math—is the wall for local models."
-        },
-        "template": "model_memory",
-        "view": {
-         "kind": "memory",
-         "size": "size",
-         "speed": "speed",
-         "vram": 24.0,
-         "device": "a 24 GB graphics card",
-         "model": "a 95B mixture-of-experts model"
-        }
-       }
-      ],
-      "takeaway": "Local AI is a memory-management problem, not a math problem."
-     },
-     {
-      "title": "Local LLMs and Hardware: Reality check",
-      "bet": {
-       "claim": "The memories need more RAM than the whole tiny model.",
-       "truth": true,
-       "why": "The segment states 14 million parameters for the core but about 18 gigabytes of RAM just for the memories."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which is slower per token: the tiny hybrid or the bigger model?",
-        "unit": "milliseconds",
-        "a": {
-         "label": "tiny hybrid",
-         "value": 0.8
-        },
-        "b": {
-         "label": "bigger model",
-         "value": 8.0
-        },
-        "why": "The bigger model takes 8 ms per token versus 0.8 ms—ten times longer for barely better accuracy."
-       },
-       {
-        "type": "lab",
-        "text": "Shrink a 14-billion-parameter model until it fits on an 8-gigabyte phone and still types at least 1 token per second.",
-        "inputs": [
-         {
-          "id": "P",
-          "label": "Parameters",
-          "unit": "billion",
-          "min": 1.0,
-          "max": 120.0,
-          "step": 2.0,
-          "value": 13.0
-         },
-         {
-          "id": "bits",
-          "label": "Bits per weight (quantization)",
-          "unit": "bits",
-          "min": 2.0,
-          "max": 16.0,
-          "step": 0.5,
-          "value": 16.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "size",
-          "label": "Memory needed (incl. ~10% extra)",
-          "unit": "GB",
-          "expr": "P*bits/8*1.1",
-          "digits": 1,
-          "lo": 0.275,
-          "hi": 264.0
-         },
-         {
-          "id": "free",
-          "label": "Left over on an 8-gigabyte phone",
-          "unit": "GB",
-          "expr": "8-size",
-          "digits": 1,
-          "lo": -256.0,
-          "hi": 7.725
-         },
-         {
-          "id": "speed",
-          "label": "Tokens per second, at best",
-          "unit": "",
-          "expr": "100/(P*1*bits/8)",
-          "digits": 0,
-          "lo": 0.4166666666666667,
-          "hi": 400.0
-         }
-        ],
-        "goal": {
-         "target": "free",
-         "min": 1.0,
-         "max": 8.0,
-         "text": "Get size under 8 GB and speed at least 1 token/s",
-         "success": "You found the model only fits once you cut it to about 4 billion parameters at 4 bits each."
-        },
-        "template": "model_memory",
-        "view": {
-         "kind": "memory",
-         "size": "size",
-         "speed": "speed",
-         "vram": 8.0,
-         "device": "an 8-gigabyte phone",
-         "model": "a 14-billion-parameter model"
-        }
-       }
-      ],
-      "takeaway": "A tiny model with smart memory can beat a bigger plain model on speed and accuracy, but the memory footprint can be huge."
-     }
-    ],
-    "words": [
-     {
-      "term": "quantization",
-      "means": "Using fewer bits per weight to shrink a model."
-     },
-     {
-      "term": "tokens per second",
-      "means": "How many words or word-parts a model produces each second."
-     },
-     {
-      "term": "memory wall",
-      "means": "The point where a model's memory needs exceed the hardware's capacity."
-     },
-     {
-      "term": "Hidden state",
-      "means": "A saved snapshot of the network's inner activity."
-     },
-     {
-      "term": "Mixture of experts",
-      "means": "A model that routes each input to only some internal parts."
-     },
-     {
-      "term": "token",
-      "means": "A chunk of text, often part of a word, that the model predicts next."
-     },
-     {
-      "term": "parameters",
-      "means": "The adjustable numbers inside the model; 14 million is tiny for a language model."
-     }
-    ],
-    "chips": [
-     "More like the first story",
-     "Too many numbers",
-     "Go deeper on this",
-     "Keep the lab format"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the AdlerQA test on the 16 GB Mac mini, why could the researchers not fairly compare all ten models after fixing their app bugs?",
-     "options": [
-      "The answer key was written after the model runs were completed.",
-      "Ollama only supports models with fewer than four billion parameters.",
-      "The logs for the other three real-app runs no longer existed, creating a missing-data problem.",
-      "The small Qwen model was the only one that could run offline."
-     ],
-     "answer": 2,
-     "explain": "Sarah notes that after fixing the bugs, the logs for the other three real-app runs no longer exist, so only the models themselves could be compared in offline tables, making the comparison shaky.",
-     "segment": "What happened next"
-    },
-    {
-     "q": "In the hybrid next-word predictor discussed in the hardware segment, what do the two memories do before the tiny network makes its final choice?",
-     "options": [
-      "They propose a short list of candidate next words for the network to score.",
-      "They retrain the transformer on the last four tokens.",
-      "They compress the model to fit inside one millisecond of runtime.",
-      "They check grammar and reading comprehension to filter out bad guesses."
-     ],
-     "answer": 0,
-     "explain": "Laura explains that the two memories propose candidates and the network scores only the few dozen words they suggest, not the full vocabulary.",
-     "segment": "Local LLMs and Hardware: The week's story"
-    },
-    {
-     "q": "According to the paper, what is the main limitation of the hybrid next-word predictor?",
-     "options": [
-      "It requires an internet connection to fetch hidden states.",
-      "It cannot run on a single processor core.",
-      "It only works with models larger than seventy million parameters.",
-      "Its accuracy advantage disappears on grammar and understanding tests."
-     ],
-     "answer": 3,
-     "explain": "The script states the gain does not carry over to grammar or inference benchmarks, where the hybrid simply follows its base network, making it a specialist tool.",
-     "segment": "Local LLMs and Hardware: How it actually works"
-    },
-    {
-     "q": "Why should Blacklight Science’s list of suspect science papers not be treated as proof of misconduct?",
-     "options": [
-      "The journals have already retracted every paper on the list.",
-      "A strange number pattern could be a sensor error, unit mistake, or copy-paste error rather than fraud.",
-      "The program only scans papers written by Nobel Prize winners.",
-      "The method has been independently replicated and published in detail."
-     ],
-     "answer": 1,
-     "explain": "Commenters note that odd number strings can have innocent causes, and no independent outlet has confirmed the claims or reviewed the method in enough detail.",
-     "segment": "Computer Tools Flag Errors in Science Papers"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-20_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-19_evening_1500.mp3",
-   "title": "Evening - 19 Dec: OpenAI's full-duplex video model: what the demos claim and what engineers are checking",
-   "label": "Saturday 19 Dec evening",
-   "date": "2026-12-19",
-   "edition": "evening",
-   "published": "2026-12-19T15:00:11.198352+05:30",
-   "duration": 1153,
-   "theme": "A new multimodal model that sees and hears continuously, and injectable gels that could repair cartilage without open surgery",
-   "writer": "nemotron-3-ultra-550b-a55b (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "OpenAI's full-duplex video model: what the demos claim and what engineers are checking",
-     "category": "thread"
-    },
-    {
-     "title": "Injectable gels that set inside the joint to rebuild cartilage",
-     "category": "concept"
-    },
-    {
-     "title": "To protect workers from deadly disease, California advances quartz countertop ba",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "Auditing OpenAI's Live Video Claims",
-    "brief": "Probe the blog post's claims against engineer skepticism.",
-    "segments": [
-     {
-      "title": "OpenAI's full-duplex video model: what the demos claim and what engineers are checking",
-      "bet": {
-       "claim": "GPT-Live-1.2 uses one neural pass for audio, video, and text together.",
-       "truth": false,
-       "why": "The blog post says it delegates complex reasoning to frontier models — plural — implying a router, not a single forward pass."
-      },
-      "rounds": [
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Video frames, audio chunks, and generated words share one token budget.",
-          "truth": true
-         },
-         {
-          "text": "The model processes all three modalities in a single unified forward pass.",
-          "truth": false
-         },
-         {
-          "text": "OpenAI's blog post reports zero end-to-end latency numbers for conversation.",
-          "truth": true
-         },
-         {
-          "text": "Free-tier users receive the identical full model as paid tiers.",
-          "truth": false
-         },
-         {
-          "text": "The speech_eagerness parameter tunes how fast the model interrupts.",
-          "truth": true
-         }
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Raise the video ingest rate until the pipeline clears 50 tokens/s.",
-        "inputs": [
-         {
-          "id": "c1",
-          "label": "Video ingest",
-          "unit": "tokens/s",
-          "min": 10.0,
-          "max": 200.0,
-          "step": 2.0,
-          "value": 30.0
-         },
-         {
-          "id": "c2",
-          "label": "Audio process",
-          "unit": "tokens/s",
-          "min": 10.0,
-          "max": 200.0,
-          "step": 2.0,
-          "value": 80.0
-         },
-         {
-          "id": "c3",
-          "label": "Reasoning router",
-          "unit": "tokens/s",
-          "min": 10.0,
-          "max": 200.0,
-          "step": 2.0,
-          "value": 100.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "thr",
-          "label": "Line output",
-          "unit": "tokens/s",
-          "expr": "min(c1,c2,c3)",
-          "lo": 10.0,
-          "hi": 200.0
-         },
-         {
-          "id": "u1",
-          "label": "Video ingest busy",
-          "unit": "%",
-          "expr": "100*thr/c1",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 100.0
-         },
-         {
-          "id": "u2",
-          "label": "Audio process busy",
-          "unit": "%",
-          "expr": "100*thr/c2",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 100.0
-         },
-         {
-          "id": "u3",
-          "label": "Reasoning router busy",
-          "unit": "%",
-          "expr": "100*thr/c3",
-          "digits": 0,
-          "lo": 5.0,
-          "hi": 100.0
-         }
-        ],
-        "goal": {
-         "target": "thr",
-         "min": 50.0,
-         "max": 200.0,
-         "text": "Find the video ingest rate that lifts line output above 50 tokens/s.",
-         "success": "Video ingest is the bottleneck; the router sits idle until frames arrive faster."
-        },
-        "template": "bottleneck",
-        "view": {
-         "kind": "pipes",
-         "caps": [
-          "c1",
-          "c2",
-          "c3"
-         ],
-         "thr": "thr",
-         "labels": [
-          "Video ingest",
-          "Audio process",
-          "Reasoning router"
-         ],
-         "unit": "tokens/s"
-        }
-       }
-      ],
-      "takeaway": "Real full-duplex video ships today, but 'single mind' marketing outruns 'router plus specialists' reality."
-     },
-     {
-      "title": "Injectable gels that set inside the joint to rebuild cartilage",
-      "bet": {
-       "claim": "The new gel stretches over ten times farther than natural cartilage before breaking",
-       "truth": true,
-       "why": "Gel hits 300% strain; cartilage manages 20–30%."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which spans more days: real cell data or the online claim for integration?",
-        "unit": "days",
-        "a": {
-         "label": "Lab cell survival",
-         "value": 7.0
-        },
-        "b": {
-         "label": "Claimed integration",
-         "value": 84.0
-        },
-        "why": "Release shows 7 days in vitro; discussion cites 12-week integration not in data."
-       },
-       {
-        "type": "estimate",
-        "q": "How many minutes until the injected gel hits full stiffness in the lab?",
-        "answer": 50.0,
-        "unit": "minutes",
-        "lo": 0.21,
-        "hi": 300,
-        "log": true,
-        "why": "Lab value is fifty minutes; temperature, pH, and shear in a real joint could change it."
-       }
-      ],
-      "takeaway": "Gel stretches 12x farther than cartilage, but human use needs more than 7-day lab data."
-     },
-     {
-      "title": "To protect workers from deadly disease, California advances quartz countertop ba",
-      "bet": {
-       "claim": "Even with wet cutting, exhaust, and masks, silica dust still reaches hazardous levels in most shops.",
-       "truth": true,
-       "why": "Dr. Heinzerling testified controls don't bring dust below hazardous thresholds; 93% of 191 inspected shops violated rules."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Why did California ban quartz countertop fabrication?",
-        "items": [
-         "700+ workers got incurable silicosis since 2019",
-         "93% of 191 inspected shops violated safety rules",
-         "Wet cutting and masks eliminate the dust risk",
-         "Median age at death is just fifty-two"
-        ],
-        "flaw": 2,
-        "why": "Dr. Heinzerling testified even with controls, dust hits hazardous levels; the industry claim that wet cutting prevents it is the myth the segment corrected."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Over seven hundred workers developed silicosis since 2019.",
-          "truth": true
-         },
-         {
-          "text": "Wet cutting and masks fully prevent silica exposure.",
-          "truth": false
-         },
-         {
-          "text": "Median age at death for these workers is fifty-two.",
-          "truth": true
-         },
-         {
-          "text": "Cal/OSHA cited only ten percent of inspected shops.",
-          "truth": false
-         },
-         {
-          "text": "California's market size makes this a national signal.",
-          "truth": true
-         }
-        ]
-       }
-      ],
-      "takeaway": "When 93% of shops can't control the hazard, the material is the problem, not the fabricator."
-     }
-    ],
-    "words": [
-     {
-      "term": "Full-duplex",
-      "means": "Two-way simultaneous communication, like a phone not a walkie-talkie"
-     },
-     {
-      "term": "Token budget",
-      "means": "Fixed working memory shared by video frames, audio, and text"
-     },
-     {
-      "term": "Frontier models",
-      "means": "Larger specialist models the controller calls for complex reasoning"
-     },
-     {
-      "term": "Speech eagerness",
-      "means": "API knob controlling how fast the model interrupts the user"
-     },
-     {
-      "term": "Shear-thinning",
-      "means": "Flows when pushed, holds when still — like ketchup"
-     },
-     {
-      "term": "Microgels",
-      "means": "Tiny water-filled polymer sponges that link into a gel"
-     },
-     {
-      "term": "Fibrocartilage",
-      "means": "Weak scar cartilage that forms after injury, not the real thing"
-     },
-     {
-      "term": "Silicosis",
-      "means": "Incurable lung scarring from breathing fine stone dust."
-     }
-    ],
-    "chips": [
-     "More architecture, less marketing",
-     "Latency numbers missing",
-     "Router insight was sharp",
-     "Privacy thread deserves follow-up"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "OpenAI's blog post describes GPT-Live-1.2 as extending a \"full-duplex audio architecture\" to live video, but it also says the model \"determines when to delegate more complex reasoning tasks to our frontier models.\" Based on the discussion, what does this delegation language most strongly suggest about the system's internal architecture?",
-     "options": [
-      "A single unified forward pass that fuses audio, video, and text in one trip through the network",
-      "A controller or router that hands off tasks between specialized sub-models rather than one monolithic pass",
-      "A half-duplex walkie-talkie style system where audio and video alternate",
-      "A purely turn-based pipeline where the model listens, then thinks, then speaks"
-     ],
-     "answer": 1,
-     "explain": "The delegation line implies routing between multiple \"frontier models,\" so the architecture is more likely a router-plus-specialists system than a single unified forward pass.",
-     "segment": "OpenAI's full-duplex video model: what the demos claim and what engineers are checking"
-    },
-    {
-     "q": "The OpenAI announcement cites benchmark scores (e.g., 52.3 versus 49.8) and describes the rollout as \"real time,\" but what key evidence is missing to verify the low-latency claim for continuous video?",
-     "options": [
-      "End-to-end latency measurements from camera to speaker",
-      "The number of new voices and languages supported",
-      "The list of frontier models used for delegation",
-      "The speech_eagerness parameter values"
-     ],
-     "answer": 0,
-     "explain": "Benchmarks measure accuracy, not speed, and the post provides zero latency numbers; independent end-to-end latency from camera to speaker has not been measured.",
-     "segment": "OpenAI's full-duplex video model: what the demos claim and what engineers are checking"
-    },
-    {
-     "q": "The Manchester group's injectable microgel is highlighted for stretching to about three times its original length. Which mechanical claim about native cartilage is NOT supported by the press release?",
-     "options": [
-      "The gel is shear-thinning and can pass through a needle",
-      "The gel reaches final stiffness in about fifty minutes under lab conditions",
-      "The gel's compressive modulus matches native articular cartilage after in situ gelation",
-      "The gel shows cell viability over seven days in vitro"
-     ],
-     "answer": 2,
-     "explain": "The release discusses tensile stretchability and lab gelation timing, but it never quotes a compressive modulus or claims the gel matches native cartilage's compressive stiffness.",
-     "segment": "Injectable gels that set inside the joint to rebuild cartilage"
-    },
-    {
-     "q": "Sarah draws a QA analogy from the quartz countertop story: when 93% of inspected shops are cited for violations, the process isn't capable. What does she conclude should happen instead of simply auditing harder?",
-     "options": [
-      "Change the material to eliminate the hazard at the source (design for safety)",
-      "Tighten PPE requirements and retrain workers",
-      "Accept fibrocartilage-like repair tissue as sufficient",
-      "Increase the median age of diagnosis through screening"
-     ],
-     "answer": 0,
-     "explain": "She argues that when the vast majority of fabricators cannot control the hazard, the hazard is the material, not the fabricator, so the fix is a material/substitution decision rather than a compliance band-aid.",
-     "segment": "To protect workers from deadly disease, California advances quartz countertop ban"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-19_evening_1500.txt"
   }
  ]
 }

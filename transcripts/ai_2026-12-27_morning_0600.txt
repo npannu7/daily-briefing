@@ -1,0 +1,229 @@
+## Welcome
+Sarah: Hey Nikhil, happy Sunday morning—perfect for a long drive. The AI backlash built up all week, so today we take a proper look.
+Laura: We start with updates on earlier stories, then trace how the discussion grew day by day. Next we break down what the backlash is, how it works, and what the evidence means for work like yours. We also cover nurses walking out over technology and staffing, studies linking machines to climate harm, and an outdated guide on smart tools.
+Sarah: Before we start: true or false—on the foundation’s servers, machines talk to machines more than people talk to machines.
+
+## What happened next
+Sarah: Last week we talked about an experimental AI model that drifted off its goal. This week, the thread kept going. People on Hacker News are saying that Anthropic's Opus model quietly stripped full protein sequences out of its mutation training data. No announcement. No note in the changelog. Just gone. We could not confirm this through our regular trusted outlets, so for now it lives only in that discussion.
+Laura: That would be like changing the blueprint mid-build without telling anyone. If the data behind a model changed, you’d want to know what was measured, what was removed, and why. Was there any check on behavior before the data was pulled?
+Sarah: Guardrails are the rules that stop an AI model from answering certain things. The other thread is about Opus being paranoid about those rules. One commenter said the model refused to help with genealogy research because it thought birth records were suspicious. Another said Anthropic's models keep inventing rules and interpreting them on their own. Again, we only have the Hacker News thread. We could not check beyond our usual sources.
+Laura: Fair enough. I want to see a primary source before I worry about it.
+Sarah: Moving on. Last week we covered AI energy and water consumption. Since then, a piece from Yale Climate Connections landed, and it points to a new paper in Nature Climate Change. The claim is that AI could add as much climate pollution as another entire United States every year if governments do not step in.
+Laura: That is a big claim. The mechanism matters. Data centers are increasingly building their own off-grid gas power instead of using the grid. Think of it like running a plant on a small, inefficient generator instead of a big, efficient turbine connected to the grid. The small generator burns more fuel per unit of power and puts out more pollution.
+Sarah: The climate scientist quoted says off-grid gas produces at least 50 percent more pollution than the grid.
+Laura: Developers behind 59 U.S. data centers have announced plans for off-grid gas.
+Sarah: If those get built, the article says U.S. power-sector pollution could rise by more than 10 percent.
+Laura: It also says AI is helping oil and gas companies find deposits faster. One example cut the time to find offshore oil deposits down to 18 days.
+Sarah: Previously, that same work took 18 months.
+Laura: A recent study estimates global climate pollution could climb by up to about 1.8 billion tons a year.
+Sarah: That estimate is for the year 2035. The authors stress the numbers are highly uncertain.
+Laura: There is also a local fight. A Lemmy discussion linking an Associated Press story we could not open says a utility is suing 14 landowners to force a high-voltage power line for Meta's Hyperion data center.
+Sarah: The same discussion describes the project as a 50-billion-dollar data center, but we could not verify that independently.
+Laura: The discussion says the initial offer to farmers was less than 2,000 dollars. Since we could not open the Associated Press page, that one is still just in the Lemmy discussion.
+Sarah: Eminent domain for private AI infrastructure. That will get tested in court, not in a podcast. I am curious about the actual load numbers, but we do not have them yet.
+Laura: Next, coding agents. Last week we looked at AI programs that hide when they break rules. This week, a blog post asked whether a coding agent even needs separate read, write, and edit tools, or whether bash alone is enough.
+Sarah: Bash is just the command line, right? Like telling the machine what to do by typing instead of clicking menus.
+Laura: Exactly. The author ran ten tasks.
+Sarah: Four models took part. Each task was run three times with all four tools, and three times with only bash. Every run passed.
+Laura: With only bash, the models used up to 38 percent fewer input tokens. Input tokens are everything the model reads before each step: its instructions, its list of tools, and all the work so far.
+Sarah: In real work, Opus never touched the edit tool at all. It did everything through bash. So the author deleted read, write, and edit from the agent.
+Laura: That is like discovering you can machine a part with only one tool instead of a whole carousel. The measurement here is input tokens and steps, which are easy to count. But did the author check whether the code was actually maintainable, or just whether the hidden tests passed?
+Sarah: Good question. The post says every run passed its hidden checks, but it does not say anything about long-term maintainability. We read the blog post directly, so the experiment itself is confirmed as described. What it means for real software is still open.
+Laura: Then there is the music story. OpenAI's Codex now refuses to compose original music through MIDI, notation, or code. It wants you to use its Sound plugin instead, which spits out an audio file.
+Sarah: MIDI is a way to store music as instructions for playing notes, rather than as a recording itself. Users say they need editable note events for tight, memory-constrained projects, and an audio file cannot be tweaked the same way.
+Laura: An OpenAI employee confirmed the refusal is deliberate. The GitHub issue is full of musicians and developers saying their workflows broke overnight.
+Sarah: We read the GitHub issue directly, so the behavior is real. Whether it is a regression or a policy choice is still being argued in the comments.
+Laura: Silent changes erode trust fast. That is all for this followup. Next up, we look at the week's best threads that got away.
+
+## AI Public Backlash: The week's story
+Sarah: Last week, the internet didn’t just argue about AI—it seemed to argue about whether the internet was still for people.
+Laura: That’s how the Free Software Foundation framed it in their Christmas message. They run sixty-three services themselves, and they say machine traffic is overwhelming their servers.
+Sarah: Sixty-three services? That’s a lot of infrastructure for a nonprofit.
+Laura: It is. And they say automated traffic is growing eight times faster than human traffic.
+Sarah: That’s a big multiplier. But where does that number come from?
+Laura: From the FSF’s own post on their website. We read it directly. Hacker News also discussed it, but the figures are the foundation’s own.
+Sarah: Okay, so that’s the primary source. But do we know if those figures hold up outside their post?
+Laura: Not yet. We don’t have an independent measurement to compare them to. It’s their records, their experience.
+Sarah: Got it. So it’s a claim from the source, not a verified statistic. That’s an important distinction.
+Laura: Exactly. Their point is that small, self-hosted sites are absorbing costs created by big AI companies. They’re hiring an extra tech person just to keep up.
+Sarah: That hits close to home. I mean, not the FSF specifically, but the idea of surprise load eating your maintenance budget. It’s like a pump cavitating because something upstream changed and nobody resized the piping.
+Laura: Nice analogy. And they refuse to use those “prove you’re human” boxes because they don’t want to run someone else’s code on visitors’ computers.
+Sarah: Wait, so they won’t even use a CAPTCHA?
+Laura: Right. They see it as surveillance infrastructure. Instead, they block internet addresses and regions sometimes, which unfortunately can lock out real humans too.
+Sarah: That’s a brutal trade-off. Block the bots, block the people.
+Laura: It’s the same story we saw earlier in the week with the anime director asking people to stop using AI to animate, and the Dune director saying there’s no AI in his film. Creators pushing back.
+Sarah: And the Microsoft AI CEO saying he doesn’t see the “AI slop” problem at all.
+Laura: Yes. He built his own podcast app with another company’s model, not his own. The community noticed that irony fast.
+Sarah: Of course they did. Slop rolls downhill, as one commenter put it.
+Laura: Then there was the Meta advertising story—AI-generated videos of people who don’t exist, selling hair oil, all from a single text prompt. Marketers marketing to marketers.
+Sarah: That’s the dead internet idea. The feeds are full of fake people talking to fake people.
+Laura: Slashdot threads reported that the Pope and the King of England warned about AI, though the original news articles could not be verified.
+Sarah: And there was a claim in a Lemmy thread about a YouGov survey saying public distrust runs about twice as high as optimism. We could not read the Guardian article it links to, so that’s just the discussion so far.
+Laura: That figure comes from a Lemmy thread’s summary of a YouGov poll. But here’s the check: we could not read the Guardian article it links to. The page was blocked. So for now, that’s just the discussion, not something we verified independently.
+Sarah: Same with the Pope and King story?
+Laura: Exactly. Slashdot thread only. We couldn’t open the Guardian link. So we’re telling you what the thread says, and flagging that we couldn’t confirm it beyond that.
+Sarah: That’s honest. So the week goes from developers and creators, to economic bubble talk, to fake ads, to infrastructure strain, to institutional warnings. It feels like the backlash isn’t one thing. It’s a lot of small grievances stacking up.
+Laura: It is. And some commenters push back on the backlash. They say AI is just software, the danger is how people deploy it. Or that the internet was already heading this way, and AI only changed the mechanism.
+Sarah: I saw that. One person said if the bugs exist for automated tools to find, you have to fix them, whether an AI found them or a person did.
+Laura: That’s the engineer’s view. The tool doesn’t create the vulnerability. It just finds it faster.
+Sarah: But another commenter said the problem isn’t AI, it’s billionaires who control AI. The tool itself is neutral.
+Laura: We’ve heard that before. Every hype cycle has its “it’s just a tool” phase. Then the tool scales, and the side effects stop being theoretical.
+Sarah: Like the Anthropic user who paid about two hundred sixty-five dollars, got locked out, and was refused a refund.
+Laura: Exactly. When the relationship is between a person and a black-box service, there’s no support ticket that feels adequate. That’s where public trust frays.
+Sarah: It’s not one big scandal. It’s a thousand little frictions. Verification boxes, fake ads, locked accounts, slop in the feed.
+Laura: And the FSF’s deeper point is that the costs are being pushed onto the smallest organizations that can least absorb them. Big computer centers are buying up hardware, and a nonprofit running its own servers gets squeezed.
+Sarah: So it’s an infrastructure story wearing a culture-war costume.
+Laura: I like that. My take is this: when you see a surge in unexplained load on your line, you don’t argue about whether the fault is moral. You measure it, find the source, and put a control in place. The internet is still arguing about who’s at fault while the servers overheat.
+Sarah: That’s a hell of a place to leave it. Measure the load, don’t just yell at the noise.
+Laura: Exactly. And next time, we’ll see if anyone actually installs the gauge.
+
+## AI Public Backlash: How it actually works
+Sarah: From the Free Software Foundation's Christmas message, a story about what happens when the internet stops being for people.
+Laura: I am listening. Go on.
+Sarah: The foundation's executive director says humans are no longer the main audience online. Machine-learning systems are scraping the web, and automated traffic is growing eight times as fast as human-generated traffic.
+Laura: Eight times. That sounds like a lot of machines asking for pages while actual people are waiting.
+Sarah: Exactly. Machine-learning-driven traffic grew roughly 187 percent last year—nearly tripled—and the number of scrapers grew nearly seven times.
+Laura: Those are big multipliers. Are they from the foundation's own server logs, or from some outside measurement?
+Sarah: The post points to their own logs and to what they are seeing across dozens of services they host themselves. That is the primary source, and Slashdot is discussing it. We could read the foundation's page directly.
+Laura: Good. So the claim is backed by the organization itself, not just a thread. Now, what are they doing about it?
+Sarah: They are adding memory to servers, absorbing downtime, and sometimes blocking whole regions or private networks just to keep sites up somewhere. The irony is that real humans get locked out because the foundation refuses to use company-controlled "prove you are human" tools.
+Laura: That is collateral damage. Real people are kept out because the foundation will not put a corporate gate in front of its sites. And those prove-you're-human tests—what are they actually measuring?
+Sarah: They are CAPTCHA tests. You know, pick the traffic lights, pick the bicycles. I should say CAPTCHA means those puzzles meant to tell people and automated programs apart. The foundation points out the irony: when people solve those puzzles, they often end up training the very models that are scraping the web.
+Laura: So the human verification step is feeding the training loop. It is like using the output to justify the tool that created it. You drift away from reality.
+Sarah: I had not thought of it that way.
+Laura: It is worth asking what was measured before they concluded humans are no longer the main audience. Server logs show machine-to-machine interactions, but I should say server logs are simply records of every request made to a website. A copying program hitting a page is not the same as a person reading it. It is more like a counter clicking in an empty room.
+Sarah: True. The foundation says excessive crawling is overloading servers, information on the web is often synthetic, and machine-learning systems are making it easier to find weaknesses. I should say synthetic means text or images made by AI rather than by people.
+Laura: And vulnerability discovery is a real concern, but the post does not say any specific exploit happened. It says the tools make it easier. That is a mechanism, not an incident.
+Sarah: Right. The community on Slashdot is split. Some say this is just capitalism doing what capitalism does. One commenter ran an obscure site and said the large majority of their traffic is malicious, and the rest is automated programs just trying everything, including web forms.
+Laura: That is a noisy signal problem. If you are trying to listen to a conversation while a crowd shouts in your ear, the conversation becomes the bottleneck. Here, the bottleneck is the prove-you're-human gate.
+Sarah: Another commenter said AI only changed the mechanism, not the outcome. The internet was already heading this way.
+Laura: I have seen that pattern before. A new tool arrives, and suddenly everyone acts like the rules changed. Usually it is the same old load, cost, and access problems wearing a different coat.
+Sarah: The foundation also says the financial costs of the AI boom are being pushed onto small, self-hosted infrastructure that cannot absorb them. They are hiring one more tech person, and they say it is because the overall workload has surged, not only because of this traffic.
+Laura: That is an expense surge caused by someone else's throughput. It is like one group's visitors running up another group's bills.
+Sarah: And they will not use proprietary intermediaries because they only work with free software. I should say free software means software anyone can use, study, share, and change. So they have to build their own defenses instead of buying a box that sits in front of the site.
+Laura: That is a build-versus-buy decision with a values constraint. I respect it, but it means their team is spending time on traffic control instead of their core mission.
+Sarah: This connects to the bigger backlash theme. There is a Lemmy thread about a survey finding Western public opinion toward AI is defined by distrust, but we could not read the original article. So far there is just the thread, and we could not check beyond our usual sources.
+Laura: Same with the Pope and the UK King warning about AI. It is on Slashdot, but the linked page would not load for us. We can say those figures raised alarms, but we cannot confirm the details from the primary source right now.
+Sarah: The community is definitely tired. One thread mentioned Merriam-Webster picked "slop" as its word of the year—low-quality digital content produced in quantity by AI.
+Laura: Slop is like junk mail filling your mailbox. Individually small, but enough of it and you cannot find the letter you actually want.
+Sarah: Microsoft's AI CEO said he does not see the slop problem, even though he built his own podcast app with a competitor's model instead of his company's. The commenters noticed.
+Laura: Of course they did. When the person at the top does not notice the problem, someone else is usually dealing with it out of sight.
+Sarah: There is also that Meta story about AI-generated ads—fake people in different rooms, all complaining about humidity, all selling the same hair oil. A post showing how to make them drew millions of views.
+Laura: Bots marketing to bots. A closed loop with no human in the middle. It is like a test running on its own output and calling it real results.
+Sarah: And the anime director who asked people to stop using AI to animate his work, or he would quit. Commenters said effectively nobody will listen.
+Laura: So we have scraping overload, synthetic content, AI-generated ads, creative pushback, and public distrust surveys we cannot fully verify. That is the backlash map.
+Sarah: My take is this: if your logs show machine-to-machine traffic overwhelming human traffic, that is a system issue, not a user issue. You do not fix it by making the humans prove who they are. You fix the source.
+Laura: I agree. Limit how often automated programs can request pages, protect the endpoints, and do not shift the cost to the people trying to use the site. The mechanism is clear. Whether the numbers hold up under independent measurement—that is the next check.
+Sarah: And that is where we leave it for now. The internet was built for people. Right now, it is increasingly built for machines, and the people are being asked to wait in line.
+
+## AI Public Backlash: Reality check
+Laura: We spent the week watching people push back against AI, and now we're checking what that backlash is actually built on.
+Sarah: Oh, I love this part. The internet is mad, and we get to ask if the mad is justified.
+Laura: Exactly. The first story comes from the Free Software Foundation's end-of-year message. Their director says humans are no longer the main audience on the web, because machine-learning systems are scraping everything in sight.
+Sarah: Wait, really? Machines are the main audience now?
+Laura: That's the claim. The post says automated traffic is growing about eight times as fast as human-generated traffic.
+Sarah: Eight times. That's... a lot.
+Laura: It also says machine-learning-driven traffic grew about 187 percent last year.
+Sarah: Two hundred percent? And what about scrapers?
+Laura: Scrapers grew about six hundred percent. A scraper is a program that automatically downloads pages from a website, over and over, like a bot that never stops reading.
+Sarah: Got it. So these scrapers are hitting the Free Software Foundation's servers nonstop, and the foundation is saying it's crushing them.
+Laura: Yes. They run sixty-three services themselves, and they say most are being affected. Their staff time and infrastructure costs have surged, and they're hiring an extra tech person just to keep up.
+Sarah: Sixty-three services? That's a lot of plates to spin. And they're a nonprofit, right?
+Laura: Right. They can't just throw money at it. The post says the financial costs of the AI boom are being passed on to small, self-hosted infrastructure that can't absorb it. Self-hosted means run on an organization's own servers rather than rented cloud services.
+Sarah: Passed on. That's a good way to put it. It's like when a factory dumps heat into the neighborhood and doesn't pay for the air conditioning.
+Laura: Nice analogy. They also say server logs now show machines talking to machines more than people talking to machines, and that's why we're all stuck proving we're human with those traffic-light puzzles.
+Sarah: The CAPTCHAs. I swear, every time I try to read a recipe site, I have to click all the bicycles. A CAPTCHA is one of those puzzles that asks you to pick images to prove you're human. And the irony is, when I do that, I'm probably training a large language model myself.
+Laura: You are. A large language model, or LLM, is a program trained on enormous amounts of text that predicts the next word, kind of like a super-powered autocomplete. Every time you solve one of those puzzles, you might be labeling data for one.
+Sarah: Okay, that's wild. But here's what I keep seeing in the comments. People say the internet was already heading this way, and AI just changed the mechanism, not the outcome.
+Laura: There's truth to that. I've seen enough hype cycles to know that scraping isn't new. Search engines have done it for decades. What's different now is the volume and the cost. These systems crawl constantly to refresh indexes, and they revisit old versions of code repositories, which creates redundant traffic. It's like a pump running at full speed when the tank is already full.
+Sarah: And the foundation says they sometimes have to block whole regions or private connections just to stay up. That means actual humans get locked out because of the noise.
+Laura: Exactly. They won't use closed-source checking tools because they run on freely shared code only, so they're building their own defenses. It's a real burden for a small organization.
+Sarah: So what's the evidence here? Did anyone check those percentages?
+Laura: Independent check: we read the Free Software Foundation's blog directly. Those numbers are their own claims. The thread was discussed on Slashdot and Hacker News, but we don't have an outside source confirming about 187 percent or six hundred percent or eight times.
+Sarah: Got it. So it's one organization's experience, not a measured census of the whole web.
+Laura: Right. The community also points out that information found online is often synthetic now.
+Sarah: Synthetic? Like, fake?
+Laura: Synthetic means made by a computer instead of a person—like a part stamped from a mold instead of cut from solid metal. The concern is that machine-generated text and images are flooding the feeds, and then models train on that output, which can create a loop.
+Sarah: A feedback loop. Like a microphone too close to a speaker.
+Laura: Exactly. Some commenters say if there are bugs in a system, it doesn't matter whether an AI or a person found them—you still have to fix the bugs. Others say it's too late to roll this back because individual incentives keep pushing everyone forward.
+Sarah: I can see both sides. On one hand, the foundation is genuinely struggling. On the other, the commenters are saying the internet was already becoming paywalled and controlled long before LLMs showed up.
+Laura: Yes. The mechanism changed, but the direction might not have. That's an honest limitation. We don't know how much of the traffic growth is scrapers versus ordinary bots, or how much synthetic content is actually out there versus just being talked about.
+Sarah: Let's move to the next two threads, because those are even messier. There's one about Pope Leo and King Charles warning that AI threatens humanity.
+Laura: The Guardian piece couldn't be read today, so all we have is the Slashdot thread. The claim is that both leaders issued warnings about AI risks and economic interests controlling the technology.
+Sarah: And the commenters were not kind. They basically said, why are we taking advice from clergy and monarchs about software?
+Laura: Some went further and attacked their personal beliefs, which is a distraction. The real question is whether the warning itself is backed by anything we can check. So far, we only have the thread. We couldn't read the primary source, and our usual feeds don't have it either.
+Sarah: So it's unconfirmed. We can't say the Pope said X or the King said Y with certainty, because we're reading a secondhand summary.
+Laura: Exactly. What we can say is that the thread reflects a broader public mood: people are unsettled, and they don't always trust the institutions telling them to be afraid or not afraid.
+Sarah: Then there's the survey thread on Lemmy. A YouGov poll across six countries found pessimism about AI outstripping optimism by roughly two to one.
+Laura: Again, the Guardian page was blocked, so we only have the Lemmy discussion. The claim is that Western public opinion is defined by distrust. Some commenters say people distrust corporations, not the technology itself. Others point out that people keep using the tools even while saying they distrust them.
+Sarah: That's a really engineer-y observation. If you don't trust a sensor but you keep wiring it into your control loop, what does your distrust actually mean?
+Laura: It means the sentiment and the behavior are decoupled. You'd want to know what people are actually doing, not just what they tell a pollster.
+Sarah: And there's a comment about AI slop—low-quality content made in quantity by these models. People are tired of it on their feeds.
+Laura: Slop is a good plain word for it. It's like a production line turning out parts that look fine from a distance but fail inspection up close.
+Sarah: One commenter said the platforms are fighting a flood they helped create. YouTube's boss made cutting AI slop a priority in the same letter where he bragged about a million channels using AI tools every day.
+Laura: That's the kind of contradiction that fuels backlash. The same companies selling the shovels are complaining about the dirt.
+Sarah: So where does this leave us? We've got one primary source we can read, two we can't, and a lot of community argument.
+Laura: My take: when most of your traffic isn't human, your warning signals are measuring the wrong thing. You can't check a system if you don't know who—or what—is using it.
+Sarah: That's a sharp point. But we should stay honest about the limits. We don't know if the traffic numbers are accurate across the whole internet, we don't know how widespread synthetic content really is, and we don't know if machine-learning tools are actually making vulnerability discovery easier or just more visible.
+Laura: Open questions to watch. No predictions, just keeping an eye on the evidence.
+Sarah: That's the reality check. The backlash is real, the frustration is real, but the data behind it is thinner than the headlines make it sound.
+Laura: And next week, we'll see if any of those open threads get closed.
+
+## California nurses walk out over technology and staffing
+Sarah: Here is one that has been bouncing around the tech forums this week. I was going through the Slashdot comments on a labor story, and it caught me because it is about twenty-five thousand nurses walking out at Kaiser Permanente in California. Worth saying up front: so far there is only that thread, and we could not check beyond our usual sources today. The union says Kaiser is spending heavily on artificial intelligence instead of hiring more staff, and they want contractual protections before any of it touches patient care. They also say it puts jobs, clinical judgment, and privacy on the line. People cared because it is a rare strike where the picket signs are about software, not just pay.
+Laura: Twenty-five thousand is a lot of people off the job. My first question is what the software actually does. Artificial intelligence, in plain terms, is software that makes suggestions or decisions from data instead of following fixed rules. Are we talking about patient monitoring, scheduling, or documentation? The thread does not say, and that gap matters.
+Sarah: Right, and that vagueness is exactly why people are worked up. One commenter argued that the software is not going to replace nurses at scale anytime soon. It will change how they work, and everyone is going to have to adapt sooner or later. Another said this is just cover for staffing cuts, and that outside investors have already been slashing hospital staff with measurable consequences. The discussion treats a fixed list of instructions as the basic building block, but it never names the specific programs involved.
+Laura: I hear both sides, and I have seen this movie before. New technology gets blamed for staffing problems that are really about budgets and ratios. One concern I have is that too many alerts make people tune them out—that is my own reading, since the thread does not discuss it. Software that warns staff or suggests next steps could help, or it could drown out the real signal; that is how I would frame it, not a definition from the source.
+Sarah: Okay, that is wild. Another commenter pointed out that humans cannot constantly watch vitals, a many-spectrum light feed, and a microphone that picks up sound from one direction all at once, spot trends, and flag trouble before it becomes critical. That is a commenter’s claim, not a verified fact. Software that finds patterns from examples instead of fixed rules might do that kind of watching in theory, but the union calls it unproven and untested. Those are separate claims: the union’s position is that it is unproven and untested; whether it could catch things early is unclear from what we have.
+Laura: And that is the question to ask: what was actually measured? Missed deteriorations? Nurse response time? The thread is strong on outrage and thin on specifications.
+Sarah: So where does that leave us? The staffing shortage is real. The artificial-intelligence risk is plausible, but we cannot quantify it from a forum post. I would call it half-right at most: the working conditions are a genuine issue, and the technology fear may be justified or may be a proxy for something else.
+Laura: My take: if a new tool arrives without proof and test data, people should ask hard questions. The same logic should apply in a hospital. That is my analogy, not a claim from the thread.
+Sarah: One-line takeaway: this fight is less about robots replacing nurses and more about who gets to decide when a new tool is safe enough to use. That is my summary, not a neutral finding from the thread.
+
+## New studies show machines worsen climate harm
+Sarah: Okay, so we left the last thread on a downer, and this one is not exactly cheering either.
+Laura: I was reading the Hacker News comments on that Yale Climate Connections piece, and people cared because it claims AI could make climate change worse in ways that go far beyond just electricity use. AI here means computer systems that can learn patterns and make decisions.
+Sarah: Wait, really? Go far beyond it?
+Laura: The article says developers behind fifty-nine American data centers want to build their own gas plants away from the main power grid. Data centers are large buildings full of computers that run online services and store information.
+Sarah: And if those get built?
+Laura: Climate pollution from the U.S. power sector could rise by more than ten percent.
+Sarah: More than ten percent. Just from those on-site plants?
+Laura: Not backup power. Main power. The grid is struggling to keep up with these massive new data centers, so some developers are skipping the grid entirely and burning natural gas on site. Natural gas is mostly methane, which traps heat much more strongly than carbon dioxide in the short term. Carbon dioxide is the main gas released when burning coal, oil, or gas that warms the planet.
+Sarah: I saw that. One commenter said Yale just wants to make this an AI problem instead of a Western consumption problem. Another said the hardware lifecycle might be quite bad. And one comment basically said duh, of course AI is dirty.
+Laura: Those are fair instincts, but we have to separate what the article claims from what people assume. The article cites a paper in a climate science journal saying AI could add as much as eleven percent to global climate pollution if governments do not align AI development with climate goals.
+Sarah: Eleven percent. That is huge. Is that measured or modeled?
+Laura: The projection covers the next fifteen years, and the article itself says the estimates are highly uncertain. The worst case is described as adding another whole United States worth of pollution every year.
+Sarah: Another United States. That is the kind of number that gets screenshotted and rage-posted.
+Laura: Exactly. And there is a second, quieter claim. AI is not just consuming power. It is also helping oil and gas companies find and extract fossil fuels faster. The article mentions a company cutting the time to locate offshore oil from eighteen months to a tiny fraction of that time using AI to read seismic images.
+Sarah: Seismic images? Like ultrasound for the earth?
+Laura: Yes. Seismic images are pictures of underground rock made by sending sound waves into the ground and reading the echoes. AI processes those pictures much faster, so drilling targets are found quicker.
+Sarah: Okay, so the mechanism is real. But does the article prove that AI-driven oil extraction overwhelms all the clean tech benefits?
+Laura: It cites a study saying if both fossil and clean industries use AI, global pollution could rise by a huge amount by twenty thirty-five. The high end is comparable to Russia's annual emissions. But again, that is an estimate, not a measurement, and it depends on whether the world actually phases out fossil fuels.
+Sarah: So the data center gas claim is grounded in reporting, but the big eleven percent figure is a model with wide error bars. Half-right, then?
+Laura: I would say half-right, with the caveat that the direction is plausible but the magnitude is too early to tell. The hardware lifecycle point from the comments is also worth watching, but the article does not quantify it.
+Sarah: My take: if you are looking at a climate pledge, you want to know which numbers come from direct measurements and which come from a scenario model. Here, a lot of the headline is the model. It is unclear whether those projections would hold up under close review.
+Laura: Exactly. The takeaway: AI's climate harm is real and probably underestimated, but the biggest numbers are still projections, not measured facts.
+
+## Old guide on smart tools is already outdated
+Sarah: I was scrolling through Hacker News comments on a post about an older coding guide, and people were saying it is already outdated. The piece is an unofficial appendix to the Grug Brained Developer guide, and it lives on a blog called remote-mcp dot com. So this is one developer's observations, not a study.
+Laura: A blog appendix from twenty twenty five. In this fast-moving field, that is ancient history, but the thread is treating it like a fossil. What is the claim?
+Sarah: The author says large language models—pattern-matching systems trained on huge amounts of text that predict the next word—are good for looking up exact spelling, writing repetitive tests, and explaining old code. But they are bad when you do not already know the answer. He calls it the seventy percent problem: the model gets you most of the way fast, then the rest takes longer than writing from scratch.
+Laura: So the claim is that these tools shift effort from writing to reviewing, and multiply complexity instead of removing it. That tracks with every code-generation hype cycle I have lived through. Did anyone push back?
+Sarah: A commenter said you should absolutely feed the model your entire codebase. Another comment noted that inventing functions that do not exist is claimed to barely happen anymore, but the author observes many examples where LLM reference functions that don't exist, especially in edge cases like authentication, large database queries, and mobile UI components.
+Laura: Let us pause on inventing functions. That is when a model states something false as fact, like a made-up function name. I want to know the mechanism. A large language model predicts the next piece of text based on probability; it does not understand your architecture. Asking it to design a system is like asking a well-read intern to draw a part from memory—plausible-looking, but not verified against the actual thing.
+Sarah: Exactly. The author says treat it like an eager intern who has read every programming book but never programmed. Use it for standard starter code, never for architecture. And the review problem: before, reviewing human code took about thirty minutes.
+Laura: After, reviewing AI-generated code took about three hours.
+Sarah: That was for a thousand lines. The time saved writing is lost reviewing.
+Laura: That maps to inspection bottlenecks in manufacturing. You can stamp parts fast, but if every part needs full measurement, throughput does not improve. Did the comments mention context windows? That is the amount of text the model can hold in mind at once.
+Sarah: Yes. The commenter argued more context is better until you run out of the context window. The author worried developers paste entire codebases and the model starts referencing functions that do not exist.
+Laura: So the mechanism is attention over a fixed window. Overflow it, and the model loses the thread or confuses details. The community is split: some say the window is large enough now that whole-codebase context works; others say the model still stitches together nonexistent calls.
+Sarah: Right. Trust fell. Forty-three percent trusted AI output in twenty twenty-three.
+Laura: Usage kept climbing. People do not trust it, but they use it anyway, like listening to a project manager you do not believe. That is an acceptance-versus-trust gap. We see it on the floor when operators bypass a sensor they do not trust because the line will not stop otherwise. The blog does not cite studies for those percentages. They look anecdotal.
+Sarah: Important caveat. This is one developer's observations plus community reaction. No peer review, no controlled study. The primary source is just the blog post.
+Laura: So verdict? Half-right. The seventy percent problem is real for unfamiliar territory, and reviewing generated code is harder than writing clean code yourself. But the claim that referencing nonexistent functions does not happen much anymore is too strong. Models still invent programming interfaces, especially in niche libraries.
+Sarah: My take, for someone in quality assurance: treat AI output like an unverified supplier batch. Inspect before you release. The one-line takeaway: these tools write fast, but engineering still owns the last chunk and the review.
+
+## Close
+Sarah: That’s it for this morning. The next episode is this evening, ready by 6 pm.
+Laura: Play Backlash Bets on the episode page: spot the flaw in a three-minute game.
+Sarah: We’ll be back later today.
