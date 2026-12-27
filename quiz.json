@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-27T01:56:59+00:00",
+  "at": "2026-12-27T10:40:43+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
     "level": "warn",
-    "text": "✗ Gemini 4 Hydrogen (timeout) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
+    "text": "✗ nemotron-3-ultra-550b-a55b (gone from the free list) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
     "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ Gemini 4 Hydrogen (timeout) · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · a model checked its own writing in 5 of 15 checks"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ Gemini 4 Hydrogen (timeout) · a model checked its own writing in 2 of 15 checks"
    },
    {
     "job": "Card repair",
@@ -33,7 +33,7 @@
    {
     "job": "Thread scoring",
     "level": "warn",
-    "text": "✗ pplx-decider-flash-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ pplx-decider-v1.3"
+    "text": "✗ pplx-decider-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ lingdt-decision-fast-1.0"
    },
    {
     "job": "Voices",
@@ -43,17 +43,383 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 21 · ✓ Slashdot 7 · ✓ Lemmy 22 · ✓ Lobsters 3 threads · 17 of 48 stories about science"
+    "text": "✓ Hacker News 16 · ✓ Slashdot 8 · ✓ Lemmy 21 · ✓ Lobsters 1 threads · 19 of 39 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 271/1000 today · Gemini 7/20 today"
+    "text": "OpenRouter 522/1000 today · Gemini 4/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/52017241440"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/52072771173"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-27_evening_1500.mp3",
+   "title": "Sunday - 27 Dec: Scientific Research Data Integrity Issues",
+   "label": "Sunday 27 Dec evening deep dive",
+   "date": "2026-12-27",
+   "edition": "evening",
+   "published": "2026-12-27T15:00:08.174756+05:30",
+   "duration": 2186,
+   "theme": "Sunday edition: Scientific Research Data Integrity Issues - plus the week's best threads that got away",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": true,
+   "segments": [
+    {
+     "title": "What happened next",
+     "category": "followup"
+    },
+    {
+     "title": "Scientific Research Data Integrity Issues: The week's story",
+     "category": "deepdive"
+    },
+    {
+     "title": "Scientific Research Data Integrity Issues: How it actually works",
+     "category": "deepdive"
+    },
+    {
+     "title": "Scientific Research Data Integrity Issues: Reality check",
+     "category": "deepdive"
+    },
+    {
+     "title": "Robots Step In To Build Solar Farms",
+     "category": "thread"
+    },
+    {
+     "title": "A Basic Math Function Is Flawed",
+     "category": "thread"
+    },
+    {
+     "title": "Rocket Catches Two Parts In Midair",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "case",
+    "title": "The Failure File",
+    "brief": "He is the investigator today: clues first, then the cause.",
+    "segments": [
+     {
+      "title": "Scientific Research Data Integrity Issues: The week's story",
+      "bet": {
+       "claim": "If research data was made with a random seed, it must be deliberate fraud.",
+       "truth": false,
+       "why": "The segment says the same numbers can be an innocent illustration or a mistake, not proof of fabrication."
+      },
+      "rounds": [
+       {
+        "type": "sequence",
+        "q": "Put these events in the order they happened.",
+        "items": [
+         "Scientists clean graphite with sticky tape",
+         "They throw away the material stuck to the tape",
+         "They repeat this for ten years",
+         "The thrown-away material wins a top science prize"
+        ],
+        "why": "They discarded what later became a breakthrough because they were looking at the wrong surface. The failure was the discovery."
+       },
+       {
+        "type": "lab",
+        "text": "A clinic uses a blood marker to decide who needs treatment. Move the cutoff to balance missing sick people against falsely alarming healthy ones.",
+        "inputs": [
+         {
+          "id": "th",
+          "label": "Reject above (fasting glucose)",
+          "unit": "mmol/L",
+          "min": 0.7999999999999998,
+          "max": 11.7,
+          "step": 0.2,
+          "value": 6.2
+         }
+        ],
+        "outputs": [
+         {
+          "id": "miss",
+          "label": "People who need treatment let through",
+          "unit": "%",
+          "expr": "100*ncdf((th-7.5)/1.2)",
+          "digits": 1,
+          "lo": 1.1828696855342713e-06,
+          "hi": 99.96829853904532
+         },
+         {
+          "id": "fa",
+          "label": "Healthy people rejected by mistake",
+          "unit": "%",
+          "expr": "100*(1-ncdf((th-5)/1.2))",
+          "digits": 1,
+          "lo": 1.9036399789840175e-06,
+          "hi": 99.97673266159303
+         }
+        ],
+        "goal": {
+         "target": "miss",
+         "min": 28.847701277567282,
+         "max": 38.84453101318485,
+         "auto": true,
+         "text": "Move the sliders until \"People who need treatment let through\" reads about 33.8 %.",
+         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
+        },
+        "template": "threshold",
+        "view": {
+         "kind": "bells",
+         "th": "th",
+         "neg": 5.0,
+         "pos": 7.5,
+         "sd": 1.2,
+         "lo": 0.7999999999999998,
+         "hi": 11.7,
+         "neg_label": "healthy people",
+         "pos_label": "people who need treatment"
+        }
+       }
+      ],
+      "takeaway": "Honest science publishes failures too; hiding them hides the fixes everyone needs."
+     },
+     {
+      "title": "Scientific Research Data Integrity Issues: How it actually works",
+      "bet": {
+       "claim": "Computer \"random\" numbers are the same every time if you start from the same number.",
+       "truth": true,
+       "why": "The segment explains computers use a seed; the same seed always produces the same list, so it only looks random."
+      },
+      "rounds": [
+       {
+        "type": "flaw",
+        "q": "Which statement about research data is wrong?",
+        "items": [
+         "Honest negative results count as much as positive ones.",
+         "Computer random numbers are unpredictable, exactly like dice rolls.",
+         "Failed experiments often get hidden instead of logged.",
+         "Flagging odd patterns raises false alarms on good research."
+        ],
+        "flaw": 1,
+        "why": "Computers use a seed and a formula, so the same seed always produces the same list; it is not unpredictable like a die."
+       },
+       {
+        "type": "lab",
+        "text": "Slide the cutoff to catch faked papers without drowning honest ones in false alarms.",
+        "inputs": [
+         {
+          "id": "th",
+          "label": "Reject above (neatness score)",
+          "unit": "points",
+          "min": -12.5,
+          "max": 122.5,
+          "step": 2.0,
+          "value": 55.5
+         }
+        ],
+        "outputs": [
+         {
+          "id": "miss",
+          "label": "Seed-faked papers let through",
+          "unit": "%",
+          "expr": "100*ncdf((th-70)/15)",
+          "digits": 1,
+          "lo": 1.9036399734329024e-06,
+          "hi": 99.97673266159303
+         },
+         {
+          "id": "fa",
+          "label": "Honest papers rejected by mistake",
+          "unit": "%",
+          "expr": "100*(1-ncdf((th-40)/15))",
+          "digits": 1,
+          "lo": 1.9036399789840175e-06,
+          "hi": 99.97673266159303
+         }
+        ],
+        "goal": {
+         "target": "miss",
+         "min": 5.0,
+         "max": 15.0,
+         "text": "Find a cutoff where misses stay under 10% and false alarms stay under 10%.",
+         "success": "You found that one cutoff cannot beat both targets at once; catching more fakes means accusing more honest work."
+        },
+        "template": "threshold",
+        "view": {
+         "kind": "bells",
+         "th": "th",
+         "neg": 40.0,
+         "pos": 70.0,
+         "sd": 15.0,
+         "lo": -12.5,
+         "hi": 122.5,
+         "neg_label": "honest papers",
+         "pos_label": "seed-faked papers"
+        }
+       }
+      ],
+      "takeaway": "Log and learn from failures instead of hiding them; honest negative results are data too."
+     },
+     {
+      "title": "Scientific Research Data Integrity Issues: Reality check",
+      "bet": {
+       "claim": "Most research papers with strange, repeating numbers are outright fraud.",
+       "truth": false,
+       "why": "The segment says many are simple mix-ups authors fix, and the conclusions often do not change."
+      },
+      "rounds": [
+       {
+        "type": "call",
+        "q": "You drop a new phone case 20 times from waist height. It never cracks. What should you do next?",
+        "options": [
+         "Ship it — zero failures is perfect",
+         "Raise the drop height; the test may be too soft",
+         "Blame the floor and retest"
+        ],
+        "answer": 1,
+        "hint": "If a test never fails, it may not be testing anything.",
+        "why": "The segment says a test that never surprises you may not be sensitive enough; failure is useful data."
+       },
+       {
+        "type": "lab",
+        "text": "Slide the cutoff so fewer than 1 in 10 fake pages slip past.",
+        "inputs": [
+         {
+          "id": "th",
+          "label": "Reject above (repeated digit runs)",
+          "unit": "per page",
+          "min": -8.5,
+          "max": 21.5,
+          "step": 0.5,
+          "value": 6.5
+         }
+        ],
+        "outputs": [
+         {
+          "id": "miss",
+          "label": "Copied numbers let through",
+          "unit": "%",
+          "expr": "100*ncdf((th-11)/3)",
+          "digits": 1,
+          "lo": 4.035793921275399e-09,
+          "hi": 99.97673266159303
+         },
+         {
+          "id": "fa",
+          "label": "Honest readings rejected by mistake",
+          "unit": "%",
+          "expr": "100*(1-ncdf((th-2)/3))",
+          "digits": 1,
+          "lo": 4.035793921275399e-09,
+          "hi": 99.97673266159303
+         }
+        ],
+        "goal": {
+         "target": "miss",
+         "min": 20.250410583480257,
+         "max": 30.24808384923598,
+         "auto": true,
+         "text": "Move the sliders until \"Copied numbers let through\" reads about 25.2 %.",
+         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
+        },
+        "template": "threshold",
+        "view": {
+         "kind": "bells",
+         "th": "th",
+         "neg": 2.0,
+         "pos": 11.0,
+         "sd": 3.0,
+         "lo": -8.5,
+         "hi": 21.5,
+         "neg_label": "honest readings",
+         "pos_label": "copied numbers"
+        }
+       }
+      ],
+      "takeaway": "A test that never fails may be too weak, not a sign of success."
+     }
+    ],
+    "words": [
+     {
+      "term": "random seed",
+      "means": "The starting number that makes a computer produce the same \"random\" list every time."
+     },
+     {
+      "term": "null result",
+      "means": "An experiment that finds nothing, which is still real data."
+     },
+     {
+      "term": "false alarm",
+      "means": "Flagging something as bad when it is actually fine."
+     },
+     {
+      "term": "seed",
+      "means": "A starting number that makes a computer produce the same list every time."
+     },
+     {
+      "term": "fail well",
+      "means": "Recording what went wrong so the next attempt does not repeat it."
+     },
+     {
+      "term": "negative result",
+      "means": "An honest finding that your hypothesis was wrong."
+     }
+    ],
+    "chips": [
+     "More like the graphite story",
+     "Too many names",
+     "Go deeper on data seeds",
+     "Keep the lab format"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Laura compares Claude silently removing protein sequences from fine-tuning data to a test rig discarding sensor readings that look like noise. What does Sarah identify as the core quality-system issue?",
+     "options": [
+      "A calibration gap that can be fixed with more sensor redundancy",
+      "A change-control problem because silent changes bypass review",
+      "A validation issue that only applies to AI models, not physical hardware",
+      "A supplier nonconformance requiring a corrective-action report"
+     ],
+     "answer": 1,
+     "explain": "Sarah says that if a tool silently changes training data without telling the researcher, that is a change-control problem, no matter how smart the model is.",
+     "segment": "What happened next"
+    },
+    {
+     "q": "In the randomly generated data story, what does a \"random seed\" determine?",
+     "options": [
+      "The encryption key protecting raw experimental data",
+      "The statistical test used to prove the data is normally distributed",
+      "The starting value that produces the same pseudorandom sequence every time it is reused",
+      "A hardware ID tagging each measurement to a specific sensor"
+     ],
+     "answer": 2,
+     "explain": "Laura explains that a random seed is the starting number a computer uses to build a list that looks random, and the same seed always produces the same list.",
+     "segment": "Scientific Research Data Integrity Issues: The week's story"
+    },
+    {
+     "q": "What does \"unit in the last place\" (ULP) mean in the Glibc cube-root discussion?",
+     "options": [
+      "The gap between one stored floating-point number and the next representable number",
+      "The maximum number of CPU cycles the math function may use",
+      "The number of bits allocated to store the polynomial coefficients",
+      "The difference between the true cube root and the nearest whole integer"
+     ],
+     "answer": 0,
+     "explain": "Laura defines ULP as the gap between one stored number and the next representable number, like the smallest tick on a digital readout.",
+     "segment": "A Basic Math Function Is Flawed"
+    },
+    {
+     "q": "Why does Laura say catching both rocket parts is not yet proof that the rocket can fly again?",
+     "options": [
+      "Because the rocket did not reach orbit on its first attempt",
+      "Because the satellite internet network it serves is not yet profitable",
+      "Because the company has not published independent footage or regulator filings",
+      "Because the real test is the cost and feasibility of inspecting, repairing, and reusing the recovered hardware"
+     ],
+     "answer": 3,
+     "explain": "Laura says catching the part is only half the story; the real question is what it costs to take it apart, check it, and put it back together, and whether it can truly fly again.",
+     "segment": "Rocket Catches Two Parts In Midair"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-27_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-27_morning_0600.mp3",
    "title": "Sunday - 27 Dec: AI Public Backlash",
