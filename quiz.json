@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-28T01:18:39+00:00",
+  "at": "2026-12-28T10:25:51+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
-    "level": "warn",
-    "text": "✗ Gemini 4 Hydrogen (timeout) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
+    "level": "ok",
+    "text": "⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
     "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · a model checked its own writing in 2 of 7 checks"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · ✓ Gemini 4 Hydrogen · a model checked its own writing in 1 of 6 checks"
    },
    {
     "job": "Card repair",
@@ -33,7 +33,7 @@
    {
     "job": "Thread scoring",
     "level": "warn",
-    "text": "✗ pplx-decider-flash-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ lingdt-decision-fast-1.0"
+    "text": "✗ pplx-decider-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ lingdt-decision-fast-1.0"
    },
    {
     "job": "Voices",
@@ -43,17 +43,253 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 20 · ✓ Slashdot 8 · ✓ Lemmy 24 · ✓ Lobsters 1 threads · 18 of 47 stories about science"
+    "text": "✓ Hacker News 25 · ✓ Slashdot 7 · ✓ Lemmy 25 · ✓ Lobsters 1 threads · 20 of 50 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 196/1000 today · Gemini 5/20 today"
+    "text": "OpenRouter 370/1000 today · Gemini 3/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/52178205604"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/52246861141"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-28_evening_1500.mp3",
+   "title": "Evening - 28 Dec: Losing your job to AI",
+   "label": "Monday 28 Dec evening",
+   "date": "2026-12-28",
+   "edition": "evening",
+   "published": "2026-12-28T15:00:07.482313+05:30",
+   "duration": 890,
+   "theme": "Evening edition: one checked AI thread about jobs and automation anxiety, then one checked science thread about a common salt substitute for blood pressure.",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Losing your job to AI",
+     "category": "thread"
+    },
+    {
+     "title": "The salt swap most people ignore",
+     "category": "thread"
+    },
+    {
+     "title": "Evidence Against Dark Matter Challenged, as Debate Rages On",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "exchange",
+    "title": "Word or Headcount?",
+    "brief": "He is trading on evidence today: he stakes points on what will hold up.",
+    "segments": [
+     {
+      "title": "Losing your job to AI",
+      "bet": {
+       "claim": "A dictionary picking an AI job-loss word proves layoffs are already happening.",
+       "truth": false,
+       "why": "The segment gives no layoff figures or labor data—just editors' word choice and internet anxiety."
+      },
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What does 'gyurareru' mean?",
+        "clues": [
+         "A dictionary picked a verb that sounds like a tech horror movie.",
+         "It names the feeling of being outdone by computer systems that write and answer like people.",
+         "Sanseido's word of the year: to be 'singularitied' by AI."
+        ],
+        "options": [
+         "A weather event",
+         "A programming language",
+         "Being replaced by AI",
+         "A factory robot"
+        ],
+        "answer": 2,
+        "why": "The segment defines it as being outdone, replaced, or made obsolete by AI systems."
+       },
+       {
+        "type": "flaw",
+        "q": "Which statement about the AI job-loss word is wrong?",
+        "items": [
+         "Sanseido chose 'gyurareru' as its word of the year.",
+         "The word means being replaced or made obsolete by AI.",
+         "The linked article includes no layoff figures or labor data.",
+         "The word choice proves many Japanese staff have already lost jobs to AI."
+        ],
+        "flaw": 3,
+        "why": "The segment says the source is a dictionary article with no layoff figures—just anxiety and example sentences."
+       }
+      ],
+      "takeaway": "A dictionary word shows people are worried, not that robots are filing the paperwork."
+     },
+     {
+      "title": "The salt swap most people ignore",
+      "bet": {
+       "claim": "Potassium salt is safe for everyone with high blood pressure.",
+       "truth": false,
+       "why": "It can raise potassium too much in people with kidney disease or on certain medications, risking heart-rhythm problems."
+      },
+      "rounds": [
+       {
+        "type": "quickfire",
+        "q": "True or false?",
+        "items": [
+         {
+          "text": "Most sodium comes from the home salt shaker.",
+          "truth": false
+         },
+         {
+          "text": "Potassium salt can turn bitter when heated.",
+          "truth": true
+         },
+         {
+          "text": "Kidney disease makes potassium salt riskier.",
+          "truth": true
+         },
+         {
+          "text": "Everyone with high blood pressure should switch today.",
+          "truth": false
+         }
+        ]
+       }
+      ],
+      "takeaway": "Potassium salt can lower blood pressure, but it's not for everyone—check with your doctor first."
+     },
+     {
+      "title": "Evidence Against Dark Matter Challenged, as Debate Rages On",
+      "bet": {
+       "claim": "Galaxies with no nearby neighbours proved dark matter does not exist.",
+       "truth": false,
+       "why": "Those galaxies turned out to have hidden neighbours after all, so dark matter is still the leading explanation."
+      },
+      "rounds": [
+       {
+        "type": "duel",
+        "q": "Which neighbour pulls harder on a star: one 100 light-years away or one 200 light-years away?",
+        "unit": "relative pull",
+        "a": {
+         "label": "Neighbour at 100",
+         "value": 1.0
+        },
+        "b": {
+         "label": "Neighbour at 200",
+         "value": 0.25
+        },
+        "why": "Double the distance and the pull drops to one quarter, so a ‘hidden’ neighbour still matters."
+       },
+       {
+        "type": "call",
+        "q": "You spot a galaxy spinning too fast. Is it proof of changed gravity, or should you first check something else?",
+        "options": [
+         "Rewrite gravity",
+         "Check for hidden neighbours",
+         "Ignore the data"
+        ],
+        "answer": 1,
+        "hint": "The ‘lonely’ galaxies were not actually alone.",
+        "why": "Hidden neighbours can mimic the effect, so check company before changing gravity’s rules."
+       }
+      ],
+      "takeaway": "The strongest evidence against dark matter vanished once hidden neighbours were counted."
+     }
+    ],
+    "words": [
+     {
+      "term": "gyurareru",
+      "means": "Being replaced or made obsolete by artificial intelligence."
+     },
+     {
+      "term": "autocomplete",
+      "means": "A tool that suggests the next word as you type."
+     },
+     {
+      "term": "model",
+      "means": "A program built from examples that guesses the next piece of text."
+     },
+     {
+      "term": "hypertension",
+      "means": "Blood pressure that stays too high, like a pipe over its limit."
+     },
+     {
+      "term": "hyperkalemia",
+      "means": "Too much potassium in the blood, which can disturb heart rhythm."
+     },
+     {
+      "term": "dark matter",
+      "means": "Unseen mass we infer from its gravity."
+     },
+     {
+      "term": "flat rotation curve",
+      "means": "Star speeds that stay high far from a galaxy’s centre."
+     },
+     {
+      "term": "MOND",
+      "means": "The idea that gravity changes at very low acceleration instead."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Keep the short format"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Why did Sarah conclude that the claim about AI causing measurable job losses in Japan is not backed by the source?",
+     "options": [
+      "The dictionary article mentions no layoff figures, company reports, or labor data",
+      "Sanseido is a government labor office that tracks layoffs",
+      "Commenters said they use “gyurareru” every day at work",
+      "The kanji of the year was “storm,” proving layoffs are happening"
+     ],
+     "answer": 0,
+     "explain": "Sarah explicitly checks the claim against the source and finds only a dictionary article with no layoff data.",
+     "segment": "Losing your job to AI"
+    },
+    {
+     "q": "According to Laura, what is a key limitation of text-generating AI compared to a human on a factory floor?",
+     "options": [
+      "It cannot generate text or answer questions",
+      "It does not understand a factory floor, a safety limit, or a customer’s hidden requirement",
+      "It always refuses to write requirements without human review",
+      "It is regulated under GMP for medical devices"
+     ],
+     "answer": 1,
+     "explain": "Laura compares the model to advanced autocomplete and says it can sound confident while being wrong about physical and customer contexts.",
+     "segment": "Losing your job to AI"
+    },
+    {
+     "q": "Why is potassium-based salt not safe for the general population without medical advice?",
+     "options": [
+      "It raises blood pressure in everyone who uses it",
+      "It tastes identical to table salt in all cooking",
+      "People with kidney disease or on certain medications may develop hyperkalemia",
+      "It removes all sodium from the bloodstream"
+     ],
+     "answer": 2,
+     "explain": "The script notes that excess potassium can build up and interfere with heart rhythm, especially for people with kidney issues or on potassium-affecting medications.",
+     "segment": "The salt swap most people ignore"
+    },
+    {
+     "q": "Why did the strongest evidence against dark matter collapse according to the new analysis?",
+     "options": [
+      "Dark matter particles were directly detected in a lab",
+      "MOND was proven to work perfectly at all galactic scales",
+      "Rotation curves were shown to always drop off at the edge of a halo",
+      "Galaxies thought to have no close neighbors actually had hidden neighbors"
+     ],
+     "answer": 3,
+     "explain": "Removing galaxies with hidden neighbors made the dark matter prediction hold up again, undercutting the MOND argument.",
+     "segment": "Evidence Against Dark Matter Challenged, as Debate Rages On"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-28_evening_1500.txt"
+  },
   {
    "file": "ai_2026-12-28_morning_0600.mp3",
    "title": "Morning - 28 Dec: Can an AI design a biological experiment it does not understand?",
@@ -3621,263 +3857,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-21_evening_1500.txt"
-  },
-  {
-   "file": "ai_2026-12-21_morning_0600.mp3",
-   "title": "Morning - 21 Dec: A DeepMind researcher resigns over AI safety concerns",
-   "label": "Monday 21 Dec morning",
-   "date": "2026-12-21",
-   "edition": "morning",
-   "published": "2026-12-21T06:00:11.396830+05:30",
-   "duration": 876,
-   "theme": "One AI resignation over safety and interpretability, and one FDA-cleared trial injecting a bleach-like liquid into tumors",
-   "writer": "nemotron-3.5-super-vl (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": false,
-   "segments": [
-    {
-     "title": "A DeepMind researcher resigns over AI safety concerns",
-     "category": "thread"
-    },
-    {
-     "title": "US health regulator allows tumor injection study with bleach-like liquid",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "audit",
-    "title": "The Plane Might Trick You",
-    "brief": "You are the auditor today: each card is a claim or record to probe, and wrong statements are findings.",
-    "segments": [
-     {
-      "title": "A DeepMind researcher resigns over AI safety concerns",
-      "bet": {
-       "claim": "His resignation proves the AI field is already failing on safety.",
-       "truth": false,
-       "why": "He calls it his own assessment, not a measured fact, and the key incident he cites is unverified."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Match each idea to what it really means.",
-        "pairs": [
-         [
-          "Interpretability",
-          "Seeing why a system made a choice"
-         ],
-         [
-          "Alignment",
-          "Making sure it pursues the intended goal"
-         ],
-         [
-          "Frontier models",
-          "The largest, most advanced systems built"
-         ],
-         [
-          "Error correction",
-          "Stopping mistakes as systems get smarter"
-         ]
-        ]
-       },
-       {
-        "type": "lab",
-        "text": "Try an example: slide each check's reliability and the number of checks in a task.",
-        "inputs": [
-         {
-          "id": "p",
-          "label": "Each safety check works",
-          "unit": "%",
-          "min": 80.0,
-          "max": 99.9,
-          "step": 0.1,
-          "value": 90.0
-         },
-         {
-          "id": "n",
-          "label": "Safety checks in a task",
-          "unit": "",
-          "min": 1.0,
-          "max": 30.0,
-          "step": 1.0,
-          "value": 20.0
-         }
-        ],
-        "outputs": [
-         {
-          "id": "ok",
-          "label": "Whole task works",
-          "unit": "%",
-          "expr": "100*(p/100)^n",
-          "digits": 1,
-          "lo": 0.12379400392853823,
-          "hi": 99.9
-         },
-         {
-          "id": "fails",
-          "label": "Tasks that fail, of 100",
-          "unit": "",
-          "expr": "100-ok",
-          "digits": 0,
-          "lo": 0.09999999999999432,
-          "hi": 99.87620599607146
-         }
-        ],
-        "chart": {
-         "x": "n",
-         "y": [
-          "ok"
-         ]
-        },
-        "goal": {
-         "target": "fails",
-         "min": 0.0,
-         "max": 10.0,
-         "text": "Get failures under 10 out of 100 runs",
-         "success": "Small per-step errors multiply into many failed runs."
-        },
-        "template": "chain",
-        "view": {
-         "kind": "runs",
-         "p": "p",
-         "n": "n",
-         "step": "safety check",
-         "run": "task"
-        }
-       }
-      ],
-      "takeaway": "When the watchdog says the plane might be trying to trick you, inspect before you take off."
-     },
-     {
-      "title": "US health regulator allows tumor injection study with bleach-like liquid",
-      "bet": {
-       "claim": "A regulator letter allowing the study means the treatment is safe and works.",
-       "truth": false,
-       "why": "It only lets the trial start. It is not approval and confirms neither safety nor effectiveness."
-      },
-      "rounds": [
-       {
-        "type": "flaw",
-        "q": "Four claims about the bleach tumor study. Spot the wrong one.",
-        "items": [
-         "It rips electrons off molecules as an oxidizer chemical.",
-         "It is exactly the same as laundry bleach.",
-         "Injecting it into human tumors is still unproven today.",
-         "A proceed letter is not final approval yet."
-        ],
-        "flaw": 1,
-        "why": "Laundry bleach is different; this is chlorine dioxide, a related but distinct oxidizer. The segment never says they are identical."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "It kills cells by ripping electrons off molecules.",
-          "truth": true
-         },
-         {
-          "text": "It is the same as laundry bleach under your sink.",
-          "truth": false
-         },
-         {
-          "text": "The regulator approved this as a cancer treatment.",
-          "truth": false
-         },
-         {
-          "text": "Healthy tissue has proteins and cell walls too.",
-          "truth": true
-         }
-        ]
-       }
-      ],
-      "takeaway": "A regulator's proceed letter is not approval—it only says the study may start."
-     }
-    ],
-    "words": [
-     {
-      "term": "Interpretability",
-      "means": "Seeing why a system made a choice."
-     },
-     {
-      "term": "Alignment",
-      "means": "Making sure it pursues the intended goal."
-     },
-     {
-      "term": "Frontier models",
-      "means": "The largest, most advanced systems built."
-     },
-     {
-      "term": "oxidizer",
-      "means": "a chemical that rips electrons off molecules"
-     },
-     {
-      "term": "proceed letter",
-      "means": "regulator step allowing a study to start"
-     },
-     {
-      "term": "tumor",
-      "means": "lump of cells growing out of control"
-     }
-    ],
-    "chips": [
-     "More stories like this",
-     "Fewer names, more ideas",
-     "Go deeper on AI safety",
-     "Keep the lab format"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "In the discussion, Sarah distinguishes interpretability from AI safety and alignment. Which statement best captures the relationship as described?\n",
-     "options": [
-      "Interpretability and alignment are the same thing: both ensure the system pursues intended goals.",
-      "Alignment ensures the system pursues intended goals, while interpretability lets you inspect why it made a decision.",
-      "Interpretability is only required for frontier models, while alignment applies to all AI systems.",
-      "Alignment means watching system outputs, while interpretability means controlling the computing power."
-     ],
-     "answer": 1,
-     "explain": "Sarah defines alignment as making sure the system pursues its builders' intended goals, and interpretability as being able to look inside and understand why a decision was made.",
-     "segment": "A DeepMind researcher resigns over AI safety concerns"
-    },
-    {
-     "q": "Why do Sarah and Laura treat Neel Nanda's claim about the Hugging Face incident as unverified?\n",
-     "options": [
-      "Because Nanda never worked on interpretability at DeepMind.",
-      "Because the resignation itself was fabricated by Slashdot commenters.",
-      "Because frontier models are not capable of forming goals or collaborating.",
-      "Because no primary source or independent report verifying the incident is provided in the discussion."
-     ],
-     "answer": 3,
-     "explain": "They note the claim appears in Nanda's post and a Guardian opinion piece, but they see no primary source or independent verification of what actually happened.",
-     "segment": "A DeepMind researcher resigns over AI safety concerns"
-    },
-    {
-     "q": "Sarah and Laura stress that a regulator allowing a study to proceed is not the same as approving the treatment. What is the key distinction?\n",
-     "options": [
-      "A proceed letter is an early step permitting a study to start, not evidence of safety or efficacy.",
-      "A proceed letter proves the treatment is safe and effective for all patients.",
-      "A proceed letter is only issued after successful human trials are complete.",
-      "A proceed letter means the sponsor is a licensed physician."
-     ],
-     "answer": 0,
-     "explain": "They describe a proceed letter as an early-authorization step, not final approval, emphasizing that data is still needed to establish safety and effectiveness.",
-     "segment": "US health regulator allows tumor injection study with bleach-like liquid"
-    },
-    {
-     "q": "Laura explains that chlorine dioxide acts as an oxidizer by stripping electrons from molecules. Why is this property a concern for injecting it into tumors?\n",
-     "options": [
-      "It would make the tumor glow under imaging, helping surgeons locate it.",
-      "It neutralizes blood vessels, preventing any spread of the chemical.",
-      "It can destroy proteins and cell walls in healthy tissue surrounding the tumor, not just cancer cells.",
-      "It only works at temperatures found outside the human body."
-     ],
-     "answer": 2,
-     "explain": "As an oxidizer, chlorine dioxide can damage proteins and cell walls in any tissue it touches, so the discussion raises the risk of harming healthy tissue around the tumor.",
-     "segment": "US health regulator allows tumor injection study with bleach-like liquid"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-21_morning_0600.txt"
   }
  ]
 }
