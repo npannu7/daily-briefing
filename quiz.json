@@ -11,19 +11,19 @@
   "last": "2026-11-24"
  },
  "health": {
-  "at": "2026-12-27T10:40:43+00:00",
+  "at": "2026-12-28T01:18:39+00:00",
   "level": "warn",
   "summary": "Working, on backups",
   "rows": [
    {
     "job": "Writing",
     "level": "warn",
-    "text": "✗ nemotron-3-ultra-550b-a55b (gone from the free list) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
+    "text": "✗ Gemini 4 Hydrogen (timeout) · ⏸ glm-5.3 (rate limit) · ✓ nemotron-3.5-super-vl"
    },
    {
     "job": "Fact check & helpers",
     "level": "warn",
-    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ Gemini 4 Hydrogen (timeout) · a model checked its own writing in 2 of 15 checks"
+    "text": "✓ nemotron-3.5-super-vl · ⏸ gemma-4-31b-it (rate limit) · ⏸ gemma-4-26b-a4b-it (rate limit) · ✓ nemotron-3.5-lightning · ✗ nemotron-3-ultra-550b-a55b (gone from the free list) · a model checked its own writing in 2 of 7 checks"
    },
    {
     "job": "Card repair",
@@ -33,7 +33,7 @@
    {
     "job": "Thread scoring",
     "level": "warn",
-    "text": "✗ pplx-decider-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ lingdt-decision-fast-1.0"
+    "text": "✗ pplx-decider-flash-v1.3 (HTTP 429 {\"error\":{\"message\":\"HTTP 429: {\\\"error\\\") · ✓ lingdt-decision-fast-1.0"
    },
    {
     "job": "Voices",
@@ -43,17 +43,432 @@
    {
     "job": "Sources",
     "level": "ok",
-    "text": "✓ Hacker News 16 · ✓ Slashdot 8 · ✓ Lemmy 21 · ✓ Lobsters 1 threads · 19 of 39 stories about science"
+    "text": "✓ Hacker News 20 · ✓ Slashdot 8 · ✓ Lemmy 24 · ✓ Lobsters 1 threads · 18 of 47 stories about science"
    },
    {
     "job": "Free limits",
     "level": "ok",
-    "text": "OpenRouter 522/1000 today · Gemini 4/20 today"
+    "text": "OpenRouter 196/1000 today · Gemini 5/20 today"
    }
   ],
-  "log": "https://github.com/npannu7/daily-briefing/actions/runs/52072771173"
+  "log": "https://github.com/npannu7/daily-briefing/actions/runs/52178205604"
  },
  "episodes": [
+  {
+   "file": "ai_2026-12-28_morning_0600.mp3",
+   "title": "Morning - 28 Dec: Can an AI design a biological experiment it does not understand?",
+   "label": "Monday 28 Dec morning",
+   "date": "2026-12-28",
+   "edition": "morning",
+   "published": "2026-12-28T06:00:08.479927+05:30",
+   "duration": 1042,
+   "theme": "Two discussions where expert outsiders push back on headline claims: one in AI-generated biology research, one in a new cancer stool test.",
+   "writer": "nemotron-3.5-super-vl (free)",
+   "voices": "Fish Audio (free)",
+   "deep_dive": false,
+   "segments": [
+    {
+     "title": "Can an AI design a biological experiment it does not understand?",
+     "category": "thread"
+    },
+    {
+     "title": "A new stool test that catches nine in ten colorectal cancers",
+     "category": "thread"
+    },
+    {
+     "title": "The bitter lesson of biology: Compute doesn’t always win",
+     "category": "thread"
+    },
+    {
+     "title": "Tonga Bets on New Electricity Source: Underwater Volcano Power",
+     "category": "thread"
+    }
+   ],
+   "play": {
+    "v": 2,
+    "theme": "audit",
+    "title": "AI Lab or Scrap Heap?",
+    "brief": "He is the auditor today: each card is a claim or a record to probe, and wrong statements are 'findings'.",
+    "segments": [
+     {
+      "title": "Can an AI design a biological experiment it does not understand?",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What are these 270 items?",
+        "clues": [
+         "A computer wrote hundreds of guesses about cell machinery.",
+         "They look like lab plans but may break basic chemistry rules.",
+         "Anthropic's AI-generated biological hypotheses, with a $100 million testing fund."
+        ],
+        "options": [
+         "Protein folding software",
+         "AI biology hypotheses",
+         "Lab safety manuals",
+         "Clinical trial results"
+        ],
+        "answer": 1,
+        "why": "They are AI-generated guesses about biology, not proven facts. One expert says item 163 ignores basic biochemical limits."
+       },
+       {
+        "type": "lab",
+        "text": "Turn up the heat and watch a far-fetched word stop being ignored.",
+        "inputs": [
+         {
+          "id": "T",
+          "label": "Temperature",
+          "unit": "",
+          "min": 0.1,
+          "max": 2.5,
+          "step": 0.05,
+          "value": 1.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "p1",
+          "label": "normal",
+          "unit": "%",
+          "expr": "100*exp(3/T)/(exp(3/T)+exp(2/T)+exp(0/T)+exp((-3)/T))",
+          "digits": 1,
+          "lo": 48.491144428397874,
+          "hi": 99.9954602131204
+         },
+         {
+          "id": "p2",
+          "label": "folded",
+          "unit": "%",
+          "expr": "100*exp(2/T)/(exp(3/T)+exp(2/T)+exp(0/T)+exp((-3)/T))",
+          "digits": 1,
+          "lo": 0.0045397868702430145,
+          "hi": 32.509652772267906
+         },
+         {
+          "id": "p3",
+          "label": "impossible",
+          "unit": "%",
+          "expr": "100*exp(0/T)/(exp(3/T)+exp(2/T)+exp(0/T)+exp((-3)/T))",
+          "digits": 1,
+          "lo": 9.357198152700391e-12,
+          "hi": 14.60525203083207
+         },
+         {
+          "id": "p4",
+          "label": "wild",
+          "unit": "%",
+          "expr": "100*exp((-3)/T)/(exp(3/T)+exp(2/T)+exp(0/T)+exp((-3)/T))",
+          "digits": 1,
+          "lo": 8.756113235769804e-25,
+          "hi": 4.399017375205554
+         }
+        ],
+        "goal": {
+         "target": "p3",
+         "min": 5.0,
+         "max": 25.0,
+         "text": "Get 'impossible' above 10%.",
+         "success": "Hotter settings make long-shot guesses look plausible."
+        },
+        "template": "softmax",
+        "view": {
+         "kind": "bars",
+         "prompt": "The protein behaves like a ___",
+         "outs": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+         ],
+         "readouts": false
+        }
+       }
+      ],
+      "takeaway": "AI can propose a thousand designs, but it still takes an expert to know which ones will break."
+     },
+     {
+      "title": "A new stool test that catches nine in ten colorectal cancers",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "estimate",
+        "q": "What percent of healthy people would this stool test wrongly flag as positive?",
+        "answer": 67.0,
+        "unit": "%",
+        "lo": 10,
+        "hi": 90,
+        "log": false,
+        "why": "A commenter recalculating the study’s GitHub figures found about two in three healthy people would test positive — a blizzard of false alarms."
+       },
+       {
+        "type": "lab",
+        "text": "Move the sliders to see how many positive stool tests are real cancers.",
+        "inputs": [
+         {
+          "id": "prev",
+          "label": "Share who have colorectal cancer",
+          "unit": "%",
+          "min": 0.01,
+          "max": 10.0,
+          "step": 0.1,
+          "value": 1.01
+         },
+         {
+          "id": "sens",
+          "label": "Catches real cases (sensitivity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 90.0
+         },
+         {
+          "id": "spec",
+          "label": "Clears the rest (specificity)",
+          "unit": "%",
+          "min": 50.0,
+          "max": 99.9,
+          "step": 0.1,
+          "value": 67.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "tp",
+          "label": "Real cases test positive, of 1000",
+          "unit": "",
+          "expr": "1000*prev/100*sens/100",
+          "digits": 1,
+          "lo": 0.05,
+          "hi": 99.9
+         },
+         {
+          "id": "fp",
+          "label": "Test positive by mistake, of 1000",
+          "unit": "",
+          "expr": "1000*(1-prev/100)*(1-spec/100)",
+          "digits": 1,
+          "lo": 0.8999999999999009,
+          "hi": 499.95
+         },
+         {
+          "id": "ppv",
+          "label": "Of those test positive, really have colorectal cancer",
+          "unit": "%",
+          "expr": "100*tp/(tp+fp)",
+          "digits": 1,
+          "lo": 0.01,
+          "hi": 99.10714285714295
+         }
+        ],
+        "goal": {
+         "target": "ppv",
+         "min": 17.56825611116551,
+         "max": 27.477970396879805,
+         "auto": true,
+         "text": "Move the sliders until \"Of those test positive, really have colorectal cancer\" reads about 22.5 %.",
+         "success": "Found it. Notice which slider moved it most - that is the mechanism in this story."
+        },
+        "template": "base_rate",
+        "view": {
+         "kind": "dots",
+         "prev": "prev",
+         "tp": "tp",
+         "fp": "fp",
+         "who": "people screened",
+         "condition": "have colorectal cancer",
+         "flagged": "test positive"
+        }
+       }
+      ],
+      "takeaway": "Catching nine in ten cancers sounds strong, but it isn’t a colonoscopy substitute until trial proof arrives."
+     },
+     {
+      "title": "The bitter lesson of biology: Compute doesn’t always win",
+      "bet": null,
+      "rounds": [
+       {
+        "type": "clues",
+        "q": "What makes data useless in biology?",
+        "clues": [
+         "It is missing when bolts are tightened by different people with different tools.",
+         "Measurements taken the same way so they can be fairly compared.",
+         "Provenance, negative results, and this are the top biology investments."
+        ],
+        "options": [
+         "Raw data volume",
+         "Comparable measurements",
+         "Neural networks",
+         "Wet lab oracles"
+        ],
+        "answer": 1,
+        "why": "More data does not help if it was never measured the same way to begin with."
+       },
+       {
+        "type": "lab",
+        "text": "Change the odds and the number of tries until a drug candidate passes the clinic.",
+        "inputs": [
+         {
+          "id": "p",
+          "label": "Chance each drug candidate works",
+          "unit": "%",
+          "min": 1.0,
+          "max": 20.0,
+          "step": 0.2,
+          "value": 10.0
+         },
+         {
+          "id": "k",
+          "label": "Drug candidates allowed",
+          "unit": "",
+          "min": 1.0,
+          "max": 100.0,
+          "step": 1.0,
+          "value": 5.0
+         }
+        ],
+        "outputs": [
+         {
+          "id": "atleast",
+          "label": "Chance passes the clinic within those drug candidates",
+          "unit": "%",
+          "expr": "100*(1-(1-p/100)^k)",
+          "digits": 1,
+          "lo": 1.0000000000000009,
+          "hi": 99.99999997962964
+         },
+         {
+          "id": "expected",
+          "label": "Drug candidates needed on average",
+          "unit": "",
+          "expr": "100/p",
+          "digits": 1,
+          "lo": 5.0,
+          "hi": 100.0
+         },
+         {
+          "id": "spend",
+          "label": "Average cost until passes the clinic",
+          "unit": "million",
+          "expr": "10*expected",
+          "digits": 2,
+          "lo": 50.0,
+          "hi": 1000.0
+         }
+        ],
+        "goal": {
+         "target": "atleast",
+         "min": 50.0,
+         "max": 90.0,
+         "text": "Find how many tries give at least a 50% chance of one pass.",
+         "success": "You need about seven tries—more than most expect."
+        },
+        "template": "tries",
+        "view": {
+         "kind": "attempts",
+         "p": "p",
+         "k": "k",
+         "try": "drug candidate",
+         "success": "passes the clinic"
+        }
+       }
+      ],
+      "takeaway": "Computing power assists biology, but it cannot replace the wet lab or fix incomparable measurements."
+     }
+    ],
+    "words": [
+     {
+      "term": "Large language model",
+      "means": "Text predictor trained on huge data; it does not understand physics or chemistry."
+     },
+     {
+      "term": "Inference",
+      "means": "The model's guess when you give it a prompt, not a lab result."
+     },
+     {
+      "term": "Biochemical constraint",
+      "means": "A hard physical rule about what molecules can do together, like a torque limit."
+     },
+     {
+      "term": "sensitivity",
+      "means": "Share of real cancers the test correctly flags."
+     },
+     {
+      "term": "specificity",
+      "means": "Share of healthy people the test correctly clears."
+     },
+     {
+      "term": "false positive",
+      "means": "A healthy person wrongly told they might have cancer."
+     },
+     {
+      "term": "Wet lab",
+      "means": "A physical lab running experiments on real biological samples, not a computer."
+     },
+     {
+      "term": "Comparable measurements",
+      "means": "Measurements taken the same way so they can be fairly compared."
+     }
+    ],
+    "chips": [
+     "More like the first story",
+     "Too many numbers",
+     "Go deeper on this",
+     "Faster pace please"
+    ]
+   },
+   "quiz": [
+    {
+     "q": "According to Laura’s analogy, why might an LLM-generated biological hypothesis look valid on paper but fail in the lab?",
+     "options": [
+      "It runs a full physics and chemistry simulation before outputting text.",
+      "It predicts plausible text by pattern matching without understanding biochemical constraints.",
+      "It is peer-reviewed before being added to Anthropic’s catalog.",
+      "It requires a wet-lab test before generating any output."
+     ],
+     "answer": 1,
+     "explain": "Laura compares an LLM to a CNC program that has read every drawing but never touched metal—it generates plausible-sounding text by pattern matching, not by simulating physical or chemical constraints.",
+     "segment": "Can an AI design a biological experiment it does not understand?"
+    },
+    {
+     "q": "Why does Laura caution against treating the new stool test as a replacement for colonoscopy, despite the 90% detection claim?",
+     "options": [
+      "The test costs more than a colonoscopy and is not covered by insurance.",
+      "The machine-learning model was trained only on data from patients with late-stage symptoms.",
+      "It detects cancer only after it has formed, whereas colonoscopy can find and remove polyps before they turn cancerous.",
+      "It requires a surgical procedure to collect the stool sample."
+     ],
+     "answer": 2,
+     "explain": "Sarah notes the stool test only flags cancer after it exists, while a colonoscopy can find and remove polyps before they become cancerous, so it is not a substitute for scoping.",
+     "segment": "A new stool test that catches nine in ten colorectal cancers"
+    },
+    {
+     "q": "According to the discussion, what is the core problem with simply scaling up biological data to replicate AI’s success in chess or Go?",
+     "options": [
+      "Measurements taken under different protocols and contexts introduce hidden factors that more data cannot average out.",
+      "Biological data is too small in volume to train useful models.",
+      "Chess and Go do not require neural networks, unlike biological modeling.",
+      "Wet-lab experiments are illegal in most jurisdictions."
+     ],
+     "answer": 0,
+     "explain": "Laura says scaling worked for sequences and structures because units were stable, but pooling tests made under different rules turns protocol, cell context, and batch into hidden factors rather than noise.",
+     "segment": "The bitter lesson of biology: Compute doesn’t always win"
+    },
+    {
+     "q": "Based on the pilot test described off Oregon, what reliability concern does Sarah raise about deploying the underwater generator in Tonga?",
+     "options": [
+      "The generator produces too much power for Tonga’s grid to handle.",
+      "The volcano’s heat is insufficient to warm the gas needed to spin the turbine.",
+      "Cyclones frequently damage equipment at a depth of fifty kilometres.",
+      "A flaw in a cable’s protective coating allowed seawater in and shorted the wires, showing hard-to-reach seafloor equipment can fail in ways that are difficult to repair."
+     ],
+     "answer": 3,
+     "explain": "Sarah cites the Oregon pilot where a coating flaw let seawater in and shorted wires, illustrating why inaccessible seafloor equipment with moving parts is a serious reliability risk.",
+     "segment": "Tonga Bets on New Electricity Source: Underwater Volcano Power"
+    }
+   ],
+   "transcript": "transcripts/ai_2026-12-28_morning_0600.txt"
+  },
   {
    "file": "ai_2026-12-27_evening_1500.mp3",
    "title": "Sunday - 27 Dec: Scientific Research Data Integrity Issues",
@@ -3463,302 +3878,6 @@
     }
    ],
    "transcript": "transcripts/ai_2026-12-21_morning_0600.txt"
-  },
-  {
-   "file": "ai_2026-12-20_evening_1500.mp3",
-   "title": "Sunday - 20 Dec: Post-Quantum Certificate Authority",
-   "label": "Sunday 20 Dec evening deep dive",
-   "date": "2026-12-20",
-   "edition": "evening",
-   "published": "2026-12-20T15:00:10.352036+05:30",
-   "duration": 2123,
-   "theme": "Sunday edition: Post-Quantum Certificate Authority - plus the week's best threads that got away",
-   "writer": "nemotron-3.5-super-vl (free)",
-   "voices": "Fish Audio (free)",
-   "deep_dive": true,
-   "segments": [
-    {
-     "title": "What happened next",
-     "category": "followup"
-    },
-    {
-     "title": "Post-Quantum Certificate Authority: The week's story",
-     "category": "deepdive"
-    },
-    {
-     "title": "Post-Quantum Certificate Authority: How it actually works",
-     "category": "deepdive"
-    },
-    {
-     "title": "Post-Quantum Certificate Authority: Reality check",
-     "category": "deepdive"
-    },
-    {
-     "title": "Elizabeth Holmes appeals her fraud conviction",
-     "category": "thread"
-    },
-    {
-     "title": "Do hospital closures save lives?",
-     "category": "thread"
-    },
-    {
-     "title": "New antibiotic found in Canadian soil",
-     "category": "thread"
-    }
-   ],
-   "play": {
-    "v": 2,
-    "theme": "exchange",
-    "title": "Quantum Proof or Hype?",
-    "brief": "He is trading on evidence today: he stakes points on what will hold up.",
-    "segments": [
-     {
-      "title": "Post-Quantum Certificate Authority: The week's story",
-      "bet": {
-       "claim": "Magnolia can already serve as a trusted security anchor for important work.",
-       "truth": false,
-       "why": "It is experimental only, not generally available, and lacks audit evidence and browser trust-list inclusion."
-      },
-      "rounds": [
-       {
-        "type": "sequence",
-        "q": "Put the certificate chain steps in order",
-        "items": [
-         "Old chains send every piece, so they are bulky",
-         "Merkle Tree Certificates prove a key belongs to a tree",
-         "The browser gets a short receipt, not the whole crate",
-         "The chain shrinks a lot"
-        ],
-        "why": "The segment describes bulky old chains, the tree proof, the receipt analogy, and the resulting shrinkage in that order."
-       },
-       {
-        "type": "match",
-        "q": "Match each term to what it does",
-        "pairs": [
-         [
-          "Certificate authority",
-          "Signs that a domain belongs to an organization"
-         ],
-         [
-          "Post-quantum cryptography",
-          "Math built to resist quantum computer attacks"
-         ],
-         [
-          "Merkle Tree Certificates",
-          "Shrinks chains by sending proofs instead of whole crates"
-         ],
-         [
-          "SSH",
-          "Securely moves code between computers"
-         ]
-        ]
-       }
-      ],
-      "takeaway": "New post-quantum tools are real but experimental; wait for audits and browser trust before relying on them."
-     },
-     {
-      "title": "Post-Quantum Certificate Authority: How it actually works",
-      "bet": {
-       "claim": "A post-quantum certificate is always bigger than a traditional certificate bundle.",
-       "truth": false,
-       "why": "The segment says a small post-quantum certificate can be 2,300 bytes, while a traditional linked group with transparency data is about 13,300 bytes."
-      },
-      "rounds": [
-       {
-        "type": "match",
-        "q": "Pair the term with its plain job.",
-        "pairs": [
-         [
-          "small certificate",
-          "sends a compact receipt instead of the whole proof list"
-         ],
-         [
-          "append-only register",
-          "public log of issued certificates that cannot be erased"
-         ],
-         [
-          "tamper-resistant box",
-          "locked hardware that holds secret codes securely"
-         ],
-         [
-          "paired credential",
-          "two locks on one cabinet; attacker must break both"
-         ]
-        ]
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Large quantum computers that can crack web security already exist.",
-          "truth": false
-         },
-         {
-          "text": "A small post-quantum certificate can be as small as 2,300 bytes.",
-          "truth": true
-         },
-         {
-          "text": "The remote access system uses only post-quantum methods.",
-          "truth": false
-         },
-         {
-          "text": "These certificates will be free forever with no separate sign-up.",
-          "truth": true
-         },
-         {
-          "text": "These credentials already work on hardware-backed security keys.",
-          "truth": false
-         }
-        ]
-       }
-      ],
-      "takeaway": "Post-quantum readiness is about operational proof and audit trails, not just bigger math."
-     },
-     {
-      "title": "Post-Quantum Certificate Authority: Reality check",
-      "bet": {
-       "claim": "Bigger post-quantum keys automatically make your certificate safer.",
-       "truth": false,
-       "why": "Size isn't safety: plain post-quantum keys balloon to 13 KB and break chains until formats like Merkle Tree Certs shrink them."
-      },
-      "rounds": [
-       {
-        "type": "duel",
-        "q": "Which is bigger: a plain post-quantum cert or a Merkle Tree Cert?",
-        "unit": "kilobytes",
-        "a": {
-         "label": "plain post-quantum cert",
-         "value": 13.0
-        },
-        "b": {
-         "label": "Merkle Tree Cert",
-         "value": 2.3
-        },
-        "why": "A straight swap balloons a cert to 13 KB; Merkle Tree Certs squeeze it to 2.3 KB."
-       },
-       {
-        "type": "quickfire",
-        "q": "True or false?",
-        "items": [
-         {
-          "text": "Post-quantum keys slide straight into today's certificates without trouble.",
-          "truth": false
-         },
-         {
-          "text": "Hybrid keys pair a quantum-safe algorithm with a classical one.",
-          "truth": true
-         },
-         {
-          "text": "Geomys already has full browser trust and daily server support.",
-          "truth": false
-         },
-         {
-          "text": "A government stamp on the code confirms a firm launch date.",
-          "truth": false
-         },
-         {
-          "text": "Transparency logs leave a permanent visible trace of every issued cert.",
-          "truth": true
-         }
-        ]
-       }
-      ],
-      "takeaway": "Don't swap your certificate authority just because quantum is coming; wait for proof and browser trust."
-     }
-    ],
-    "words": [
-     {
-      "term": "Certificate authority",
-      "means": "A notary for websites that vouches for domain ownership."
-     },
-     {
-      "term": "Post-quantum cryptography",
-      "means": "Math algorithms built to resist future quantum computer attacks."
-     },
-     {
-      "term": "Merkle Tree Certificates",
-      "means": "A certificate format that proves membership without sending every piece."
-     },
-     {
-      "term": "SSH",
-      "means": "A protocol for securely moving code between computers."
-     },
-     {
-      "term": "post-quantum",
-      "means": "protection built to resist attacks from a quantum computer"
-     },
-     {
-      "term": "append-only register",
-      "means": "a public list of certificates that cannot be erased"
-     },
-     {
-      "term": "paired credential",
-      "means": "a new and classical method used together so both must break"
-     },
-     {
-      "term": "Merkle Tree Certificate",
-      "means": "A format that squeezes large post-quantum keys into small certificate chains."
-     }
-    ],
-    "chips": [
-     "More like the first story",
-     "Too many numbers",
-     "Go deeper on this",
-     "Skip the community chatter"
-    ]
-   },
-   "quiz": [
-    {
-     "q": "What problem do Merkle Tree Certificates solve for post-quantum certificate authorities like Magnolia?",
-     "options": [
-      "They replace traditional encryption with quantum-resistant algorithms that are faster to compute.",
-      "They let a certificate prove it belongs to a larger list without sending every piece of data, keeping chains small.",
-      "They eliminate the need for certificate authorities by using blockchain-based identity.",
-      "They compress classical RSA keys so they fit on older browsers."
-     ],
-     "answer": 1,
-     "explain": "Merkle Tree Certificates act like a compact receipt proving a key belongs to a larger list without downloading the whole list, keeping post-quantum chains small (around 2.3 KB versus 13.3 KB).",
-     "segment": "Post-Quantum Certificate Authority: How it actually works"
-    },
-    {
-     "q": "Why should a quality-assurance lead in a regulated environment hesitate to adopt Magnolia as a production certificate authority today?",
-     "options": [
-      "It charges high fees per certificate and requires manual renewal.",
-      "It uses only classical algorithms and offers no post-quantum protection.",
-      "It is experimental, lacks universal browser trust, and its operational audit trail/change control is not yet proven.",
-      "It only works with hardware security keys like YubiKeys."
-     ],
-     "answer": 2,
-     "explain": "Magnolia is still experimental with no general availability or universal browser trust, and a regulated QA lead would need proven change control, key backup, and revocation evidence before production use.",
-     "segment": "Post-Quantum Certificate Authority: Reality check"
-    },
-    {
-     "q": "What is the main limitation of the defence’s claim in Elizabeth Holmes’s appeal regarding the newly found Normandy Drive data?",
-     "options": [
-      "A missing data set does not prove innocence, and the Normandy Drive data has not been independently reviewed under controlled conditions.",
-      "The records were destroyed before the trial and cannot be recovered.",
-      "The records only cover patient outcomes, and Holmes was convicted solely of patient fraud.",
-      "The data was already presented to the jury and found inadmissible."
-     ],
-     "answer": 0,
-     "explain": "The missing data set is only a claim in a legal filing; until someone independent reviews it under controlled conditions, it does not prove innocence, and Holmes was convicted of investor fraud, not patient fraud.",
-     "segment": "Elizabeth Holmes appeals her fraud conviction"
-    },
-    {
-     "q": "What does the American Economic Review study actually support about hospital closures and patient mortality?",
-     "options": [
-      "Closing any hospital reliably reduces deaths because fewer beds mean fewer errors.",
-      "Hospital quality indicators accurately predict mortality within ten percent for all diagnoses.",
-      "Closing rural hospitals has the same effect as closing urban hospitals because patient volume is the only factor.",
-      "On average, closures reduced mortality by shifting admitted patients to higher-quality hospitals, but the effect varies widely by location."
-     ],
-     "answer": 3,
-     "explain": "The study found an average mortality reduction from moving admitted patients to better hospitals, but the effect depends heavily on local context and cannot be generalized to all closures.",
-     "segment": "Do hospital closures save lives?"
-    }
-   ],
-   "transcript": "transcripts/ai_2026-12-20_evening_1500.txt"
   }
  ]
 }
